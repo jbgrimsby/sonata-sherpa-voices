@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="swe">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Användarhandbok Sonata Sherpa Voices</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>Användarguide</h2>
+<p><strong>Dedikerad till den avlidne Raquel Vega.</strong></p>
+<p>Välkommen till Sonata Sherpa Voices. Detta tillägg ger NVDA-användare ett brett utbud av röster som körs på sina egna datorer, från snabba röster som passar till vardaglig skärmläsare till högkvalitativa röster för kontinuerlig läsning. Det låter dig också skapa Pocket röster från inspelningar efter eget val.</p>
+<p>Sonata innehåller en tillgänglig modellhanterare, en Pocket rösthanterare, oberoende frekvens- och pitchkontroll, automatisk språkinställning och en separat talhjälpare som är utformad för att hålla NVDA responsiv.</p>
+<p>Efter att en modell har laddats ner genereras allt tal lokalt och kräver ingen internetanslutning. En internetanslutning behövs endast för att bläddra i modellkatalogen, ladda ner modeller och förhandsgranskningar, få Pocket röster eller installera de valfria AI-återställningskomponenten.</p>
+<h2>Krav</h2>
+<ul>
+<li>NVDA 2026.1 eller senare.</li>
+<li>En 64-bitars version av Windows som stöds av NVDA.</li>
+<li>Tillräckligt med diskutrymme för de modeller du väljer.</li>
+<li>En internetanslutning vid nedladdning av modeller, förhandsvisningar, Pocket-röst eller valbara AI-återställningskomponenter.</li>
+</ul>
+<p>Snabbare eller mindre modeller är i allmänhet bättre för tangentbordets ekko, dialognavigering och annat interaktivt skärmläsarearbete.</p>
+<p>Detta tillägg utvecklades och testades på en äldre dator. Även på det systemet var större modeller som Pocket tillräckligt känsliga för vardaglig användning av NVDA. Prestanda varierar beroende på dator och röst, så försök de modeller som intresserar dig snarare än att anta att en större modell kommer att vara för långsam.</p>
+<h2>Installera tillägget</h2>
+<ol>
+<li>Öppna <code>.nvda-addon</code> Paket.</li>
+<li>Låt NVDA installera tillägget.</li>
+<li>Starta om NVDA när du begär det.</li>
+</ol>
+<p>Talmodeller lagras utanför själva tillägget. Detta gör det möjligt för installerade modeller att överleva en tilläggsuppdatering.</p>
+<p>Vid första körningen, om ingen modell är installerad, frågar Sonata om du vill öppna rösthanteraren. Välj Ja för att börja installera röster. Du kan också öppna hanteraren senare från NVDAs verktygsmenyn.</p>
+<h2>Installation av en talmodell</h2>
+<ol>
+<li>Öppna menyn NVDA.</li>
+<li>Öppna verktyg.</li>
+<li>Välj <strong>Sonata Sherpa röstchef</strong>.</li>
+<li>Flytta till <strong>Avladdningsbara röster</strong> kategori.</li>
+<li>Vänta tills katalogen laddas.</li>
+<li>Välj en modell från <strong>Tillgängliga modeller</strong> Listan.</li>
+<li>Tryck på Enter eller välj <strong>Installera</strong>.</li>
+<li>Vänta tills nedladdningen och installationen är klar.</li>
+<li>Modellens status kolumn ändras från Tillgänglig till installerad.</li>
+<li>Installera alla ytterligare modeller du vill, sedan välja <strong>Nära</strong>.</li>
+<li>Om röstförändringar kräver en omstart, frågar Sonata om NVDA bör startas om. Välj Ja för att göra de nya modellerna tillgängliga omedelbart.</li>
+</ol>
+<p>Listan över tillgängliga modeller visar hur många modeller som visas och det totala antalet i katalogen. Varje rad innehåller modellnamnet, språket, modellfamiljen, kvaliteten, antalet högtalare och installationsstatus.</p>
+<h3>Att hitta en modell</h3>
+<p>I kategorin Nedladdningsbara röster finns tre sätt att begränsa katalogen:</p>
+<ul>
+<li><strong>Språk</strong> visar modeller för ett språk eller alla språk.</li>
+<li><strong>Modellfamilj</strong> visar en motorfamilj eller alla familjer.</li>
+<li><strong>Sök efter</strong> Filtrar efter modellnamn, identifikator, släkt, språk eller kvalitet.</li>
+</ul>
+<p>Välj <strong>Uppdateringskatalog</strong> för att hämta aktuell kataloginformation från internet.</p>
+<h3>Översikt av en modell</h3>
+<p>Förhandsgranskningar på nätet är tillgängliga för stödda Piper-modeller.</p>
+<ol>
+<li>Välj en Piper modell.</li>
+<li>Om det har mer än en högtalare, välj en högtalare från högtalare rutan.</li>
+<li>Välj <strong>Förhandsgranskning</strong>.</li>
+</ol>
+<p>En förhandsvisning installerar inte modellen. Medan en förhandsvisning spelas blir samma Alt+P-kommando förhandsvisning stopp. Du kan välja en annan modell medan du lyssnar; tryck på Alt+P en gång för att stoppa den nuvarande förhandsvisningen och igen för att förhandsvisa det nya valet. Knappen är inaktiverad när en kompatibel förhandsvisning inte är tillgänglig.</p>
+<h3>Att visa modelluppgifter</h3>
+<p>Välj en modell och välj <strong>Detaljer</strong> För att kunna se informationen i katalogen kan det vara språk, familj, kvalitet, talare, källa, licens och andra tekniska uppgifter.</p>
+<h3>Användning av tangentbord i rösthanteraren</h3>
+<ul>
+<li>Använd Tab och Shift+Tab för att flytta mellan kontroller. Använd Control+Tab eller Control+Shift+Tab för att byta mellan de installerade rösterna och nedladdningsbara rösterna från var som helst i dialogen.</li>
+<li>Använd pilarnycklarna i listor och kombinationsrutor.</li>
+<li>Använd Alt plus den annonserade åtkomstnyckeln för att nå kontroller som språk, modellfamilj, sök, uppdatera katalog, installera, avinstallera, detaljer, högtalare och förhandsgranskning.</li>
+<li>Tryck Enter på en tillgänglig modell för att installera den.</li>
+<li>Tryck Enter på en installerad modell för att avinstallera den.</li>
+<li>Tryck på Escape för att stänga röstchefen.</li>
+</ul>
+<p>Installa eller avinstallera blir standardknappen enligt den valda modellen.</p>
+<h2>Avinstallera en talmodell</h2>
+<p>Du kan ta bort en modell från båda kategorier av rösthanteraren.</p>
+<p>Från Installerade röster tryck på Alt+V för att återvända till listan med installerade röster:</p>
+<ol>
+<li>Välj modellen.</li>
+<li>Välj <strong>Avinstallera</strong>, eller tryck på Enter.</li>
+<li>Bekräfta borttagningen.</li>
+</ol>
+<p>Från nedladdningsbara röster:</p>
+<ol>
+<li>Välj en modell vars status är installerad.</li>
+<li>Välj <strong>Avinstallera</strong>, eller tryck på Enter.</li>
+<li>Bekräfta borttagningen.</li>
+</ol>
+<p>När du stänger managern erbjuder NVDA att starta om det är nödvändigt för att ändringen ska komma i kraft.</p>
+<p>Ta inte bort alla modeller medan Sonata Sherpa Voices är din aktiva synthesizer. Välj en annan synthesizer först eller lämna minst en användbar modell installerad.</p>
+<h2>Att välja Sonata som sin syntesator</h2>
+<p>Efter att minst en modell har installerats:</p>
+<ol>
+<li>Öppna menyn NVDA.</li>
+<li>Öppna Preferenser, sedan Inställningar.</li>
+<li>Öppna talkategorin.</li>
+<li>Välj <strong>Förändring</strong> vid synthesizerselektionen, eller använda NVDA:s kommando Select Synthesizer.</li>
+<li>Välj <strong>Sonata Sherpa Voices</strong>.</li>
+<li>Välj OK.</li>
+</ol>
+<p>Du kan sedan välja modellen och högtalare från NVDA:s talinställningar eller från synthesizer-inställningsringen.</p>
+<h2>Att förstå röst, varianter och talare</h2>
+<p>Sonatgrupper relaterade installerade modeller så att NVDA:s kontroller förblir hanterbara.</p>
+<ul>
+<li><strong>röst</strong> väljer en modellfamilj, såsom Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect eller Supertonic.</li>
+<li><strong>Variant</strong> Välj ett visst språk, modellversion, kvalitetsnivå, modelltyp eller ljudkvalitativ alternativ inom den familjen.</li>
+<li><strong>Ordföranden</strong> Välj en av rösterna som tillhandahålls av den valda varianten.</li>
+</ul>
+<p>De exakta uppgifterna beror på vad du har installerat. Att ändra röst kan ändra de tillgängliga varianterna och att ändra variant kan ändra de tillgängliga högtalare.</p>
+<p>Om två varianter tjänar olika ändamål, beskriver deras namn skillnaden. Exempel inkluderar snabba mot kvalitet Pocket-modeller, olika Kitten-storlekar eller Standard mot Speedy-modeller.</p>
+<h2>Rate, rate boost, pitch och volym</h2>
+<p>Sonata stöder NVDA:s standard Rate, Rate boost, Pitch och Volume kontroller.</p>
+<p>Modellerna genererar tal i sin normala hastighet. Sonata tillämpar sin egen slutfrekvens- och pitchbehandling så att kontrollerna beter sig konsekvent över olika modellfamiljer.</p>
+<ul>
+<li>Vid 50-frekvens är återspelningen ungefär modellens naturliga hastighet.</li>
+<li>Värderingar under 50 långsammare tal.</li>
+<li>Värderingar över 50 gör att talen går snabbare.</li>
+<li>Rate boost utökar den övre änden av hastighetsområdet.</li>
+<li>Pitch ändrar pitch oberoende av hastighet.</li>
+<li>Volymen styr Sonatas utgångsnivå.</li>
+</ul>
+<p>Om tal blir svårt att förstå, sänk Rate eller stänga av Rate boost.</p>
+<h2>Automatiskt språkväxling</h2>
+<p>Sonata stöder NVDA-språksändringskommandon i dokument när NVDA <strong>Automatiskt språkväxling</strong> Alternativet är aktiverat.</p>
+<p>För varje språkförändring försöker Sonata göra följande:</p>
+<ol>
+<li>En motsvarande installerad variant i den aktuellt valda modellfamiljen.</li>
+<li>En motsvarande röst från en annan Sonata-familj.</li>
+<li>NVDA's eSpeak röst som ett tillfälligt fallback när ingen matchande neural röst är installerad.</li>
+</ol>
+<p>När dokumentet återvänder till det ursprungliga språket återvänder Sonata till den manuellt valda rösten. Dessa tillfälliga ändringar ersätter inte rösten och varianten som visas i talinställningarna.</p>
+<p>Språkbyte är experimentellt eftersom uttalandet i alla stödda språk inte har utvärderats av add-ons författare.</p>
+<p>Alternativet NVDA <strong>Lita på röstens språk när du behandlar tecken och symboler</strong> Det är inte nödvändigt att göra det till en förlust av tal.</p>
+<h2>Pocket Voice Manager</h2>
+<p>Pocket Voice Manager visas först när en kompatibel PocketTTS-modell har installerats och NVDA har startats om.</p>
+<p>För att öppna den:</p>
+<ol>
+<li>Öppna menyn NVDA.</li>
+<li>Öppna Preferenser, sedan Inställningar.</li>
+<li>Välj <strong>Sonata Pocket Voice Manager</strong> från kategorilistan.</li>
+</ol>
+<p>Kategorien innehåller fyra knappar:</p>
+<ul>
+<li><strong>Lägg till röst</strong> öppnar en meny för att spela in ett prov, välja en ljudfil eller återställa röster från en katalog.</li>
+<li><strong>Få röster</strong> förhandsvisning och installerar nedladdningsbara engelska röstbanker.</li>
+<li><strong>Hantera installerade röster</strong> förhandsgranskningar, omnamn och raderar Pocket Voices.</li>
+<li><strong>Parametrar</strong> justerar Pocket generation beteende.</li>
+</ul>
+<p>Pocket- röstförändringar uppdateras inuti den körda drivrutin. Du behöver normalt inte starta om NVDA efter att ha lagt till, installerat, omnämnat eller raderat en Pocket- röst.</p>
+<h2>Skapa en klonad Pocket röst</h2>
+<p>Välj <strong>Lägg till röst</strong>, så väljer <strong>Ta upp en röst</strong>, <strong>Lägg till från ljudfil</strong>eller <strong>Lägg till röster från katalog</strong>.</p>
+<h3>Ta upp en röst</h3>
+<ol>
+<li>Välj Standardmikrofon eller en annan mikrofon från listan.</li>
+<li>Välj <strong>Börja spela in</strong> och prata i upp till 30 sekunder. <strong>Sluta spela in</strong> när det är färdigt; inspelningen stannar också automatiskt efter 30 sekunder.</li>
+<li>Välj <strong>Förhandsgranskning</strong> Samma befallning som Alt+P blir <strong>Förhandsgranskning stopp</strong> under återspelning.</li>
+<li>Om det behövs väljer du <strong>Börja spela in</strong> Återigen för att kasta bort det tar och börja om från noll.</li>
+<li>Välj <strong>Nästa</strong>. Redigera det föreslagna Windows-användarnamnet om det behövs, välj om du vill använda AI-återställning och välj sedan OK.</li>
+</ol>
+<p>Sonaterna håller ett aktivt tal mot den högsta rösten i inspelningen samtidigt som de bevarar tystnaden och förhindrar klippning. <code>voice-name-source.wav</code>- Avslutade eller återstartade bilder kastas. Backup källan WAV med röstbanken så rösten kan byggas upp igen efter en framtida bankformat förändring.</p>
+<h3>Mikrofon- och rumljusrekommendationer</h3>
+<ul>
+<li>Använd ett headset när du spelar upp när det är möjligt. Detta förhindrar att NVDA-talare och annat datorljud fångas med din röst.</li>
+<li>På stödda Windows 11-system öppnar du den valda mikrofonens ljudegenskaper. Om röstisolering eller röstfokus är tillgänglig, ställa in det till automatiskt. Tillgänglighet och formulering beror på datorn, mikrofonen och ljuddrivaren.</li>
+<li>Lyssna på Preview innan kloning. Om Windows röstisolering tar bort rummens buller rent, lämna AI-restaureringen okontrollerad. Använd återställning när musik, folkmall, ekko, skada eller annat oönskad ljud kvarstår.</li>
+</ul>
+<p>Den bundlade Jim Grimsby Jr. källainspelningen gjordes i ett bullrigt rum med Windows röstisolering inställd på Automatic.</p>
+<h3>Lägg till från en ljudfil</h3>
+<p>Du behöver en inspelning av en person som talar. WAV, FLAC och OGG-filer accepteras av filpickaren.</p>
+<ol>
+<li>Öppna <strong>Sonata Pocket Voice Manager</strong> i NVDA Inställningar.</li>
+<li>Välj <strong>Lägg till röst</strong>, då <strong>Lägg till från ljudfil</strong>.</li>
+<li>Välj ljudprovet.</li>
+<li>Ange namnet du vill använda för rösten.</li>
+<li>Besluta om du ska välja <strong>Rengör och återställa inspelning med AI</strong>.</li>
+<li>Välj OK och vänta tills kloningen är klar.</li>
+<li>En dialog om bekräftelse rapporterar att rösten har skapats och är redo att användas.</li>
+</ol>
+<p>Den nya rösten visas i högtalarlistan för den installerade Pocket-modellen.</p>
+<h3>Lägg till röster från en katalog</h3>
+<p>Detta migrationsverktyg återuppbygger många Pocket-banker efter en bankformatförändring. Välj ett katalog som innehåller WAV, FLAC eller OGG-källainspelningar. Underdirektorierna skannas inte. Varje filnamn utan sin förlängning blir röstnamnet.</p>
+<p>Klonering av kataloger använder inte AI-återställning och ändrar aldrig källan. Röster bearbetas en efter en. En matchande installerad bank ersätts först efter att den nyligen genererade banken har validerat. En misslyckad inspelning stannar inte resten av batchen. Du kan avbryta efter att den nuvarande rösten är färdig, och en slutlig sammanfattning av rapporter avslutas, misslyckats och hoppar över röster.</p>
+<h3>Att välja en inspelning</h3>
+<p>Pocket kan ge mycket olika resultat från olika utdrag av samma högtalare.</p>
+<p>För bästa möjliga framgång:</p>
+<ul>
+<li>Använd en talare utan överlappande röster.</li>
+<li>Undvik musik och starkt bakgrundsljud.</li>
+<li>Undvik om möjligt att ta ett klippt tal, ett ekko och att behandla det hårt.</li>
+<li>Använd ett prov som representerar den talstil du vill ha.</li>
+<li>Förhandsgranska den färdiga klonen innan du förlitar dig på den.</li>
+<li>Om resultatet inte låter, tvekar eller liknar högtalaren, försök ett nytt utdrag och klonera igen.</li>
+</ul>
+<p>Håll dina ursprungliga källainspelningar på ett säkert ställe. Pocket går från den genererade röstbanken, så det inte behöver källainspelningen för vardagligt tal. Du kommer att behöva den inspelningen igen om du senare vill bygga om klonen.</p>
+<p>Klonera endast röster som du har tillåtelse att använda. Kontrollera de rättigheter och samtyckskrav som gäller för inspelningen och den avsedda användningen.</p>
+<h3>Jim Grimsby Jr. röst.</h3>
+<p>Den engelska pocket-modellen innehåller en syntetisk Jim Grimsby Jr. röst som skapades från en inspelning som levererades av Jim Grimsby Jr. Den visar resultatet av Sonatas inbyggda inspelning och talnivåning arbetsflöde.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Tillstånd till att använda, kopiera, omfördela och generera tal med denna syntetiska röst för något lagligt syfte.</p>
+<h3>Optionell AI-återställning</h3>
+<p>Välj <strong>Rengör och återställa inspelning med AI</strong> När högtalare blandas med musik, masskall, miljöljud, hiss, ekko eller allvarlig inspelningskada kan återställningssystemet isolera högtalare och återställa inspelningar som en vanlig ljudminskning inte kan reparera.</p>
+<p>Den första användningen kräver en stor nedladdning som innehåller en separat Python-lägetid, CPU PyTorch, Resemble Enhance och modellfiler. Sonata ber om tillstånd innan den installeras. Återställning kan ta mycket längre tid än vanlig kloning.</p>
+<p>Den återställda inspelningen sparas bredvid den genererade Pocket voice bank med <code>-resemble-enhanced.wav</code> I dess namn så att du kan höra det direkt.</p>
+<p>Under utvecklingen återvunna Robert Browning röst från en upptagning 1888 . Det isolerade också en användbar röst från en station identifierings blandad med musik och en live baseball publik . Slutligen återvunna tillräckligt med vokal information från den bullriga Apollo 11 Moon-landning överföring för att skapa en klar, förståndlig PocketTTS röst, även om klonen behåller överföringens radiolägenhet ljud . Många PocketTTS röstkloner som gjordes under utvecklingen skulle inte ha varit möjliga utan detta restaureringssteg.</p>
+<p>AI-restaureringen är valfri och en ren källa bör vanligtvis kloneras utan den. Resultaten beror fortfarande på inspelningen, så lyssna både på den bevarade återställda inspelningen och den färdiga klonen. Vissa källor kan innehålla artefakter eller inte producera en användbar röst.</p>
+<h2>Få nedladdningsbara Pocket röster</h2>
+<ol>
+<li>Öppna <strong>Sonata Pocket Voice Manager</strong>.</li>
+<li>Välj <strong>Få röster</strong>.</li>
+<li>Vänta tills listan laddas.</li>
+<li>Välj en röst, och listan visar namnet, källan och licensen.</li>
+<li>Välj <strong>Förhandsgranskning</strong> Om du vill höra den ursprungliga inspelningen.</li>
+<li>Välj <strong>Installera röst</strong>, eller tryck på Enter, för att skapa och installera sin Pocket röstbank.</li>
+<li>Vänta tills meddelandet bekräftar att rösten är installerad och redo att användas.</li>
+</ol>
+<p>Installa röst är standardknappen i den här dialogen. Förhandsvisning laddar ner och spelar ut källprovet men installerar det inte.</p>
+<p>Licensen kan variera från en nedladdningsbar röst till en annan.</p>
+<h2>Hantera installerade Pocket- röster</h2>
+<p>Öppna <strong>Sonata Pocket Voice Manager</strong>, så väljer <strong>Hantera installerade röster</strong>.</p>
+<h3>Förhandsgranskning av en röst</h3>
+<ol>
+<li>Välj en röst.</li>
+<li>Tryck på Enter eller välj <strong>Förhandsgranskning</strong>.</li>
+</ol>
+<p>Preview är standardknappen eftersom det är det snabbaste sättet att kontrollera en nyinstallerad eller klonerad röst. Den installerade röstlistan stöder multi-karaktär skrivning, så att skrivning CR snabbt kan flytta direkt till ett namn som Crystal. Den första förhandsgranskningen laddar och värmer Pocket för denna dialog. Senare förhandsgranskningar återanvänd den och börjar snabbare. Den längre förhandsgranskningen använder samma styll av playback som normal Pocket-läsning. Medan den spelar blir Alt+P Preview stop. Du kan välja en annan röst utan att avbryta den nuvarande förhandsgranskningen, sedan trycka på Alt+P en gång för att stoppa den och återigen för att starta det nya valet. Pocket laddas ner från NVDA när denna dialog stängs.</p>
+<h3>Omnämna en röst</h3>
+<ol>
+<li>Välj rösten.</li>
+<li>Välj <strong>Förändra namn</strong>.</li>
+<li>Ange det nya namnet och välj OK.</li>
+</ol>
+<p>Listan över högtalare uppdateras omedelbart. Om den omnämnda rösten valdes, håller Sonata den omnämnda rösten vald när det är möjligt.</p>
+<p>Att omnämna en röst och omnämna den som räddats <code>-source.wav</code> och <code>-resemble-enhanced.wav</code> Inregistreringar när de är närvarande.</p>
+<h3>Ta bort en röst</h3>
+<ol>
+<li>Välj rösten.</li>
+<li>Välj <strong>Ta bort</strong>.</li>
+<li>Bekräfta raderingen.</li>
+</ol>
+<p>Om den raderade rösten var aktiv, väljer Sonata en annan tillgänglig Pocket röst innan du tar bort den så att tal inte förloras. Pocket måste behålla minst en röst; installera en annan röst innan du försöker ta bort den sista.</p>
+<p>Lösning tar bort den genererade röstbanken och dess tillhörande <code>-source.wav</code> och <code>-resemble-enhanced.wav</code> Det tar inte bort någon separat säkerhetskopiering som du har någon annanstans.</p>
+<h2>Pocketparametrar</h2>
+<p>Öppna <strong>Sonata Pocket Voice Manager</strong> och välja <strong>Parametrar</strong>.</p>
+<p>I dialogen finns följande:</p>
+<ul>
+<li><strong>Temperatur</strong>, från 0,1 till 2.0. Lägre värden ger vanligtvis mer konsekvent och förutsägbar tala.</li>
+<li><strong>Tröskelvärde vid slutet av tal</strong>, från -10.0 till 0.0. Detta kontrollerar när Pocket bestämmer att tal har avslutats.</li>
+<li><strong>Återställa standard</strong>, som återställer de nuvarande standarden.</li>
+</ul>
+<p>Använd Up och Down Arrow i båda redigeringsfält för att ändra värdet med 0.1.</p>
+<p>De avvikelserna är avsedda att ge förutsägbar skärmläsare tal. En viss klonad bank kan fungera bättre med olika värden. Ändra en inställning åt gången, förhandsgranska eller testa rösten, och återvända till de avvikelserna om resultatet blir mindre tillförlitligt.</p>
+<h2>Modellfiler och delade data</h2>
+<p>Sonata lagrar nedladdade röster och stöddata i NVDA:s användarkonfigurationsmappe i <code>sonataSherpaVoices</code>.</p>
+<p>Allmänna data, inklusive eSpeak-data som används av kompatibla modellfamiljer, delas istället för att kopieras i varje installerad modell. När den sista modellen som är beroende av en deld komponent tas bort, kan chefen ta bort komponenten också.</p>
+<p>Använd rösthanteraren så att delade filer och modellmetadata förblir konsekventa.</p>
+<p>Innan du gör stora systemförändringar, säkerhetskopiera alla Pocket-källainspelningar och klonerade röstbanker som skulle vara svåra att ersätta.</p>
+<h2>Problemlösning</h2>
+<h3>Sonata är inte tillgänglig i synthesizerlistan.</h3>
+<ul>
+<li>Se till att minst en modell är installerad.</li>
+<li>Stäng rösthanteraren och starta om NVDA när det erbjuds.</li>
+<li>Bekräfta att du använder NVDA 2026.1 eller senare.</li>
+</ul>
+<h3>Pocket Voice Manager visas inte</h3>
+<ul>
+<li>Installa en kompatibel PocketTTS-modell via Sonata Sherpa Voice Manager.</li>
+<li>Stäng förvaltaren och starta om NVDA.</li>
+<li>Öppna igen NVDA inställningar och leta efter <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>En modell installeras inte</h3>
+<ul>
+<li>Kolla internetanslutningen.</li>
+<li>Välj <strong>Uppdateringskatalog</strong> och försöka igen.</li>
+<li>Se till att det finns tillräckligt med diskutrymme.</li>
+<li>Lägg märke till det fullständiga felmeddelandet innan du stänger det.</li>
+<li>Om problemet fortsätter, spara en NVDA logg efter att du har reproducerat fel.</li>
+</ul>
+<h3>En modell laddar men producerar inget tal</h3>
+<ul>
+<li>Skicka tillfälligt till en känd fungerande synthesizer så att du behåller tal medan felsökning.</li>
+<li>Starta om NVDA.</li>
+<li>Gå tillbaka till Sonata och välj en känd fungerande röst, variant och högtalare.</li>
+<li>Om bara en modell misslyckas, avinstallera och installera om den modellen.</li>
+</ul>
+<h3>Tal är långsamt att börja</h3>
+<p>Det första uttalandet efter att en modell laddats kan ta längre tid medan modellen är beredd. Större och kvalitetsorienterade varianter kräver också mer bearbetning. För interaktiv användning, prova en snabb, lättvikt, nano, mikro eller INT8 variant när en är tillgänglig.</p>
+<h3>En Pocket-klon låter fel eller klippar tal</h3>
+<ul>
+<li>Förhandsgranska rösten.</li>
+<li>Försök en annan utdrag från samma talare.</li>
+<li>Kontrollera att inspelningen börjar och slutar rent.</li>
+<li>Prova standard Pocket-parametrarna först.</li>
+<li>Använd kunskapshållning endast när källan verkligen behöver repareras.</li>
+</ul>
+<h3>Samla en användbar NVDA logg</h3>
+<ol>
+<li>Skicka till en tillförlitlig syntesator om Sonata-språket är instabilt.</li>
+<li>I NVDA-inställningar anger du loggnivån till Debug.</li>
+<li>Reproducera problemet en gång.</li>
+<li>Spara NVDA logg.</li>
+<li>Om provningen är avslutad ska loggingnivån återställas till sin normala inställning.</li>
+</ol>
+<p>En oredigerad avvikelse logg kan innehålla text som du skrivit in eller läst, filvägar, kontonamn och annan privat information.</p>
+<p>När du rapporterar ett problem, inkludera add-on-versionen, NVDA-versionen, utvalda röst, variant, högtalare, vad du gjorde, vad du förväntade dig och vad som hände istället.</p>
+<h2>Snabb referens</h2>
+<p>För att installera eller ta bort modeller:</p>
+<p><strong>Menyn NVDA &gt; Verktyg &gt; Sonata Sherpa Voice Manager</strong></p>
+<p>För att välja Sonata och konfigurera tal:</p>
+<p><strong>Menyn NVDA &gt; Inställningar &gt; Inställningar &gt; Tal</strong></p>
+<p>För att klona, ladda ner, förhandsgranska, omnämna eller radera Pocket- röster:</p>
+<p><strong>Menyn NVDA &gt; Inställningar &gt; Inställningar &gt; Sonata Pocket Voice Manager</strong></p>
+<p>Pocket-kategorien visas endast när en kompatibel Pocket-modell är installerad.</p>
+<section id="release-project-information"><h2>Projektinformation</h2><p><strong>Författare och kontaktperson: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Licens: </strong>Sonata Sherpa Voices är fri programvara som släpps under GNU General Public License version 3 eller någon senare version. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">License.txt</a></p><h2>Kreditter och licenser</h2><p>Sonata Sherpa Voices införlivar eller bygger på arbete från följande personer och projekt.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa bidragare</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Access och bidragare</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 eller senare med undantag från NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai och bidragsmän</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT-kod; modell- och röstlicenser varierar</a></li><li><a href="https://github.com/timonvanhasselt">Integrering av Pocket-TTS NVDA  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 med tillstånd</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export och slutsats  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0-kod; CC BY 4.0-modellvikter</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft och medarbetare</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">TILTALDINGAR.txt</a></p><h2>Översättningar</h2><p>Översättningar som inte är engelska har gjorts med automatiserade översättningsverktyg och tillhandahålls som beta- översättningar. Korrigeringar från moderspråkiga medlemmar är välkomna.</p></section></main>
+</body>
+</html>

@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="cat">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sonata Sherpa Voices Guia d'usuari</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>Guia d'usuari</h2>
+<p><strong>Dedicada a la fallecida Raquel Vega.</strong></p>
+<p>Benvinguts a Sonata Sherpa Voices. Aquest complement ofereix als usuaris de NVDA una àmplia gamma de veu que s'executen en els seus propis ordinadors, des de veu ràpida adequada per a l'ús quotidià del lector d'escriptes fins a veu de més qualitat per a la lectura contínua. També li permet crear veu de bolsa a partir d'enregistraments de la seva elecció.</p>
+<p>Sonata inclou un gestor de models accessible, un gestor de veu Pocket, controls independents de ritme i pitch, canvi automàtic de llenguatge i un auxiliar de veu separat dissenyat per mantenir NVDA responsiva.</p>
+<p>Després de descarregar un model, tot el discurs es genera localment i no requereix una connexió a Internet.</p>
+<h2>Requisits</h2>
+<ul>
+<li>NVDA 2026.1 o més tard.</li>
+<li>Una versió de 64 bits de Windows suportada per NVDA.</li>
+<li>L'espai en disc suficient per als models que tries.</li>
+<li>Una connexió a Internet en descarregar models, avaluacions, veu de bols o components opcionals de restauració d'IA.</li>
+</ul>
+<p>Els models més ràpids o més petits són generalment millors per a l'eco del teclat, la navegació de diàleg i altres treballs interactivs de lector d'escriptes. Els models més grans poden semblar millor, però poden prendre més temps per començar a parlar, especialment en un processador més vell.</p>
+<p>Aquest complement va ser desenvolupat i testat en un ordinador més antic. Fins i tot en aquest sistema, els models més grans com Pocket eren prou receptius per a l'ús quotidià de NVDA. El rendiment varia per ordinador i veu, així que prova els models que t'interessin en lloc de suposar que un model més gran serà massa lent.</p>
+<h2>Installació de l' complement</h2>
+<ol>
+<li>Obre el <code>.nvda-addon</code> paquet.</li>
+<li>Permetre a NVDA instal·lar el complement.</li>
+<li>Reiniciar NVDA quan es demani.</li>
+</ol>
+<p>Els models de discurs estan emmagatzemats fora del propi complement. Això permet als models instal·lats sobreviure a una actualització de complement.</p>
+<p>En la primera correcció, si no s'instal·la cap model, Sonata pregunta si vols obrir el gestor de veu. Seleccioneu Sí per començar a instal·lar veu. També pots obrir el gestor més tard des del menú eines de NVDA.</p>
+<h2>Installació d'un model de discurs</h2>
+<ol>
+<li>Abrir el menú NVDA.</li>
+<li>Open Tools.</li>
+<li>Escollir <strong>Sonata Sherpa Voice Manager</strong>.</li>
+<li>Passa a la <strong>Voces descarregables</strong> categoria.</li>
+<li>Esperem que el catàleg s'encarregueixi.</li>
+<li>Seleccioneu un model de la <strong>Modells disponibles</strong> la llista.</li>
+<li>Premere Enter o triar <strong>Installació</strong>.</li>
+<li>Esperem que la descarga i instal·lació s'acabin.</li>
+<li>La columna d'estat del model cambia de Disponible a Installada.</li>
+<li>Installa qualsevol model addicional que vulguis, després triar <strong>Pròxim</strong>.</li>
+<li>Si els canvis de veu requereixen una reiniciació, Sonata pregunta si NVDA ha de reiniciar.</li>
+</ol>
+<p>La llista de models disponibles informa quants models estan presentament mostrats i el nombre total en el catàleg. Cada fila inclou el nom del model, la llengua, la família del model, la qualitat, el nombre de parlants i l'estat d'instal·lació.</p>
+<h3>Trobar un model</h3>
+<p>La categoria de voces descarregades proporciona tres maneres de restringir el catàleg:</p>
+<ul>
+<li><strong>Llengua</strong> mostra models per a una llengua o totes les llengües.</li>
+<li><strong>Família model</strong> indica una família de motors o totes les famílies.</li>
+<li><strong>Buscar</strong> filtres per nom de model, identificador, família, llengua o qualitat.</li>
+</ul>
+<p>Escollir <strong>Catàleg de refrescs</strong> per recuperar la informació actual del catàleg a Internet.</p>
+<h3>Previsu d'un model</h3>
+<p>Hi ha previews en línia dels models Piper suportats.</p>
+<ol>
+<li>Seleccioneu un model Piper.</li>
+<li>Si té més d'un orador, triar un orador de la caixa d'oradores.</li>
+<li>Escollir <strong>Avís</strong>.</li>
+</ol>
+<p>Una vista previa no instal·la el model. Mentre una vista previa està jugant, el mateix comandament Alt+P es converteix en Preview stop. Pots seleccionar un altre model mentre escoltes; prem Alt+P una vegada per aturar la vista previa actual i una altra vegada per veure la nova selecció. El botó està desactivat quan no està disponible una vista previa compatible.</p>
+<h3>Visualizació de detalls del model</h3>
+<p>Seleccionar un model i triar <strong>Detalls</strong> per veure la informació proporcionada per la seva entrada en el catàleg. Això pot incloure la seva llengua, família, qualitat, nombre de parlants, font, llicència i altres detalls tècnics.</p>
+<h3>Utilització de teclat en el gestor de veu</h3>
+<ul>
+<li>Utilitzeu Tab i Shift+Tab per desplaçar-se entre els controls. Utilitzeu Control+Tab o Control+Shift+Tab per canviar entre les categories de veu instal·lada i de veu descarregada des de qualsevol lloc del diàleg.</li>
+<li>Utilitzeu les tecles de fletxa en les llistes i les cases combo.</li>
+<li>Utilitzeu Alt més la clau d'accés anunciada per accedir a controls com Lengua, família de models, Buscar, Refresh catàleg, Instalar, Desinstalar, Detalls, Orador i Preview.</li>
+<li>Presi Enter en un model disponible per instal·lar-lo.</li>
+<li>Presi Enter en un model instal·lat per desinstalar-lo.</li>
+<li>Presi Escape per tancar el gestor de veu.</li>
+</ul>
+<p>Installa o Desinstala es converteix en el botó predeterminat segons el model seleccionat.</p>
+<h2>Desinstalar un model de discurs</h2>
+<p>Pots eliminar un model de qualsevol de les categories del Gestió de veu.</p>
+<p>A partir de veu instal·lada, premeu Alt+V per tornar a la llista de veu instal·lada:</p>
+<ol>
+<li>Seleccioneu el model.</li>
+<li>Escollir <strong>Desinstalar</strong>, o premeu Enter.</li>
+<li>Confirma la retirada.</li>
+</ol>
+<p>Des de voces descarregades:</p>
+<ol>
+<li>Seleccioneu un model el seu Estat està instal·lat.</li>
+<li>Escollir <strong>Desinstalar</strong>, o premeu Enter.</li>
+<li>Confirma la retirada.</li>
+</ol>
+<p>La llista s'actualitza després de la eliminació. Quan tanques el gestor, NVDA ofereix reiniciar si és necessari per a que el canvi entre en vigor.</p>
+<p>No elimines tots els models mentre Sonata Sherpa Voices sigui el teu sintetitzador actiu. Seleccioneu un altre sintetitzador primer o deixeu instal·lat almenys un model utilitzable.</p>
+<h2>Seleccionant Sonata com a sintetitzador</h2>
+<p>Després d'instal·lar almenys un model:</p>
+<ol>
+<li>Abrir el menú NVDA.</li>
+<li>Obre preferències, després configuracions.</li>
+<li>Obre la categoria Discurs.</li>
+<li>Escollir <strong>Canvi</strong> al costat de la selecció del sintetitzador, o utilitzeu el comandament Selecteu el sintetitzador de NVDA.</li>
+<li>Seleccionar <strong>Sonata Sherpa Voices</strong>.</li>
+<li>Seleccioneu OK.</li>
+</ol>
+<p>Després pots seleccionar el model i l' altavoz de la configuració Speech de NVDA o de l'anell de configuració del sintetitzador.</p>
+<h2>Entendre la veu, la variant i l'orador</h2>
+<p>Sonata grups relacionats models instal·lats per tal que els controls de NVDA es mantinguin gestionables.</p>
+<ul>
+<li><strong>Voces</strong> Selecciona una família de models, com ara Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect o Supertonic.</li>
+<li><strong>Variant</strong> Selecciona una llengua determinada, una versió de model, un nivell de qualitat, un tipus de model o una opció de qualitat sonora dins d'aquesta família.</li>
+<li><strong>Orador</strong> Selecciona una de les voces proporcionades per la variant seleccionada.</li>
+</ul>
+<p>Les entrades exactes depenen del que has instal·lat. Canviar la veu pot canviar les variants disponibles, i canviar la variant pot canviar els parlants disponibles.</p>
+<p>Si dues variants serveixen a propòsits diferents, els seus noms descriuen la distinció. Exemples inclouen models Pocket ràpids versus de qualitat, diferents dimensions Kitten, o models Standard versus Speedy.</p>
+<h2>Rate, ritme d'impuls, pitch i volum</h2>
+<p>Sonata dóna suport als controls estàndard de NVDA de Rate, Rate boost, Pitch i Volume.</p>
+<p>Els models generen el discurs a la seva velocitat normal. Sonata aplica el seu propi processament de velocitat final i pitch per tal que els controls es comporten de manera consistent en diferents famílies de models.</p>
+<ul>
+<li>A la taxa 50, la reproducció és aproximadament la velocitat natural del model.</li>
+<li>Els valors menors de 50 retarden el discurs.</li>
+<li>Els valors superiors a 50 acceleren el discurs.</li>
+<li>L'impuls de velocitat estén l'extrem superior de l'àmplia de velocitat.</li>
+<li>El pitch canvia pitch independentment del ritme.</li>
+<li>El volum controla el nivell de sortida de la Sonata.</li>
+</ul>
+<p>Les taxes molt altes poden reduir la claredat. Si el discurs es fa difícil de comprendre, baixar la taxa o desactivar el ritme d'impuls.</p>
+<h2>Transacció automàtica de llenguatge</h2>
+<p>Sonata dóna suport als comandos de canvi de llengua NVDA en documents quan NVDA <strong>Transacció automàtica de llenguatge</strong> l'opció està activada.</p>
+<p>Per cada canvi de llengua, Sonata intenta el següent:</p>
+<ol>
+<li>Una variant instal·lada corresponent en la família de models actualment seleccionada.</li>
+<li>Una veu semblant d'una altra família Sonata instal·lada.</li>
+<li>La veu eSpeak de NVDA com una caiguda temporal quan no hi ha una veu neuronal corresponent.</li>
+</ol>
+<p>Quan el document torna a la llengua original, la Sonata torna a la veu seleccionada manualment. Aquests canvis temporals no reemplacen la veu i la variant mostrades en la configuració de la veu.</p>
+<p>El canvi de llenguatge és experimental perquè la pronunciació en cada llengua suportada no ha estat avaluada per l'autor de l'add-on. El conductor ha de seleccionar el camí de llenguatge correcte, però la qualitat i pronunciació encara depenen del model escollit.</p>
+<p>L'opció NVDA <strong>Confia en el llenguatge de la veu quan processes caràcters i símbols</strong> La desactivació no ha de fer que Sonata pergui la veu.</p>
+<h2>El gerent de la veu de la màquina</h2>
+<p>El Pocket Voice Manager apareix només després que s'ha instal·lat un model PocketTTS compatible i que s'ha reiniciat NVDA.</p>
+<p>Per obrir-lo:</p>
+<ol>
+<li>Abrir el menú NVDA.</li>
+<li>Obre preferències, després configuracions.</li>
+<li>Seleccionar <strong>Sonata Pocket Voice Manager</strong> de la llista de categories.</li>
+</ol>
+<p>La categoria conté quatre botons:</p>
+<ul>
+<li><strong>Agrega veu</strong> obre un menú per a gravar una mostra, escollir un fitxer d'àudio o reconstruir veu d'un directori.</li>
+<li><strong>Obtenir voces</strong> Previews i instal·lacions descargables de bancs de veu angleses.</li>
+<li><strong>Gestionar les veus instal·lades</strong> Previews, renomats, i elimina Pocket voces.</li>
+<li><strong>Parametres</strong> ajusta el comportament de la generació de bolsos.</li>
+</ul>
+<p>Els canvis de veu de bolsa es refresquen a l'interior del controlador en curs. Normalment no cal reiniciar NVDA després d'ajustar, instal·lar, rebautizar o eliminar una veu de bolsa.</p>
+<h2>Creació d'una veu de bols clonat</h2>
+<p>Escollir <strong>Agrega veu</strong>, llavors triar <strong>Gravar una veu</strong>, <strong>Agrega des del fitxer d'àudio</strong>, o <strong>Agrega voces des del directori</strong>.</p>
+<h3>Gravar una veu</h3>
+<ol>
+<li>Seleccioneu el micròfon predefinit o un altre micròfon de la llista.</li>
+<li>Escollir <strong>Comença a gravar</strong> i parlar fins a 30 segons. <strong>Deixar d'enregistrar</strong> quan s'acabi; l'enregistrament també s'aturarà automàticament a 30 segons.</li>
+<li>Escollir <strong>Avís</strong> El mateix comandament Alt+P esdevé <strong>Parada d'avantvidament</strong> durant la reproducció.</li>
+<li>Si és necessari, triar <strong>Comença a gravar</strong> de nou per descartar aquesta presa i començar de nou a partir de zero.</li>
+<li>Escollir <strong>A continuació</strong>Modificar el nom d'usuari de Windows suggerit si és necessari, triar si utilitzar la restauració d'IA, després triar OK.</li>
+</ol>
+<p>La gravació i clonació es mantenen en l'ordinador. La sonata concentra el llenguatge actiu cap al discurs més fort de l'enregistrament mentre es conserva el silenci i evita el recort. <code>voice-name-source.wav</code>Les tomes abandonades o reiniciades són descartades. Recargar el WAV de font amb el banc de veu per tal de poder reconstruir la veu després d'un futur canvi de format banc.</p>
+<h3>Recomandacions de micròfon i soroll d'habitació</h3>
+<ul>
+<li>Utilitzeu un auricular mentre gravateu sempre que sigui possible. Això impedeix que el discurs NVDA i altres àudio d'ordinador siguin capturats amb la veu.</li>
+<li>En els sistemes Windows 11 suportats, obre les propietats de so del micròfon seleccionat. Si està disponible l'aïllament de veu o el Focus de veu, ajusta-lo a Automàtic. La disponibilitat i la redacció depenen de l'ordinador, el micròfon i el conductor d'àudio.</li>
+<li>Si l'aïllament de veu de Windows elimina el soroll de l'habitació de manera neta, deixa sense control la restauració d'IA. Utilitza la restauració quan queda música, soroll de gent, eco, dany o altre so indesejat.</li>
+</ul>
+<p>L'enregistrament fonamental de Jim Grimsby Jr. va ser realitzat en una sala ruidosa amb Windows isolació de veu establerta a Automatic.</p>
+<h3>Agrega des d'un fitxer d'àudio</h3>
+<p>Necessites una gravació d'una persona parlant. Els arxius WAV, FLAC i OGG són acceptats pel selector de arxius.</p>
+<ol>
+<li>Apert <strong>Sonata Pocket Voice Manager</strong> en Configuracions NVDA.</li>
+<li>Escollir <strong>Agrega veu</strong>, llavors <strong>Agrega des del fitxer d'àudio</strong>.</li>
+<li>Seleccioneu la mostra d'àudio.</li>
+<li>Introdueix el nom que vols utilitzar per a la veu.</li>
+<li>Decidir si seleccionar <strong>Llenjar i restaurar l'enregistrament amb IA</strong>.</li>
+<li>Seleccioneu OK i espereu que la clonació s'acabi.</li>
+<li>Un diàleg de confirmació informa que la veu ha estat creada i està preparada per utilitzar-se.</li>
+</ol>
+<p>La nova veu apareix a la llista de parlants del model Pocket instal·lat.</p>
+<h3>Agrega veu d'un directori</h3>
+<p>Aquesta eina de migració reconstrueix molts Pocket Banks després d'un canvi de format banc. Seleccioneu un directori que contenga gravacions de font WAV, FLAC o OGG. Els subdirectorials no es van escanejar. Cada nom de fitxer sense la seva extensió es converteix en el nom de veu.</p>
+<p>El clonament de directori no utilitza la restauració d'IA i mai canvia les gravacions fonamentals. Les voces es processen una a la vegada. Un banc instal·lat corresponent només es substitueix després que el seu banc recentment generat passi la validació. Una gravació fallida no impedeix el rest del lot. Pots cancel·lar després que la veu actual s'acabi, i un resum final informes completats, fallit, i va saltar voces.</p>
+<h3>Escollir una gravació</h3>
+<p>Pocket pot produir resultats molt diferents a partir de diferents extractes del mateix orador. No hi ha una sola regla d'edició que garanteixi un clon perfecte.</p>
+<p>Per a les millors possibilitats d'èxit:</p>
+<ul>
+<li>Utilitzeu un orador sense veu superponent.</li>
+<li>Eviteu la música i el gran soroll de fons.</li>
+<li>Si és possible, evita el discurs, l'eco i el processament pesant.</li>
+<li>Utilitza una mostra que representi l'estil de parlar que desitges.</li>
+<li>Previsuar el clon complet abans de confiar en ell.</li>
+<li>Si el resultat no té sons, vaga, o no s'assembla a l'orador, prova un altre extracte i cloneu-lo de nou.</li>
+</ul>
+<p>Mantenir les gravacions originals en un lloc segur. Pocket corre des del banc de veu generat, de manera que no necessita la gravació de font per al discurs quotidià.</p>
+<p>Només cloneu voces que tinguis permís d'utilitzar.</p>
+<h3>La veu de Jim Grimsby Jr.</h3>
+<p>El model English Pocket inclou una veu sintètica de Jim Grimsby Jr. creada a partir d'una gravació proporcionada per Jim Grimsby Jr. Demonstra el resultat de l'enregistrament integrat de Sonata i el flux de treball de nivelització de la veu.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Permissió es concedeix per utilitzar, copiar, redistribuir i generar el discurs amb aquesta veu sintètica per a qualsevol propòsit legal.</p>
+<h3>Restauració opcional d'IA</h3>
+<p>Seleccionar <strong>Llenjar i restaurar l'enregistrament amb IA</strong> quan l' altavoz es barreja amb música, soroll de gent, soroll ambiental, sis, eco o dany grav de gravació. El sistema de restauració pot aislar l' altavoz i recuperar gravacions que la reducció del soroll ordinària no pot reparar.</p>
+<p>La primera utilització requereix un gran descarregar que conté un temps de rodada Python separat, PyTorch de la CPU, Enhance de Resemble i arxius de model. Sonata sol·licita permís abans d'instal·lar-lo. La restauració pot prendre molt més temps que la clonació ordinària.</p>
+<p>L'enregistrament restaurat es guarda al costat del banc de veu de Pocket generat amb <code>-resemble-enhanced.wav</code> en el seu nom per tal que puguis fer una audició directament.</p>
+<p>Durant el desenvolupament, la restauració va recuperar la veu de Robert Browning d'una gravació de 1888. També va aislar una veu utilitzable d'una identificació de la estació misturada amb música i una multitud de beisbol en directe. Finalment, va recuperar informació vocal suficient de la ruidosa transmissió de l'aterratge de la Lluna Apollo 11 per crear una veu PocketTTS clara i intel·ligible, tot i que el cló va conservar el so radiològic de la transmissió. Molts clons de veu de PocketTTS realitzats durant el desenvolupament no hauria estat possible sense aquest pas de restauració.</p>
+<p>La restauració de l'IA és opcional, i una font neta normalment s'ha de clonar sense ella. Els resultats encara depenen de l'enregistrament, així que escolteu tant l'enregistrament restaurat conservat com el clon acabat. Algunes fonts poden contenir artefactes o no produir una veu utilitzable.</p>
+<h2>Obtenir les voces de butxaca descarregibles</h2>
+<ol>
+<li>Apert <strong>Sonata Pocket Voice Manager</strong>.</li>
+<li>Escollir <strong>Obtenir voces</strong>.</li>
+<li>Esperem que la llista es carregui.</li>
+<li>Seleccioneu una veu. La llista mostra el seu nom, font i llicència.</li>
+<li>Escollir <strong>Avís</strong> Si vols escoltar la gravació de la font.</li>
+<li>Escollir <strong>Installació de veu</strong>, o premeu Enter, per crear i instal·lar el seu banc de veu Pocket.</li>
+<li>Esperar al missatge que confirma que la veu està instal·lada i preparada per utilitzar.</li>
+</ol>
+<p>Install voice és el botó predeterminat en aquest diàleg.</p>
+<p>La llicència pot diferir d'una veu descarregable a l'altra.</p>
+<h2>Gestió de les veu de bols instal·lades</h2>
+<p>Apert <strong>Sonata Pocket Voice Manager</strong>, llavors triar <strong>Gestionar les veus instal·lades</strong>.</p>
+<h3>Previsualitzar una veu</h3>
+<ol>
+<li>Seleccioneu una veu.</li>
+<li>Premere Enter o triar <strong>Avís</strong>.</li>
+</ol>
+<p>El botó d'avantvidatge és el botó predeterminat perquè és la manera més ràpida de comprovar una veu recentment instal·lada o clonada. La llista de veu instal·lada dóna suport a la mecanografia de múltiples caràcters, de manera que la mecanografia de CR pot passar ràpidament directament a un nom com Crystal. La primera vista d'avantvidatge carrega i calenta Pocket per a aquest diàleg; posteriorment, la vista d'avantvidatge la reutilitza i comença més ràpidament. La vista d'avantvidatge més llarga utilitza el mateix estil de reproducció en parts i filas com la lectura normal de Pocket. Mentre està jugant, Alt+P es converteix en Preview stop. Pots seleccionar una altra veu sense interrumpir l'anàlisi actual, després premir Alt+P una vegada per aturar-la i una altra vegada per començar la nova selecció. Pocket es descarrega de NVDA quan aquest diàleg es tanca.</p>
+<h3>Renomenar una veu</h3>
+<ol>
+<li>Seleccioneu la veu.</li>
+<li>Escollir <strong>Renomenar</strong>.</li>
+<li>Introduir el nou nom i triar OK.</li>
+</ol>
+<p>Si la veu renomada va ser seleccionada, Sonata manté la veu renomada seleccionada quan sigui possible.</p>
+<p>Renomenar una veu també renomenar el seu salvat <code>-source.wav</code> i <code>-resemble-enhanced.wav</code> les gravacions quan siguin presents.</p>
+<h3>Eliminar una veu</h3>
+<ol>
+<li>Seleccioneu la veu.</li>
+<li>Escollir <strong>Eliminar</strong>.</li>
+<li>Confirma la supressió.</li>
+</ol>
+<p>Si la veu eliminada estava activa, Sonata selecciona una altra veu disponible de Pocket abans de eliminar-la per no perdre el discurs. Pocket ha de conservar almenys una veu; instal·lar una altra veu abans de intentar eliminar l'última.</p>
+<p>L'eliminació elimina el banc de veu generat i el seu associat <code>-source.wav</code> i <code>-resemble-enhanced.wav</code> No elimina cap còpia de seguretat separada que conservi en altres llocs.</p>
+<h2>Parametres de bols</h2>
+<p>Apert <strong>Sonata Pocket Voice Manager</strong> i escollir <strong>Parametres</strong>.</p>
+<p>El diàleg proporciona:</p>
+<ul>
+<li><strong>Temperatura</strong>, de 0,1 a 2.0. Valors inferiors normalment produeixen un discurs més consistent i previsible.</li>
+<li><strong>Limits de fi del discurs</strong>, de -10.0 a 0.0. Això controla quan Pocket decideix que la paraula ha acabat.</li>
+<li><strong>Restaurar les configuracions predefinides</strong>, que restaureix els defectes actuals.</li>
+</ul>
+<p>Utilitzeu Arrow Up i Down en qualsevol dels camps de modificació per canviar el valor per 0.1.</p>
+<p>Els paràmetres predefinits estan pensats per proporcionar un discurs predefinible del lector d'ecrans. Un banc clonat en particular pot funcionar millor amb diferents valors. Canvia una configuració a la vegada, visualitza o prova la veu, i torna als paràmetres predefinits si el resultat es fa menys fiable.</p>
+<h2>Model de fitxers i dades compartides</h2>
+<p>Sonata emmagatzemar les veus descarregades i les dades de suport a la carpeta de configuració d'usuari de NVDA en <code>sonataSherpaVoices</code>.</p>
+<p>Les dades comunes, incloses les dades eSpeak utilitzades per famílies de models compatibles, es comparteixen en lloc de ser copiades en cada model instal·lat. Quan s'elimineix l'últim model que depèn d'un component compartit, el gestor pot eliminar el component també.</p>
+<p>No renomenar manualment, traslladar o eliminar parcialment les carregades de models instal·lats. Utilitzeu el Gestió de veu per que els arxius compartits i les metadades del model es mantinguin consistents.</p>
+<p>Abans d'aplicar canvis importants al sistema, respaldi qualsevol gravatge de font Pocket i bancs de veu clonats que sigui difícil de substituir.</p>
+<h2>Solució de problemes</h2>
+<h3>Sonata no està disponible en la llista de sintetitzadors</h3>
+<ul>
+<li>Assegureu-vos d'haver instal·lat almenys un model.</li>
+<li>Tanqueu el Gestor de veu i reinicieu NVDA quan s'ofereix.</li>
+<li>Confirmeu que utilitzeu NVDA 2026.1 o posterior.</li>
+</ul>
+<h3>No apareix el gestor de veu de la màquina</h3>
+<ul>
+<li>Instalar un model PocketTTS compatible a través del Sonata Sherpa Voice Manager.</li>
+<li>Tanca el gestor i reinicia NVDA.</li>
+<li>Reobrir les configuracions NVDA i buscar <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>Un model no instal·larà</h3>
+<ul>
+<li>Vegeu la connexió a Internet.</li>
+<li>Escollir <strong>Catàleg de refrescs</strong> i tornar a intentar-ho.</li>
+<li>Assegureu-vos que hi ha prou espai lliure en el disc.</li>
+<li>Anar a la nota del missatge d'error complet abans de tancar-lo.</li>
+<li>Si el problema continua, guardar un registre NVDA després de reproduir el problema.</li>
+</ul>
+<h3>Un model carrega però no produeix cap discurs</h3>
+<ul>
+<li>Passejar temporalment a un sintetitzador de treball conegut per tal de mantenir el discurs mentre es solucionen problemes.</li>
+<li>Reiniciar NVDA.</li>
+<li>Torna a Sonata i seleccioneu una veu, una variant i un orador coneguts.</li>
+<li>Si només un model falla, desinstalar i reinstalar aquest model.</li>
+</ul>
+<h3>El discurs és lent per començar</h3>
+<p>La primera declaració després de carregar un model pot prendre més temps mentre el model està preparat. Les variants més grans i orientades a la qualitat també requereixen més tractament. Per a l'ús interactiu, prova una variant ràpida, lleugera, nano, micro o INT8 quan una està disponible.</p>
+<h3>Un clon Pocket sona mal o recapta el discurs</h3>
+<ul>
+<li>Preview de la veu.</li>
+<li>Proveu un altre extracte de la mateixa font.</li>
+<li>Vegeu si l'enregistrament comença i acaba net.</li>
+<li>Proveu els paràmetres predefinits de Pocket primer.</li>
+<li>Utilitzeu la restauració d'IA només quan la font realment necessita reparació.</li>
+</ul>
+<h3>Recopilació d'un diari útil de NVDA</h3>
+<ol>
+<li>Passa a un sintetitzador fiable si el discurs de la Sonata és inestable.</li>
+<li>En les configuracions NVDA, estableix el nivell de registre a Debug.</li>
+<li>Reproduir el problema una vegada.</li>
+<li>Guarda el registre de NVDA.</li>
+<li>Tornar el nivell d'explotació a la seva configuració normal quan s'hagi acabat la prova.</li>
+</ol>
+<p>Un registre de correcció no modificat pot contenir text que has digitat o llegit, camins de fitxer, noms de comptes i altra informació privada.</p>
+<p>Quan informeu un problema, includir la versió addicional, la versió NVDA, seleccionat veu, variant, orador, el que heu fet, el que esperava, i el que va passar en lloc.</p>
+<h2>Referència ràpida</h2>
+<p>Per instal·lar o retirar models:</p>
+<p><strong>Menú NVDA &gt; eines &gt; Sonata Sherpa Voice Manager</strong></p>
+<p>Per seleccionar Sonata i configurar el discurs:</p>
+<p><strong>Menú NVDA &gt; Preferències &gt; Configuracions &gt; Discurs</strong></p>
+<p>Per clonar, descarregar, veure abans, canviar de nom o eliminar les veus de Pocket:</p>
+<p><strong>Menú NVDA &gt; Preferències &gt; Configuracions &gt; Sonata Pocket Voice Manager</strong></p>
+<p>La categoria Pocket es mostra només quan s'instal·la un model Pocket compatible.</p>
+<section id="release-project-information"><h2>Informació del projecte</h2><p><strong>Autor i contacte: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Licència: </strong>Sonata Sherpa Voices és un programari lliure liberat sota la GNU General Public License versió 3 o qualsevol versió posterior. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL versió 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Crédits i llicències</h2><p>Sonata Sherpa Voices incorpora o construeix sobre el treball de les següents persones i projectes.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Sonata original NVDA addicional  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa contribuents</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Access i contribuents</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 o més tard, amb excepcions de NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai i els col·laboradors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">Codi del MIT; les llicències de model i de veu varien</a></li><li><a href="https://github.com/timonvanhasselt">Integració Pocket-TTS NVDA  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 amb permís</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX exportació i inferència  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Codi Apache 2.0, peses del model CC BY 4.0</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft i col·laboradors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Traduccions</h2><p>Les traduccions no en anglès van ser produïdes amb eines de traducció automàtica i es proporcionen com a traduccions beta. Les correccions dels membres de la comunitat de llengua materna són benvingudes.</p></section></main>
+</body>
+</html>

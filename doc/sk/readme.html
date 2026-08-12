@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="slk">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sonata Sherpa Voices Sprievodca pre používateľov</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>Sprievodca pre používateľov</h2>
+<p><strong>Je venovaný zosnulému Raquel Vega.</strong></p>
+<p>Vitajte v Sonata Sherpa VoicesTento doplnok dáva NVDA Používatelia využívajú širokú škálu hlasov, ktoré fungujú na vlastnom počítači, od rýchleho hlasov vhodných pre každodenné používanie čitateľov obrazovky až po hlasy vyššej kvality pre kontinuálne čítanie.</p>
+<p>Sonata obsahuje prístupný modelový manažér, Pocket hlasový manažér, nezávislé riadenie frekvencie a hlasovosti, automatické prepínanie jazyka a samostatný hovorový pomocník určený na udržanie reagovania NVDA.</p>
+<p>Po stiahnutí modelu sa všetok hovor vytvára lokálne a nevyžaduje internetové pripojenie. Internetové pripojenie je potrebné len na prehliadku katalógu modelov, stiahnutie modelov a predbežných zobrazení, získanie Pocket hlasov alebo inštaláciu opčných komponentov obnovy AI.</p>
+<h2>Požiadavky</h2>
+<ul>
+<li>NVDA 2026.1 alebo novšie.</li>
+<li>64-bitová verzia systému Windows podporovaná NVDA.</li>
+<li>V prípade modelov, ktoré si vyberiete, je dostatok voľného priestoru na disku.</li>
+<li>Internetové pripojenie pri stiahnutí modelov, predbežných zobrazení, Pocket hlasov alebo opcionálnych komponentov obnovy AI.</li>
+</ul>
+<p>Rýchlejšie alebo menšie modely sú vo všeobecnosti lepšie na echo klávesnice, navigáciu dialógom a inú interaktívnu prácu s čitateľom obrazovky.</p>
+<p>Tento doplnok bol vyvinutý a testovaný na staršom počítači. Aj na tomto systéme boli väčšie modely ako Pocket dostatočne reagujúce na každodenné používanie NVDA. Výkonnosť sa líši podľa počítača a hlasu, takže skúste modely, ktoré vás zaujímajú namiesto toho, aby ste predpokladali, že väčší model bude príliš pomalý.</p>
+<h2>Inštalácia doplnku</h2>
+<ol>
+<li>Otvorte <code>.nvda-addon</code> balík.</li>
+<li>Umožnite NVDA nainštalovať doplnok.</li>
+<li>Zastartovať NVDA na požiadanie.</li>
+</ol>
+<p>Modely hovoru sú uložené mimo samotného doplnku. To umožňuje nainštalovaným modelom prežiť aktualizáciu doplnku.</p>
+<p>V prvom preteku, ak nie je nainštalovaný žiadny model, Sonata sa spýta, či chcete otvoriť Voice Manager. Vyberte Áno, aby ste začali inštalovať hlasy. Môžete tiež otvoriť manažér neskôr z menu NVDA Tools.</p>
+<h2>inštalácia modelu prejavu</h2>
+<ol>
+<li>Otvorte menu NVDA.</li>
+<li>Otvorte nástroje.</li>
+<li>Vyberte si <strong>Sonata Sherpa Voice Manager</strong>.</li>
+<li>Prejdite na <strong>Sťahovateľné hlasy</strong> kategória.</li>
+<li>Počkajte, kým sa nahradí katalóg.</li>
+<li>Vyberte model z <strong>Dostupné modely</strong> zoznam.</li>
+<li>Stlačte Enter alebo vyberte <strong>Inštalácia</strong>.</li>
+<li>Počkajte na dokončenie stiahnutia.</li>
+<li>V stĺpci Status modelu sa mení z Dostupné na nainštalované.</li>
+<li>nainštalovať akékoľvek ďalšie modely chcete, potom vybrať <strong>V blízkosti</strong>.</li>
+<li>Ak zmeny hlasu vyžadujú restart, Sonata sa pýta, či by sa mal NVDA restartovať. Vyberte Áno, aby boli nové modely okamžite dostupné.</li>
+</ol>
+<p>Na zozname dostupných modelov sa uvádza, koľko modelov je v súčasnosti zobrazených a celkový počet v katalógu.</p>
+<h3>Nájsť model</h3>
+<p>V kategórii Stiahnuteľné hlasy sa uvádzajú tri spôsoby, ako skrátiť katalóg:</p>
+<ul>
+<li><strong>Jazyk</strong> zobrazuje modely pre jeden jazyk alebo všetky jazyky.</li>
+<li><strong>Modelová rodina</strong> zobrazuje jednu motorovú rodinu alebo všetky rodiny.</li>
+<li><strong>Vyhľadávanie</strong> filtry podľa názvu modelu, identifikátora, rodiny, jazyka alebo kvality.</li>
+</ul>
+<p>Vyberte si <strong>Nový katalóg</strong> získať aktuálne informácie o katalógu z internetu.</p>
+<h3>Preverzovanie modelu</h3>
+<p>K dispozícii sú online prehliadky podporovaných modelov Piper.</p>
+<ol>
+<li>Vyberte model Piper.</li>
+<li>Ak má viac ako jedného reproduktoru, vyberte reproduktor z políčka reproduktorov.</li>
+<li>Vyberte si <strong>Predbežný prehľad</strong>.</li>
+</ol>
+<p>Predbežné zobrazenie nainštaluje model. Počas prehrávania predbežného zobrazenia sa rovnaký príkaz Alt+P stane predbežným zastavením. Môžete vybrať iný model počas počúvania; stlačte Alt+P raz, aby ste zastavili súčasný predbežný zobrazenie a znova prehľad nového výberu. tlačidlo je zakázané, keď nie je k dispozícii kompatibilný predbežný zobrazenie.</p>
+<h3>Prehľad podrobností modelu</h3>
+<p>Vyberte model a vyberte <strong>Podrobnosti</strong> na zobrazenie informácií poskytnutých v katalógu, ktoré môžu zahŕňať jazyk, rodinnú rodinu, kvalitu, počet hovorcov, zdroj, licenciu a iné technické údaje.</p>
+<h3>Použitie klávesnice v Voice Manager</h3>
+<ul>
+<li>Používajte tab a Shift+Tab pre pohyb medzi ovládacími prvkami. Použite Control+Tab alebo Control+Shift+Tab pre prechod medzi kategóriami inštalovaných hlasov a stiahnuteľných hlasov z akéhokoľvek miesta v dialógu.</li>
+<li>Použite klávesy šíp v zoznamoch a kombinovaných políčkách.</li>
+<li>Použite Alt plus oznámený prístupový kľúč na dosiahnutie ovládacích prvkov, ako je jazyk, rodina modelov, vyhľadávanie, obnovenie katalógu, inštalácia, odinstalácia, podrobnosti, reproduktor a predbežný prehľad.</li>
+<li>Ak chcete nainštalovať, stlačte položku Enter na dostupnom modeli.</li>
+<li>Ak chcete odstrániť nainštalovaný model, stlačte tlačidlo Enter.</li>
+<li>Stlačte útek, aby ste zatvorili hlasový manažér.</li>
+</ul>
+<p>Inštalovať alebo odinštalovať sa stáva predvoleným tlačidlom podľa vybraného modelu.</p>
+<h2>Odinštalovanie modelu reči</h2>
+<p>Môžete odstrániť model z obidvoch kategórií hlasového manažéra.</p>
+<p>Z inštalovaných hlasov stlačte Alt+V na návrat do zoznamu inštalovaných hlasov:</p>
+<ol>
+<li>Vyberte model.</li>
+<li>Vyberte si <strong>Odinstalujte</strong>, alebo stlačte Enter.</li>
+<li>Potvrďte odstránenie.</li>
+</ol>
+<p>Z stiahnuteľných hlasov:</p>
+<ol>
+<li>Vyberte model, ktorého Status je nainštalovaný.</li>
+<li>Vyberte si <strong>Odinstalujte</strong>, alebo stlačte Enter.</li>
+<li>Potvrďte odstránenie.</li>
+</ol>
+<p>Zobraziť všetky sekcie NVDA: Zobraziť všetky sekcie ZXQ0QXZ</p>
+<p>Nevynechajte všetky modely, kým je Sonata Sherpa Voices váš aktívny syntetizátor. Najprv vyberte iný syntetizátor alebo nechajte nainštalovaný aspoň jeden použiteľný model.</p>
+<h2>Vyberte Sonatu ako synthesizer</h2>
+<p>Po inštalácii aspoň jedného modelu:</p>
+<ol>
+<li>Otvorte menu NVDA.</li>
+<li>Otvorte Preferencie, potom Nastavenia.</li>
+<li>Otvorte kategóriu "Hovor".</li>
+<li>Vyberte si <strong>Zmena</strong> vedľa výberu synthesizera alebo použijte príkaz NVDA Select Synthesizer.</li>
+<li>Vyberte <strong>Sonata Sherpa Voices</strong>.</li>
+<li>Vyberte OK.</li>
+</ol>
+<p>Potom si môžete vybrať model a reproduktor z nastavenia Reč NVDA alebo z zvonu nastavení syntezačného zariadenia.</p>
+<h2>Rozumenie hlasu, variantu a hovorcu</h2>
+<p>Sonata skupiny súvisiace nainštalované modely, takže ovládacie prvky NVDA zostávajú riadne riadne.</p>
+<ul>
+<li><strong>Hlas</strong> vyberá rodinu modelov, ako sú Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect alebo Supertonic.</li>
+<li><strong>Variantná</strong> vyberá konkrétny jazyk, verziu modelu, úroveň kvality, typ modelu alebo možnosť kvality zvuku v rámci tejto rodiny.</li>
+<li><strong>Hovorca</strong> v prípade Pocket zahŕňa nainštalované a klonované hlasové banky.</li>
+</ul>
+<p>Presné položky závisia od toho, čo ste nainštalovali. Zmena hlasu môže zmeniť dostupné varianty a zmena varianty môže zmeniť dostupné reproduktory.</p>
+<p>Ak dve varianty slúžia rôznym účelom, ich názvy opisujú rozdiel. Príkladmi sú rýchle versus kvalitné Pocket modely, rôzne veľkosti Kitten alebo štandardné versus rýchle modely. Menšie alebo rýchle varianty sú zvyčajne lepšie pre okamžitý interaktívny hovor. Kvalitné varianty môžu byť vhodnejšie pre kontinuálne čítanie.</p>
+<h2>Rate, rate boost, pitch, a objem</h2>
+<p>Sonata podporuje štandardné riadenie Rate, Rate boost, Pitch a Volume NVDA.</p>
+<p>Modely vytvárajú hovor svojou normálnou rýchlosťou. Sonata uplatňuje svoj vlastný konečný tempo a spracovanie hĺbky tak, aby sa ovládacie prvky správali konzistentne v rôznych rodinách modelov.</p>
+<ul>
+<li>Pri rýchlosti 50 je prehrávanie približne prirodzenou rýchlosťou modelu.</li>
+<li>Hodnoty pod 50 spomalili reč.</li>
+<li>Hodnoty nad 50 urýchľujú reč.</li>
+<li>Rate boost rozširuje horný koniec rozsahu rýchlosti.</li>
+<li>Pitch sa mení nezávisle od rýchlosti.</li>
+<li>Objem riadi výstupnú úroveň Sonaty.</li>
+</ul>
+<p>Veľmi vysoká miera môže znížiť jasnosť. Ak je reč ťažko pochopiteľná, znížte mieru alebo vypnite mieru.</p>
+<h2>Automatické prepínanie jazyka</h2>
+<p>Sonata podporuje príkazy pre zmenu jazyka NVDA v dokumente, keď NVDA <strong>Automatické prepínanie jazyka</strong> možnosť je povolená.</p>
+<p>Na každú zmenu jazyka Sonata skúša nasledovné:</p>
+<ol>
+<li>Zodpovedná nainštalovaná variantka v súčasne vybranom rodine modelov.</li>
+<li>Zhodný hlas z inej inštalovanej rodiny Sonata.</li>
+<li>E-speak hlas NVDA ako dočasný backback, keď nie je nainštalovaný žiadny zodpovedajúci neurálny hlas.</li>
+</ol>
+<p>Keď sa dokument vráti do pôvodného jazyka, Sonata sa vráti do ručne vybraného hlasu. Tieto dočasné zmeny nenahrádzajú hlas a variant zobrazený v nastavení reči.</p>
+<p>Premenovanie jazyka je experimentálne, pretože výslovnosť v každom podporovanom jazyku nebola hodnotená autorom doplnku.</p>
+<p>Možnosť NVDA <strong>Dôverujte jazyku hlasu pri spracovaní znakov a symbolov</strong> Ak ho vypnete, nesmie spôsobiť, že Sonata stratí reč.</p>
+<h2>Pocket Voice manažér</h2>
+<p>Pocket Voice Manager sa zobrazí iba po inštalácii kompatibilného modelu PocketTTS a restartovaní NVDA.</p>
+<p>Otvoriť:</p>
+<ol>
+<li>Otvorte menu NVDA.</li>
+<li>Otvorte Preferencie, potom Nastavenia.</li>
+<li>Vyberte <strong>Sonata Pocket Voice Manager</strong> z zoznamu kategórií.</li>
+</ol>
+<p>Kategória obsahuje štyri tlačidlá:</p>
+<ul>
+<li><strong>Pridať hlas</strong> otvára menu na nahrávanie vzorky, výber zvukového súboru alebo obnovu hlasov z adresára.</li>
+<li><strong>Získajte hlasy</strong> predbežné prehliadky a inštalácie stiahnuteľných anglických hlasových bank.</li>
+<li><strong>Upravovať nainštalované hlasy</strong> predbežné zobrazenie, premenovanie mien a vymazanie Pocket hlasov.</li>
+<li><strong>Parametre</strong> upravuje správanie generácie Pocket.</li>
+</ul>
+<p>Pocket hlasové zmeny sú aktualizované v rámci riadiaceho ovládača. Zvyčajne nemusíte restartovať NVDA po pridaní, inštalácii, premenovaní mena alebo vymazaní Pocket hlasu.</p>
+<h2>Vytvorenie klonovaného hlasu Pocket</h2>
+<p>Vyberte si <strong>Pridať hlas</strong>, potom si vyber <strong>Zaznamenajte hlas</strong>, <strong>Pridať z audio súboru</strong>alebo <strong>Pridať hlasy z zoznamu</strong>.</p>
+<h3>Zaznamenajte hlas</h3>
+<ol>
+<li>Z zoznamu vyberte predvolený mikrofon alebo iný mikrofon.</li>
+<li>Vyberte si <strong>Začnite nahrávať</strong> a hovoriť až 30 sekúnd. <strong>Prestaňte nahrávať</strong> po dokončení; záznam sa automaticky zastaví aj po 30 sekundách.</li>
+<li>Vyberte si <strong>Predbežný prehľad</strong> Rovnaký príkaz Alt+P sa stane <strong>Zastavenie predbežného prezerania</strong> počas prehrávania.</li>
+<li>Ak je to potrebné, vyberte <strong>Začnite nahrávať</strong> Opäť sa zbaviť take a začať znova od nule.</li>
+<li>Vyberte si <strong>Nasledujúci</strong>Ak je to potrebné, upravte navrhnuté meno používateľa systému Windows, vyberte, či chcete použiť obnovenie AI, potom vyberte OK.</li>
+</ol>
+<p>Na záznam a klonovanie zostávajú na počítači. Sonata je aktívny hovor smerom k najhlasnejšiemu hovoru záznamu, pričom zachováva ticho a zabraňuje klipovaniu. <code>voice-name-source.wav</code>V zálohovaní je opustený alebo znovu spustený záber. Zálohujte zdrojový WAV hlasovou bankou, aby sa hlas mohol obnoviť po zmene budúceho bankového formátu.</p>
+<h3>Odporúčania pre mikrofón a hluk miestnosti</h3>
+<ul>
+<li>Používajte pri nahrávaní slúchadlá, kedykoľvek je to možné, a to zabráni zachytávaniu reči NVDA a iného počítačového zvuku hlasom.</li>
+<li>Na podporovaných systémoch Windows 11 otvorte zvuku vybraného mikrofónu. Ak je k dispozícii izolacia hlasu alebo hlasové zameranie, nastavte ho na Automatické. Dostupnosť a formulácia závisia od počítača, mikrofónu a zvukového ovládača.</li>
+<li>Ak Windowsová hlasová izolácia čiste odstráni hluk miestnosti, nechajte obnovenie AI neovládané. Použite obnovenie, keď zostáva hudba, hluk davu, echo, poškodenie alebo iný nežiaduci zvuk.</li>
+</ul>
+<p>Záchranný zdrojový záznam Jima Grimsbyho Jr. bol natočený v hlučnej miestnosti s Windowsovou hlasovou izoláciou nastavenou na Automatic. Zachránený WAV obsahuje hovor bez hluku okolitých miestností, takže obnovenie AI nebolo potrebné.</p>
+<h3>Pridať z audio súboru</h3>
+<p>Zberateľ súborov prijíma WAV, FLAC a OGG súbory.</p>
+<ol>
+<li>Otvorené <strong>Sonata Pocket Voice Manager</strong> v NVDA Nastavenia.</li>
+<li>Vyberte si <strong>Pridať hlas</strong>, potom <strong>Pridať z audio súboru</strong>.</li>
+<li>Vyberte vzorku zvuku.</li>
+<li>Vložte meno, ktoré chcete použiť pre hlas.</li>
+<li>Rozhodnúť sa, či vybrať <strong>Čistenie a obnovenie nahrávky pomocou AI</strong>.</li>
+<li>Vyberte OK a počkajte na dokončenie klonovania.</li>
+<li>V dialógu potvrdenia sa uvádza, že hlas bol vytvorený a je pripravený na použitie.</li>
+</ol>
+<p>Nový hlas sa zobrazí v zozname reproduktorov pre nainštalovaný model Pocket.</p>
+<h3>Pridať hlasy z adresára</h3>
+<p>Tento nástroj pre migráciu obnovuje mnoho Pocket bankov po zmene formátu banky. Vyberte jeden adresár obsahujúci zdrojové nahrávky WAV, FLAC alebo OGG. Podadresárky nie sú skenované. Každé meno súboru bez jeho rozšírenia sa stáva hlasovým názvom.</p>
+<p>Klonovanie adresárov nepoužíva obnovenie AI a nikdy nezmení zdrojové nahrávky. Hlasy sa spracúvajú jeden za druhým. Zodpovedajúca inštalovaná banka sa nahrádza iba po tom, ako jej novovytvorená banka prejde validáciou. Jedna zlyhaná nahrávka nezastavuje zvyšok dávky. Môžete zrušiť po ukončení aktuálneho hlasu a konečné zhrnutie správy dokončené, zlyhané a preskočené hlasy.</p>
+<h3>Výber nahrávky</h3>
+<p>Pocket môže vyprodukovať veľmi odlišné výsledky z rôznych výtlačkov toho istého reproduktoru.</p>
+<p>Na najlepšie šance na úspech:</p>
+<ul>
+<li>Používajte jedného rečníka bez prekrývania hlasov.</li>
+<li>Vyhnite sa hudbe a hluku na pozadí.</li>
+<li>Ak je to možné, vyhýbajte sa prekliatému reči, ekó a ťažkej spracovaniu.</li>
+<li>Použite vzorku, ktorá predstavuje váš požadovaný štýl reči.</li>
+<li>Predhodnoťte dokončený klon predtým, ako sa naň spoliehajte.</li>
+<li>Ak výsledok zvuky, váha alebo nie je podobný reproduktorovi, skúste iný výňatok a klonovať znova.</li>
+</ul>
+<p>Pocket funguje z generovanej hlasovej banky, takže nepotrebuje zdrojovú nahrávku pre každodenný hovor.</p>
+<p>Len klonovať hlasy, ktoré máte povolenie používať.</p>
+<h3>Zbuntovaný Jim Grimsby Jr. hlas</h3>
+<p>Model English Pocket obsahuje syntetický hlas Jima Grimsbyho Jr., ktorý bol vytvorený z nahrávky, ktorú dodal Jim Grimsby Jr.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Je udelené povolenie na používanie, kopírovanie, redistribúciu a generáciu reči s týmto syntetickým hlasom na akýkoľvek zákonný účel. Generovaný hovor nesmie byť reprezentovaný ako autentický záznam Jima Grimsby Jr., a používanie hlasu neznamená jeho súhlas.</p>
+<h3>Opcionálne obnovenie AI</h3>
+<p>Vyberte <strong>Čistenie a obnovenie nahrávky pomocou AI</strong> keď sa reproduktor zmieša s hudbou, hlukom davov, hlukom okolia, šiknutím, echo alebo vážnym poškodením nahrávky.</p>
+<p>Prvé použitie si vyžaduje veľké stiahnutie obsahujúce samostatné runtime Python, CPU PyTorch, Resemble Enhance a modelové súbory. Sonata požiada o povolenie pred inštaláciou.</p>
+<p>Znova nahrávka je uložená vedľa generovanej hlasovej banky Pocket s <code>-resemble-enhanced.wav</code> V jeho mene, aby ste ho mohli vyskúšať priamo.</p>
+<p>Počas vývoja obnovil hlas Roberta Browningovho z nahrávania z roku 1888. Tiež izoloval použiteľný hlas z identifikácie stanice zmiešaného s hudbou a živým baseballovým davom. Nakoniec získal dostatočné hlasové informácie z hlučného prenosu na Mesiac Apollo 11 na vytvorenie jasného, zrozumiteľného hlasu PocketTTS, hoci klón zachoval zvuk prenosu ako rádio. Mnohé hlasové klóny PocketTTS vytvorené počas vývoja by neboli možné bez tohto kroku obnovy.</p>
+<p>Klonovanie je voliteľné a čistý zdroj by sa mal zvyčajne klonovať bez neho. Výsledky stále závisia od nahrávania, takže počúvajte zachované obnovené nahrávanie a hotový klon. Niektoré zdroje môžu obsahovať artefakty alebo nemusí vytvárať použiteľný hlas.</p>
+<h2>Získavanie stiahnuteľných Pocket hlasov</h2>
+<ol>
+<li>Otvorené <strong>Sonata Pocket Voice Manager</strong>.</li>
+<li>Vyberte si <strong>Získajte hlasy</strong>.</li>
+<li>Počkajte, kým sa nahradí zoznam.</li>
+<li>Vyberte hlas. Na zozname sa zobrazí jeho meno, zdroj a licencia.</li>
+<li>Vyberte si <strong>Predbežný prehľad</strong> Ak chcete počuť jeho zdrojové nahrávky.</li>
+<li>Vyberte si <strong>Nastaviť hlas</strong>, alebo stlačte Enter, aby ste vytvorili a nainštalovali svoju hlasovú banku Pocket.</li>
+<li>Počkajte na správu potvrdzujúcu, že hlas je nainštalovaný a pripravený na použitie.</li>
+</ol>
+<p>V tomto dialógu je predvolený tlačidlo inštalovať hlas. Preview stiahne a prehráva zdrojový vzorok, ale neinstaluje ho.</p>
+<p>Licencia sa môže líšiť od jedného stiahnuteľného hlasu k druhému. Pred použitím alebo zdieľaním hlasu prejdite do stĺpca Licencia.</p>
+<h2>Správa nainštalovaných Pocket hlasov</h2>
+<p>Otvorené <strong>Sonata Pocket Voice Manager</strong>, potom si vyber <strong>Upravovať nainštalované hlasy</strong>.</p>
+<h3>Previz hlas</h3>
+<ol>
+<li>Vyberte hlas.</li>
+<li>Stlačte Enter alebo vyberte <strong>Predbežný prehľad</strong>.</li>
+</ol>
+<p>Preview je predvolený tlačidlo, pretože je to najrýchlejší spôsob, ako skontrolovať novine nainštalovaný alebo klonovaný hlas. Nainstalovaný hlasový zoznam podporuje písanie viacerých znakov, takže písanie CR sa rýchlo môže presunúť priamo na názov, ako je Crystal. Prvý preview zaťahuje a zahreje Pocket pre tento dialóg; neskôr preview ho opätovne využíva a začína rýchlejšie. Dlhší preview používa rovnaký štýl prehrávania v častiach, v rade ako normálne čítanie Pocket. Počas prehrávania sa Alt+P stane Preview stop. Môžete vybrať iný hlas bez prerušenia aktuálneho prezervania, potom stlačiť Alt+P raz, aby ste ho zastavili a znova, aby ste začali nový výber. Pocket sa vyloží z NVDA, keď sa tento dialóg uzatvára.</p>
+<h3>Premenovať hlas</h3>
+<ol>
+<li>Vyber hlas.</li>
+<li>Vyberte si <strong>Premenovanie mena</strong>.</li>
+<li>Zadajte nové meno a vyberte OK.</li>
+</ol>
+<p>V prípade, že bol zvolený zvolený hlas, Sonata ponechá zvolený hlas, keď je to možné.</p>
+<p>Premenovanie hlasu tiež premenovanie jeho zachránené <code>-source.wav</code> a <code>-resemble-enhanced.wav</code> záznamy, keď sú prítomné.</p>
+<h3>Vymazať hlas</h3>
+<ol>
+<li>Vyber hlas.</li>
+<li>Vyberte si <strong>Vymazať</strong>.</li>
+<li>Potvrďte vymazanie.</li>
+</ol>
+<p>Ak bol vymazaný hlas aktívny, Sonata vyberá iný dostupný Pocket hlas pred odstránením, aby sa nehovor stratil. Pocket musí zachovať aspoň jeden hlas; nainštalovať iný hlas pred pokusom o vymazanie posledného.</p>
+<p>Odstránenie odstráni generovanú hlasovú banku a jej spojenú <code>-source.wav</code> a <code>-resemble-enhanced.wav</code> Nevylučuje žiadne samostatné zálohové záznamy, ktoré máte inde.</p>
+<h2>Pocket parametre</h2>
+<p>Otvorené <strong>Sonata Pocket Voice Manager</strong> a vyberať <strong>Parametre</strong>.</p>
+<p>V dialógu sa uvádza:</p>
+<ul>
+<li><strong>Temperatura</strong>Z nižších hodnôt zvyčajne vzniká konzistentnejší a predvídateľnejší hovor.</li>
+<li><strong>Prah na ukončenie prejavu</strong>Toto ovláda, keď Pocket rozhodne, že hovor skončil.</li>
+<li><strong>Vrátiť predvolené</strong>, ktorý obnoví tieto súčasné predvolenosti.</li>
+</ul>
+<p>V každom z úpravných polí použijte Up a Down Arrow na zmenu hodnoty o 0,1.</p>
+<p>Predpokladané nastavenia sú určené na poskytovanie predvídateľného hovoru čitateľa obrazovky.</p>
+<h2>Modelové súbory a zdieľané údaje</h2>
+<p>Sonata uloží stiahnuté hlasy a podporné údaje v priečinku konfigurácie používateľa NVDA v <code>sonataSherpaVoices</code>.</p>
+<p>Spoločné údaje, vrátane údajov eSpeak používaných kompatibilnými rodinami modelov, sa zdieľajú namiesto kopírovania do každého nainštalovaného modelu. Keď je odstránený posledný model, ktorý závisí od zdieľanej zložky, môže manažér odstrániť aj zložku.</p>
+<p>Neprimenujte ručne nainštalované priečinky modelov, nepresúvajte ich alebo čiastočne ich nevymaľujte. Použite spravujúceho hlasu, aby zdieľané súbory a metadata modelu zostali konzistentné.</p>
+<p>Pred tým, ako urobíte veľké zmeny v systéme, zálohte všetky nahrávky z Pocket Source a klonované hlasové banky, ktoré by boli ťažké nahradiť.</p>
+<h2>Odstraňovanie problémov</h2>
+<h3>Sonata nie je k dispozícii v zozname synthesizerov</h3>
+<ul>
+<li>Uistite sa, že je nainštalovaný aspoň jeden model.</li>
+<li>Zatvorte spravujúceho hlasu a restartovať NVDA, keď je ponúkaný.</li>
+<li>Potvrďte, že používate NVDA 2026.1 alebo novšie.</li>
+</ul>
+<h3>Pocket Voice Manager sa neobjevuje</h3>
+<ul>
+<li>Nainstalovať kompatibilný model PocketTTS prostredníctvom manažéra hlasu Sonata Sherpa.</li>
+<li>Zatvorte manažér a restartovať NVDA.</li>
+<li>Opätovne otvoriť nastavenia NVDA a vyhľadať <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>Model nebude nainštalovaný</h3>
+<ul>
+<li>Skontrolujte internetové pripojenie.</li>
+<li>Vyberte si <strong>Nový katalóg</strong> a skúste to znova.</li>
+<li>Uistite sa, že je dostatok voľného priestoru na disku.</li>
+<li>Zaznamenajte úplnú chybovú správu pred jej zatvorením.</li>
+<li>Ak problém pokračuje, po reprodukcii zlyhania uložte denník NVDA.</li>
+</ul>
+<h3>Model zaťažuje, ale nevyvíja žiadne prejavy</h3>
+<ul>
+<li>Dočasne sa preberte na známy funkčný synthesizer, aby ste si zachovali reč pri riešení problémov.</li>
+<li>Restartovať NVDA.</li>
+<li>Vráť sa na Sonatu a vyberte známy pracovný hlas, variant a reproduktor.</li>
+<li>Ak zlyhá len jeden model, odinštalujte a znovu nainštalujte tento model.</li>
+</ul>
+<h3>Hovor sa začína pomaly .</h3>
+<p>Prvý výrok po načítaní modelu môže trvať dlhšie, kým je model pripravený. Veľké a kvalitne orientované varianty tiež vyžadujú viac spracovania. Pre interaktívne použitie skúste rýchlu, ľahkú, nano, mikro alebo INT8 variant, keď je k dispozícii.</p>
+<h3>Pocket klon znie zle alebo preklipuje reč</h3>
+<ul>
+<li>Preverte hlas.</li>
+<li>Skúste iný výňatok z toho istého hovorcu.</li>
+<li>Skontrolujte, či nahrávanie začína a končí čiste.</li>
+<li>Najprv vyskúšajte predvolené parametre Pocket.</li>
+<li>Použite obnovenie AI len vtedy, keď zdroj skutočne potrebuje opravu.</li>
+</ul>
+<h3>Zhromažďovanie užitočného protokolu NVDA</h3>
+<ol>
+<li>Prejdite na spoľahlivý synthesizer, ak je reč Sonata nestabilná.</li>
+<li>V nastavení NVDA nastaviť úroveň zaznamenávania na Debug.</li>
+<li>Zopakujte problém raz.</li>
+<li>Ušetrite denník NVDA.</li>
+<li>Po skončení skúšania vrhajte úroveň vykládky na normálne nastavenie.</li>
+</ol>
+<p>Nevypracovaný denník debugov môže obsahovať text, ktorý ste napísali alebo prečítali, cesty súborov, mená účtu a iné súkromné informácie. Prečítajte si ho predtým, ako ho zdieľate verejne.</p>
+<p>Pri hlásení problému zahrnite doplnkovú verziu, verziu NVDA, vybraný hlas, variant, reproduktor, čo ste urobili, čo ste očakávali a čo sa stalo namiesto toho.</p>
+<h2>Rýchly odkaz</h2>
+<p>Na inštaláciu alebo odstránenie modelov:</p>
+<p><strong>NVDA menu &gt; nástroje &gt; Sonata Sherpa Voice Manager</strong></p>
+<p>Vyberte Sonatu a nastaviť hovor:</p>
+<p><strong>NVDA menu &gt; Preferencie &gt; Nastavenia &gt; Hovor</strong></p>
+<p>K klonovaniu, stiahnutiu, predbežnému zobrazeniu, premenovaniu alebo vymazaniu hlasov Pocket:</p>
+<p><strong>NVDA menu &gt; Preferencie &gt; Nastavenia &gt; Sonata Pocket Voice Manager</strong></p>
+<p>Kategória Pocket sa zobrazí len vtedy, keď je nainštalovaný kompatibilný model Pocket.</p>
+<section id="release-project-information"><h2>Informácie o projekte</h2><p><strong>Autor a kontakt: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Licencia: </strong>Sonata Sherpa Voices je voľný softvér vydaný pod GNU General Public License verzie 3 alebo akejkoľvek novej verzie. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL verzia 3</a> — <a href="../../LICENSE.txt">Licence.txt</a></p><h2>Úvery a licencie</h2><p>Sonata Sherpa Voices zahŕňa alebo buduje na práci nasledujúcich ľudí a projektov. Ich príspevky zostávajú v rámci ich príslušných licencií.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Originálna Sonata NVDA doplnok  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa prispievatelia</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Prístup a prispievatelia</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 alebo novšie s výnimkou NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai a prispievatelia</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT kód; modelové a hlasové licencie sa líšia</a></li><li><a href="https://github.com/timonvanhasselt">Integrácia Pocket-TTS NVDA  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 s povolením</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX vývoz a odvodenie  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 kód; váhy modelu CC BY 4.0</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft a prispievatelia</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Preložky</h2><p>Preklady, ktoré nie sú v angličtine, boli vyrobené pomocou automatizovaných prekladových nástrojov a sú poskytované ako beta preklady.</p></section></main>
+</body>
+</html>

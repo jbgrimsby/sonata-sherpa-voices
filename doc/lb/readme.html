@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="ltz">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sonata Sherpa Voices Benotzerhandbuch</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>Benotzer Guide</h2>
+<p><strong>Dedikéiert dem verstinn Raquel Vega.</strong></p>
+<p>Wëllkomm op Sonata Sherpa Voices. Dëst Add-on bitt NVDA Benotzer eng breet Palette vu Stëmmen déi op hire eegene Computeren lafen, vu schnelle Stëmmen fir alldeeglech Bildschiermlesser ze benotzen bis zu qualitativ héichwäertege Stëmmen fir kontinuéierlech Liesen. Et erlaabt Iech och Pocket Stëmmen aus Aufnahmen vun Ärer Wiel ze kreéieren.</p>
+<p>Sonata enthält en zougängleche Modellmanager, e Pocket Voice Manager, onofhängeg Rate- a Pitchkontrollen, automatesch Sproochschalt, an en separaten Sprachhelfer entwéckelt fir NVDA reaktiv ze halen.</p>
+<p>Nodeems e Modell erofgeluede gouf, gëtt all Spréch lokal generéiert an et brauch keng Internetverbindung. Eng Internetverbindung ass nëmme néideg fir de Modellkatalog ze browse, Modeller an Virschauen ze downloaden, Pocket Stëmmen ze kréien oder d'optional AI Restauratiounskomponente ze installéieren.</p>
+<h2>Ufuerderunge</h2>
+<ul>
+<li>NVDA 2026.1 oder méi spéit.</li>
+<li>Eng 64-Bit Versioun vu Windows ënnerstëtzt vun NVDA.</li>
+<li>D'Modellgréisst an d'Verarbeitungsbedürfnisser variéieren enorm.</li>
+<li>Eng Internetverbindung beim Download vu Modeller, Previews, Pocket Voices oder optional AI Restauratiounskomponenten.</li>
+</ul>
+<p>Méi séier oder méi kleng Modeller sinn allgemeng besser fir Keyboard Echo, Dialognavigatioun an aner interaktiv Bildschiermlieser Aarbecht.</p>
+<p>Dëst Add-on gouf op engem méi alen Computer entwéckelt an getest. Och op deem System waren méi grouss Modeller wéi Pocket genuch reaktiv fir alldeeglech NVDA Benotzung. D'Performance variéiert no Computer a Stëmm, also probéiert d'Modeller déi Iech interesséieren anstatt ze huelen datt e méi grousse Modell ze lues wäert sinn.</p>
+<h2>Installatioun vum Add-on</h2>
+<ol>
+<li>Maacht d'Lëscht op <code>.nvda-addon</code> Package.</li>
+<li>Loosst NVDA den Add-on installéieren.</li>
+<li>Restartéiert NVDA wann Dir gefrot gëtt.</li>
+</ol>
+<p>D'Sproochmodeller ginn ausserhalb vum Add-on selwer gespäichert. Dëst erlaabt installéiert Modeller fir en Add-on Update ze iwwerliewen.</p>
+<p>Op der éischter Laaf, wann kee Modell installéiert ass, froen Sonata ob Dir de Voice Manager opmaachen wëllt. Wielt Ja fir d'Installatioun vu Stëmmen ze fänken. Dir kënnt de Manager spéider aus dem NVDA Tools Menü opmaachen.</p>
+<h2>Installatioun vun engem Spréchmodell</h2>
+<ol>
+<li>Maacht den NVDA Menu op.</li>
+<li>Open Tools.</li>
+<li>Wielt <strong>Sonata Sherpa Voice Manager</strong>.</li>
+<li>Verréckelt op d' <strong>Downloadbar Stëmmen</strong> Kategorie.</li>
+<li>Kuckt op de Katalog ze laden.</li>
+<li>Wielt e Modell aus der <strong>verfügbar Modeller</strong> Lëscht.</li>
+<li>Dréckt Enter oder wielt <strong>Installéieren</strong>.</li>
+<li>Waart bis den Download an d'Installatioun fäerdeg sinn.</li>
+<li>D'Status-Spiller vum Modell ännert vun verfügbar op installéiert.</li>
+<li>Installéiert all déi zousätzlech Modeller Dir wëllt, dann wielt <strong>Schrëtt</strong>.</li>
+<li>Wann d'Stëmmverännerungen e Neustart erfuerderen, stellt Sonata d'Fro, ob NVDA soll nei gestart ginn. Wielt Ja fir déi nei Modeller direkt verfügbar ze maachen.</li>
+</ol>
+<p>D'Lëscht vun verfügbare Modeller bericht wéi vill Modeller aktuell ugebueden sinn an d'ganz Zuel am Katalog.</p>
+<h3>E Modell ze fannen</h3>
+<p>D'Kategorie "Downloadable Voices" bitt dräi Weeër fir de Katalog ze verkierzen:</p>
+<ul>
+<li><strong>Sprooch</strong> weist Modeller fir eng Sprooch oder all Sproochen.</li>
+<li><strong>Modell Famill</strong> weist eng Motorfamilie oder all Famillen.</li>
+<li><strong>Sich</strong> Filteren no Modellnamen, Identifikatiounsnummer, Famill, Sprooch oder Qualitéit.</li>
+</ul>
+<p>Wielt <strong>Refresh Katalog</strong> fir aktuell Kataloginformatioun aus dem Internet ze kréien.</p>
+<h3>E Modell virzepréiwen</h3>
+<p>Online Previews sinn verfügbar fir ënnerstëtzt Piper Modeller.</p>
+<ol>
+<li>Wielt e Piper Modell.</li>
+<li>Wann et méi wéi ee Lautsprecher huet, wielt e Lautsprecher aus der Speaker Box.</li>
+<li>Wielt <strong>Virschau</strong>.</li>
+</ol>
+<p>E Preview installéiert de Modell net. Wärend e Preview gespillt gëtt, gëtt de selwechte Alt+P Kommando Preview stop. Dir kënnt en anere Modell wielen wann Dir lauschtert; dréit Alt+P eemol fir d'aktuell Preview ze stoppen an erëm fir d'nei Auswiel ze preview. De Knäppchen ass ausgeschalt wann eng kompatibel Preview net verfügbar ass.</p>
+<h3>Detailer vum Modell ze gesinn</h3>
+<p>Wielt e Modell a wielt <strong>Detailer</strong> fir d'Informatioun ze gesinn, déi an hirem Katalog entgéintgestallt gëtt. Dëst kann d'Sprooch, d'Famill, d'Qualitéit, d'Schreiwerzuel, d'Quell, d'Lizenz an aner technesch Detailer sinn.</p>
+<h3>Keyboard Benotzung am Voice Manager</h3>
+<ul>
+<li>Benotzt Tab an Shift+Tab fir tëscht Kontrollen ze bewegen. Benotzt Kontroll+Tab oder Kontroll+Shift+Tab fir tëscht de Installéierte Stëmmen an den Downloadbare Stëmmen Kategorien vun iwwerall am Dialog ze wiesselen.</li>
+<li>Benotzt d'Pfeilschlëssel an Lëschten a Kombinatiounskäschten.</li>
+<li>Benotzt Alt plus den ugekënnegte Zougangsschlëssel fir Kontrollen z'erreechen wéi Sprooch, Modellfamilie, Sich, Refresh Katalog, Install, Uninstall, Detailer, Speaker a Preview.</li>
+<li>Dréckt Enter op engem verfügbare Modell fir et ze installéieren.</li>
+<li>Dréckt Enter op engem installéierte Modell fir et ze deinstalleren.</li>
+<li>Dréckt Escape fir de Voice Manager ze schléissen.</li>
+</ul>
+<p>Install oder Uninstall gëtt de Standardknopf no dem ausgewielten Modell.</p>
+<h2>Installatioun vun engem Spréchmodell</h2>
+<p>Dir kënnt e Modell aus entweder Kategorie vum Voice Manager ewechhuelen.</p>
+<p>Aus Installéiert Stëmmen drécke Alt+V fir op d'Installéiert Stëmmlëscht zréckzekommen:</p>
+<ol>
+<li>Wielt de Modell aus.</li>
+<li>Wielt <strong>Deinstalléiert</strong>, oder dréckt Enter.</li>
+<li>Konfirmt d'Entfernung.</li>
+</ol>
+<p>Aus Downloadfäeg Stëmmen:</p>
+<ol>
+<li>Wielt e Modell deem de Status installéiert ass.</li>
+<li>Wielt <strong>Deinstalléiert</strong>, oder dréckt Enter.</li>
+<li>Konfirmt d'Entfernung.</li>
+</ol>
+<p>D'Lëscht gëtt no der Entfernung aktualiséiert. Wann Dir de Manager schléisst, bitt NVDA Iech vir, wann dat néideg ass fir d'Ännerung effektiv ze ginn.</p>
+<p>Gitt net all Modell ewech wann Sonata Sherpa Voices Äre aktive Synthesizer ass. Wielt als éischt en anere Synthesizer aus, oder loosst op d'mannst ee benotzbare Modell installéiert.</p>
+<h2>Sonata als Synthesizer auswielen</h2>
+<p>Nodeems op d'mannst ee Modell installéiert gouf:</p>
+<ol>
+<li>Maacht den NVDA Menu op.</li>
+<li>Maacht d'Präferenzen op, dann d'Astellungen.</li>
+<li>Maacht d'Speech-Kategorie op.</li>
+<li>Wielt <strong>Verännerung</strong> nom Synthesizer Selection, oder benotzt den NVDA's Select Synthesizer Befehl.</li>
+<li>Auswielen <strong>Sonata Sherpa Voices</strong>.</li>
+<li>Wielt OK.</li>
+</ol>
+<p>Duerno kënnt Dir de Modell an de Lautsprecher aus den NVDA's Speech-Astellungen oder aus dem Synthesizer-Astellungsring wielen.</p>
+<h2>Verständnis vu Stëmm, Variant a Spriecher</h2>
+<p>Sonata Gruppen verbonne installéiert Modeller sou datt NVDA Kontrollen verwaltbar bleiwen.</p>
+<ul>
+<li><strong>Stëmm</strong> wielt eng Modellfamilie, wéi Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect oder Supertonic.</li>
+<li><strong>Variant</strong> wielt eng bestëmmte Sprooch, Modellversioun, Qualitéitsniveau, Modelltyp oder Soundqualitéitsoptioun an där Famill.</li>
+<li><strong>Speaker</strong> fir Pocket, dat enthält installéiert a klonéiert Stëmmbanken.</li>
+</ul>
+<p>Déi exakt Entréeen hänken vun deem of, wat Dir installéiert hutt. Changing Voice kann déi verfügbare Varianten änneren, an änneren Variant kann déi verfügbare Lautsprecher änneren.</p>
+<p>Wann zwou Varianten verschidden Zwecker hunn, beschreiwen hir Nimm d'Ënnerscheed. Beispiller sinn séier versus Qualitéit Pocket Modeller, verschidde Kitten Gréissten, oder Standard versus Speedy Modeller.</p>
+<h2>Rate, Rate Boost, Pitch an Volume</h2>
+<p>Sonata ënnerstëtzt NVDA's Standard Rate, Rate Boost, Pitch, a Volume Kontrollen.</p>
+<p>D'Modeller generéieren Sprooch mat hirer normaler Geschwindegkeet. Sonata applizéiert seng eege Endgeschwindegkeet a Pitch Veraarbechtung sou datt d'Kontrollen konsequent iwwer verschidde Modellfamilien verhalen.</p>
+<ul>
+<li>Bei Rate 50 ass d'Ausspillung ongeféier déi natierlech Geschwindegkeet vum Modell.</li>
+<li>Wäerter ënner 50 verlangsamen d'Sprooch.</li>
+<li>Wäerter iwwer 50 beschleunegen d'Sprooch.</li>
+<li>Rate Boost verlängert den uewenen Enn vum Geschwindegkeetsbereich.</li>
+<li>De Pitch verännert de Pitch onofhängeg vun der Rate.</li>
+<li>Volumen kontrolléiert de Sonata Output Niveau.</li>
+</ul>
+<p>Wann d'Sprooch schwéier ze verstoen gëtt, reduzéiert de Rate oder de Rate Boost aus.</p>
+<h2>Automatesch Sproochwechsel</h2>
+<p>Sonata ënnerstëtzt NVDA Sprooche-Ännerungsbefehlen an Dokumenter wann NVDA <strong>Automatesch Sproochwechsel</strong> Optioun ass aktiv.</p>
+<p>Fir all Sproochwechsel probéiert Sonata dat folgend:</p>
+<ol>
+<li>Eng entspriechend installéiert Variant an der aktuell ausgewielter Modellfamilie.</li>
+<li>Eng passend Stëmm vun enger anerer Sonata-Famill.</li>
+<li>NVDA's eSpeak Stëmm als temporär Fallback wann keng passend neuronal Stëmm installéiert ass.</li>
+</ol>
+<p>Wann d'Dokument op d'Original Sprooch zréck geet, geet d'Sonata op d'hand gewählt Stëmm zréck. Dës temporär Ännerungen ersetzen net d'Stëmm a Variant déi an der Sproochinstellunge gewisen ginn.</p>
+<p>D'Sprooch änneren ass experimentell well d'Usproch an all ënnerstëtzter Sprooch net vum Auteur vum Add-on bewäert gouf. Den Driver sollt de richtege Sproochwee wielen, awer d'Qualitéit an d'Usproch hänken nach ëmmer vum gewielte Modell of.</p>
+<p>D'Optioun NVDA <strong>Vertrauen op d'Sprooch vun der Stëmm wann Dir Charaktere a Symboler verarbeitet</strong> D'Inaktivatioun soll net zu Sonata d'Sprooch verursaachen.</p>
+<h2>De Pocket Voice Manager</h2>
+<p>De Pocket Voice Manager gëtt nëmmen nach installéiert wann e kompatibel PocketTTS Modell installéiert ass an NVDA nei gestart ass.</p>
+<p>Fir et opzemaachen:</p>
+<ol>
+<li>Maacht den NVDA Menu op.</li>
+<li>Maacht d'Präferenzen op, dann d'Astellungen.</li>
+<li>Auswielen <strong>Sonata Pocket Voice Manager</strong> aus der Kategorielëscht.</li>
+</ol>
+<p>D'Kategorie enthält véier Knäppchen:</p>
+<ul>
+<li><strong>Stëmm bäifügen</strong> öffnet e Menü fir eng Probe opzehuelen, eng Audiodatei ze wielen oder Stëmmen aus engem Verzeechnes ze rekonstruéieren.</li>
+<li><strong>Hutt d'Stëmm</strong> Previews an installéiert downloadable englesch Stëmmbanken.</li>
+<li><strong>Installéiert Stëmmen ze verwalten</strong> Previews, Rename, a läscht Pocket Voices.</li>
+<li><strong>Parameteren</strong> Ännert d'Verhalen vun der Pocket Generatioun.</li>
+</ul>
+<p>Pocket Voice Ännerungen ginn am laufenden Driver erfrischt. Dir musst normalerweis net NVDA nei starten nodeems Dir eng Pocket Voice addéiert, installéiert, renomméiert oder geläscht hutt.</p>
+<h2>Eng klonéiert Pocket Stëmm erstellt</h2>
+<p>Wielt <strong>Stëmm bäifügen</strong>, dann wielt <strong>Eng Stëmm opzehuelen</strong>, <strong>Aus Audiodatei bäifügen</strong>oder <strong>Äntwerten aus dem Verzeichnis bäifügen</strong>.</p>
+<h3>Eng Stëmm opzehuelen</h3>
+<ol>
+<li>Aus der Lëscht wielt Default Mikrofon oder en anere Mikrofon.</li>
+<li>Wielt <strong>Fänkt un ze schreiwen</strong> an bis zu 30 Sekonnen schwätzen. <strong>Stop d'Aufnahme</strong> wann et fäerdeg ass; d'Aufnahme stoppt och automatesch bei 30 Sekonnen.</li>
+<li>Wielt <strong>Virschau</strong> D'selwecht Alt+P Kommando gëtt <strong>Virschau Stop</strong> während der Wiederholung.</li>
+<li>Wann néideg, wielt <strong>Fänkt un ze schreiwen</strong> Fir dat ze verstoen an erëm aus der Null ze starten.</li>
+<li>Wielt <strong>Déi nächst</strong>Wann néideg, de proposéierte Windows Benotzer Numm ze bewäerten, wielt ob Dir AI Restauratioun benotzt, dann wielt OK.</li>
+</ol>
+<p>D'Aufnahme an d'Klonéierung bleiwen um Computer. Sonata Niveau aktiv Sprooch op d'Aufnahme déi héchste Sprooch, während d'Stille behalen an de Clipping verhënneren. <code>voice-name-source.wav</code>. Verlooss oder nei gestart Fotoen ginn entlooss. Backup d'Quell WAV mat der Stëmmbank sou datt d'Stëmm no enger zukünfteger Bank-format Ännerung erëmgebaut ginn.</p>
+<h3>Mikrofon- a Raumlärm Empfehlungen</h3>
+<ul>
+<li>Benotzt e Kopfhörer wann et méiglech ass. Dëst verhënnert datt d'NVDA Ried an aner Computeraudio mat Ärer Stëmm erofgeholl ginn.</li>
+<li>Op ënnerstëtzten Windows 11 Systemer, opgemaach d'Sound Properties vum ausgewielten Mikrofon. Wann d'Sprooch Isolatioun oder Voice Focus verfügbar ass, setzt et op Automatesch.</li>
+<li>Wann Windows Stëmm Isolatioun de Raum Lärm reng entfernt, verlooss AI Restauratioun onkontrolléiert. Benotzt Restauratioun wann Musek, Crowd Noise, Echo, Schued, oder aner onwollbar Klang bleift.</li>
+</ul>
+<p>D'Bundelt Jim Grimsby Jr. Quellopname gouf an engem lausenhaften Raum mat Windows Stëmm Isolatioun op Automatic gemaach.</p>
+<h3>Zousätzlech aus enger Audiodatei</h3>
+<p>D'WAV, de FLAC an d'OGG Fichieren ginn vum Dateieplanner akzeptéiert.</p>
+<ol>
+<li>Open <strong>Sonata Pocket Voice Manager</strong> an NVDA Astellungen.</li>
+<li>Wielt <strong>Stëmm bäifügen</strong>, dann <strong>Aus Audiodatei bäifügen</strong>.</li>
+<li>Wielt d'Audio Muster aus.</li>
+<li>Gitt den Numm an, deen Dir fir d'Stëmm wëllt benotzen.</li>
+<li>Decidéiert ob Dir wielt <strong>Reinigt a restauréiert d'Aufnahmen mat AI</strong>.</li>
+<li>Wielt OK a waart bis d'Klonéierung fäerdeg ass.</li>
+<li>E Bestätegungsdialog bericht datt d'Stëmm geschaf gouf a prett ass fir ze benotzen.</li>
+</ol>
+<p>Déi nei Stëmm gëtt an der Speaker Lëscht fir den installéierte Pocket Modell erschéngt.</p>
+<h3>Äntwerten aus engem Verzeechnes bäifügen</h3>
+<p>Dëse Migratiounstool erstellt vill Pocket Banken no enger Bankformatännerung. Wielt e Verzeechnes mat WAV, FLAC oder OGG Quellaufnahmen aus. Subverzeechnunge ginn net gescannt. All Dateinnumm ouni seng Erweiderung gëtt de Stëmmnamen.</p>
+<p>D'Directory Cloning benotzt keng AI Restauratioun an ännert ni d'Quellaufnahmen. D'Stimmen ginn een zu enger Zäit verarbeitet. Eng matgemaachte installéiert Bank gëtt nëmmen ersat nodeems seng nei generéiert Bank Pass validéiert. Eng gescheitert Aufnahme hält net de Rescht vun der Batch. Dir kënnt annuléieren nodeems d'aktuell Stëmm fäerdeg ass, an eng lescht Resumé Rapporten ausgefëllt, gescheitert a gescheit Stëmmen.</p>
+<h3>Eng Aufnahme wielen</h3>
+<p>De Pocket kann ganz verschidde Resultater aus verschiddene Auszéiungen vum selwechte Lautsprecher produzéieren. Et gëtt keng eenzeg Redaktiounsregel déi eng perfekt Klon garantéiert.</p>
+<p>Fir déi bescht Chance op Erfolleg:</p>
+<ul>
+<li>Benotzt ee Spriecher ouni iwwerlappend Stëmmen.</li>
+<li>Vermeit Musek a staark Héichtergrondgeräusch.</li>
+<li>Wann méiglech, vermeit eng geschnitten Sprooch, Echo an eng schwéier Veraarbechtung.</li>
+<li>Benotzt e Muster, deen de gewënschten Sprachstil repräsentéiert.</li>
+<li>Kuckt de komplette Clone vir, ier Dir op hien vertraut.</li>
+<li>Wann d'Resultat klëmmt, zwéngt oder net wéi de Spriecher ass, probéiert en anere Auszäit an klonéiert en neien.</li>
+</ul>
+<p>De Pocket leeft aus der generéierter Stëmmbank, sou datt et net d'Quellopnam fir alldeeglech Sprooch brauch. Dir wäert dës Opnam erëm brauchen wann Dir spéider de Clone erëm bauen wëllt.</p>
+<p>Kontrolléiert d'Rechter an d'Zouverständnisfuerderunge déi fir d'Aufnahme an Är geplangt Benotzung gëllen.</p>
+<h3>Bündeléiert Jim Grimsby Jr. Stëmm</h3>
+<p>De englesche Pocket Modell enthält eng synthetesch Jim Grimsby Jr. Stëmm, déi aus enger Opnahm vum Jim Grimsby Jr. erstellt gouf. Et weist d'Resultat vu Sonata's built-in Opnahm a Schreiwen-Leveling Workflow.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Erlaabnes gëtt fir d'Benotzung, Kopie, Redistributioun an d'Generatioun vu Sprooch mat dëser synthetescher Stëmm fir all legal Zweck. Generéiert Sprooch muss net als authentesch Aufnahme vum Jim Grimsby Jr. representéiert ginn, an d'Benotzung vun der Stëmm implizéiert net seng Ënnerstëtzung.</p>
+<h3>Optional AI Restauratioun</h3>
+<p>Auswielen <strong>Reinigt a restauréiert d'Aufnahmen mat AI</strong> wann de Lautsprecher mat Musek, Ëmfeldlärm, Schimmer, Echo oder schwéier Aufnahmeschäden gemëscht ass.</p>
+<p>Déi éischt Notzung erfuerdert e grousse Download mat enger separater Python Runtime, CPU PyTorch, Resemble Enhance, a Modelldateien. Sonata bitt fir Erlaabnes virum Installatioun. Restauratioun kann vill méi laang daueren wéi normal Kloning.</p>
+<p>Déi restauréiert Opnahm gëtt an der Generéiert Pocket Stëmmbank mat <code>-resemble-enhanced.wav</code> an hirem Numm, sou datt Dir et direkt auditiéiere kënnt.</p>
+<p>Während der Entwécklung huet d'Restauratioun d'Stëmm vum Robert Browning aus enger Aufnahme vun 1888 erëmfonnt. Et huet och eng nëtzlech Stëmm aus enger Statioun Identifikatioun isoléiert gemëscht mat Musek an engem Live Baseball Publikum. Schlussendlech huet et genuch Stëmmsinformatioun aus der lauter Apollo 11 Mondlanding Transmissioun erëmfonnt fir eng kloer, verständlech PocketTTS Stëmm ze kreéieren, obwuel d'Klon de Radio-ähnleche Sound vun der Transmissioun behalen huet. Vill PocketTTS Stëmmklonen, déi während der Entwécklung gemaach goufen, wier ouni dëse Restoratiounsschrëtt net méiglech gewiescht.</p>
+<p>D'AI Restauratioun ass optional, an eng reng Quell sollt normalerweis ouni se klonéiert ginn. D'Resultater hänken nach ëmmer vun der Opnahm of, also lauschtert souwuel op d'preservéiert restauréiert Opnahm wéi och op de fäerdege Clone.</p>
+<h2>Downloadbar Pocket Stëmmen ze kréien</h2>
+<ol>
+<li>Open <strong>Sonata Pocket Voice Manager</strong>.</li>
+<li>Wielt <strong>Hutt d'Stëmm</strong>.</li>
+<li>Waart op d'Lëscht ze laden.</li>
+<li>Eng Stëmm auswielt. An der Lëscht gëtt säin Numm, d'Quell an d'Lizenz ugesinn.</li>
+<li>Wielt <strong>Virschau</strong> wann Dir hir Quellopname wëllt héieren.</li>
+<li>Wielt <strong>Installéiert Stëmm</strong>, oder dréckt Enter, fir seng Pocket Stëmmbank ze kreéieren an ze installéieren.</li>
+<li>Waart op d'Méiglechkeet, datt d'Stëmmung installéiert ass a prett ass ze benotzen.</li>
+</ol>
+<p>Install Voice ass de Standardknopf an dësem Dialog. Preview downloadt an spillt d'Quellmuster awer net installéiert.</p>
+<p>D'Lizenz kann vun enger Downloadable Voice zu enger anerer ënnerscheeden.</p>
+<h2>Installéiert Pocket Stëmmen ze managen</h2>
+<p>Open <strong>Sonata Pocket Voice Manager</strong>, dann wielt <strong>Installéiert Stëmmen ze verwalten</strong>.</p>
+<h3>Visioun vun enger Stëmm</h3>
+<ol>
+<li>Wielt eng Stëmm aus.</li>
+<li>Dréckt Enter oder wielt <strong>Virschau</strong>.</li>
+</ol>
+<p>D'View ass de Standardknopf well et de schnellste Wee ass fir eng nei installéiert oder klonéiert Stëmm ze kontrolléieren. D'installert Stëmmlëscht ënnerstëtzt Multi-Charakter Tipping, sou datt d'Typing CR séier direkt op e Numm wéi Crystal kann goen. Déi éischt Viraussicht lädt a wärmt Pocket fir dësen Dialog; spéider Viraussiichter benotzen et a fänken méi séier un. Déi méi laang Viraussiichter benotzt déiselwecht Stéck, an der Row Playback Stil wéi normal Pocket Liesung. Während et gespillt gëtt, gëtt Alt+P Preview stop. Dir kënnt eng aner Stëmm wielen ouni déi aktuell Preview ze ënnerbriechen, dann dréit Dir op Alt+P eemol fir et ze stoppen an erëm fir déi nei Auswiel ze starten. Pocket gëtt aus NVDA entlaascht wann dëse Dialog zougemaach gëtt.</p>
+<h3>Nimm eng Stëmm nei</h3>
+<ol>
+<li>Wielt d'Stëmm aus.</li>
+<li>Wielt <strong>Neit Numm</strong>.</li>
+<li>Gitt den neie Numm an wielt OK.</li>
+</ol>
+<p>D'Sprecherlëscht gëtt direkt aktualiséiert. Wann d'Rennummungsstem ausgewielt gouf, hält Sonata d'Rennummungsstem wann méiglech ausgewielt.</p>
+<p>Den Numm vun enger Stëmm ëmzesetzen ass och den Numm vun hirer gespäichert <code>-source.wav</code> an <code>-resemble-enhanced.wav</code> Rekord, wann et präsent ass.</p>
+<h3>Eng Stëmm ze läschen</h3>
+<ol>
+<li>Wielt d'Stëmm aus.</li>
+<li>Wielt <strong>D'Dateien läschen</strong>.</li>
+<li>Bestätegt d'Sicherung.</li>
+</ol>
+<p>Wann déi geläscht Stëmm aktiv war, wielt Sonata eng aner verfügbar Pocket Stëmm virum Entfernen, sou datt d'Sprooch net verléiert gëtt. Pocket muss op d'mannst eng Stëmm behalen; installéiert eng aner Stëmm ier Dir probéiert déi lescht ze läschen.</p>
+<p>D'Scheedung entfernt de generéierte Stëmmbank a seng assoziéiert <code>-source.wav</code> an <code>-resemble-enhanced.wav</code> Et läscht keng separat Backup, déi Dir an anere Plazen hält.</p>
+<h2>Pocket Parameter</h2>
+<p>Open <strong>Sonata Pocket Voice Manager</strong> a wielen <strong>Parameteren</strong>.</p>
+<p>Den Dialog enthält:</p>
+<ul>
+<li><strong>Temperatur</strong>, vun 0,1 bis 2.0. Niddreg Wäerter produzéieren normalerweis méi konsequent a virausgesot Sprooch.</li>
+<li><strong>End-of-Speech Schwellenwert</strong>, vun -10.0 bis 0.0. Dëst kontrolléiert wann Pocket decidéiert datt d'Wuert eriwwer ass. De Standard ass -4.0.</li>
+<li><strong>De Standarde wiederherstellen</strong>, déi déi aktuell Defaulten restauréieren.</li>
+</ul>
+<p>Benotzt Up an Down Arrow an all Editefeld fir de Wäert ëm 0,1 ze änneren.</p>
+<p>D'Standarden sinn entwéckelt fir viraussehbar Bildschiermlesser Sprooch ze bidden. Eng bestëmmt klonéiert Bank kann besser mat verschiddene Wäerter funktionnéieren. Ännerung vun enger Astellung op eng Kéier, Virauspréiwung oder Tester vun der Stëmm, an zréck op d'Standarden wann d'Resultat manner zouverléisseg gëtt.</p>
+<h2>Modelldateien a gedeelt Daten</h2>
+<p>Sonata späichert erofgeluede Stëmmen an Ënnerstëtzungsdaten am NVDA Benotzerkonfiguratiounsordner an <code>sonataSherpaVoices</code>.</p>
+<p>Allgemeng Daten, dorënner eSpeak Daten, déi vun kompatibel Modellfamilien benotzt ginn, ginn gedeelt anstatt an all installéiert Modell kopéiert. Wann de leschte Modell, deen op eng gedeelt Komponent ofhängt, ewechgeholl gëtt, kann de Manager d'Komponent och ewechhuelen.</p>
+<p>Benotzt de Voice Manager fir de gemeinsame Fichieren an de Modellmetadaten konzistent ze halen.</p>
+<p>Ier Dir grouss Systemännerunge maacht, backup all Pocket Quellaufnahmen an klonéiert Stëmmbanken déi schwéier ersetzbar wier.</p>
+<h2>Probleemléisung</h2>
+<h3>Sonata ass net op der Synthesizerlëscht verfügbar</h3>
+<ul>
+<li>Gitt sécher datt op d'mannst ee Modell installéiert ass.</li>
+<li>Schloss de Voice Manager a start NVDA erëm wann et ugebueden gëtt.</li>
+<li>Bestätegt datt Dir NVDA 2026.1 oder méi spéit benotzt.</li>
+</ul>
+<h3>De Pocket Voice Manager gëtt net erschéngt</h3>
+<ul>
+<li>Installéiert e kompatibel PocketTTS Modell duerch de Sonata Sherpa Voice Manager.</li>
+<li>Schloss de Manager a start NVDA erëm.</li>
+<li>Opt NVDA Astellungen a kuckt no <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>E Modell installéiert net</h3>
+<ul>
+<li>Kontrolléiert d'Internetverbindung.</li>
+<li>Wielt <strong>Refresh Katalog</strong> a probéiert nach eng Kéier.</li>
+<li>Gitt sécher, datt et genuch Plaz op der Disk gëtt.</li>
+<li>Schreift d'komplett Fehlermeldung no ier Dir se schléisst.</li>
+<li>Wann d'Problem weider geet, späichert e NVDA Log nodeems Dir den Ausfall reproduziert hutt.</li>
+</ul>
+<h3>E Modell lädt, awer produzéiert kee Wuert</h3>
+<ul>
+<li>Schalt temporär op e bekannte funktionéierende Synthesizer, sou datt Dir d'Sprooch während der Probleemléisung behält.</li>
+<li>Restartéiert NVDA.</li>
+<li>Gitt zréck op Sonata a wielt eng bekannter funktionéierend Stëmm, Variant a Speaker.</li>
+<li>Wann nëmmen ee Modell ausfällt, deinstalléiert an installéiert dat Modell nei.</li>
+</ul>
+<h3>D'Sprooch fänkt lues un</h3>
+<p>D'éischt Ausdrock nodeems e Modell geladen ass, kann méi laang daueren, während de Modell virbereet ass. méi grouss a qualitativ orientéiert Varianten brauchen och méi Veraarbechtung. Fir interaktiv Benotzung, probéiert eng séier, liichtgewiicht, nano, micro oder INT8 Variant wann eng verfügbar ass.</p>
+<h3>E Pocket-Klon kléngt falsch oder klippt d'Sprooch</h3>
+<ul>
+<li>Prévisualiséiert d'Stëmm.</li>
+<li>Probéiert en anere Quell vun deem selwechte Spriecher.</li>
+<li>Kontrolléiert, ob d'Aufnahmen gutt ufänken an enden.</li>
+<li>Probéiert déi Standard Pocket Parameter als éischt.</li>
+<li>Benotzt AI Restauratioun nëmmen wann d'Quell wierklech Reparatur brauch.</li>
+</ul>
+<h3>E nëtzlechen NVDA-Log sammelen</h3>
+<ol>
+<li>Schalt op e zouverléissege Synthesizer wann d'Sonnata-Sprooch onstabilis ass.</li>
+<li>An NVDA Astellungen setzt de Logging Niveau op Debug.</li>
+<li>Reproduéiert de Problem eemol.</li>
+<li>Den NVDA Log spueren.</li>
+<li>D'Logging Niveau op säin normalen Accord wann d'Tester fäerdeg ass.</li>
+</ol>
+<p>Eng net eréischt debug Log kann Text enthalen, deen Dir getippt oder gelies hutt, Datei Weeër, Kontnamen an aner privat Informatiounen.</p>
+<p>Wann Dir e Problem bericht, gitt d'Add-on Versioun, NVDA Versioun, gewielt Voice, Variant, Speaker, wat Dir gemaach hutt, wat Dir erwaart hutt, an wat stattdessen geschitt ass.</p>
+<h2>Schnell Referenz</h2>
+<p>Fir Modeller ze installéieren oder ze entfernen:</p>
+<p><strong>NVDA Menü &gt; Tools &gt; Sonata Sherpa Voice Manager</strong></p>
+<p>Fir Sonata ze wielen an d'Wuert ze konfiguréieren:</p>
+<p><strong>NVDA Menü &gt; Präferenzen &gt; Astellungen &gt; Spréch</strong></p>
+<p>Fir Pocket Voice ze klonen, erofzelueden, virze kucken, ëmzesetzen oder ze läschen:</p>
+<p><strong>NVDA Menü &gt; Präferenzen &gt; Astellungen &gt; Sonata Pocket Voice Manager</strong></p>
+<p>D'Pocket Kategorie gëtt nëmmen ugesinn wann e kompatibel Pocket Modell installéiert ass.</p>
+<section id="release-project-information"><h2>Projetinformatioun</h2><p><strong>Autor an Kontakt: </strong><a href="mailto:jbgrimsby@gmail.com">De Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Lizenz: </strong>Sonata Sherpa Voices ass gratis Software déi ënner der GNU General Public License Versioun 3 oder enger méi spéider Versioun verëffentlecht gëtt. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL Versioun 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Kreditter a Lizenzen</h2><p>Sonata Sherpa Voices integréiert oder baut op d'Aarbecht vun den folgenden Leit a Projeten op. Hiren Contributiounen bleiwen ënner hiren respektive Lizenzen.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA Add-on  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa Contribuenten</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Zougang a Bäitrag</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 oder méi spéit mat Ausnahmen vum NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai an d'Bezueler</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT-Code; Modell- a Stëmmlizenzen variéieren</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA Integratioun  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 mat Erlaabnes</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX Export a Schlussfolgerungen  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 Code; CC BY 4.0 Modell Gewiicht</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft an d'Contributoren</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Iwwersetzungen</h2><p>Eng net-englesch Iwwersetzungen goufen mat automatiséierten Iwwersetzungstools produzéiert an als Beta-Übersetzungen zur Verfügung gestallt. Korrektiounen vun natierlech schwéier Communautéit Membere sinn wëllkomm. Englesch Dokumentatioun ass autoriséiert wann d'Formatioun ënnerscheet.</p></section></main>
+</body>
+</html>

@@ -1,0 +1,333 @@
+其他語言<html lang="zho">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<title>Sonata Sherpa Voices 使用者指南</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>使用者指南</h2>
+<p><strong>致敬已故拉基爾維加.</strong></p>
+<p>歡迎來到 Sonata Sherpa Voices. 這個附加程式讓 NVDA 用戶在自己的電腦上運行的廣泛的聲音,從適合日常屏幕讀者使用的快速聲音到更高質量的聲音,以便持續閱讀.</p>
+<p>索納塔包括一個可访问的模型管理器,一個 Pocket 聲管理器,獨立的速度和音速控制,自動的語言切換,以及一個獨立的語音助手,旨在保持NVDA的反應.</p>
+<p>在下載模型後,所有說話都是本地生成的,並不需要網路連接. 網路連接只需要覽模型目錄,下載模型和預覽,獲得 Pocket 聲音,或安裝可選的 AI 恢復元件.</p>
+<h2>要求</h2>
+<ul>
+<li>NVDA 2026.1 或以后.</li>
+<li>由 NVDA 支持的 64 位版本.</li>
+<li>數量與處理要求有很大不同.</li>
+<li>在下載模型,預覽, Pocket voice 或可選的AI復元元件時提供網路連接.</li>
+</ul>
+<p>較快或較小的模型通常更適合鍵盤回聲,對話導航以及其他互動的屏幕讀者工作.更大的模型可能聽起來更好,但在更老的處理器上,開始說話可能需要更長時間.</p>
+<p>這種附加程式是在較古老的電腦上研發和測試的.即使在這個系統上,像 Pocket 這樣的更大的模型也足夠响應日常使用 NVDA. 性能因電腦和聲音而不同,所以試看你感興趣的模型,而不是假設更大的模型會太慢.</p>
+<h2>裝置插件</h2>
+<ol>
+<li>打開這個 <code>.nvda-addon</code> 包裝.</li>
+<li>讓NVDA安裝此附加程式.</li>
+<li>在要求時重新啟動 NVDA.</li>
+</ol>
+<p>語言模型在補充程式本身之外存储. 這使得安裝的模型能夠存活補充程式更新.安裝補充程式並不自動安裝語言模型.</p>
+<p>在第一次運行時,如果沒有安裝模型, Sonata 詢問您是否想要打開聲管理器. 選擇"是"來開始安裝聲. 您也可以稍後從 NVDA 的工具菜單打開管理器.</p>
+<h2>設置語音模型</h2>
+<ol>
+<li>打開NVDA菜單.</li>
+<li>打開工具.</li>
+<li>選擇 <strong>索納塔夏普語音管理員</strong>.</li>
+<li>移動到 <strong>可下載的聲音</strong> 該類別.</li>
+<li>請等待目錄加載.</li>
+<li>選取一個模型 <strong>可用的模型</strong> 列表.</li>
+<li>按 Enter 或選擇 <strong>裝置</strong>.</li>
+<li>請等待下載和安裝完成.</li>
+<li>模型的狀況欄位從可用到安裝變更.</li>
+<li>請安裝您想要的任何其他模型, <strong>靠近</strong>.</li>
+<li>如果聲音變更需要重新啟動, Sonata 請問是否重新啟動 NVDA.</li>
+</ol>
+<p>在可用模型列表中, 報告目前顯示的模型數量和目錄中的總數. 每一行包含模型名稱,語言,模型家族,品質,音箱數量和安裝狀態.</p>
+<h3>找一個模型</h3>
+<p>這裡有三種方式縮小目錄:</p>
+<ul>
+<li><strong>語言</strong> 顯示一種語言或所有語言的模型.</li>
+<li><strong>模型家族</strong> 顯示一家引擎或所有家庭.</li>
+<li><strong>搜尋</strong> 按模型名稱,識別碼,姓氏,語言或質量進行過濾.</li>
+</ul>
+<p>選擇 <strong>更新目錄</strong> 在互聯網上取得最新的目錄資訊.</p>
+<h3>預覽模型</h3>
+<p>支持的Piper模型可在線預覽.</p>
+<ol>
+<li>選擇一個Piper模型.</li>
+<li>如果它有多個音箱,</li>
+<li>選擇 <strong>預覽</strong>.</li>
+</ol>
+<p>預覽器不會安裝模型. 在預覽器播放時,同樣的 Alt+P 命令會成為預覽停止. 在聽的時候,您可以選擇另一種模型; 按 Alt+P一次停止當前的預覽器, 再一次預覽新的選擇. 如果沒有兼容的預覽器,按鍵會被禁用.</p>
+<h3>查看模型的細節</h3>
+<p>選擇模型,然後選擇 <strong>細節</strong> 查看其目錄所提供的資訊. 這可能包括其語言,家庭,質量,語音人數,來源,授權和其他技術細節.</p>
+<h3>在聲音管理器中使用鍵盤</h3>
+<ul>
+<li>使用Tab和Shift+Tab在控制器之間移動.使用Control+Tab或Control+Shift+Tab在對話區域任何地方,</li>
+<li>在列表和組合框中使用箭頭鍵.</li>
+<li>使用Alt加上公佈的接入關鍵, 來接觸如語言,模型家族,搜索,更新目錄,安裝,卸載,詳細,音箱和預覽等控制.</li>
+<li>在可用模型上按 Enter,</li>
+<li>在安裝的模型上按 Enter,</li>
+<li>請按 "逃離" 來關閉聲音管理器.</li>
+</ul>
+<p>根據選定的模型,安裝或卸載會成為預設按.</p>
+<h2>卸载演說模型</h2>
+<p>您可以從聲音管理器的任何類別中移除模型.</p>
+<p>在安裝聲音中,按Alt+V,回到安裝聲音列表:</p>
+<ol>
+<li>選擇模型.</li>
+<li>選擇 <strong>取消安裝</strong>或按 Enter.</li>
+<li>確認移除.</li>
+</ol>
+<p>來自下載的聲音:</p>
+<ol>
+<li>選擇已安裝狀態的模型.</li>
+<li>選擇 <strong>取消安裝</strong>或按 Enter.</li>
+<li>確認移除.</li>
+</ol>
+<p>在您關閉管理器時, NVDA 提供重新啟動,</p>
+<p>在 Sonata Sherpa Voices 是您的活跃合成器時,不要移除每個模型.</p>
+<h2>選擇 Sonata 為你的合成器</h2>
+<p>在至少安裝一個模型後:</p>
+<ol>
+<li>打開NVDA菜單.</li>
+<li>打開選項,然後設定.</li>
+<li>打開說話類別.</li>
+<li>選擇 <strong>改變</strong> 或使用NVDA的選擇合成器命令.</li>
+<li>選擇 <strong>Sonata Sherpa Voices</strong>.</li>
+<li>請選擇"OK".</li>
+</ol>
+<p>您可以從 NVDA 的 Speech 設定或合成器設定環中選擇模型和聲器.</p>
+<h2>了解聲音,變體和語音者</h2>
+<p>索納塔集團與 NVDA 的安裝模型相關,</p>
+<ul>
+<li><strong>聲音</strong> 選擇一個模型家族,例如 Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect或 Supertonic.</li>
+<li><strong>變量</strong> 在該家庭內選擇特定的語言,模型版本,質量水平,模型類型或音質選擇.</li>
+<li><strong>發言人</strong> 選取由選定的變體提供的聲音之一.</li>
+</ul>
+<p>取決於您安裝的產品. 變更聲音可以更改可用的變量,更改變量可以更改可用的發音機.</p>
+<p>如果兩種變體為不同的目的,他們的名稱描述了區別. 範例包括快與質量 Pocket 模型,不同的 Kitten 尺寸,或標準與快的模型. 較小或快的變體通常更適合即時交互式說話.</p>
+<h2>速率,速率增長,音量,音量</h2>
+<p>Sonata 支持 NVDA 的標準速率,速率提升,音速和音量控制.</p>
+<p>索納塔采用自己的最終速度和音量處理,以便控制器在不同的模型家庭中保持一致的行為.</p>
+<ul>
+<li>在50速率下, 播放速度大致是模型的自然速度.</li>
+<li>低於50的數值會放慢說話.</li>
+<li>超過50的數值會加速說話.</li>
+<li>速度提升延伸速度範圍的上端.</li>
+<li>沒有任何變化,</li>
+<li>這樣的音量控制了索納塔的輸出水平.</li>
+</ul>
+<p>如果說話變得難以理解,</p>
+<h2>自動切換語言</h2>
+<p>索納塔支持 NVDA 在文件中使用語言變更命令, NVDA這就是我 <strong>自動切換語言</strong> 該選項已啟用.</p>
+<p>在每一次語言變化中,</p>
+<ol>
+<li>目前所選的模型家族中的相匹配的安裝變體.</li>
+<li>來自另一家安裝的索納塔家族的相匹配聲音.</li>
+<li>NVDA在沒有安裝相匹配的神經聲音時,</li>
+</ol>
+<p>當文件返回原始語言時, Sonata會返回手動選定的聲音. 這些暫時變更並不取代在 Speech 設定中顯示的聲音和變量.</p>
+<p>語言切換是實驗性的,因為每一種支持的語言中發音並未由添加程式作者評估. 驅動程式員應該選擇正確的語言路徑,但質量和發音仍然取決於選擇的模型.</p>
+<p>選擇 NVDA <strong>在處理字符和符號時, 相信聲音的語言</strong> 這樣的禁用不應該導致索納塔失語.</p>
+<h2>這位"口袋聲音經理"</h2>
+<p>只有在安裝兼容的 PocketTTS 模型並重新啟動 NVDA後才會出現 Pocket Voice Manager.</p>
+<p>打開它:</p>
+<ol>
+<li>打開NVDA菜單.</li>
+<li>打開選項,然後設定.</li>
+<li>選擇 <strong>Sonata Pocket Voice Manager</strong> 來自類別列表.</li>
+</ol>
+<p>這類別包含四個按:</p>
+<ul>
+<li><strong>加入聲音</strong> 打開錄取樣本,選擇音訊檔案或從目錄中重建聲音的菜單.</li>
+<li><strong>請聽他們的聲音.</strong> 預覽及安裝可下載的英语語音銀行.</li>
+<li><strong>管理安裝的聲音</strong> 預覽,改名,並删除 Pocket Voices.</li>
+<li><strong>參數</strong> 調整 Pocket 世代的行為.</li>
+</ul>
+<p>在運行的驅動程式內, Pocket 聲聲的變更會刷新. 加入,安裝,更名或删除 Pocket 聲後,通常不需要重新啟動 NVDA.</p>
+<h2>打造一個被克隆的口袋聲</h2>
+<p>選擇 <strong>加入聲音</strong>然後選擇 <strong>錄取一個聲音</strong>, <strong>從音訊檔案中添加</strong>或是 <strong>在目錄中添加聲音</strong>.</p>
+<h3>錄取一個聲音</h3>
+<ol>
+<li>在列表中選擇預設麥克風或其他麥克風.</li>
+<li>選擇 <strong>開始錄音</strong> 請選擇: <strong>停止錄音</strong> 在完成時; 30秒後,錄音也會自動停止.</li>
+<li>選擇 <strong>預覽</strong> 這樣的 Alt+P 命令會變成 <strong>預覽停止</strong> 在播放過程中.</li>
+<li>如果需要,選擇 <strong>開始錄音</strong> 這樣就能從零開始.</li>
+<li>選擇 <strong>接下來</strong>如果需要, 編輯建議的Windows用戶名稱,選擇是否使用人工智能恢復,然後選擇OK.</li>
+</ol>
+<p>錄音和克隆仍在電腦上. 索納塔在保持沉默和防止剪辑的同時,向錄音的最聲的演講保持活跃的演講水平. 預覽和克隆使用了平衡的音频, <code>voice-name-source.wav</code>隨著將來銀行格式變更, 聲可以重建.</p>
+<h3>麥克風和室內噪音的建議</h3>
+<ul>
+<li>隨時可能,在錄音時使用耳機. 這樣不讓NVDA聲和其他電腦音響被用你的聲音捕捉.</li>
+<li>在支持的 Windows 11 系統上,打開選定的麥克風的聲音屬性.如果有聲隔離或聲焦,則設定為自動.可用性和語法取決於電腦,麥克風和音頻驅動器.</li>
+<li>如果 Windows 聲隔離清潔地消除房間噪音,則不要控制人工智能恢復. 當音樂,人群噪音,回響,損壞或其他不必要的聲音留下時,請使用恢復.</li>
+</ul>
+<p>吉姆·格林斯比· (Jim Grimsby Jr.) 的錄音源錄音是在一個有噪音的房間中完成的. Windows 聲隔離設定為自動.</p>
+<h3>從音訊檔案中添加</h3>
+<p>您需要錄取一位演講者.</p>
+<ol>
+<li>打開 <strong>Sonata Pocket Voice Manager</strong> 在 NVDA 設定中.</li>
+<li>選擇 <strong>加入聲音</strong>接著, <strong>從音訊檔案中添加</strong>.</li>
+<li>選擇音頻樣本.</li>
+<li>請輸入您想要使用的名字.</li>
+<li>決定是否選擇 <strong>使用人工智能清理和恢復錄音</strong>.</li>
+<li>選擇OK, 等到克隆完成.</li>
+<li>確認對話表示聲音已被創建並準備好使用.</li>
+</ol>
+<p>該新聲響顯示在安裝 Pocket 型號的音箱列表中.</p>
+<h3>在目錄中添加聲音</h3>
+<p>這個迁移工具在銀行格式變更後重建了許多 Pocket 銀行. 選擇包含 WAV, FLAC 或 OGG 來源錄音的一個目錄. 副目錄不被掃描.沒有擴展的每個檔案名稱都成為聲名.</p>
+<p>索引克隆不使用人工智能恢復,從來沒有更改源頭錄音.聲音一次處理. 匹配的安裝銀行只有在新生成的銀行通過驗證後才被更換. 一次失敗的錄音並不阻止剩下的批量. 當前的聲音完成後,您可以取消,最后的總結報告完成,失败,并跳過聲音.</p>
+<h3>選擇錄音機</h3>
+<p>這種語言的使用者可能會使用不同的音箱,</p>
+<p>獲得最好的成功機會:</p>
+<ul>
+<li>沒有重複的聲音.</li>
+<li>避免音樂和背景噪音.</li>
+<li>在可能情況下, 避免剪輯的說話,聲響和重量處理.</li>
+<li>使用代表你想要的演講方式的樣本.</li>
+<li>在依靠它之前,</li>
+<li>如果結果不太好聽, 猶或不像說話者,</li>
+</ul>
+<p>存储原始源錄音在安全的地方. 包由生成的聲音銀行運行,所以它不需要源錄音,</p>
+<p>檢查該錄音及您的預期使用所適用的權利和同意要求.</p>
+<h3>包裝了吉姆·格林斯比小孩的聲音</h3>
+<p>這款 English Pocket 模型包括由 Jim Grimsby Jr. 提供的一段錄音, 合成的 Jim Grimsby Jr. 的聲音.</p>
+<p>版權所有 2026 Jim Grimsby Jr. 授權使用,複製,再發行和生成使用此合成聲音的言論,任何合法目的.生成的言論不得被表達為 Jim Grimsby Jr 的真實錄音,使用聲音並不意味著他的支持.</p>
+<h3>選擇性人工智能恢復</h3>
+<p>選擇 <strong>使用人工智能清理和恢復錄音</strong> 當音箱與音樂,人群噪音,環境噪音,聲,聲響或嚴重錄音損壞混雜時, 恢復系統可以隔離音箱, 恢復平常減少噪音無法修復的錄音.</p>
+<p>首次使用需要下載大量包含個別的 Python 執行時間,CPU PyTorch,Rememble Enhance和模型檔案. Sonata 在安裝之前要求許可.恢復可能比普通克隆更長時間.</p>
+<p>還原的錄音將保存在生成的 Pocket 聲庫旁邊, <code>-resemble-enhanced.wav</code> 您可以直接參加試聽.</p>
+<p>在開發過程中,修復還原了羅伯特布朗寧的聲音,從1888年的錄音中. 它也隔離了一個可用的聲音,由一台與音樂混合的電台識別和生動棒球群眾. 最后,它還原了足夠的聲音信息,從聲的阿波羅11月球登陸傳輸,以創造一個清晰的,可理解的 PocketTTS 聲音,雖然克隆保留了傳輸的無線聲音. 沒有這個復原步伐, 很多在開發過程中製作的 PocketTTS 聲音克隆都不可能.</p>
+<p>還原人工智能是可選的,而一個清潔的源頭通常應該沒有被克隆.結果仍然取決於錄音,所以聽取保存的復原錄音和已完成的克隆.有些源頭可能包含文物或可能不會產生可用的聲音.</p>
+<h2>接收可下載的 Pocket 聲音</h2>
+<ol>
+<li>打開 <strong>Sonata Pocket Voice Manager</strong>.</li>
+<li>選擇 <strong>請聽他們的聲音.</strong>.</li>
+<li>請等待列表的加載.</li>
+<li>在列表中顯示其名字,源頭和授權.</li>
+<li>選擇 <strong>預覽</strong> 如果您想聽聽它的源錄音.</li>
+<li>選擇 <strong>設置聲音</strong>或按 Enter, 建立和安裝其 Pocket 聲庫.</li>
+<li>請等待訊息確認聲音已安裝並準備使用.</li>
+</ol>
+<p>預覽下載並播放源樣本,但並沒有安裝.</p>
+<p>在使用或分享聲音之前,請檢查授權欄位.</p>
+<h2>管理安裝的 Pocket 聲音</h2>
+<p>打開 <strong>Sonata Pocket Voice Manager</strong>然後選擇 <strong>管理安裝的聲音</strong>.</p>
+<h3>預覽一個聲音</h3>
+<ol>
+<li>選擇一個聲音.</li>
+<li>按 Enter 或選擇 <strong>預覽</strong>.</li>
+</ol>
+<p>預覽是預設按,因為它是檢查新安裝或克隆的聲音的最快方法.安裝的聲音列表支持多字符輸入,因此輸入CR可以快速直接移動到像Crystal這樣的名稱. 在它正在播放的時候, Alt+P 您可以在不打斷目前的預覽中選擇另一個聲音,然后按 Alt+P 打開新的選項. NVDA 當這個對話結束時.</p>
+<h3>改名一個聲音</h3>
+<ol>
+<li>選擇聲音.</li>
+<li>選擇 <strong>改名</strong>.</li>
+<li>輸入新名稱,然後選擇OK.</li>
+</ol>
+<p>如果選擇了改名的聲音, Sonata 將改名的聲音選擇,</p>
+<p>改名聲聲也改名其保存 <code>-source.wav</code> 這樣 <code>-resemble-enhanced.wav</code> 在此時,</p>
+<h3>删除一個聲音</h3>
+<ol>
+<li>選擇聲音.</li>
+<li>選擇 <strong>删除</strong>.</li>
+<li>確認已被删除.</li>
+</ol>
+<p>如果已删除的聲音已活跃, Sonata 在移除它之前會選擇另一個可用 Pocket voice,以便說話不會消失.</p>
+<p>删除取消生成的語音銀行及其相關 <code>-source.wav</code> 這樣 <code>-resemble-enhanced.wav</code> 沒有任何其他地方存儲的備份.</p>
+<h2>袋子參數</h2>
+<p>打開 <strong>Sonata Pocket Voice Manager</strong> 並選擇 <strong>參數</strong>.</p>
+<p>這裡提供:</p>
+<ul>
+<li><strong>溫度</strong>低值通常會產生更一致和可預測的說話.默認是0.1.</li>
+<li><strong>演說結束的值</strong>預設是 -4.0.</li>
+<li><strong>恢復預設的情況</strong>還原了目前的預設情況.</li>
+</ul>
+<p>在任何編輯欄位中使用上下箭頭以0.1改變值.</p>
+<p>預設的情況是為了提供可預測的屏幕讀者聲響. 特定的克隆銀行可能與不同的值更好地工作.一次換一個設定,預覽或測試聲音,如果結果變得不太可靠,則返回預設的情況.</p>
+<h2>模型檔案和共享數據</h2>
+<p>在 NVDA的使用者配置文件中儲存下載的聲音和支持數據 <code>sonataSherpaVoices</code>.</p>
+<p>常見的數據,包括互換型號家族使用的eSpeak數據,會被分享,而不是複製到每個安裝的模型中.</p>
+<p>不要手動改名,移動或部分删除安裝的模型文件. 使用聲管理器,以便共享文件和模型元數據保持一致.</p>
+<p>在做重大系統變更之前, 備份任何無法取代的 Pocket 來源錄音和複製的語音銀行.</p>
+<h2>解決問題</h2>
+<h3>在合成器列表中沒有 Sonata</h3>
+<ul>
+<li>確保至少安裝了一個模型.</li>
+<li>關閉聲管理器,並重新啟動NVDA.</li>
+<li>確認您正在使用 NVDA 2026.1 或以后的版本.</li>
+</ul>
+<h3>沒有顯示 Pocket Voice Manager</h3>
+<ul>
+<li>透過 Sonata Sherpa 聲管理器安裝兼容的 PocketTTS 模型.</li>
+<li>關閉管理器並重新啟動NVDA.</li>
+<li>重新打開NVDA 設定,並搜尋 <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>模型不會安裝</h3>
+<ul>
+<li>檢查網路連線.</li>
+<li>選擇 <strong>更新目錄</strong> 再試一次.</li>
+<li>確保有足夠的空格空間.</li>
+<li>在關閉之前記錄完整的錯誤訊息.</li>
+<li>如果問題持續下去, 在複製故障後保存NVDA日志.</li>
+</ul>
+<h3>模特負載,但沒有發言.</h3>
+<ul>
+<li>暫時切換已知工作合成器,</li>
+<li>請重新啟動NVDA.</li>
+<li>返回索納塔,並選擇已知工作的聲音,變量和發音機.</li>
+<li>如果只有一個模型失敗,</li>
+</ul>
+<h3>開始說話很慢.</h3>
+<p>在模型準備後,可能需要更長的時間才能發出第一句話.更大,質量重視的變體也需要更多的處理.</p>
+<h3>口克隆聽起來錯誤或剪輯語言</h3>
+<ul>
+<li>預覽聲音.</li>
+<li>請試試看同一位演講者的另一段文章.</li>
+<li>檢查錄音是否開始和結束清潔.</li>
+<li>試試試試試試試試試試試.</li>
+<li>只有當源頭真正需要維修時才使用人工智能恢復.</li>
+</ul>
+<h3>收集一個有用的NVDA日志</h3>
+<ol>
+<li>如果 Sonata 音響不穩定,</li>
+<li>在 NVDA 設定中, 設定登記水平為 Debug.</li>
+<li>請重複這個問題一次.</li>
+<li>保存NVDA日志.</li>
+<li>檢測完成時,將伐木水平恢復正常設定.</li>
+</ol>
+<p>沒有編輯的處理日志可能包含您輸入或閱讀的文字,檔案路徑,帳戶名稱和其他私人信息.</p>
+<p>在報告問題時, 請包含附加版本, NVDA版本, 選取的聲音,變量,音箱,</p>
+<h2>快速參考</h2>
+<p>裝置或拆除模型:</p>
+<p><strong>NVDA菜單 &gt; 工具 &gt; Sonata Sherpa 聲音管理器</strong></p>
+<p>選取 Sonata,並設定說話:</p>
+<p><strong>NVDA 菜單 &gt; 偏好 &gt; 設定 &gt; 語言</strong></p>
+<p>要複製,下載,預覽,更名或删除 Pocket 聲:</p>
+<p><strong>NVDA 菜單 &gt; 偏好 &gt; 設定 &gt; Sonata Pocket Voice Manager</strong></p>
+<p>只有在安裝相容的 Pocket 模型時才會顯示 Pocket 類別.</p>
+<section id="release-project-information"><h2>計畫資訊</h2><p><strong>作者及聯絡人: </strong><a href="mailto:jbgrimsby@gmail.com">沒有任何樓盤符合您的搜尋結果</a> jbgrimsby@gmail.com</p><p><strong>許可證: </strong>Sonata Sherpa Voices 是免費軟體,在GNU通用公眾許可證版本3或任何更晚版本下發行. <a href="https://www.gnu.org/licenses/gpl-3.0.html">關于 GNU GPL版本 3</a> — <a href="../../LICENSE.txt">授權.txt</a></p><h2>信用和許可證</h2><p>Sonata Sherpa Voices 包含或建立在以下人與項目的工作上.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">原始的歌曲 NVDA 穆沙拉夫奧默</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">麻省理工大學</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">k2-fsa 的貢獻者</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">果版 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV 接入及參與者</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 或以后,除了 NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  九泰與參與者</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT 代碼;模型和聲音授權不同</a></li><li><a href="https://github.com/timonvanhasselt">提蒙·凡·哈塞爾特 集成了"口袋-TTS NVDA"</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">通過許可的 Apache 2.0</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX出口和推斷  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 代碼; CC BY 4.0 模型重量</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX 運行時間 微軟與參與者</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">麻省理工大學</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">沒有任何問題</a></p><h2>翻譯</h2><p>沒有英語翻譯是由自動翻譯工具製作的,並提供為貝塔翻譯.來自母語社群成員的修正是歡迎的.</p></section></main>
+</body>
+</html>

@@ -1,0 +1,399 @@
+# coding: utf-8
+"""Catalog support for Sonata Sherpa Voices.
+
+The manager follows Sonata Piper's model: obtain a machine-readable Piper
+catalog from Hugging Face, cache it, then merge it with sherpa-native models.
+"""
+import json
+import re
+import urllib.request
+from pathlib import Path
+
+PIPER_CATALOG_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/voices.json"
+PIPER_PREFIX = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models"
+SHERPA_ESPEAK_DATA_URL = f"{PIPER_PREFIX}/espeak-ng-data.tar.bz2"
+TINY_TTS_RAW = "https://raw.githubusercontent.com/tronghieuit/tiny-tts/develop"
+PIPER_SAMPLES_PREFIX = "https://rhasspy.github.io/piper-samples/samples"
+SHERPA_TTS_RELEASE_API = "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/tts-models"
+KITTEN_ASSET_RE = re.compile(
+    r"^kitten-(nano|micro|mini)-([a-z]{2})-v(\d+)_(\d+)(?:-(fp16|fp32|int8))?\.tar\.bz2$",
+    re.IGNORECASE,
+)
+POCKET_ONNX_REPO = "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/main/onnx"
+
+def _pocket_models():
+    """Current official PocketTTS languages in the bundle-aware ONNX runtime."""
+    variants = [
+        ("english_2026-04", "English", "English Latest 2026-04", "en-us", "Latest distilled INT8", "alba"),
+        ("french_24l", "French", "French Quality 24-layer", "fr-fr", "Quality 24-layer INT8", "estelle"),
+        ("german", "German", "German Fast", "de-de", "Fast distilled INT8", "juergen"),
+        ("german_24l", "German", "German Quality 24-layer", "de-de", "Quality 24-layer INT8", "juergen"),
+        ("italian", "Italian", "Italian Fast", "it-it", "Fast distilled INT8", "giovanni"),
+        ("italian_24l", "Italian", "Italian Quality 24-layer", "it-it", "Quality 24-layer INT8", "giovanni"),
+        ("portuguese", "Portuguese", "Portuguese Fast", "pt-pt", "Fast distilled INT8", "rafael"),
+        ("portuguese_24l", "Portuguese", "Portuguese Quality 24-layer", "pt-pt", "Quality 24-layer INT8", "rafael"),
+        ("spanish", "Spanish", "Spanish Fast", "es-es", "Fast distilled INT8", "lola"),
+        ("spanish_24l", "Spanish", "Spanish Quality 24-layer", "es-es", "Quality 24-layer INT8", "lola"),
+    ]
+    files = [
+        "bundle.json",
+        "bos_before_voice.npy",
+        "flow_lm_flow_int8.onnx",
+        "flow_lm_main_int8.onnx",
+        "mimi_decoder_int8.onnx",
+        "mimi_encoder.onnx",
+        "text_conditioner.onnx",
+        "tokenizer.model",
+    ]
+    return [{
+        "id": f"pocket-tts-native-{bundle}-int8",
+        "name": f"PocketTTS {display}",
+        "language": language,
+        "engine": "PocketTTS Native",
+        "quality": quality,
+        "speakers": 29 if bundle == "english_2026-04" else 26,
+        "voice_cloning": True,
+        "url": f"{POCKET_ONNX_REPO}/{bundle}/bundle.json",
+        "native_pocket": True,
+        "repo_url": f"{POCKET_ONNX_REPO}/{bundle}",
+        "model_files": files,
+        "pocket_bundle": bundle,
+        # The 24-layer model bundles share their language's voice embeddings.
+        # OpenVoiceOS publishes those banks under the fast bundle directory.
+        "pocket_voice_bundle": (
+            bundle if bundle == "french_24l" else bundle.removesuffix("_24l")
+        ),
+        "default_voice": default_voice,
+        "lang": lang,
+        "source": "Kyutai PocketTTS; ONNX conversion by KevinAHM",
+        "license": "PocketTTS code: MIT; model weights: CC-BY-4.0; voice-bank licenses vary",
+    } for bundle, language, display, lang, quality, default_voice in variants]
+
+KOKORO_V10 = [
+'af_alloy','af_aoede','af_bella','af_heart','af_jessica','af_kore','af_nicole','af_nova','af_river','af_sarah','af_sky',
+'am_adam','am_echo','am_eric','am_fenrir','am_liam','am_michael','am_onyx','am_puck','am_santa',
+'bf_alice','bf_emma','bf_isabella','bf_lily','bm_daniel','bm_fable','bm_george','bm_lewis',
+'ef_dora','em_alex','ff_siwis','hf_alpha','hf_beta','hm_omega','hm_psi','if_sara','im_nicola',
+'jf_alpha','jf_gongitsune','jf_nezumi','jf_tebukuro','jm_kumo','pf_dora','pm_alex','pm_santa',
+'zf_xiaobei','zf_xiaoni','zf_xiaoxiao','zf_xiaoyi','zm_yunjian','zm_yunxi','zm_yunxia','zm_yunyang'
+]
+KOKORO_V019 = ['af','af_bella','af_nicole','af_sarah','af_sky','am_adam','am_michael','bf_emma','bf_isabella','bm_george','bm_lewis']
+
+KITTEN_SPEAKERS = [
+    'expr-voice-2-m', 'expr-voice-2-f',
+    'expr-voice-3-m', 'expr-voice-3-f',
+    'expr-voice-4-m', 'expr-voice-4-f',
+    'expr-voice-5-m', 'expr-voice-5-f',
+]
+# voices.bin preserves the row order from the upstream v0.8 voices.npz file.
+KITTEN_V08_SPEAKERS = ['Jasper', 'Bella', 'Bruno', 'Luna', 'Hugo', 'Rosie', 'Leo', 'Kiki']
+
+GLOWTTS_LANGUAGE_NAMES = {
+    'be':'Belarusian','de':'German','en':'English','es':'Spanish',
+    'fa':'Persian','fr':'French','it':'Italian','nl':'Dutch',
+    'ru':'Russian','sv':'Swedish','sw':'Swahili','tr':'Turkish','uk':'Ukrainian',
+}
+
+def _glowtts_models():
+    """Load the pinned Phoonnx GlowTTS catalog shipped with this add-on."""
+    path = Path(__file__).with_name('glowtts_catalog.json')
+    data = json.loads(path.read_text(encoding='utf-8'))
+    models = []
+    for voice_id, item in data.items():
+        # Three legacy Coqui entries have no neural vocoder. They require
+        # 60-iteration Griffin-Lim reconstruction (and librosa), which is not
+        # suitable for responsive screen-reader speech.
+        if not item.get('vocoder_url'):
+            continue
+        lang = str(item.get('lang') or 'und')
+        base_lang = re.split(r'[-_]', lang)[0].casefold()
+        short_name = voice_id.rsplit('/', 1)[-1].replace('-glow_tts', '')
+        display = ' '.join(part.capitalize() for part in re.split(r'[-_]', short_name))
+        models.append({
+            'id': 'glowtts-' + re.sub(r'[^a-z0-9]+', '-', voice_id.casefold()).strip('-'),
+            'name': f'GlowTTS {display}',
+            'language': GLOWTTS_LANGUAGE_NAMES.get(base_lang, lang),
+            'engine': 'GlowTTS',
+            'quality': (
+                'Larynx FP32' if voice_id.casefold().startswith('larynx/')
+                else 'Coqui FP32'
+            ),
+            'speakers': 1,
+            'glowtts_native': True,
+            'voice_id': voice_id,
+            'model_url': item['model_url'],
+            'config_url': item['config_url'],
+            'vocoder_url': item['vocoder_url'],
+            'vocoder_config_url': item['vocoder_config_url'],
+            'vocoder_type': item.get('vocoder_type', 'hifigan'),
+            'lang': lang,
+            'url': item['model_url'],
+            'source': 'Hugging Face: OpenVoiceOS/phoonnx-glowtts',
+            'license': 'Phoonnx runtime: Apache-2.0; model weight license not declared in the pinned catalog',
+        })
+    return models
+
+SUPERTONIC_SPEAKERS = [f'Speaker {i + 1}' for i in range(10)]
+SUPERTONIC_LANGUAGES = {
+    'en':'English', 'ko':'Korean', 'ja':'Japanese', 'ar':'Arabic',
+    'bg':'Bulgarian', 'cs':'Czech', 'da':'Danish', 'de':'German',
+    'el':'Greek', 'es':'Spanish', 'et':'Estonian', 'fi':'Finnish',
+    'fr':'French', 'hi':'Hindi', 'hr':'Croatian', 'hu':'Hungarian',
+    'id':'Indonesian', 'it':'Italian', 'lt':'Lithuanian', 'lv':'Latvian',
+    'nl':'Dutch', 'pl':'Polish', 'pt':'Portuguese', 'ro':'Romanian',
+    'ru':'Russian', 'sk':'Slovak', 'sl':'Slovenian', 'sv':'Swedish',
+    'tr':'Turkish', 'uk':'Ukrainian', 'vi':'Vietnamese',
+}
+FASTPITCH_VCTK_SPEAKERS = [f'Speaker {i + 1}' for i in range(108)]
+
+KOKORO_V11 = ['af_maple','af_sol','bf_vale'] + [f'zf_{i:03d}' for i in [1,2,3,4,5,6,7,8,9,17,18,19,21,22,23,24,26,27,28,32,36,38,39,40,42,43,44,46,47,48,49,51,59,60,67,70,71,72,73,74,75,76,77,78,79,83,84,85,86,87,88,90,92,93,94,99]] + [f'zm_{i:03d}' for i in [9,10,11,12,13,14,15,16,20,25,29,30,31,33,34,35,37,41,45,50,52,53,54,55,56,57,58,61,62,63,64,65,66,68,69,80,81,82,89,91,95,96,97,98,100]]
+
+KOKORO_LANGUAGE_DEFS = {
+    'en': {'name': 'English', 'lang': 'en-us', 'prefixes': ('af_', 'am_', 'bf_', 'bm_')},
+    'zh': {'name': 'Chinese', 'lang': 'zh', 'prefixes': ('zf_', 'zm_')},
+    'es': {'name': 'Spanish', 'lang': 'es', 'prefixes': ('ef_', 'em_')},
+    'fr': {'name': 'French', 'lang': 'fr-fr', 'prefixes': ('ff_',)},
+    'hi': {'name': 'Hindi', 'lang': 'hi', 'prefixes': ('hf_', 'hm_')},
+    'it': {'name': 'Italian', 'lang': 'it', 'prefixes': ('if_', 'im_')},
+    'ja': {'name': 'Japanese', 'lang': 'ja', 'prefixes': ('jf_', 'jm_')},
+    'pt': {'name': 'Portuguese', 'lang': 'pt-br', 'prefixes': ('pf_', 'pm_')},
+}
+
+def _kokoro_language_packs(model_id, model_name, quality, url, model, speaker_names):
+    """Return lightweight language profiles that all reference one model archive."""
+    packs=[]
+    for code, info in KOKORO_LANGUAGE_DEFS.items():
+        selected=[(i, name) for i, name in enumerate(speaker_names) if name.startswith(info['prefixes'])]
+        if not selected:
+            continue
+        packs.append({
+            'id': f'{model_id}-{code}',
+            'shared_model_id': model_id,
+            'name': f'{model_name} {info["name"]}',
+            'language': info['name'],
+            'engine': 'Kokoro',
+            'quality': quality,
+            'speakers': len(selected),
+            'url': url,
+            'model': model,
+            'speaker_names': [name for _, name in selected],
+            'speaker_ids': [speaker_id for speaker_id, _ in selected],
+            'lang': info['lang'],
+            'profile_only': True,
+        })
+    return packs
+
+NATIVE_MODELS = [
+ {'id':'mixer-tts-en-us-vocos-int8','name':'Mixer-TTS English','language':'English (United States)','engine':'Mixer-TTS','quality':'Vocos INT8','speakers':1,'mixer_tts_native':True,
+  'model_url':'https://huggingface.co/thewh1teagle/mixer-tts/resolve/main/synthetic_ft_80_best_vocos_int8.onnx?download=true',
+  'url':'https://huggingface.co/thewh1teagle/mixer-tts','lang':'en-us','source':'Hugging Face: thewh1teagle/mixer-tts; Mixer-TTS by NVIDIA NeMo contributors','license':'See upstream repository and model card'},
+ {'id':'mixer-tts-ar-vocos','name':'Arabic Mixer-TTS','language':'Arabic','engine':'Mixer-TTS','quality':'Standard / Lightweight','speakers':4,'speaker_names':['Speaker 1','Speaker 2','Speaker 3','Speaker 4'],'mixer_tts_native':True,
+  'url':'https://huggingface.co/nipponjo/tts-arabic-onnx','lang':'ar','source':'Hugging Face: nipponjo/tts-arabic-onnx; Mixer-TTS by NVIDIA NeMo contributors','license':'Model and Arabic frontend include noncommercial components; see upstream notices',
+  'vocoder_url':'https://huggingface.co/nipponjo/tts-arabic-onnx/resolve/main/vocos22.onnx?download=true','vocoder_folder':'tts-arabic-vocos22',
+  'variants':[
+   {'id':'standard','name':'Standard (Mixer 128)','model_url':'https://huggingface.co/nipponjo/tts-arabic-onnx/resolve/main/mixer128.onnx?download=true'},
+   {'id':'lightweight','name':'Lightweight (Mixer 80)','model_url':'https://huggingface.co/nipponjo/tts-arabic-onnx/resolve/main/mixer80.onnx?download=true'},
+  ]},
+ {'id':'matcha-cat-multispeaker-wavenext','name':'Catalan Matcha Multispeaker','language':'Catalan','engine':'Matcha','quality':'Fused WaveNeXt FP32','speakers':47,'speaker_names':[f'Speaker {index}' for index in range(1,48)],'matcha_fused_native':True,
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/cat-multispeaker-wavenext/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/cat-multispeaker-wavenext/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'ca','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original model by projecte-aina/matxa-tts-cat-multispeaker','license':'GPL-3.0'},
+ {'id':'matcha-gl-icia','name':'Galician Matcha Icia','language':'Galician','engine':'Matcha','quality':'Phoneme FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'cotovia',
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-matcha-phonemes/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-matcha-phonemes/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+ {'id':'matcha-gl-icia-extended','name':'Galician Matcha Icia Extended','language':'Galician','engine':'Matcha','quality':'Extended phoneme FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'cotovia',
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-extended-matcha-phonemes/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-extended-matcha-phonemes/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+ {'id':'matcha-gl-icia-ljspeech','name':'Galician Matcha Icia LJSpeech','language':'Galician','engine':'Matcha','quality':'Phoneme LJSpeech FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'cotovia',
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-matcha-phonemes-ljspeech/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-matcha-phonemes-ljspeech/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+ {'id':'matcha-gl-icia-extended-ljspeech','name':'Galician Matcha Icia Extended LJSpeech','language':'Galician','engine':'Matcha','quality':'Extended phoneme LJSpeech FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'cotovia',
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-extended-matcha-phonemes-ljspeech/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-extended-matcha-phonemes-ljspeech/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+ {'id':'matcha-gl-brais','name':'Galician Matcha Brais','language':'Galician','engine':'Matcha','quality':'Grapheme FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'graphemes',
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__brais-matcha-graphemes/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__brais-matcha-graphemes/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+ {'id':'matcha-gl-celtia','name':'Galician Matcha Celtia','language':'Galician','engine':'Matcha','quality':'Grapheme FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'graphemes',
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__celtia-matcha-graphemes/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__celtia-matcha-graphemes/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+ {'id':'fastpitch-ljspeech-en-us','name':'FastPitch LJSpeech','language':'English (United States)','engine':'FastPitch','quality':'Standard / Speedy','speakers':1,'fastpitch_native':True,
+  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch','lang':'en-us','source':'Hugging Face: OpenVoiceOS/phoonnx-fastpitch; original models by Coqui','license':'Apache-2.0',
+  'variants':[
+   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-ljspeech-fastpitch/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-ljspeech-fastpitch/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/coqui-ljspeech-hifigan-v2/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/coqui-ljspeech-hifigan-v2/vocoder.json','vocoder_folder':'coqui-ljspeech-hifigan-v2'},
+   {'id':'speedy','name':'Speedy','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-ljspeech-speedyspeech/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-ljspeech-speedyspeech/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/vocos-mel-22khz-univ/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/vocos-mel-22khz-univ/vocoder.json','vocoder_folder':'vocos-mel-22khz-univ','minimum_tokens':13},
+  ]},
+ {'id':'fastpitch-vctk-en-us','name':'FastPitch VCTK','language':'English (United Kingdom)','engine':'FastPitch','quality':'Standard','speakers':108,'speaker_names':FASTPITCH_VCTK_SPEAKERS,'fastpitch_native':True,
+  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch','lang':'en-gb','source':'Hugging Face: OpenVoiceOS/phoonnx-fastpitch; original model by Coqui','license':'CC BY-NC-ND 4.0; noncommercial use only',
+  'variants':[
+   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-vctk-fastpitch/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-vctk-fastpitch/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/vocos-mel-22khz-univ/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/vocos-mel-22khz-univ/vocoder.json','vocoder_folder':'vocos-mel-22khz-univ'},
+  ]},
+ {'id':'fastpitch-arabic-ar','name':'Arabic FastPitch','language':'Arabic','engine':'FastPitch','quality':'Standard','speakers':4,'speaker_names':['Speaker 1','Speaker 2','Speaker 3','Speaker 4'],'fastpitch_native':True,
+  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch','lang':'ar','source':'Hugging Face: OpenVoiceOS/phoonnx-fastpitch; original model by Lars Nippert (nipponjo/tts_arabic)','license':'Model and frontend include noncommercial components; see upstream notices',
+  'variants':[
+   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/nipponjo-arabic-fastpitch/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/nipponjo-arabic-fastpitch/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/tts-arabic-hifigan/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/tts-arabic-hifigan/vocoder.json','vocoder_folder':'tts-arabic-hifigan','phoneme_type':'mantoq'},
+  ]},
+ {'id':'optispeech-lightspeech-en-us-emily','name':'OptiSpeech LightSpeech Emily','language':'English (United States)','engine':'OptiSpeech','quality':'LightSpeech FP32','speakers':1,'optispeech_native':True,
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-lightspeech-en-us-emily/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-lightspeech-en-us-emily/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech','lang':'en-us','source':'Hugging Face: OpenVoiceOS/phoonnx-optispeech; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
+ {'id':'optispeech-lightspeech-en-us-mike','name':'OptiSpeech LightSpeech Mike','language':'English (United States)','engine':'OptiSpeech','quality':'LightSpeech FP32','speakers':1,'optispeech_native':True,
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-lightspeech-en-us-mike/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-lightspeech-en-us-mike/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech','lang':'en-us','source':'Hugging Face: OpenVoiceOS/phoonnx-optispeech; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
+ {'id':'optispeech-convnext-en-us-emily','name':'OptiSpeech ConvNeXt Emily','language':'English (United States)','engine':'OptiSpeech','quality':'ConvNeXt FP32','speakers':1,'optispeech_native':True,
+  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-convnext-en-us-emily/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-convnext-en-us-emily/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech','lang':'en-us','source':'Hugging Face: OpenVoiceOS/phoonnx-optispeech; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
+ {'id':'piper-community-ar_AE-emirati-female','name':'Emirati Female','language':'Arabic (United Arab Emirates)','engine':'VITS / Piper','quality':'Community','speakers':1,'raw_piper':True,
+  'model_url':'https://huggingface.co/vadimbelsky/arabic-emirati-female-piper/resolve/main/arabic-emirati-female-model.onnx',
+  'config_url':'https://huggingface.co/vadimbelsky/arabic-emirati-female-piper/resolve/main/arabic-emirati-female-model.onnx.json',
+  'lang':'ar-AE','license':'MIT','source':'Hugging Face: vadimbelsky/arabic-emirati-female-piper'},
+ {'id':'piper-community-fa_IR-mana-medium','name':'Mana Persian','language':'Persian (Iran)','engine':'VITS / Piper','quality':'Medium community','speakers':1,'raw_piper':True,
+  'model_url':'https://huggingface.co/MahtaFetrat/Mana-Persian-Piper/resolve/main/fa_IR-mana-medium.onnx',
+  'config_url':'https://huggingface.co/MahtaFetrat/Mana-Persian-Piper/resolve/main/fa_IR-mana-medium.onnx.json',
+  'lang':'fa-IR','license':'MIT','source':'Hugging Face: MahtaFetrat/Mana-Persian-Piper'},
+ {'id':'tinytts-english-onnx','name':'TinyTTS English','language':'English (United States)','engine':'TinyTTS','quality':'ONNX FP32','speakers':1,'url':TINY_TTS_RAW+'/onnx/text_encoder.onnx','tinytts_native':True,'repo_url':TINY_TTS_RAW,'model_files':[
+  {'remote':'onnx/text_encoder.onnx','local':'onnx/text_encoder.onnx'},{'remote':'onnx/duration_predictor.onnx','local':'onnx/duration_predictor.onnx'},{'remote':'onnx/flow.onnx','local':'onnx/flow.onnx'},{'remote':'onnx/decoder.onnx','local':'onnx/decoder.onnx'},{'remote':'tiny_tts/text/cmudict.rep','local':'cmudict.rep'},{'remote':'tiny_tts/text/symbols.py','local':'symbols.py'}],
+  'lang':'en-us','source':'GitHub: tronghieuit/tiny-tts'},
+ *_pocket_models(),
+ {'id':'sherpa-onnx-supertonic-3-tts-int8-2026-05-11','name':'Supertonic 3','language':'Multilingual (31 languages)','languages':list(SUPERTONIC_LANGUAGES),'language_variants':SUPERTONIC_LANGUAGES,'engine':'Supertonic','quality':'INT8','speakers':10,'speaker_names':SUPERTONIC_SPEAKERS,'url':f'{PIPER_PREFIX}/sherpa-onnx-supertonic-3-tts-int8-2026-05-11.tar.bz2','duration_predictor':'duration_predictor.int8.onnx','text_encoder':'text_encoder.int8.onnx','vector_estimator':'vector_estimator.int8.onnx','vocoder':'vocoder.int8.onnx','tts_json':'tts.json','unicode_indexer':'unicode_indexer.bin','voice_style':'voice.bin','num_steps':5,'lang':'en','source':'Hugging Face: Supertone/supertonic-3'},
+ {'id':'kokoro-en-v0_19','name':'Kokoro English 0.19','language':'English','engine':'Kokoro','quality':'Full precision','speakers':11,'url':f'{PIPER_PREFIX}/kokoro-en-v0_19.tar.bz2','model':'model.onnx','speaker_names':KOKORO_V019,'lang':'en-us'},
+ {'id':'matcha-icefall-en_US-ljspeech','name':'Matcha LJSpeech English','language':'English (United States)','engine':'Matcha','quality':'Full precision','speakers':1,'url':f'{PIPER_PREFIX}/matcha-icefall-en_US-ljspeech.tar.bz2','acoustic_model':'model-steps-3.onnx','vocoder':'vocos-22khz-univ.onnx','extra_files':[{'url':'https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models/vocos-22khz-univ.onnx','name':'vocos-22khz-univ.onnx'}],'tokens':'tokens.txt','data_dir':'espeak-ng-data','lang':'en-us','source':'Hugging Face: csukuangfj/matcha-icefall-en_US-ljspeech'},
+ {'id':'matcha-icefall-zh-baker','name':'Matcha Baker Chinese','language':'Chinese (Mandarin)','engine':'Matcha','quality':'Full precision','speakers':1,'url':f'{PIPER_PREFIX}/matcha-icefall-zh-baker.tar.bz2','acoustic_model':'model-steps-3.onnx','vocoder':'vocos-22khz-univ.onnx','extra_files':[{'url':'https://github.com/k2-fsa/sherpa-onnx/releases/download/vocoder-models/vocos-22khz-univ.onnx','name':'vocos-22khz-univ.onnx'}],'tokens':'tokens.txt','lexicon':'lexicon.txt','rule_fsts':['phone.fst','date.fst','number.fst'],'lang':'zh','source':'Hugging Face: csukuangfj/matcha-icefall-zh-baker'},
+ {'id':'vits-inflect-en-nano-v2','name':'Inflect Nano v2 English','language':'English','engine':'Inflect','quality':'Full precision Nano','speakers':1,'url':f'{PIPER_PREFIX}/vits-inflect-en-nano-v2.tar.bz2','model':'model.onnx','lang':'en-us','source':'Hugging Face: csukuangfj/Inflect-Nano-v2-ONNX'},
+ {'id':'vits-inflect-en-micro-v2','name':'Inflect Micro v2 English','language':'English','engine':'Inflect','quality':'Full precision Micro','speakers':1,'url':f'{PIPER_PREFIX}/vits-inflect-en-micro-v2.tar.bz2','model':'model.onnx','lang':'en-us','source':'Hugging Face: csukuangfj/Inflect-Micro-v2-ONNX'},
+ {'id':'vits-melo-tts-en','name':'Melo English','language':'English','engine':'Melo','quality':'Full precision','speakers':5,'speaker_names':['EN-Default','EN-US','EN-BR','EN_INDIA','EN-AU'],'url':f'{PIPER_PREFIX}/vits-melo-tts-en.tar.bz2','model':'model.onnx','lang':'en-us','source':'Hugging Face: myshell-ai/MeloTTS-English'},
+ {'id':'vits-melo-tts-zh_en','name':'Melo Chinese-English','language':'Chinese / English','engine':'Melo','quality':'Full precision','speakers':1,'url':f'{PIPER_PREFIX}/vits-melo-tts-zh_en.tar.bz2','model':'model.onnx','lang':'zh-cn','languages':['zh-cn','en-us'],'source':'Hugging Face: myshell-ai/MeloTTS-Chinese'},
+]
+NATIVE_MODELS += _kokoro_language_packs('kokoro-multi-lang-v1_0','Kokoro 1.0 Full','Full precision',f'{PIPER_PREFIX}/kokoro-multi-lang-v1_0.tar.bz2','model.onnx',KOKORO_V10)
+NATIVE_MODELS += _kokoro_language_packs('kokoro-multi-lang-v1_1','Kokoro 1.1 Full','Full precision',f'{PIPER_PREFIX}/kokoro-multi-lang-v1_1.tar.bz2','model.onnx',KOKORO_V11)
+NATIVE_MODELS += _glowtts_models()
+
+FALLBACK_KITTEN_MODELS = [
+ {'id':'kitten-nano-en-v0_1-fp16','name':'Kitten Nano 0.1 FP16','language':'English','engine':'Kitten','quality':'Nano FP16','speakers':8,'url':f'{PIPER_PREFIX}/kitten-nano-en-v0_1-fp16.tar.bz2','model':'model.fp16.onnx','speaker_names':KITTEN_SPEAKERS,'lang':'en-us','source':'Sherpa-ONNX TTS models'},
+ {'id':'kitten-nano-en-v0_2-fp16','name':'Kitten Nano 0.2 FP16','language':'English','engine':'Kitten','quality':'Nano FP16','speakers':8,'url':f'{PIPER_PREFIX}/kitten-nano-en-v0_2-fp16.tar.bz2','model':'model.fp16.onnx','speaker_names':KITTEN_SPEAKERS,'lang':'en-us','source':'Sherpa-ONNX TTS models'},
+ {'id':'kitten-mini-en-v0_1-fp16','name':'Kitten Mini 0.1 FP16','language':'English','engine':'Kitten','quality':'Mini FP16','speakers':8,'url':f'{PIPER_PREFIX}/kitten-mini-en-v0_1-fp16.tar.bz2','model':'model.fp16.onnx','speaker_names':KITTEN_SPEAKERS,'lang':'en-us','source':'Sherpa-ONNX TTS models'},
+]
+
+def _kitten_item(asset):
+    name = str(asset.get('name') or '')
+    match = KITTEN_ASSET_RE.fullmatch(name)
+    if not match:
+        return None
+    size_name, language_code, major, minor, precision = match.groups()
+    version = f'{int(major)}.{int(minor)}'
+    precision = (precision or 'fp32').upper()
+    size_label = size_name.title()
+    language = {'en':'English'}.get(language_code.lower(), language_code.lower())
+    speakers = KITTEN_V08_SPEAKERS if (int(major), int(minor)) >= (0, 8) else KITTEN_SPEAKERS
+    return {
+        'id': name[:-8],
+        'name': f'Kitten {size_label} {version} {precision}',
+        'language': language,
+        'engine': 'Kitten',
+        'quality': f'{size_label} {precision}',
+        'speakers': len(speakers),
+        'speaker_names': list(speakers),
+        'url': str(asset.get('browser_download_url') or f'{PIPER_PREFIX}/{name}'),
+        'lang': 'en-us' if language_code.lower() == 'en' else language_code.lower(),
+        'source': 'Sherpa-ONNX live TTS catalog',
+        'download_size': int(asset.get('size') or 0),
+    }
+
+def _read_kitten_cache(cache_path):
+    try:
+        data = json.loads(cache_path.read_text(encoding='utf-8'))
+        items = [_kitten_item(asset) for asset in data if isinstance(asset, dict)]
+        return [item for item in items if item]
+    except Exception:
+        return []
+
+def _load_kitten_catalog(piper_cache_path, refresh=False):
+    cache_path = piper_cache_path.with_name('sherpaTtsKittenAssets.json')
+    if refresh or not cache_path.exists():
+        try:
+            request = urllib.request.Request(
+                SHERPA_TTS_RELEASE_API,
+                headers={
+                    'Accept':'application/vnd.github+json',
+                    'User-Agent':'NVDA Sonata Sherpa Voices',
+                },
+            )
+            with urllib.request.urlopen(request, timeout=30) as response:
+                release = json.loads(response.read().decode('utf-8'))
+            assets = [
+                {
+                    'name': asset.get('name'),
+                    'size': asset.get('size'),
+                    'browser_download_url': asset.get('browser_download_url'),
+                }
+                for asset in release.get('assets', [])
+                if isinstance(asset, dict) and KITTEN_ASSET_RE.fullmatch(str(asset.get('name') or ''))
+            ]
+            if not assets:
+                raise RuntimeError('The Sherpa TTS release contained no compatible Kitten models')
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(json.dumps(assets), encoding='utf-8')
+        except Exception:
+            cached = _read_kitten_cache(cache_path) if cache_path.exists() else []
+            if cached:
+                return cached
+    cached = _read_kitten_cache(cache_path) if cache_path.exists() else []
+    return cached or list(FALLBACK_KITTEN_MODELS)
+
+def _language_name(meta):
+    lang = meta.get('language', {})
+    name = lang.get('name_english') or lang.get('name_native') or lang.get('code') or 'Unknown'
+    country = lang.get('country_english') or lang.get('country')
+    return f"{name} ({country})" if country else name
+
+def _piper_item(key, meta):
+    # sherpa release archive names use the Piper catalog key after vits-piper-.
+    model_id = 'vits-piper-' + key
+    num_speakers = int(meta.get('num_speakers') or 1)
+    language = meta.get('language') or {}
+    speaker_map = meta.get('speaker_id_map') or {}
+    speaker_items = sorted(speaker_map.items(), key=lambda pair: int(pair[1]))
+    speaker_names = [name for name, speaker_id in speaker_items]
+    speaker_ids = [int(speaker_id) for name, speaker_id in speaker_items]
+    if not speaker_names:
+        speaker_names = ['Default speaker']
+        speaker_ids = [0]
+    language_family = str(language.get('family') or '').lower()
+    language_code = str(language.get('code') or '')
+    quality = meta.get('quality') or 'standard'
+    voice_name = meta.get('name') or key
+    preview_base = None
+    if language_family and language_code:
+        preview_base = f'{PIPER_SAMPLES_PREFIX}/{language_family}/{language_code}/{voice_name}/{str(quality).lower()}'
+    return {
+        'id': model_id,
+        'name': voice_name,
+        'language': _language_name(meta),
+        'engine': 'VITS / Piper',
+        'quality': quality,
+        'speakers': num_speakers,
+        'speaker_names': speaker_names,
+        'speaker_ids': speaker_ids,
+        'preview_base': preview_base,
+        'url': f'{PIPER_PREFIX}/{model_id}.tar.bz2',
+        'model': 'model.onnx',
+        'piper_key': key,
+        'lang': language_code or language_family or 'und',
+    }
+
+def load_catalog(cache_path: Path, refresh=False):
+    piper = None
+    if refresh or not cache_path.exists():
+        try:
+            req = urllib.request.Request(PIPER_CATALOG_URL, headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+            with urllib.request.urlopen(req, timeout=30) as response:
+                piper = json.loads(response.read().decode('utf-8'))
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(json.dumps(piper), encoding='utf-8')
+        except Exception:
+            if cache_path.exists():
+                piper = json.loads(cache_path.read_text(encoding='utf-8'))
+            elif refresh:
+                raise
+    elif cache_path.exists():
+        piper = json.loads(cache_path.read_text(encoding='utf-8'))
+    result = list(NATIVE_MODELS)
+    result.extend(_load_kitten_catalog(cache_path, refresh=refresh))
+    if isinstance(piper, dict):
+        result.extend(_piper_item(k, v) for k, v in sorted(piper.items()))
+    return result

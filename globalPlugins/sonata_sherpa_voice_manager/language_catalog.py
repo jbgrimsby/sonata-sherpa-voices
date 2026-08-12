@@ -1,0 +1,47 @@
+# coding: utf-8
+"""Pure language metadata helpers for the downloadable model catalog."""
+
+LANGUAGE_GROUP_NAMES = {
+    "sq": "Albanian", "ar": "Arabic", "hy": "Armenian", "eu": "Basque",
+    "be": "Belarusian", "bn": "Bengali", "bg": "Bulgarian", "ca": "Catalan",
+    "zh": "Chinese", "cs": "Czech", "da": "Danish", "nl": "Dutch",
+    "en": "English", "fa": "Persian", "fi": "Finnish", "fr": "French",
+    "gl": "Galician", "ka": "Georgian", "de": "German", "el": "Greek",
+    "he": "Hebrew", "hi": "Hindi", "hu": "Hungarian", "is": "Icelandic",
+    "id": "Indonesian", "it": "Italian", "ja": "Japanese", "kk": "Kazakh",
+    "ko": "Korean", "ku": "Kurmanji Kurdish", "lv": "Latvian",
+    "lb": "Luxembourgish", "lt": "Lithuanian", "ml": "Malayalam", "mr": "Marathi", "ne": "Nepali",
+    "no": "Norwegian", "pl": "Polish", "pt": "Portuguese", "ro": "Romanian",
+    "ru": "Russian", "sr": "Serbian", "sk": "Slovak", "sl": "Slovenian",
+    "es": "Spanish", "sw": "Swahili", "sv": "Swedish", "te": "Telugu",
+    "tr": "Turkish", "uk": "Ukrainian", "ur": "Urdu", "vi": "Vietnamese",
+    "et": "Estonian", "hr": "Croatian",
+    "cy": "Welsh",
+}
+
+
+def language_groups(item):
+    """Return stable base-language filters from codes, never display labels.
+
+    Catalog sources spell regions and separators differently (for example
+    ``nl``, ``nl_NL`` and ``nl-BE``). A multilingual model is deliberately
+    present in every base-language group it advertises.
+    """
+    codes = [item.get("lang")]
+    advertised = item.get("languages") or ()
+    if isinstance(advertised, str):
+        advertised = (advertised,)
+    codes.extend(advertised)
+    groups = []
+    for code in codes:
+        base = str(code or "").strip().replace("_", "-").split("-", 1)[0].casefold()
+        if not base or base == "und":
+            continue
+        label = LANGUAGE_GROUP_NAMES.get(base, base)
+        if label not in groups:
+            groups.append(label)
+    if groups:
+        return groups
+    # Every current catalog entry has a language code. Retain a readable
+    # escape hatch for future third-party entries instead of hiding them.
+    return [str(item.get("language") or "Unknown").strip()]

@@ -1,0 +1,334 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonata Sherpa Voices User Guide</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>User Guide</h2>
+<p><strong>Dedicated to the late Raquel Vega. You are deeply missed.</strong></p>
+<p>Welcome to Sonata Sherpa Voices. This add-on gives NVDA users a wide range of voices that run on their own computers, from fast voices suited to everyday screen-reader use to higher-quality voices for continuous reading. It also lets you create Pocket voices from recordings of your choice.</p>
+<p>Sonata includes an accessible model manager, a Pocket voice manager, independent rate and pitch controls, automatic language switching, and a separate speech helper designed to keep NVDA responsive.</p>
+<p>After a model has been downloaded, all speech is generated locally and does not require an internet connection. An internet connection is needed only to browse the model catalog, download models and previews, obtain Pocket voices, or install the optional AI restoration components.</p>
+<h2>Requirements</h2>
+<ul>
+<li>NVDA 2026.1 or later.</li>
+<li>A 64-bit version of Windows supported by NVDA.</li>
+<li>Enough free disk space for the models you choose. Model sizes and processing requirements vary considerably.</li>
+<li>An internet connection when downloading models, previews, Pocket voices, or optional AI restoration components.</li>
+</ul>
+<p>Faster or smaller models are generally better for keyboard echo, dialog navigation, and other interactive screen-reader work. Larger models may sound better but can take longer to begin speaking, especially on an older processor.</p>
+<p>This add-on was developed and tested on an older computer. Even on that system, larger models such as Pocket were responsive enough for everyday NVDA use. Performance varies by computer and voice, so try the models that interest you rather than assuming that a larger model will be too slow.</p>
+<h2>Installing the add-on</h2>
+<ol>
+<li>Open the <code>.nvda-addon</code> package.</li>
+<li>Allow NVDA to install the add-on.</li>
+<li>Restart NVDA when prompted.</li>
+</ol>
+<p>Speech models are stored outside the add-on itself. This allows installed models to survive an add-on update. Installing the add-on does not automatically install a speech model.</p>
+<p>On the first run, if no model is installed, Sonata asks whether you want to open the Voice Manager. Choose Yes to begin installing voices. You can also open the manager later from NVDA's Tools menu.</p>
+<h2>Installing a speech model</h2>
+<ol>
+<li>Open the NVDA menu.</li>
+<li>Open Tools.</li>
+<li>Choose <strong>Sonata Sherpa Voice Manager</strong>.</li>
+<li>Move to the <strong>Downloadable voices</strong> category.</li>
+<li>Wait for the catalog to load.</li>
+<li>Select a model from the <strong>Available models</strong> list.</li>
+<li>Press Enter or choose <strong>Install</strong>.</li>
+<li>Wait for the download and installation to finish.</li>
+<li>The model's Status column changes from Available to Installed.</li>
+<li>Install any additional models you want, then choose <strong>Close</strong>.</li>
+<li>If voice changes require a restart, Sonata asks whether NVDA should restart. Choose Yes to make the new models available immediately.</li>
+</ol>
+<p>The Available models list reports how many models are currently shown and the total number in the catalog. Each row includes the model name, language, model family, quality, number of speakers, and installation status.</p>
+<h3>Finding a model</h3>
+<p>The Downloadable voices category provides three ways to narrow the catalog:</p>
+<ul>
+<li><strong>Language</strong> shows models for one language or all languages.</li>
+<li><strong>Model family</strong> shows one engine family or all families.</li>
+<li><strong>Search</strong> filters by model name, identifier, family, language, or quality.</li>
+</ul>
+<p>Choose <strong>Refresh catalog</strong> to retrieve current catalog information from the internet.</p>
+<h3>Previewing a model</h3>
+<p>Online previews are available for supported Piper models.</p>
+<ol>
+<li>Select a Piper model.</li>
+<li>If it has more than one speaker, choose a speaker from the Speaker box.</li>
+<li>Choose <strong>Preview</strong>.</li>
+</ol>
+<p>A preview does not install the model. While a preview is playing, the same Alt+P command becomes Preview stop. You may select another model while listening; press Alt+P once to stop the current preview and again to preview the new selection. The button is disabled when a compatible preview is not available.</p>
+<h3>Viewing model details</h3>
+<p>Select a model and choose <strong>Details</strong> to view the information provided by its catalog entry. This can include its language, family, quality, speaker count, source, license, and other technical details.</p>
+<h3>Keyboard use in the Voice Manager</h3>
+<ul>
+<li>Use Tab and Shift+Tab to move between controls. Use Control+Tab or Control+Shift+Tab to switch between the Installed voices and Downloadable voices categories from anywhere in the dialog.</li>
+<li>Use the arrow keys in lists and combo boxes.</li>
+<li>Use Alt plus the announced access key to reach controls such as Language, Model family, Search, Refresh catalog, Install, Uninstall, Details, Speaker, and Preview.</li>
+<li>Press Enter on an available model to install it.</li>
+<li>Press Enter on an installed model to uninstall it.</li>
+<li>Press Escape to close the Voice Manager.</li>
+</ul>
+<p>Install or Uninstall becomes the default button according to the selected model.</p>
+<h2>Uninstalling a speech model</h2>
+<p>You can remove a model from either category of the Voice Manager.</p>
+<p>From Installed voices, press Alt+V to return to the installed-voice list:</p>
+<ol>
+<li>Select the model.</li>
+<li>Choose <strong>Uninstall</strong>, or press Enter.</li>
+<li>Confirm the removal.</li>
+</ol>
+<p>From Downloadable voices:</p>
+<ol>
+<li>Select a model whose Status is Installed.</li>
+<li>Choose <strong>Uninstall</strong>, or press Enter.</li>
+<li>Confirm the removal.</li>
+</ol>
+<p>The list updates after removal. When you close the manager, NVDA offers to restart if that is necessary for the change to take effect.</p>
+<p>Do not remove every model while Sonata Sherpa Voices is your active synthesizer. Select another synthesizer first, or leave at least one usable model installed.</p>
+<h2>Selecting Sonata as your synthesizer</h2>
+<p>After at least one model is installed:</p>
+<ol>
+<li>Open the NVDA menu.</li>
+<li>Open Preferences, then Settings.</li>
+<li>Open the Speech category.</li>
+<li>Choose <strong>Change</strong> next to the synthesizer selection, or use NVDA's Select Synthesizer command.</li>
+<li>Select <strong>Sonata Sherpa Voices</strong>.</li>
+<li>Choose OK.</li>
+</ol>
+<p>You can then select the model and speaker from NVDA's Speech settings or from the synthesizer settings ring.</p>
+<h2>Understanding Voice, Variant, and Speaker</h2>
+<p>Sonata groups related installed models so that NVDA's controls remain manageable.</p>
+<ul>
+<li><strong>Voice</strong> selects a model family, such as Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect, or Supertonic.</li>
+<li><strong>Variant</strong> selects a particular language, model version, quality level, model type, or sound-quality option within that family.</li>
+<li><strong>Speaker</strong> selects one of the voices supplied by the chosen variant. For Pocket, this includes installed and cloned voice banks.</li>
+</ul>
+<p>The exact entries depend on what you have installed. Changing Voice can change the available Variants, and changing Variant can change the available Speakers.</p>
+<p>If two variants serve different purposes, their names describe the distinction. Examples include fast versus quality Pocket models, different Kitten sizes, or Standard versus Speedy models. Smaller or fast variants are normally better for immediate interactive speech. Quality variants may be more suitable for continuous reading.</p>
+<h2>Rate, rate boost, pitch, and volume</h2>
+<p>Sonata supports NVDA's standard Rate, Rate boost, Pitch, and Volume controls.</p>
+<p>The models generate speech at their normal speed. Sonata applies its own final rate and pitch processing so that the controls behave consistently across different model families.</p>
+<ul>
+<li>At Rate 50, playback is approximately the model's natural speed.</li>
+<li>Values below 50 slow the speech.</li>
+<li>Values above 50 speed the speech.</li>
+<li>Rate boost extends the upper end of the speed range.</li>
+<li>Pitch changes pitch independently of rate.</li>
+<li>Volume controls Sonata's output level.</li>
+</ul>
+<p>Very high rates can reduce clarity. If speech becomes difficult to understand, lower Rate or turn off Rate boost.</p>
+<h2>Automatic language switching</h2>
+<p>Sonata supports NVDA language-change commands in documents when NVDA's <strong>Automatic language switching</strong> option is enabled.</p>
+<p>For each language change, Sonata tries the following:</p>
+<ol>
+<li>A matching installed variant in the currently selected model family.</li>
+<li>A matching voice from another installed Sonata family.</li>
+<li>NVDA's eSpeak voice as a temporary fallback when no matching neural voice is installed.</li>
+</ol>
+<p>When the document returns to the original language, Sonata returns to the manually selected voice. These temporary changes do not replace the Voice and Variant shown in Speech settings.</p>
+<p>Language switching is experimental because pronunciation in every supported language has not been evaluated by the add-on's author. The driver should select the correct language path, but the quality and pronunciation still depend on the chosen model.</p>
+<p>The NVDA option <strong>Trust voice's language when processing characters and symbols</strong> may be enabled or disabled. Disabling it should not cause Sonata to lose speech.</p>
+<h2>The Pocket Voice Manager</h2>
+<p>The Pocket Voice Manager appears only after a compatible PocketTTS model has been installed and NVDA has restarted.</p>
+<p>To open it:</p>
+<ol>
+<li>Open the NVDA menu.</li>
+<li>Open Preferences, then Settings.</li>
+<li>Select <strong>Sonata Pocket Voice Manager</strong> from the category list.</li>
+</ol>
+<p>The category contains four buttons:</p>
+<ul>
+<li><strong>Add voice</strong> opens a menu for recording a sample, choosing an audio file, or rebuilding voices from a directory.</li>
+<li><strong>Get voices</strong> previews and installs downloadable English voice banks.</li>
+<li><strong>Manage installed voices</strong> previews, renames, and deletes Pocket voices.</li>
+<li><strong>Parameters</strong> adjusts Pocket generation behavior.</li>
+</ul>
+<p>Pocket voice changes are refreshed inside the running driver. You normally do not need to restart NVDA after adding, installing, renaming, or deleting a Pocket voice.</p>
+<h2>Creating a cloned Pocket voice</h2>
+<p>Choose <strong>Add voice</strong>, then choose <strong>Record a voice</strong>, <strong>Add from audio file</strong>, or <strong>Add voices from directory</strong>.</p>
+<h3>Record a voice</h3>
+<ol>
+<li>Select Default microphone or another microphone from the list.</li>
+<li>Choose <strong>Start recording</strong> and speak for up to 30 seconds. Choose <strong>Stop recording</strong> when finished; recording also stops automatically at 30 seconds.</li>
+<li>Choose <strong>Preview</strong> to hear the sample. The same Alt+P command becomes <strong>Preview stop</strong> during playback.</li>
+<li>If needed, choose <strong>Start recording</strong> again to discard that take and begin again from zero.</li>
+<li>Choose <strong>Next</strong>. Edit the suggested Windows user name if necessary, choose whether to use AI restoration, then choose OK.</li>
+</ol>
+<p>Recording and cloning remain on the computer. Sonata levels active speech toward the recording's loudest speech while preserving silence and preventing clipping. Preview and cloning use that leveled audio, which is preserved beside the generated bank as <code>voice-name-source.wav</code>. Abandoned or restarted takes are discarded. Back up the source WAV with the voice bank so the voice can be rebuilt after a future bank-format change.</p>
+<h3>Microphone and room-noise recommendations</h3>
+<ul>
+<li>Use a headset while recording whenever possible. This prevents NVDA speech and other computer audio from being captured with your voice.</li>
+<li>On supported Windows 11 systems, open the selected microphone's sound properties. If Voice isolation or Voice Focus is available, set it to Automatic. Availability and wording depend on the computer, microphone, and audio driver.</li>
+<li>Listen to Preview before cloning. If Windows voice isolation removes the room noise cleanly, leave AI restoration unchecked. Use restoration when music, crowd noise, echo, damage, or other unwanted sound remains.</li>
+</ul>
+<p>The bundled Jim Grimsby Jr. source recording was made in a noisy room with Windows voice isolation set to Automatic. The saved WAV contains speech without the surrounding room noise, so AI restoration was not needed.</p>
+<h3>Add from an audio file</h3>
+<p>You need a recording of one person speaking. WAV, FLAC, and OGG files are accepted by the file picker.</p>
+<ol>
+<li>Open <strong>Sonata Pocket Voice Manager</strong> in NVDA Settings.</li>
+<li>Choose <strong>Add voice</strong>, then <strong>Add from audio file</strong>.</li>
+<li>Select the audio sample.</li>
+<li>Enter the name you want to use for the voice.</li>
+<li>Decide whether to select <strong>Clean and restore recording with AI</strong>.</li>
+<li>Choose OK and wait for cloning to finish.</li>
+<li>A confirmation dialog reports that the voice was created and is ready to use.</li>
+</ol>
+<p>The new voice appears in the Speaker list for the installed Pocket model.</p>
+<h3>Add voices from a directory</h3>
+<p>This migration tool rebuilds many Pocket banks after a bank-format change. Select one directory containing WAV, FLAC, or OGG source recordings. Subdirectories are not scanned. Each filename without its extension becomes the voice name.</p>
+<p>Directory cloning does not use AI restoration and never changes the source recordings. Voices are processed one at a time. A matching installed bank is replaced only after its newly generated bank passes validation. One failed recording does not stop the rest of the batch. You may cancel after the current voice finishes, and a final summary reports completed, failed, and skipped voices.</p>
+<h3>Choosing a recording</h3>
+<p>Pocket can produce very different results from different excerpts of the same speaker. There is no single editing rule that guarantees a perfect clone.</p>
+<p>For the best chance of success:</p>
+<ul>
+<li>Use one speaker with no overlapping voices.</li>
+<li>Avoid music and strong background noise.</li>
+<li>Avoid clipped speech, echo, and heavy processing where possible.</li>
+<li>Use a sample that represents the speaking style you want.</li>
+<li>Preview the completed clone before relying on it.</li>
+<li>If the result clips sounds, hesitates, or does not resemble the speaker, try another excerpt and clone again.</li>
+</ul>
+<p>Keep your original source recordings somewhere safe. Pocket runs from the generated voice bank, so it does not need the source recording for everyday speech. You will need that recording again if you later want to rebuild the clone.</p>
+<p>Only clone voices that you have permission to use. Check the rights and consent requirements that apply to the recording and your intended use.</p>
+<h3>Bundled Jim Grimsby Jr. voice</h3>
+<p>The English Pocket model includes a synthetic Jim Grimsby Jr. voice created from a recording supplied by Jim Grimsby Jr. It demonstrates the result of Sonata's built-in recording and speech-leveling workflow.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Permission is granted to use, copy, redistribute, and generate speech with this synthetic voice for any lawful purpose. Generated speech must not be represented as an authentic recording of Jim Grimsby Jr., and use of the voice does not imply his endorsement.</p>
+<h3>Optional AI restoration</h3>
+<p>Select <strong>Clean and restore recording with AI</strong> when the speaker is mixed with music, crowd noise, environmental noise, hiss, echo, or severe recording damage. The restoration system can isolate the speaker and recover recordings that ordinary noise reduction cannot repair.</p>
+<p>The first use requires a large download containing a separate Python runtime, CPU PyTorch, Resemble Enhance, and model files. Sonata asks for permission before installing it. Restoration can take much longer than ordinary cloning.</p>
+<p>The restored recording is saved beside the generated Pocket voice bank with <code>-resemble-enhanced.wav</code> in its name so that you can audition it directly.</p>
+<p>During development, restoration recovered Robert Browning's voice from an 1888 recording. It also isolated a usable voice from a station identification mixed with music and a live baseball crowd. Finally, it recovered enough vocal information from the noisy Apollo 11 Moon-landing transmission to create a clear, intelligible PocketTTS voice, although the clone retained the transmission's radio-like sound. Many PocketTTS voice clones made during development would not have been possible without this restoration step.</p>
+<p>AI restoration is optional, and a clean source should usually be cloned without it. Results still depend on the recording, so listen to both the preserved restored recording and the finished clone. Some sources may contain artifacts or may not produce a usable voice.</p>
+<h2>Getting downloadable Pocket voices</h2>
+<ol>
+<li>Open <strong>Sonata Pocket Voice Manager</strong>.</li>
+<li>Choose <strong>Get voices</strong>.</li>
+<li>Wait for the list to load.</li>
+<li>Select a voice. The list shows its name, source, and license.</li>
+<li>Choose <strong>Preview</strong> if you want to hear its source recording.</li>
+<li>Choose <strong>Install voice</strong>, or press Enter, to create and install its Pocket voice bank.</li>
+<li>Wait for the message confirming that the voice is installed and ready to use.</li>
+</ol>
+<p>Install voice is the default button in this dialog. Preview downloads and plays the source sample but does not install it.</p>
+<p>The license can differ from one downloadable voice to another. Review the License column before using or sharing a voice.</p>
+<h2>Managing installed Pocket voices</h2>
+<p>Open <strong>Sonata Pocket Voice Manager</strong>, then choose <strong>Manage installed voices</strong>.</p>
+<h3>Preview a voice</h3>
+<ol>
+<li>Select a voice.</li>
+<li>Press Enter or choose <strong>Preview</strong>.</li>
+</ol>
+<p>Preview is the default button because it is the quickest way to check a newly installed or cloned voice. The installed-voice list supports multi-character typing, so typing CR quickly can move directly to a name such as Crystal. The first preview loads and warms Pocket for this dialog; later previews reuse it and begin faster. The longer preview uses the same chunked, queued playback style as normal Pocket reading. While it is playing, Alt+P becomes Preview stop. You may select another voice without interrupting the current preview, then press Alt+P once to stop it and again to start the new selection. Pocket is unloaded from NVDA when this dialog closes.</p>
+<h3>Rename a voice</h3>
+<ol>
+<li>Select the voice.</li>
+<li>Choose <strong>Rename</strong>.</li>
+<li>Enter the new name and choose OK.</li>
+</ol>
+<p>The Speaker list is refreshed immediately. If the renamed voice was selected, Sonata keeps the renamed voice selected when possible.</p>
+<p>Renaming a voice also renames its saved <code>-source.wav</code> and <code>-resemble-enhanced.wav</code> recordings when present.</p>
+<h3>Delete a voice</h3>
+<ol>
+<li>Select the voice.</li>
+<li>Choose <strong>Delete</strong>.</li>
+<li>Confirm the deletion.</li>
+</ol>
+<p>If the deleted voice was active, Sonata selects another available Pocket voice before removing it so speech is not lost. Pocket must retain at least one voice; install another voice before attempting to delete the last one.</p>
+<p>Deletion removes the generated voice bank and its associated <code>-source.wav</code> and <code>-resemble-enhanced.wav</code> files. It does not remove any separate backup that you keep elsewhere.</p>
+<h2>Pocket parameters</h2>
+<p>Open <strong>Sonata Pocket Voice Manager</strong> and choose <strong>Parameters</strong>.</p>
+<p>The dialog provides:</p>
+<ul>
+<li><strong>Temperature</strong>, from 0.1 through 2.0. Lower values usually produce more consistent and predictable speech. The default is 0.1.</li>
+<li><strong>End-of-speech threshold</strong>, from -10.0 through 0.0. This controls when Pocket decides that speech has ended. The default is -4.0.</li>
+<li><strong>Restore defaults</strong>, which restores those current defaults.</li>
+</ul>
+<p>Use Up and Down Arrow in either edit field to change the value by 0.1.</p>
+<p>The defaults are intended to provide predictable screen-reader speech. A particular cloned bank may work better with different values. Change one setting at a time, preview or test the voice, and return to the defaults if the result becomes less reliable.</p>
+<h2>Model files and shared data</h2>
+<p>Sonata stores downloaded voices and supporting data under NVDA's user configuration folder in <code>sonataSherpaVoices</code>.</p>
+<p>Common data, including eSpeak data used by compatible model families, is shared instead of being copied into every installed model. When the last model that depends on a shared component is removed, the manager can remove the component as well.</p>
+<p>Do not manually rename, move, or partially delete installed model folders. Use the Voice Manager so shared files and model metadata remain consistent.</p>
+<p>Before making major system changes, back up any Pocket source recordings and cloned voice banks that would be difficult to replace.</p>
+<h2>Troubleshooting</h2>
+<h3>Sonata is not available in the synthesizer list</h3>
+<ul>
+<li>Make sure at least one model is installed.</li>
+<li>Close the Voice Manager and restart NVDA when offered.</li>
+<li>Confirm that you are running NVDA 2026.1 or later.</li>
+</ul>
+<h3>The Pocket Voice Manager does not appear</h3>
+<ul>
+<li>Install a compatible PocketTTS model through the Sonata Sherpa Voice Manager.</li>
+<li>Close the manager and restart NVDA.</li>
+<li>Reopen NVDA Settings and look for <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>A model will not install</h3>
+<ul>
+<li>Check the internet connection.</li>
+<li>Choose <strong>Refresh catalog</strong> and try again.</li>
+<li>Make sure there is enough free disk space.</li>
+<li>Make a note of the complete error message before closing it.</li>
+<li>If the problem continues, save an NVDA log after reproducing the failure.</li>
+</ul>
+<h3>A model loads but produces no speech</h3>
+<ul>
+<li>Switch temporarily to a known working synthesizer so you retain speech while troubleshooting.</li>
+<li>Restart NVDA.</li>
+<li>Return to Sonata and select a known working Voice, Variant, and Speaker.</li>
+<li>If only one model fails, uninstall and reinstall that model.</li>
+</ul>
+<h3>Speech is slow to begin</h3>
+<p>The first utterance after loading a model may take longer while the model is prepared. Larger and quality-oriented variants also require more processing. For interactive use, try a fast, lightweight, nano, micro, or INT8 variant when one is available.</p>
+<h3>A Pocket clone sounds wrong or clips speech</h3>
+<ul>
+<li>Preview the voice.</li>
+<li>Try another source excerpt from the same speaker.</li>
+<li>Check that the recording begins and ends cleanly.</li>
+<li>Try the default Pocket parameters first.</li>
+<li>Use AI restoration only when the source genuinely needs repair.</li>
+</ul>
+<h3>Collecting a useful NVDA log</h3>
+<ol>
+<li>Switch to a dependable synthesizer if Sonata speech is unstable.</li>
+<li>In NVDA Settings, set the logging level to Debug.</li>
+<li>Reproduce the problem once.</li>
+<li>Save the NVDA log.</li>
+<li>Return the logging level to its normal setting when testing is finished.</li>
+</ol>
+<p>An unredacted debug log can contain text you typed or read, file paths, account names, and other private information. Review it before sharing it publicly.</p>
+<p>When reporting a problem, include the add-on version, NVDA version, selected Voice, Variant, Speaker, what you did, what you expected, and what happened instead.</p>
+<h2>Quick reference</h2>
+<p>To install or remove models:</p>
+<p><strong>NVDA menu &gt; Tools &gt; Sonata Sherpa Voice Manager</strong></p>
+<p>To select Sonata and configure speech:</p>
+<p><strong>NVDA menu &gt; Preferences &gt; Settings &gt; Speech</strong></p>
+<p>To clone, download, preview, rename, or delete Pocket voices:</p>
+<p><strong>NVDA menu &gt; Preferences &gt; Settings &gt; Sonata Pocket Voice Manager</strong></p>
+<p>The Pocket category is shown only when a compatible Pocket model is installed.</p>
+<section id="release-project-information"><h2>Project information</h2><p><strong>Author and contact: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>License: </strong>Sonata Sherpa Voices is free software released under the GNU General Public License version 3 or any later version. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Credits and licenses</h2><p>Sonata Sherpa Voices incorporates or builds upon work from the following people and projects. Their contributions remain under their respective licenses.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT code; model and voice licenses vary</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 code; CC BY 4.0 model weights</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Translations</h2><p>Non-English translations were produced with automated translation tools and are provided as beta translations. Corrections from native-speaking community members are welcome. English documentation is authoritative if wording differs.</p></section></main>
+</body>
+</html>
