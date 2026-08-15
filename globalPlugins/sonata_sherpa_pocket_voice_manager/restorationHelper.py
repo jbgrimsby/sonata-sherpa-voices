@@ -1,7 +1,9 @@
 # coding: utf-8
 """External Resemble Enhance restoration runtime controller."""
 import json
+import hashlib
 import os
+import stat
 import shutil
 import subprocess
 import tempfile
@@ -14,7 +16,9 @@ import globalVars
 PYTHON_VERSION = "3.11.9"
 PYTHON_ZIP = f"python-{PYTHON_VERSION}-embed-amd64.zip"
 PYTHON_URL = f"https://www.python.org/ftp/python/{PYTHON_VERSION}/{PYTHON_ZIP}"
+PYTHON_SHA256 = "009d6bf7e3b2ddca3d784fa09f90fe54336d5b60f0e0f305c37f400bf83cfd3b"
 GET_PIP_URL = "https://bootstrap.pypa.io/get-pip.py"
+GET_PIP_SHA256 = "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055"
 PIPELINE_VERSION = 19
 RUNTIME_ROOT = Path(os.environ.get("LOCALAPPDATA", globalVars.appArgs.configPath)) / "SonataSherpaVoices" / "restoration"
 PYTHON_DIR = RUNTIME_ROOT / "python"
@@ -34,12 +38,35 @@ def isInstalled():
         return False
 
 
-def _download(url, destination):
+def _sha256(path):
+    digest = hashlib.sha256()
+    with open(path, "rb") as source:
+        for block in iter(lambda: source.read(1024 * 1024), b""):
+            digest.update(block)
+    return digest.hexdigest()
+
+
+def _download(url, destination, expected_sha256=None):
     destination.parent.mkdir(parents=True, exist_ok=True)
     partial = destination.with_suffix(destination.suffix + ".part")
     with urllib.request.urlopen(url, timeout=120) as response, open(partial, "wb") as target:
         shutil.copyfileobj(response, target)
+    if expected_sha256 and _sha256(partial).casefold() != expected_sha256.casefold():
+        partial.unlink(missing_ok=True)
+        raise RuntimeError(f"Downloaded file failed verification: {destination.name}")
     os.replace(partial, destination)
+
+
+def _safe_extract_zip(archive, destination):
+    base = destination.resolve()
+    for member in archive.infolist():
+        target = (destination / member.filename).resolve()
+        if target != base and base not in target.parents:
+            raise RuntimeError("Unsafe embedded Python archive path")
+        mode = (member.external_attr >> 16) & 0o170000
+        if mode == stat.S_IFLNK:
+            raise RuntimeError("Embedded Python archive contains a symbolic link")
+    archive.extractall(destination)
 
 
 def _run(args, timeout=None, env=None, cwd=None):
@@ -73,37 +100,40 @@ def install(progress=None):
     archive = RUNTIME_ROOT / PYTHON_ZIP
     if not PYTHON_EXE.is_file():
         report("Downloading embedded Python…")
-        _download(PYTHON_URL, archive)
+        _download(PYTHON_URL, archive, PYTHON_SHA256)
         shutil.rmtree(PYTHON_DIR, ignore_errors=True)
         PYTHON_DIR.mkdir(parents=True, exist_ok=True)
         with zipfile.ZipFile(archive) as zf:
-            zf.extractall(PYTHON_DIR)
+            _safe_extract_zip(zf, PYTHON_DIR)
         for pth in PYTHON_DIR.glob("python*._pth"):
             pth.write_text(pth.read_text(encoding="utf-8").replace("#import site", "import site"), encoding="utf-8")
     get_pip = RUNTIME_ROOT / "get-pip.py"
-    if not get_pip.is_file():
+    if not get_pip.is_file() or _sha256(get_pip).casefold() != GET_PIP_SHA256:
         report("Preparing Python package installer…")
-        _download(GET_PIP_URL, get_pip)
+        _download(GET_PIP_URL, get_pip, GET_PIP_SHA256)
     report("Installing Python package tools…")
     _run([PYTHON_EXE, get_pip, "--disable-pip-version-check"], timeout=900)
-    _run([PYTHON_EXE, "-m", "pip", "install", "--disable-pip-version-check", "--upgrade", "pip", "setuptools", "wheel"], timeout=900)
+    _run([PYTHON_EXE, "-m", "pip", "install", "--disable-pip-version-check", "--upgrade",
+          "pip==26.1.2", "setuptools==83.0.0", "wheel==0.47.0"], timeout=900)
     report("Installing CPU PyTorch…")
-    _run([PYTHON_EXE, "-m", "pip", "install", "--disable-pip-version-check", "--index-url", "https://download.pytorch.org/whl/cpu", "torch", "torchaudio", "torchvision"], timeout=3600)
+    _run([PYTHON_EXE, "-m", "pip", "install", "--disable-pip-version-check", "--index-url", "https://download.pytorch.org/whl/cpu",
+          "torch==2.13.0+cpu", "torchaudio==2.11.0+cpu", "torchvision==0.28.0+cpu"], timeout=3600)
     report("Installing Resemble Enhance runtime…")
     # Avoid its training/UI dependency set (notably DeepSpeed and Gradio). The
     # helper uses the inference model directly and installs only runtime needs.
-    _run([PYTHON_EXE, "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", "resemble-enhance"], timeout=1800)
+    _run([PYTHON_EXE, "-m", "pip", "install", "--disable-pip-version-check", "--no-deps", "resemble-enhance==0.0.1"], timeout=1800)
     _run([PYTHON_EXE, "-m", "pip", "install", "--disable-pip-version-check",
           "--index-url", "https://pypi.org/simple",
-          "numpy", "scipy", "soundfile", "librosa", "omegaconf", "pandas",
-          "matplotlib", "tqdm", "resampy", "tabulate", "torchdiffeq", "rich",
-          "celluloid", "ptflops"], timeout=3600)
+          "numpy==2.4.4", "scipy==1.17.1", "soundfile==0.14.0", "librosa==0.11.0",
+          "omegaconf==2.3.1", "pandas==3.0.3", "matplotlib==3.11.1", "tqdm==4.69.0",
+          "resampy==0.4.3", "tabulate==0.10.0", "torchdiffeq==0.2.5",
+          "celluloid==0.2.0", "ptflops==0.7.5"], timeout=3600)
     # A different legacy package can occupy the top-level rich namespace.
     # Replace it with the official Textualize Rich distribution explicitly.
     _run([PYTHON_EXE, "-m", "pip", "uninstall", "-y", "rich"], timeout=300)
     _run([PYTHON_EXE, "-m", "pip", "install", "--disable-pip-version-check",
           "--index-url", "https://pypi.org/simple", "--no-cache-dir",
-          "--force-reinstall", "rich>=13.7,<15"], timeout=900)
+          "--force-reinstall", "rich==14.3.4"], timeout=900)
     # The published PyPI package downloads model files by spawning an
     # external command. Embedded Python intentionally ships without that tool,
     # producing WinError 2. Replace the downloader with the current upstream

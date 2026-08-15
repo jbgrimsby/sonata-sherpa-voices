@@ -3,3 +3,14 @@ __pycache__/
 *.nvda-addon
 *.zip
 
+# The add-on ships native dependencies and an embedded Python runtime. Binary
+# extension modules anywhere in the add-on are release payload, not build
+# artifacts. This includes NumPy, ONNX Runtime, SentencePiece, miniaudio, and
+# the NVDA-side multiprocessing extension.
+!**/*.pyd
+!speechRuntime/python313.zip
+
+# NVDA 2026.1 does not provide multiprocessing. The compiled fallback is part
+# of the add-on and must remain in source releases.
+!libs/multiprocessing/
+!libs/multiprocessing/**/*.pyc

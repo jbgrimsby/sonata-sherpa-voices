@@ -53,8 +53,20 @@ import addonHandler
 addonHandler.initTranslation()
 
 
-aio.initialize()
-_GRPC_IS_INIT = grpc_client.initialize()
+_AIO_INITIALIZED = False
+_SERVICES_INITIALIZED = False
+
+
+def _initialize_services():
+    """Start Sonata's worker services only after an installed voice is found."""
+    global _AIO_INITIALIZED, _SERVICES_INITIALIZED
+    if _SERVICES_INITIALIZED:
+        return
+    if not _AIO_INITIALIZED:
+        aio.initialize()
+        _AIO_INITIALIZED = True
+    grpc_client.initialize().result()
+    _SERVICES_INITIALIZED = True
 
 
 class DoneSpeakingTask:
@@ -245,38 +257,42 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 
     @classmethod
     def check(cls):
-        return True
+        # NVDA imports synthesizer modules while building its synthesizer list.
+        # An empty Sonata installation is valid, so do not start the helper or
+        # advertise a driver that has nothing it can load.
+        try:
+            return bool(SonataTextToSpeechSystem.load_piper_voices_from_nvda_config_dir())
+        except Exception:
+            log.exception("Could not inspect installed Sonata voices")
+            return False
 
     def __init__(self):
         super().__init__()
+        self.voices = SonataTextToSpeechSystem.load_piper_voices_from_nvda_config_dir()
+        if not self.voices:
+            raise RuntimeError("Sonata Sherpa Voices has no installed speech models")
         try:
-            _GRPC_IS_INIT.result()
-        except:
+            _initialize_services()
+        except Exception:
             log.exception(
                 f"Failed to initialize Sonata services. Synthesizer will not be available.",
                 exc_info=True,
             )
-            return
+            raise
         try:
             sonata_grpc_server_version = grpc_client.check_grpc_server().result()
-        except:
+        except Exception:
             log.exception(
                 f"Failed to connect to sonata GRPC server. Synthesizer will not be available.",
                 exc_info=True,
             )
-            return
+            raise
         log.info("Sonata Sherpa Voices sherpa-onnx helper initialized")
         log.info("Connected to Sonata Sherpa Voices helper")
         log.info(f"Sonata Sherpa Voices helper version: {sonata_grpc_server_version}")
-        if not any(SonataTextToSpeechSystem.load_piper_voices_from_nvda_config_dir()):
-            log.error(
-                "No installed voices were found for Sonata. Synthesizer will not be available."
-            )
-            return
         self._current_task = None
         self._rateBoost = False
         rate_processing.set_rate_boost(False)
-        self.voices = SonataTextToSpeechSystem.load_piper_voices_from_nvda_config_dir()
         family_map = OrderedDict()
         for voice in self.voices:
             family_map.setdefault(voice.family_key, []).append(voice)

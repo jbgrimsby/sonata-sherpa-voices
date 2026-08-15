@@ -57,6 +57,13 @@ def _appendOnnxMetadata(modelPath,values):
    model.write(_protobufVarint(len(entry)))
    model.write(entry)
 
+def _safeExtractTar(archive,destination):
+ """Extract a downloaded archive without traversal paths or unsafe links."""
+ # Python's data filter rejects absolute paths, parent traversal, devices,
+ # and links that escape the destination. Keep every model installer on this
+ # one path so a newly added family cannot accidentally omit those checks.
+ archive.extractall(destination,filter='data')
+
 def _voiceRoots():
  roots=[VOICES, DATA/'synthDrivers'/'sonata_sherpa'/'voices', Path(globalVars.appArgs.configPath)/'addons'/'sonataSherpaVoices'/'synthDrivers'/'sonata_sherpa'/'voices']
  seen=set()
@@ -379,13 +386,21 @@ class VoiceManager(wx.Dialog):
   gruutLanguage=voice['config'].get('gruut_language')
   try:
    shutil.rmtree(voice['folder'])
-   # A Kokoro language profile is tiny. Remove the shared model only after the
-   # last profile that references it has gone away.
+  except Exception as ex:
+   log.exception('Failed to uninstall sherpa voice'); gui.messageBox(_('Could not uninstall {name}.\n\n{error}').format(name=voice['name'],error=ex),_('Uninstall failed'),wx.OK|wx.ICON_ERROR); return
+  # The voice is now removed. Optional shared-data cleanup must not turn that
+  # completed operation into a false failure or leave the manager stale.
+  # A Kokoro language profile is tiny. Remove the shared model only after the
+  # last profile that references it has gone away.
+  try:
    if sharedModelId:
     stillUsed=any(x['config'].get('shared_model_id')==sharedModelId for x in readInstalledVoices())
     modelFolder=MODELS/sharedModelId.replace('/','_')
     if not stillUsed and modelFolder.exists():
      shutil.rmtree(modelFolder)
+  except Exception:
+   log.exception('Voice was removed, but its unused shared model could not be cleaned up')
+  try:
    if gruutLanguage:
     stillUsed=any(
      x['config'].get('gruut_language')==gruutLanguage
@@ -394,8 +409,8 @@ class VoiceManager(wx.Dialog):
     languageFolder=SHARED/'gruut-languages'/f'gruut_lang_{gruutLanguage}'
     if not stillUsed and languageFolder.exists():
      shutil.rmtree(languageFolder)
-  except Exception as ex:
-   log.exception('Failed to uninstall sherpa voice'); gui.messageBox(_('Could not uninstall {name}.\n\n{error}').format(name=voice['name'],error=ex),_('Uninstall failed'),wx.OK|wx.ICON_ERROR); return
+  except Exception:
+   log.exception('Voice was removed, but its unused pronunciation data could not be cleaned up')
   self.restartRequired=True
   self.refreshAll()
   gui.messageBox(_('Voice model uninstalled.'),_('Uninstalled'),wx.OK|wx.ICON_INFORMATION)
@@ -481,11 +496,7 @@ class VoiceManager(wx.Dialog):
      wx.CallAfter(dlg.Update,99,_('Installing model...'))
      extract=Path(td)/'extract'; extract.mkdir()
      with tarfile.open(archive,'r:bz2') as tf:
-      base=extract.resolve()
-      for member in tf.getmembers():
-       target=(extract/member.name).resolve()
-       if target!=base and base not in target.parents: raise RuntimeError('Unsafe archive path')
-      tf.extractall(extract)
+      _safeExtractTar(tf,extract)
      dirs=[d for d in extract.iterdir() if d.is_dir()]; source=dirs[0] if len(dirs)==1 else extract
      modelDest.parent.mkdir(parents=True,exist_ok=True)
      if modelDest.exists():shutil.rmtree(modelDest)
@@ -627,12 +638,7 @@ class VoiceManager(wx.Dialog):
       shutil.copyfileobj(src,out,1024*1024)
      extracted=Path(td)/'extract'; extracted.mkdir()
      with tarfile.open(archive,'r:bz2') as tf:
-      base=extracted.resolve()
-      for member in tf.getmembers():
-       target=(extracted/member.name).resolve()
-       if target!=base and base not in target.parents:
-        raise RuntimeError('Unsafe eSpeak archive path')
-      tf.extractall(extracted)
+      _safeExtractTar(tf,extracted)
      sharedData=shared_espeak.share_extracted_data(extracted,staging,SHARED)
      if not sharedData:
       raise RuntimeError('The shared eSpeak archive contains no usable data')
@@ -799,12 +805,7 @@ class VoiceManager(wx.Dialog):
       shutil.copyfileobj(src,out,1024*1024)
      extracted=Path(td)/'extract'; extracted.mkdir()
      with tarfile.open(archive,'r:bz2') as tf:
-      base=extracted.resolve()
-      for member in tf.getmembers():
-       target=(extracted/member.name).resolve()
-       if target!=base and base not in target.parents:
-        raise RuntimeError('Unsafe eSpeak archive path')
-      tf.extractall(extracted)
+      _safeExtractTar(tf,extracted)
      sharedData=shared_espeak.share_extracted_data(extracted,staging,SHARED)
      if not sharedData:
       raise RuntimeError('The shared eSpeak archive contains no usable data')
@@ -852,12 +853,7 @@ class VoiceManager(wx.Dialog):
     raise RuntimeError(f'The downloaded {base} pronunciation data failed verification')
    extracted=Path(td)/'extract'; extracted.mkdir()
    with tarfile.open(archive,'r:gz') as tf:
-    basePath=extracted.resolve()
-    for member in tf.getmembers():
-     target=(extracted/member.name).resolve()
-     if target!=basePath and basePath not in target.parents:
-      raise RuntimeError('Unsafe Gruut language archive path')
-    tf.extractall(extracted)
+    _safeExtractTar(tf,extracted)
    packages=list(extracted.rglob(f'gruut_lang_{base}'))
    source=next((path for path in packages if (path/'lexicon.db').is_file()),None)
    if source is None:
@@ -981,7 +977,7 @@ class VoiceManager(wx.Dialog):
       with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
        shutil.copyfileobj(src,out,1024*1024)
       extracted=Path(td)/'extract'; extracted.mkdir()
-      with tarfile.open(archive,'r:bz2') as tf: tf.extractall(extracted)
+      with tarfile.open(archive,'r:bz2') as tf: _safeExtractTar(tf,extracted)
       sharedData=shared_espeak.share_extracted_data(extracted,staging,SHARED)
    speakers={str(index):name for index,name in enumerate(v.get('speaker_names') or ())}
    config={
@@ -1027,7 +1023,7 @@ class VoiceManager(wx.Dialog):
      with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
       shutil.copyfileobj(src,out,1024*1024)
      extracted=Path(td)/'extract'; extracted.mkdir()
-     with tarfile.open(archive,'r:bz2') as tf: tf.extractall(extracted)
+     with tarfile.open(archive,'r:bz2') as tf: _safeExtractTar(tf,extracted)
      sharedData=shared_espeak.share_extracted_data(extracted,staging,SHARED)
    config={
     'catalog_id':v['id'],'catalog_engine':'Mixer-TTS','engine':'mixer_tts',
@@ -1192,11 +1188,7 @@ class VoiceManager(wx.Dialog):
        shutil.copyfileobj(src,out,1024*1024)
       extracted=Path(td)/'extract'; extracted.mkdir()
       with tarfile.open(archive,'r:bz2') as tf:
-       base=extracted.resolve()
-       for member in tf.getmembers():
-        target=(extracted/member.name).resolve()
-        if target!=base and base not in target.parents: raise RuntimeError('Unsafe eSpeak archive path')
-       tf.extractall(extracted)
+       _safeExtractTar(tf,extracted)
       sharedData=shared_espeak.share_extracted_data(extracted,staging,SHARED)
     if not sharedData: raise RuntimeError('The shared eSpeak archive contains no usable data')
    gruutLanguages=None

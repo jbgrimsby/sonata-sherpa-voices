@@ -853,7 +853,9 @@ class SonataTextToSpeechSystem:
                         ))
                     continue
                 voice = SonataVoice.from_path(directory)
-            except ValueError:
+            except Exception:
+                # One damaged or manually edited voice must not hide every
+                # otherwise valid Sonata voice from NVDA's synthesizer list.
                 continue
             rv.append(voice)
         return rv
