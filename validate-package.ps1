@@ -67,7 +67,7 @@ try {
     $python = Join-Path $temporary "speechRuntime\python.exe"
     $importTest = @'
 import os, sys
-root = os.getcwd()
+root = os.path.abspath(sys.argv[1])
 sys.path[:0] = [os.path.join(root, "libs"), os.path.join(root, "synthDrivers", "sonata_sherpa", "lib")]
 import encodings
 import multiprocessing.connection
@@ -80,7 +80,7 @@ import soundfile
 import _miniaudio
 print("Sonata release dependency imports passed")
 '@
-    & $python -c $importTest
+    & $python -c $importTest $temporary
     if ($LASTEXITCODE -ne 0) {
         throw "Embedded runtime dependency import test failed"
     }
