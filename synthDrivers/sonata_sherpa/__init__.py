@@ -349,7 +349,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         # so seed every setting before NVDA asks for it. Existing installations
         # normally mask this path because these keys were saved by an earlier
         # session.
-        driver_config = config.conf["speech"].setdefault(self.name, {})
+        driver_config = config.conf["speech"][self.name]
         defaults = {
             "voice": self.voice,
             "variant": self.variant,
@@ -360,7 +360,8 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             "pitch": self.pitch,
         }
         for setting, value in defaults.items():
-            driver_config.setdefault(setting, value)
+            if setting not in driver_config:
+                driver_config[setting] = value
 
     def terminate(self):
         self.cancel()
