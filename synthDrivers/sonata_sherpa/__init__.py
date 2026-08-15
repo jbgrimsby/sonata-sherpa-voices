@@ -344,6 +344,23 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         self._family_map = family_map
         self.__voice = configured_voice.family_key
         self.availableVoices = self._get_valid_voices()
+        # NVDA loads each supported setting immediately after constructing the
+        # driver. A genuinely fresh configuration has no per-synth section yet,
+        # so seed every setting before NVDA asks for it. Existing installations
+        # normally mask this path because these keys were saved by an earlier
+        # session.
+        driver_config = config.conf["speech"].setdefault(self.name, {})
+        defaults = {
+            "voice": self.voice,
+            "variant": self.variant,
+            "speaker": self.speaker,
+            "rate": self.rate,
+            "rateBoost": self.rateBoost,
+            "volume": self.volume,
+            "pitch": self.pitch,
+        }
+        for setting, value in defaults.items():
+            driver_config.setdefault(setting, value)
 
     def terminate(self):
         self.cancel()
