@@ -296,8 +296,17 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         family_map = OrderedDict()
         for voice in self.voices:
             family_map.setdefault(voice.family_key, []).append(voice)
+        # Merely reading a missing synth section creates an aggregated section
+        # and makes NVDA's initSettings think this is not the first load. Leave
+        # a fresh profile untouched so NVDA can create the section, attach its
+        # normal type specification, and save the defaults itself.
+        saved_driver_config = None
+        if config.conf["speech"].isSet(self.name):
+            saved_driver_config = config.conf["speech"][self.name]
         try:
-            voice_key = config.conf["speech"]["sonata_sherpa"]["voice"]
+            if saved_driver_config is None:
+                raise KeyError
+            voice_key = saved_driver_config["voice"]
             configured_voice = next(
                 filter(
                     lambda voice: (
@@ -318,10 +327,11 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         )
         saved_variant = family_config.get("variant")
         if not any(voice.variant_key == saved_variant for voice in family_voices):
-            try:
-                saved_variant = config.conf["speech"]["sonata_sherpa"]["variant"]
-            except KeyError:
-                saved_variant = None
+            saved_variant = (
+                saved_driver_config.get("variant")
+                if saved_driver_config is not None
+                else None
+            )
         configured_voice = select_default_voice_for_family(
             family_voices,
             saved_variant,
@@ -344,24 +354,6 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         self._family_map = family_map
         self.__voice = configured_voice.family_key
         self.availableVoices = self._get_valid_voices()
-        # NVDA loads each supported setting immediately after constructing the
-        # driver. A genuinely fresh configuration has no per-synth section yet,
-        # so seed every setting before NVDA asks for it. Existing installations
-        # normally mask this path because these keys were saved by an earlier
-        # session.
-        driver_config = config.conf["speech"][self.name]
-        defaults = {
-            "voice": self.voice,
-            "variant": self.variant,
-            "speaker": self.speaker,
-            "rate": self.rate,
-            "rateBoost": self.rateBoost,
-            "volume": self.volume,
-            "pitch": self.pitch,
-        }
-        for setting, value in defaults.items():
-            if setting not in driver_config:
-                driver_config[setting] = value
 
     def terminate(self):
         self.cancel()
@@ -512,6 +504,10 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         return self._rateBoost
 
     def _set_rateBoost(self, enable):
+        if isinstance(enable, str):
+            enable = enable.strip().casefold() in {"1", "true", "yes", "on"}
+        else:
+            enable = bool(enable)
         if enable != self._rateBoost:
             rate = self.rate
             self._rateBoost = enable
@@ -522,12 +518,23 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         return int(max(0, min(100, self.tts.rate)))
 
     def _set_rate(self, value):
-        self.tts.rate = int(max(0, min(100, value)))
+        try:
+            value = int(float(value))
+        except (TypeError, ValueError):
+            log.warning("Invalid saved Sonata rate %r; using 50", value)
+            value = 50
+        self.tts.rate = max(0, min(100, value))
 
     def _get_volume(self):
         return self.tts.volume
 
     def _set_volume(self, value):
+        try:
+            value = int(float(value))
+        except (TypeError, ValueError):
+            log.warning("Invalid saved Sonata volume %r; using 100", value)
+            value = 100
+        value = max(0, min(100, value))
         self.tts.volume = value
         for player in self._players.values():
             player.setVolume(all=value / 100)
@@ -536,7 +543,12 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         return self.tts.pitch
 
     def _set_pitch(self, value):
-        self.tts.pitch = int(max(0, min(100, value)))
+        try:
+            value = int(float(value))
+        except (TypeError, ValueError):
+            log.warning("Invalid saved Sonata pitch %r; using 50", value)
+            value = 50
+        self.tts.pitch = max(0, min(100, value))
 
     def _get_voice(self):
         return self.__voice

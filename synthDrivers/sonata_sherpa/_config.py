@@ -25,24 +25,40 @@ class SonataConfigManager:
     """Config manager for Sonata."""
 
     def __init__(self):
-        if not config.conf["speech"].isSet("sonata_sherpa"):
-            config.conf["speech"]["sonata_sherpa"] = {}
-        confspec = ConfigObj(StringIO(_configSpec), list_values=False, encoding="UTF-8")
-        config.conf["speech"]["sonata_sherpa"].spec.update(confspec)
+        self._confspec = ConfigObj(
+            StringIO(_configSpec),
+            list_values=False,
+            encoding="UTF-8",
+        )
+
+    def _section(self, create=False):
+        speech = config.conf["speech"]
+        if not speech.isSet("sonata_sherpa"):
+            if not create:
+                return None
+            speech["sonata_sherpa"] = {}
+        section = speech["sonata_sherpa"]
+        section.spec.update(self._confspec)
+        return section
 
     def __contains__(self, key):
-        return key in config.conf["speech"]["sonata_sherpa"]
+        section = self._section()
+        return section is not None and key in section
 
     def __getitem__(self, key):
-        return config.conf["speech"]["sonata_sherpa"][key]
+        section = self._section()
+        if section is None:
+            raise KeyError(key)
+        return section[key]
 
     def __setitem__(self, key, value):
-        config.conf["speech"]["sonata_sherpa"][key] = value
+        self._section(create=True)[key] = value
 
     def setdefault(self, key, value):
-        if key not in config.conf["speech"]["sonata_sherpa"]:
-            config.conf["speech"]["sonata_sherpa"][key] = value
-        return config.conf["speech"]["sonata_sherpa"][key]
+        section = self._section(create=True)
+        if key not in section:
+            section[key] = value
+        return section[key]
 
 
 SonataConfig = SonataConfigManager()
