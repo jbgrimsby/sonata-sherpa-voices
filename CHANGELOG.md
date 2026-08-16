@@ -1,4 +1,4 @@
-## 1.0
+## 2026.1
 - Bundle the Jim Grimsby Jr. Pocket voice and its leveled source recording
   with the speaker's permission as an example of the built-in recording and
   voice-leveling workflow.

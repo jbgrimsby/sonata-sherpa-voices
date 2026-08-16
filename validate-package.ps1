@@ -44,8 +44,8 @@ try {
     } finally {
         $reader.Dispose()
     }
-    if ($manifest -notmatch '(?m)^version\s*=\s*1\.0\s*$') {
-        throw "Package manifest is not version 1.0"
+    if ($manifest -notmatch '(?m)^version\s*=\s*2026\.1\s*$') {
+        throw "Package manifest is not version 2026.1"
     }
     $buffer = New-Object byte[] (1024 * 1024)
     foreach ($entry in $files) {

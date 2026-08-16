@@ -1,4 +1,4 @@
-# Sonata Sherpa Voices 1.0
+# Sonata Sherpa Voices 2026.1
 
 This is the first public release of Sonata Sherpa Voices, an offline neural speech synthesizer and voice-management add-on for NVDA 2026.1 and later.
 
