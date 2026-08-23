@@ -458,6 +458,9 @@ class VoiceManager(wx.Dialog):
    if v.get('mixer_tts_native'):
     self._installMixerTTS(v,dlg)
     return
+   if v.get('nabra_native'):
+    self._installNabra(v,dlg)
+    return
    if v.get('raw_piper'):
     self._installRawPiper(v,dlg)
     return
@@ -1039,6 +1042,44 @@ class VoiceManager(wx.Dialog):
    if staging.exists(): shutil.rmtree(staging)
    raise
   wx.CallAfter(dlg.Update,100,_('Mixer-TTS voice installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+
+ def _installNabra(self,v,dlg):
+  VOICES.mkdir(parents=True,exist_ok=True)
+  dest=VOICES/('catalog-'+v['id'].replace('/','_'))
+  staging=dest.with_name(dest.name+'-installing')
+  if staging.exists(): shutil.rmtree(staging)
+  staging.mkdir(parents=True)
+  try:
+   files=(
+    ('model.onnx',v['model_url'],10),
+    ('vocab.json',v['vocab_url'],82),
+    ('voices_af_msa.pt',v['voice_url'],86),
+   )
+   for filename,url,percent in files:
+    wx.CallAfter(dlg.Update,percent,_('Downloading Nabra files...'))
+    req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+    with urllib.request.urlopen(req,timeout=300) as src, open(staging/filename,'wb') as out:
+     shutil.copyfileobj(src,out,1024*1024)
+   if (staging/'model.onnx').stat().st_size < 300*1024*1024:
+    raise RuntimeError('The downloaded Nabra FP32 model is unexpectedly small')
+   if (staging/'voices_af_msa.pt').stat().st_size < 500*1024:
+    raise RuntimeError('The downloaded Nabra speaker pack is unexpectedly small')
+   config={
+    'catalog_id':v['id'],'catalog_engine':'Nabra','engine':'nabra',
+    'id':v['id'],'name':v['name'],'display_language':'Arabic',
+    'language':'ar','lang':'ar','quality':'FP32','model':'model.onnx',
+    'vocab':'vocab.json','voice':'voices_af_msa.pt','sample_rate':24000,
+    'speakers':{'0':'Arabic female'},'default_speaker':0,
+    'license':v.get('license',''),'source':v.get('source',''),
+   }
+   (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+   if dest.exists(): shutil.rmtree(dest)
+   staging.rename(dest)
+  except Exception:
+   if staging.exists(): shutil.rmtree(staging)
+   raise
+  wx.CallAfter(dlg.Update,100,_('Nabra voice installed'))
   wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
 
  def _installArabicMixerTTS(self,v,dlg):

@@ -6,6 +6,7 @@ import ctypes
 import json
 import os
 import re
+import zipfile
 from pathlib import Path
 
 import numpy as np
@@ -38,10 +39,16 @@ class NabraOnnxEngine:
         )
         metadata = self.session.get_modelmeta().custom_metadata_map
         model_config = json.loads(metadata.get("kokoro_config") or "{}")
-        self.vocab = {str(key): int(value) for key, value in model_config.get("vocab", {}).items()}
+        vocab = model_config.get("vocab", {})
+        vocab_path = self.voice_path.parent / config.get("vocab", "vocab.json")
+        if not vocab and vocab_path.is_file():
+            vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
+        self.vocab = {str(key): int(value) for key, value in vocab.items()}
         if not self.vocab:
-            raise RuntimeError("The Nabra model has no embedded vocabulary")
-        self.voice = np.load(self.voice_path.parent / config.get("voice", "af_msa.npy"))
+            raise RuntimeError("The Nabra model has no usable vocabulary")
+        self.voice = self._load_voice(self.voice_path.parent / config.get("voice", "voices_af_msa.pt"))
+        input_names = {item.name for item in self.session.get_inputs()}
+        self._style_input = "ref_s" if "ref_s" in input_names else "style"
         self._diacritizer = None
 
         self._dll_directory = os.add_dll_directory(os.fspath(Path(espeak_dll).parent))
@@ -66,6 +73,22 @@ class NabraOnnxEngine:
             raise RuntimeError(f"eSpeak initialization failed with code {rate}")
         if self._espeak.espeak_SetVoiceByName(b"ar") != 0:
             raise RuntimeError("eSpeak has no Arabic voice")
+
+    @staticmethod
+    def _load_voice(path):
+        path = Path(path)
+        if path.suffix.casefold() == ".npy":
+            return np.load(path)
+        # torch.save stores this plain float32 tensor in a ZIP container.  Read
+        # its storage directly so the installed voice never needs PyTorch.
+        with zipfile.ZipFile(path) as archive:
+            storage_names = [name for name in archive.namelist() if "/data/" in name]
+            if len(storage_names) != 1:
+                raise RuntimeError("The Nabra speaker pack has an unexpected layout")
+            values = np.frombuffer(archive.read(storage_names[0]), dtype="<f4").copy()
+        if values.size < 510 * 256 or values.size % 256:
+            raise RuntimeError("The Nabra speaker pack has an unexpected size")
+        return values.reshape((-1, 1, 256))
 
     def close(self):
         espeak = getattr(self, "_espeak", None)
@@ -117,7 +140,7 @@ class NabraOnnxEngine:
         style = np.asarray(self.voice[len(ids) - 1], dtype=np.float32)
         audio = self.session.run(None, {
             "input_ids": token_ids,
-            "style": style,
+            self._style_input: style,
             "speed": np.asarray([1.0], dtype=np.float32),
         })[0]
         audio = np.clip(np.asarray(audio).reshape(-1).astype(np.float32), -1.0, 1.0)
