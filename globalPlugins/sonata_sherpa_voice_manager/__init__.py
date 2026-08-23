@@ -1065,12 +1065,23 @@ class VoiceManager(wx.Dialog):
     raise RuntimeError('The downloaded Nabra FP32 model is unexpectedly small')
    if (staging/'voices_af_msa.pt').stat().st_size < 500*1024:
     raise RuntimeError('The downloaded Nabra speaker pack is unexpectedly small')
+   try: sharedData=shared_espeak.shared_relative_path(staging,SHARED)
+   except Exception:
+    with tempfile.TemporaryDirectory() as td:
+     archive=Path(td)/'espeak-ng-data.tar.bz2'
+     req=urllib.request.Request(SHERPA_ESPEAK_DATA_URL,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+     with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+      shutil.copyfileobj(src,out,1024*1024)
+     extracted=Path(td)/'extract'; extracted.mkdir()
+     with tarfile.open(archive,'r:bz2') as tf: _safeExtractTar(tf,extracted)
+     sharedData=shared_espeak.share_extracted_data(extracted,staging,SHARED)
    config={
     'catalog_id':v['id'],'catalog_engine':'Nabra','engine':'nabra',
     'id':v['id'],'name':v['name'],'display_language':'Arabic',
     'language':'ar','lang':'ar','quality':'FP32','model':'model.onnx',
     'vocab':'vocab.json','voice':'voices_af_msa.pt','sample_rate':24000,
     'speakers':{'0':'Arabic female'},'default_speaker':0,
+    'data_dir':sharedData,
     'license':v.get('license',''),'source':v.get('source',''),
    }
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
