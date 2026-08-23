@@ -16,7 +16,7 @@ SHARED=DATA/'shared'
 CACHE=DATA/'catalog'/'sherpa-piper-voices.json'
 PROMPT_MARKER=DATA/'voice-manager-offered'
 
-ENGINE_LABELS={'kokoro':'Kokoro','kitten':'Kitten','matcha':'Matcha','matcha_fused':'Matcha','mixer_tts':'Mixer-TTS','supertonic':'Supertonic','pocket':'PocketTTS','pocket_native':'PocketTTS Native','tinytts':'TinyTTS','optispeech':'OptiSpeech','glowtts':'GlowTTS','fastpitch':'FastPitch','vits':'Piper'}
+ENGINE_LABELS={'kokoro':'Kokoro','kitten':'Kitten','matcha':'Matcha','matcha_fused':'Matcha','mixer_tts':'Mixer-TTS','nabra':'Nabra','supertonic':'Supertonic','pocket':'PocketTTS','pocket_native':'PocketTTS Native','tinytts':'TinyTTS','optispeech':'OptiSpeech','glowtts':'GlowTTS','fastpitch':'FastPitch','vits':'Piper'}
 LARYNX_VOCODERS=(
  {'id':'small','name':'Small','folder':'main-larynx-hifigan-vctk-small','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/larynx-hifigan-vctk-small/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/larynx-hifigan-vctk-small/vocoder.json'},
  {'id':'medium','name':'Medium','folder':'main-larynx-hifigan-vctk-medium','archive_url':'https://github.com/rhasspy/larynx/releases/download/v1.0/hifi_gan_vctk_medium.tar.gz'},

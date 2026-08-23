@@ -56,6 +56,10 @@ mixer_tts_module = _load_module(
     "sonata_helper_mixer_tts",
     BASE / "mixer_tts_engine.py",
 )
+nabra_module = _load_module(
+    "sonata_helper_nabra",
+    BASE / "nabra_onnx_engine.py",
+)
 espeak_module = _load_module(
     "sonata_helper_espeak",
     BASE / "espeak_fallback_engine.py",
@@ -166,6 +170,7 @@ class ModelHost:
         self.fastpitch = None
         self.matcha_fused = None
         self.mixer_tts = None
+        self.nabra = None
         self.sample_rate = 24000
         self.pocket_metrics = None
         self.pocket_banks = {}
@@ -256,6 +261,9 @@ class ModelHost:
         if self.mixer_tts:
             self.mixer_tts.close()
             self.mixer_tts = None
+        if self.nabra:
+            self.nabra.close()
+            self.nabra = None
 
     def load_sherpa(self, message):
         if not self.stop_generation(wait=True):
@@ -471,6 +479,35 @@ class ModelHost:
                 "options": dict(self.options),
             }
 
+    def load_nabra(self, message):
+        if not self.stop_generation(wait=True):
+            raise RuntimeError("The previous Sonata utterance is still stopping")
+        with self.model_lock:
+            self._release_matcha_fused()
+            config_path = Path(message["config_path"])
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            self.nabra = nabra_module.NabraOnnxEngine(
+                config_path,
+                message.get("espeak_dll"),
+                message.get("espeak_data_parent"),
+            )
+            self.pocket = None
+            self.pocket_active_voice = None
+            self.tiny = None
+            self.optispeech = None
+            self.glowtts = None
+            self.fastpitch = None
+            self.engine = "nabra"
+            self.sample_rate = self.nabra.sample_rate
+            self.options.update({"speaker": 0})
+            return {
+                "voice_id": config.get("id", config_path.parent.name),
+                "supports_streaming_output": False,
+                "sample_rate": self.sample_rate,
+                "speakers": {0: "af_msa"},
+                "options": dict(self.options),
+            }
+
     def load_pocket(self, message):
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
@@ -614,6 +651,8 @@ class ModelHost:
                 chunk_count = self._synthesize_matcha_fused(message, emit_audio)
             elif self.engine == "mixer_tts":
                 chunk_count = self._synthesize_mixer_tts(message, emit_audio)
+            elif self.engine == "nabra":
+                chunk_count = self._synthesize_nabra(message, emit_audio)
             else:
                 raise RuntimeError("No Sonata model is loaded")
             event = "cancelled" if self.cancel_event.is_set() else "audio_end"
@@ -815,6 +854,21 @@ class ModelHost:
             emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
         return generated
 
+    def _synthesize_nabra(self, message, emit_audio):
+        generated = 0
+        for text in _split_sherpa_text(message["text"]):
+            if self.cancel_event.is_set():
+                break
+            pcm = self.nabra.generate(text)
+            if self.cancel_event.is_set():
+                break
+            emit_audio(pcm)
+            generated += 1
+        silence_ms = int(message.get("silence_ms") or 0)
+        if silence_ms and not self.cancel_event.is_set():
+            emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
+        return generated
+
     def _synthesize_pocket(self, message, emit_audio):
         import numpy as np
         params = message.get("parameters") or {}
@@ -896,6 +950,9 @@ class ModelHost:
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_mixer_tts":
             result = self.load_mixer_tts(message)
+            self.send({"event": "response", "request_id": request_id, "result": result})
+        elif command == "load_nabra":
+            result = self.load_nabra(message)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "set_options":
             result = self.set_options(message["values"])

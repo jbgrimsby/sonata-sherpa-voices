@@ -302,10 +302,10 @@ def ensure_voice(config_path):
                 command = "load_tiny"
             elif engine == "fastpitch":
                 command = "load_fastpitch"
-            elif engine in ("optispeech", "glowtts", "matcha_fused", "mixer_tts"):
+            elif engine in ("optispeech", "glowtts", "matcha_fused", "mixer_tts", "nabra"):
                 import globalVars
                 config = json.loads(open(config_path, "r", encoding="utf-8").read())
-                needs_espeak = engine in ("optispeech", "matcha_fused", "mixer_tts")
+                needs_espeak = engine in ("optispeech", "matcha_fused", "mixer_tts", "nabra")
                 if engine == "matcha_fused" and config.get("phoneme_type") in (
                     "cotovia",
                     "graphemes",
