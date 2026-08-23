@@ -856,7 +856,17 @@ class ModelHost:
 
     def _synthesize_nabra(self, message, emit_audio):
         generated = 0
-        for text in _split_sherpa_text(message["text"]):
+        # Nabra's ONNX inference call cannot be interrupted once it starts.
+        # Smaller Arabic chunks bound cancellation time while completed PCM
+        # continues to queue ahead through the ordinary Sonata player.
+        chunks = _split_sherpa_text(
+            message["text"],
+            first_target=12,
+            first_maximum=24,
+            later_target=24,
+            later_maximum=30,
+        )
+        for text in chunks:
             if self.cancel_event.is_set():
                 break
             pcm = self.nabra.generate(text)
