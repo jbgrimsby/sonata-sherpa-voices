@@ -458,6 +458,9 @@ class VoiceManager(wx.Dialog):
    if v.get('mixer_tts_native'):
     self._installMixerTTS(v,dlg)
     return
+   if v.get('nabra_sherpa'):
+    self._installNabraSherpa(v,dlg)
+    return
    if v.get('nabra_native'):
     self._installNabra(v,dlg)
     return
@@ -1076,13 +1079,69 @@ class VoiceManager(wx.Dialog):
      with tarfile.open(archive,'r:bz2') as tf: _safeExtractTar(tf,extracted)
      sharedData=shared_espeak.share_extracted_data(extracted,staging,SHARED)
    config={
-    'catalog_id':v['id'],'catalog_engine':'Nabra','engine':'nabra',
+    'catalog_id':v['id'],'catalog_engine':'Kokoro','engine':'nabra',
     'id':v['id'],'name':v['name'],'display_language':'Arabic',
     'language':'ar','lang':'ar','quality':'FP32','model':'model.onnx',
     'vocab':'vocab.json','voice':'voices_af_msa.pt','sample_rate':24000,
     'speakers':{'0':'Arabic female'},'default_speaker':0,
     'data_dir':sharedData,
     'license':v.get('license',''),'source':v.get('source',''),
+   }
+   (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+   if dest.exists(): shutil.rmtree(dest)
+   staging.rename(dest)
+  except Exception:
+   if staging.exists(): shutil.rmtree(staging)
+   raise
+  wx.CallAfter(dlg.Update,100,_('Nabra voice installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+
+ def _installNabraSherpa(self,v,dlg):
+  """Install the upstream sherpa-formatted Nabra package.
+
+  Nabra is a Kokoro-family model, but it retains Sonata's Nabra frontend so
+  Arabic is vocalized and normalized exactly as it is for the FP32 release.
+  """
+  VOICES.mkdir(parents=True,exist_ok=True)
+  dest=VOICES/('catalog-'+v['id'].replace('/','_'))
+  staging=dest.with_name(dest.name+'-installing')
+  if staging.exists(): shutil.rmtree(staging)
+  staging.mkdir(parents=True)
+  try:
+   with tempfile.TemporaryDirectory() as td:
+    archive=Path(td)/'model.tar.bz2'
+    req=urllib.request.Request(v['url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+    with urllib.request.urlopen(req,timeout=300) as src, open(archive,'wb') as out:
+     total=int(src.headers.get('Content-Length') or 0); got=0
+     while True:
+      block=src.read(1024*1024)
+      if not block: break
+      out.write(block); got+=len(block)
+      pct=min(90,int(got*90/total)) if total else 0
+      wx.CallAfter(dlg.Update,pct,_('Downloading Nabra files...'))
+    extracted=Path(td)/'extract'; extracted.mkdir()
+    with tarfile.open(archive,'r:bz2') as tf: _safeExtractTar(tf,extracted)
+    dirs=[path for path in extracted.iterdir() if path.is_dir()]
+    source=dirs[0] if len(dirs)==1 else extracted
+    for item in source.iterdir():
+     target=staging/item.name
+     if item.is_dir(): shutil.copytree(item,target)
+     else: shutil.copy2(item,target)
+   model=staging/v.get('model','model.int8.onnx')
+   if not model.is_file() or model.stat().st_size < 50*1024*1024:
+    raise RuntimeError('The downloaded Nabra INT8 model is unexpectedly small')
+   if not (staging/'tokens.txt').is_file() or not (staging/'voices.bin').is_file():
+    raise RuntimeError('The downloaded Nabra package is incomplete')
+   sharedData=shared_espeak.share_extracted_data(staging,staging,SHARED)
+   if sharedData is None:
+    sharedData=shared_espeak.shared_relative_path(staging,SHARED)
+   config={
+    'catalog_id':v['id'],'catalog_engine':'Kokoro','engine':'nabra',
+    'id':v['id'],'name':v['name'],'display_language':'Arabic (Modern Standard)',
+    'language':'ar','lang':'ar','quality':v.get('quality','Compact INT8'),
+    'model':model.name,'tokens':'tokens.txt','voice':'voices.bin',
+    'sample_rate':24000,'speakers':{'0':'Arabic female'},'default_speaker':0,
+    'data_dir':sharedData,'license':v.get('license',''),'source':v.get('source',''),
    }
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
    if dest.exists(): shutil.rmtree(dest)

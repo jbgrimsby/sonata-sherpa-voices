@@ -184,12 +184,15 @@ def _kokoro_language_packs(model_id, model_name, quality, url, model, speaker_na
     return packs
 
 NATIVE_MODELS = [
- {'id':'nabra-82m-ar-v0_1-fp32','name':'Nabra 82M Arabic','language':'Arabic (Modern Standard)','engine':'Nabra','quality':'FP32','speakers':1,'nabra_native':True,
+ {'id':'nabra-82m-ar-v0_1-fp32','name':'Nabra 82M Arabic','language':'Arabic (Modern Standard)','engine':'Kokoro','quality':'FP32','speakers':1,'nabra_native':True,
   'model_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/nabra_fp32.onnx?download=true',
   'vocab_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/vocab.json?download=true',
   'voice_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/voices_af_msa.pt?download=true',
   'url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX','lang':'ar',
   'source':'Hugging Face: oddadmix/Nabra-82M-v0.1; ONNX export by marwanelamami','license':'Apache-2.0'},
+ {'id':'nabra-82m-arabic-int8','name':'Nabra 82M Arabic','language':'Arabic (Modern Standard)','engine':'Kokoro','quality':'Compact INT8','speakers':1,'nabra_sherpa':True,
+  'url':f'{PIPER_PREFIX}/nabra-82m-arabic-int8.tar.bz2','model':'model.int8.onnx','lang':'ar',
+  'source':'Nabra-82M by oddadmix; sherpa-onnx package by marwanelamami','license':'Apache-2.0'},
  {'id':'mixer-tts-en-us-vocos-int8','name':'Mixer-TTS English','language':'English (United States)','engine':'Mixer-TTS','quality':'Vocos INT8','speakers':1,'mixer_tts_native':True,
   'model_url':'https://huggingface.co/thewh1teagle/mixer-tts/resolve/main/synthetic_ft_80_best_vocos_int8.onnx?download=true',
   'url':'https://huggingface.co/thewh1teagle/mixer-tts','lang':'en-us','source':'Hugging Face: thewh1teagle/mixer-tts; Mixer-TTS by NVIDIA NeMo contributors','license':'See upstream repository and model card'},

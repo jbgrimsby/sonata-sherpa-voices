@@ -40,9 +40,14 @@ class NabraOnnxEngine:
         metadata = self.session.get_modelmeta().custom_metadata_map
         model_config = json.loads(metadata.get("kokoro_config") or "{}")
         vocab = model_config.get("vocab", {})
-        vocab_path = self.voice_path.parent / config.get("vocab", "vocab.json")
+        vocab_path = self.voice_path.parent / config.get(
+            "vocab", config.get("tokens", "vocab.json")
+        )
         if not vocab and vocab_path.is_file():
-            vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
+            if vocab_path.suffix.casefold() == ".json":
+                vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
+            else:
+                vocab = self._load_tokens(vocab_path)
         self.vocab = {str(key): int(value) for key, value in vocab.items()}
         if not self.vocab:
             raise RuntimeError("The Nabra model has no usable vocabulary")
@@ -79,6 +84,11 @@ class NabraOnnxEngine:
         path = Path(path)
         if path.suffix.casefold() == ".npy":
             return np.load(path)
+        if path.suffix.casefold() == ".bin":
+            values = np.fromfile(path, dtype="<f4")
+            if values.size < 510 * 256 or values.size % 256:
+                raise RuntimeError("The Nabra speaker pack has an unexpected size")
+            return values.reshape((-1, 1, 256))
         # torch.save stores this plain float32 tensor in a ZIP container.  Read
         # its storage directly so the installed voice never needs PyTorch.
         with zipfile.ZipFile(path) as archive:
@@ -89,6 +99,19 @@ class NabraOnnxEngine:
         if values.size < 510 * 256 or values.size % 256:
             raise RuntimeError("The Nabra speaker pack has an unexpected size")
         return values.reshape((-1, 1, 256))
+
+    @staticmethod
+    def _load_tokens(path):
+        vocab = {}
+        for raw_line in Path(path).read_text(encoding="utf-8").splitlines():
+            token, separator, value = raw_line.rpartition(" ")
+            if not separator:
+                continue
+            try:
+                vocab[token] = int(value)
+            except ValueError:
+                continue
+        return vocab
 
     def close(self):
         espeak = getattr(self, "_espeak", None)

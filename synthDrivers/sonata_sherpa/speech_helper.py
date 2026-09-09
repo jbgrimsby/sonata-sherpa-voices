@@ -12,6 +12,7 @@ import sys
 import threading
 import time
 import traceback
+import wave
 from multiprocessing.connection import Listener
 from pathlib import Path
 
@@ -620,6 +621,8 @@ class ModelHost:
         first_audio_at = None
         chunk_count = 0
         lookahead_wait_ms = 0
+        captured_pcm = bytearray()
+        event = "error"
 
         def emit_audio(pcm):
             nonlocal first_audio_at
@@ -627,6 +630,8 @@ class ModelHost:
                 return
             if first_audio_at is None:
                 first_audio_at = time.perf_counter()
+            if os.environ.get("SONATA_TEST_CAPTURE_DIR"):
+                captured_pcm.extend(pcm)
             self.send({"event": "audio", "request_id": request_id, "pcm": pcm})
 
         try:
@@ -695,8 +700,59 @@ class ModelHost:
                     f"{pocket_details}"
                 ),
             })
+            self._write_test_capture(
+                message,
+                captured_pcm,
+                started_at,
+                first_audio_at,
+                finished_at,
+                event,
+                chunk_count,
+            )
             if self.active_request == request_id:
                 self.active_request = None
+
+    def _write_test_capture(
+        self, message, pcm, started_at, first_audio_at, finished_at, event, chunk_count
+    ):
+        """Write opt-in test evidence; normal Sonata sessions never enter here."""
+        capture_root = os.environ.get("SONATA_TEST_CAPTURE_DIR")
+        if not capture_root:
+            return
+        try:
+            root = Path(capture_root)
+            root.mkdir(parents=True, exist_ok=True)
+            request_id = re.sub(r"[^A-Za-z0-9_.-]+", "_", str(message["request_id"]))
+            stamp = time.strftime("%Y%m%d-%H%M%S")
+            stem = f"{stamp}-{request_id}"
+            wav_name = stem + ".wav"
+            if pcm:
+                with wave.open(os.fspath(root / wav_name), "wb") as output:
+                    output.setnchannels(1)
+                    output.setsampwidth(2)
+                    output.setframerate(int(self.sample_rate))
+                    output.writeframes(bytes(pcm))
+            record = {
+                "request_id": message["request_id"],
+                "text": message.get("text", ""),
+                "language": message.get("language"),
+                "model_engine": message.get("model_engine"),
+                "helper_engine": self.engine,
+                "event": event,
+                "chunks": chunk_count,
+                "sample_rate": int(self.sample_rate),
+                "audio_seconds": len(pcm) / float(max(1, int(self.sample_rate)) * 2),
+                "first_audio_ms": (
+                    -1 if first_audio_at is None else int((first_audio_at - started_at) * 1000)
+                ),
+                "total_ms": int((finished_at - started_at) * 1000),
+                "wav": wav_name if pcm else None,
+            }
+            with (root / "manifest.jsonl").open("a", encoding="utf-8") as manifest:
+                manifest.write(json.dumps(record, ensure_ascii=False) + "\n")
+        except Exception:
+            # Evidence capture must never be allowed to break speech.
+            pass
 
     def _synthesize_espeak(self, message, emit_audio):
         espeak_module.synthesize(
