@@ -5,7 +5,7 @@ import wx, gui, globalPluginHandler, addonHandler, core, globalVars, config, ui
 from nvwave import WavePlayer
 from logHandler import log
 from .catalog import load_catalog, SHERPA_ESPEAK_DATA_URL
-from .language_catalog import language_groups
+from .language_catalog import families_for_language, language_groups
 from . import shared_espeak
 addonHandler.initTranslation()
 ADDON=Path(__file__).resolve().parents[2]
@@ -188,27 +188,28 @@ class DownloadableVoicesPanel(wx.Panel):
   languageSet=set()
   for item in catalog: languageSet.update(language_groups(item))
   languages=[_('All languages')]+sorted(languageSet,key=str.lower)
-  families=[_('All families')]+sorted({_familyLabel(v.get('engine')) for v in catalog},key=str.lower)
   oldLang=self.language.GetStringSelection() or _('All languages'); oldFamily=self.family.GetStringSelection() or _('All families')
-  self.language.Set(languages); self.family.Set(families)
-  self.language.SetStringSelection(oldLang if oldLang in languages else _('All languages')); self.family.SetStringSelection(oldFamily if oldFamily in families else _('All families'))
-  language=self.language.GetStringSelection(); family=self.family.GetStringSelection()
-  if family!=_('All families') and not any(self._matchesFilters(item,language,family) for item in catalog):
-   self.family.SetStringSelection(_('All families'))
+  self.language.Set(languages)
+  self.language.SetStringSelection(oldLang if oldLang in languages else _('All languages'))
+  self._updateFamilyChoices(oldFamily)
   self.populate()
+ def _updateFamilyChoices(self,preferredFamily=None):
+  language=self.language.GetStringSelection() or _('All languages')
+  allFamilies=_('All families')
+  families=[allFamilies]+families_for_language(
+   getattr(self,'catalog',[]),language,_('All languages'),_familyLabel
+  )
+  current=preferredFamily or self.family.GetStringSelection() or allFamilies
+  self.family.Set(families)
+  self.family.SetStringSelection(current if current in families else allFamilies)
  def _matchesFilters(self,item,language,family):
   if language and language!=_('All languages') and language not in language_groups(item): return False
   if family and family!=_('All families') and _familyLabel(item.get('engine'))!=family: return False
   return True
  def onLanguageFilter(self,event):
-  language=self.language.GetStringSelection(); family=self.family.GetStringSelection()
-  if family and family!=_('All families') and not any(self._matchesFilters(item,language,family) for item in getattr(self,'catalog',[])):
-   self.family.SetStringSelection(_('All families'))
+  self._updateFamilyChoices()
   self.populate()
  def onFamilyFilter(self,event):
-  language=self.language.GetStringSelection(); family=self.family.GetStringSelection()
-  if language and language!=_('All languages') and not any(self._matchesFilters(item,language,family) for item in getattr(self,'catalog',[])):
-   self.language.SetStringSelection(_('All languages'))
   self.populate()
  def populate(self,selectId=None,installedId=None):
   catalog=getattr(self,'catalog',[]); lang=self.language.GetStringSelection(); family=self.family.GetStringSelection(); q=self.search.GetValue().strip().lower()

@@ -45,3 +45,15 @@ def language_groups(item):
     # Every current catalog entry has a language code. Retain a readable
     # escape hatch for future third-party entries instead of hiding them.
     return [str(item.get("language") or "Unknown").strip()]
+
+
+def families_for_language(catalog, language, all_languages, family_label):
+    """Return only model families available for the selected language."""
+    return sorted(
+        {
+            family_label(item.get("engine"))
+            for item in catalog
+            if language == all_languages or language in language_groups(item)
+        },
+        key=str.casefold,
+    )
