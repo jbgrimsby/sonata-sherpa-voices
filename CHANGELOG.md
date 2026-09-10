@@ -1,3 +1,9 @@
+## Unreleased
+- Add the GPL-3.0 Catalan Matcha Multiaccent model with eight regional
+  accents through the existing fused WaveNeXt engine.
+- Add the Apache-2.0 Catalan Matcha Central grapheme model with 80 speakers.
+- Add the Apache-2.0 Colombian Spanish OptiSpeech Marcia model.
+
 ## 2026.1
 - Bundle the Jim Grimsby Jr. Pocket voice and its leveled source recording
   with the speaker's permission as an example of the built-in recording and
