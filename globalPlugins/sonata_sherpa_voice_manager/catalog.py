@@ -195,9 +195,6 @@ def _phoonnx_frontend_models():
     result=[]
     for slug,name,url in styles:
         result.append(dict(common,id='phoonnx-tuga-kokoro-pt-'+slug,name='Tuga Kokoro '+name,style_url=url,style_name=slug+'.bin'))
-    for name in ('irina','natasha','tamara'):
-        root=base+'/phoonnx-vits/resolve/main/vosk__'+name
-        result.append({'id':'phoonnx-vosk-'+name,'name':'Vosk '+name.title(),'language':'Russian','engine':'Vosk','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'model_url':root+'/model.onnx','config_url':root+'/config.json','dictionary_url':root+'/dictionary','phoneme_type':'vosk','alphabet':'vosk','lang':'ru-RU','url':base+'/phoonnx-vits','source':'Phoonnx and alphacep Vosk TTS','license':'Phoonnx Apache-2.0; see upstream model card'})
     return result
 
 NATIVE_MODELS = [
