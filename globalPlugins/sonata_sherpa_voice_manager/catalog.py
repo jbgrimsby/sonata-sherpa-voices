@@ -7,6 +7,7 @@ catalog from Hugging Face, cache it, then merge it with sherpa-native models.
 import json
 import re
 import urllib.request
+from urllib.parse import quote
 from pathlib import Path
 
 PIPER_CATALOG_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/voices.json"
@@ -15,6 +16,36 @@ SHERPA_ESPEAK_DATA_URL = f"{PIPER_PREFIX}/espeak-ng-data.tar.bz2"
 TINY_TTS_RAW = "https://raw.githubusercontent.com/tronghieuit/tiny-tts/develop"
 PIPER_SAMPLES_PREFIX = "https://rhasspy.github.io/piper-samples/samples"
 SHERPA_TTS_RELEASE_API = "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/tts-models"
+OPENVOICEOS_PIPER_API = (
+    "https://huggingface.co/api/models?author=OpenVoiceOS&search=pipertts"
+    "&limit=100&full=true"
+)
+OPENVOICEOS_PIPER_RE = re.compile(
+    r"^OpenVoiceOS/pipertts_([a-z]{2,3}-[A-Z]{2})_(.+)$"
+)
+# A repository must declare one of these licenses before it can appear in the
+# manager. This deliberately excludes old or incomplete repositories whose
+# model-weight permissions cannot be established.
+OPENVOICEOS_PIPER_LICENSES = {
+    "apache-2.0": "Apache-2.0",
+    "bsd-3-clause": "BSD-3-Clause",
+    "cc-by-4.0": "CC BY 4.0",
+    "cc-by-nc-4.0": "CC BY-NC 4.0",
+    "cc-by-nc-nd-4.0": "CC BY-NC-ND 4.0; noncommercial use only; attribution required; no derivatives",
+    "cc0-1.0": "CC0 1.0",
+    "mit": "MIT",
+}
+OPENVOICEOS_LANGUAGE_NAMES = {
+    "de-DE": "German (Germany)",
+    "en-GB": "English (United Kingdom)",
+    "en-US": "English (United States)",
+    "es-ES": "Spanish (Spain)",
+    "fr-FR": "French (France)",
+    "it-IT": "Italian (Italy)",
+    "nl-NL": "Dutch (Netherlands)",
+    "pt-BR": "Portuguese (Brazil)",
+    "pt-PT": "Portuguese (Portugal)",
+}
 KITTEN_ASSET_RE = re.compile(
     r"^kitten-(nano|micro|mini)-([a-z]{2})-v(\d+)_(\d+)(?:-(fp16|fp32|int8))?\.tar\.bz2$",
     re.IGNORECASE,
@@ -409,6 +440,100 @@ def _piper_item(key, meta):
         'lang': language_code or language_family or 'und',
     }
 
+def _openvoiceos_license(record):
+    tags = record.get('tags') or []
+    for tag in tags:
+        if isinstance(tag, str) and tag.startswith('license:'):
+            slug = tag.partition(':')[2].casefold()
+            if slug in OPENVOICEOS_PIPER_LICENSES:
+                return slug
+    card_data = record.get('cardData') or {}
+    slug = str(card_data.get('license') or '').casefold()
+    return slug if slug in OPENVOICEOS_PIPER_LICENSES else None
+
+def _openvoiceos_piper_item(record):
+    """Convert one explicit-license OpenVoiceOS repository to a raw Piper item."""
+    if not isinstance(record, dict):
+        return None
+    repo_id = str(record.get('id') or record.get('modelId') or '')
+    match = OPENVOICEOS_PIPER_RE.fullmatch(repo_id)
+    if not match or record.get('private') or record.get('disabled') or record.get('gated'):
+        return None
+    license_slug = _openvoiceos_license(record)
+    if not license_slug:
+        return None
+    filenames = {
+        str(sibling.get('rfilename') or '')
+        for sibling in (record.get('siblings') or [])
+        if isinstance(sibling, dict)
+    }
+    model_files = sorted(
+        filename for filename in filenames
+        if filename.endswith('.onnx') and f'{filename}.json' in filenames
+    )
+    # Do not guess between multiple exports. A future repository with more than
+    # one model must describe which export belongs in the NVDA catalog.
+    if len(model_files) != 1:
+        return None
+    language_code, voice_slug = match.groups()
+    model_file = model_files[0]
+    encoded_repo = quote(repo_id, safe='/')
+    encoded_model = quote(model_file, safe='/')
+    voice_name = ' '.join(part.capitalize() for part in re.split(r'[-_]+', voice_slug))
+    return {
+        'id': 'openvoiceos-piper-' + re.sub(r'[^a-z0-9]+', '-', repo_id.casefold()).strip('-'),
+        'name': voice_name,
+        'language': OPENVOICEOS_LANGUAGE_NAMES.get(language_code, language_code),
+        'engine': 'VITS / Piper',
+        'quality': 'OpenVoiceOS FP32',
+        'speakers': 1,
+        'speaker_names': ['Default speaker'],
+        'speaker_ids': [0],
+        'raw_piper': True,
+        'model_url': f'https://huggingface.co/{encoded_repo}/resolve/main/{encoded_model}',
+        'config_url': f'https://huggingface.co/{encoded_repo}/resolve/main/{encoded_model}.json',
+        'url': f'https://huggingface.co/{encoded_repo}',
+        'lang': language_code,
+        'license': OPENVOICEOS_PIPER_LICENSES[license_slug],
+        'source': f'Hugging Face: {repo_id}',
+    }
+
+def _read_openvoiceos_piper_cache(cache_path):
+    try:
+        records = json.loads(cache_path.read_text(encoding='utf-8'))
+    except Exception:
+        return []
+    if not isinstance(records, list):
+        return []
+    items = [_openvoiceos_piper_item(record) for record in records]
+    return [item for item in items if item]
+
+def _load_openvoiceos_piper_catalog(piper_cache_path, refresh=False):
+    """Load an independent Piper feed without risking the primary catalog."""
+    cache_path = piper_cache_path.with_name('openVoiceOsPiperVoices.json')
+    if refresh or not cache_path.exists():
+        try:
+            request = urllib.request.Request(
+                OPENVOICEOS_PIPER_API,
+                headers={'User-Agent':'NVDA Sonata Sherpa Voices'},
+            )
+            with urllib.request.urlopen(request, timeout=30) as response:
+                records = json.loads(response.read().decode('utf-8'))
+            relevant = [
+                record for record in records
+                if isinstance(record, dict)
+                and OPENVOICEOS_PIPER_RE.fullmatch(str(record.get('id') or record.get('modelId') or ''))
+            ] if isinstance(records, list) else []
+            if not relevant:
+                raise RuntimeError('The OpenVoiceOS catalog contained no Piper repositories')
+            cache_path.parent.mkdir(parents=True, exist_ok=True)
+            cache_path.write_text(json.dumps(relevant), encoding='utf-8')
+        except Exception:
+            # This is an optional second source. Network or format failures must
+            # neither hide the main Piper catalog nor erase the last good cache.
+            pass
+    return _read_openvoiceos_piper_cache(cache_path) if cache_path.exists() else []
+
 def load_catalog(cache_path: Path, refresh=False):
     piper = None
     if refresh or not cache_path.exists():
@@ -427,6 +552,7 @@ def load_catalog(cache_path: Path, refresh=False):
         piper = json.loads(cache_path.read_text(encoding='utf-8'))
     result = list(NATIVE_MODELS)
     result.extend(_load_kitten_catalog(cache_path, refresh=refresh))
+    result.extend(_load_openvoiceos_piper_catalog(cache_path, refresh=refresh))
     if isinstance(piper, dict):
         result.extend(_piper_item(k, v) for k, v in sorted(piper.items()))
     return result
