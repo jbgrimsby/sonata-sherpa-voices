@@ -22,6 +22,9 @@ LIBS = ADDON_ROOT / "libs"
 for path in (os.fspath(LIBS), os.fspath(BASE)):
     if path not in sys.path:
         sys.path.insert(0, path)
+PHOONNX_RUNTIME = LIBS / "phoonnx_runtime"
+if PHOONNX_RUNTIME.is_dir() and os.fspath(PHOONNX_RUNTIME) not in sys.path:
+    sys.path.insert(0, os.fspath(PHOONNX_RUNTIME))
 
 def _load_module(name, path):
     spec = importlib.util.spec_from_file_location(name, path)
@@ -61,6 +64,7 @@ nabra_module = _load_module(
     "sonata_helper_nabra",
     BASE / "nabra_onnx_engine.py",
 )
+phoonnx_module = _load_module("sonata_helper_phoonnx", BASE / "phoonnx_engine.py")
 espeak_module = _load_module(
     "sonata_helper_espeak",
     BASE / "espeak_fallback_engine.py",
@@ -172,6 +176,7 @@ class ModelHost:
         self.matcha_fused = None
         self.mixer_tts = None
         self.nabra = None
+        self.phoonnx = None
         self.sample_rate = 24000
         self.pocket_metrics = None
         self.pocket_banks = {}
@@ -265,6 +270,9 @@ class ModelHost:
         if self.nabra:
             self.nabra.close()
             self.nabra = None
+        if self.phoonnx:
+            self.phoonnx.close()
+            self.phoonnx = None
 
     def load_sherpa(self, message):
         if not self.stop_generation(wait=True):
@@ -509,6 +517,28 @@ class ModelHost:
                 "options": dict(self.options),
             }
 
+    def load_phoonnx(self, message):
+        if not self.stop_generation(wait=True):
+            raise RuntimeError("The previous Sonata utterance is still stopping")
+        with self.model_lock:
+            self._release_matcha_fused()
+            config_path = Path(message["config_path"])
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            self.phoonnx = phoonnx_module.PhoonnxEngine(config_path)
+            self.pocket = None
+            self.pocket_active_voice = None
+            self.tiny = self.optispeech = self.glowtts = self.fastpitch = None
+            self.engine = "phoonnx"
+            self.sample_rate = self.phoonnx.sample_rate
+            self.options.update({"speaker": 0})
+            return {
+                "voice_id": config.get("id", config_path.parent.name),
+                "supports_streaming_output": False,
+                "sample_rate": self.sample_rate,
+                "speakers": {0: "Default speaker"},
+                "options": dict(self.options),
+            }
+
     def load_pocket(self, message):
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
@@ -658,6 +688,13 @@ class ModelHost:
                 chunk_count = self._synthesize_mixer_tts(message, emit_audio)
             elif self.engine == "nabra":
                 chunk_count = self._synthesize_nabra(message, emit_audio)
+            elif self.engine == "phoonnx":
+                chunk_count = 0
+                for pcm in self.phoonnx.stream(message["text"], self.cancel_event.is_set):
+                    if self.cancel_event.is_set():
+                        break
+                    emit_audio(pcm)
+                    chunk_count += 1
             else:
                 raise RuntimeError("No Sonata model is loaded")
             event = "cancelled" if self.cancel_event.is_set() else "audio_end"
@@ -1019,6 +1056,9 @@ class ModelHost:
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_nabra":
             result = self.load_nabra(message)
+            self.send({"event": "response", "request_id": request_id, "result": result})
+        elif command == "load_phoonnx":
+            result = self.load_phoonnx(message)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "set_options":
             result = self.set_options(message["values"])

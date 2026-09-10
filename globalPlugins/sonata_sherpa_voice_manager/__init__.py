@@ -465,6 +465,9 @@ class VoiceManager(wx.Dialog):
    if v.get('nabra_native'):
     self._installNabra(v,dlg)
     return
+   if v.get('phoonnx_native'):
+    self._installPhoonnx(v,dlg)
+    return
    if v.get('raw_piper'):
     self._installRawPiper(v,dlg)
     return
@@ -590,6 +593,43 @@ class VoiceManager(wx.Dialog):
   except Exception as ex:
    log.exception('Failed to install sherpa voice')
    wx.CallAfter(self._finishInstallDialog,dlg,self._installFailed,v,ex)
+
+ def _installPhoonnx(self,v,dlg):
+  """Install a Phoonnx voice and share identical acoustic-model files."""
+  VOICES.mkdir(parents=True,exist_ok=True); MODELS.mkdir(parents=True,exist_ok=True)
+  sharedId=v.get('shared_model_id') or v['id']
+  modelRoot=MODELS/('phoonnx-'+sharedId.replace('/','_'))
+  dest=VOICES/('catalog-'+v['id'].replace('/','_'))
+  staging=dest.with_name(dest.name+'-installing')
+  if staging.exists(): shutil.rmtree(staging)
+  staging.mkdir(parents=True)
+  try:
+   downloads=[('model.onnx',v['model_url']),('config.json',v['config_url'])]
+   if v.get('dictionary_url'): downloads.append(('dictionary',v['dictionary_url']))
+   modelRoot.mkdir(parents=True,exist_ok=True)
+   for index,(name,url) in enumerate(downloads):
+    target=modelRoot/name
+    if not target.exists() or target.stat().st_size==0:
+     wx.CallAfter(dlg.Update,min(85,10+index*25),_('Downloading model files...'))
+     partial=target.with_suffix(target.suffix+'.part')
+     req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+     with urllib.request.urlopen(req,timeout=180) as src, open(partial,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
+     os.replace(partial,target)
+   if v.get('style_url'):
+    styleName=v.get('style_name') or 'style.bin'; styleTarget=staging/styleName
+    req=urllib.request.Request(v['style_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+    with urllib.request.urlopen(req,timeout=120) as src, open(styleTarget,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
+   rel=lambda p:os.path.relpath(os.fspath(p),os.fspath(staging)).replace('\\','/')
+   config={'catalog_id':v['id'],'catalog_engine':v['engine'],'engine':'phoonnx','id':v['id'],'name':v['name'],'display_language':v['language'],'language':v['lang'].replace('-','_'),'quality':v['quality'],'model':rel(modelRoot/'model.onnx'),'model_config':rel(modelRoot/'config.json'),'phoneme_type':v['phoneme_type'],'alphabet':v['alphabet'],'speakers':{'0':'Default speaker'},'default_speaker':0}
+   if v.get('dictionary_url'): config['dictionary']=rel(modelRoot/'dictionary')
+   if v.get('style_url'): config['style']=v.get('style_name') or 'style.bin'
+   (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+   if dest.exists(): shutil.rmtree(dest)
+   staging.rename(dest)
+  except Exception:
+   if staging.exists(): shutil.rmtree(staging)
+   raise
+  wx.CallAfter(dlg.Update,100,_('Voice installed'))
 
  def _installRawPiper(self,v,dlg):
   """Install a verified upstream Piper ONNX/config pair for Sherpa."""

@@ -1,0 +1,114 @@
+Metadata-Version: 2.4
+Name: ovos-config
+Version: 3.5.0a1
+Summary: ovos-core configuration module
+Author-email: jarbasAI <jarbas@openvoiceos.com>
+License: Apache-2.0
+Project-URL: Homepage, https://github.com/OpenVoiceOS/ovos-config
+Project-URL: Repository, https://github.com/OpenVoiceOS/ovos-config
+Requires-Python: >=3.9
+Description-Content-Type: text/markdown
+License-File: LICENSE
+Requires-Dist: PyYAML<7.0.0,>=6.0.3
+Requires-Dist: combo_lock~=0.3
+Requires-Dist: python-dateutil~=2.9
+Requires-Dist: ovos-utils<1.0.0,>=0.8.5
+Requires-Dist: rich-click~=1.9
+Provides-Extra: test
+Requires-Dist: pytest; extra == "test"
+Requires-Dist: pytest-cov; extra == "test"
+Requires-Dist: ovos-bus-client; extra == "test"
+Dynamic: license-file
+
+[![License](https://img.shields.io/badge/License-Apache%202.0-blue.svg)](LICENSE.md) 
+![Unit Tests](https://github.com/OpenVoiceOS/ovos-core/actions/workflows/unit_tests.yml/badge.svg)
+[![codecov](https://codecov.io/gh/OpenVoiceOS/ovos-config/branch/dev/graph/badge.svg?token=CS7WJH4PO2)](https://codecov.io/gh/OpenVoiceOS/ovos-config)
+[![PRs Welcome](https://img.shields.io/badge/PRs-welcome-brightgreen.svg)](http://makeapullrequest.com)
+[![Chat](https://img.shields.io/matrix/openvoiceos-general:matrix.org)](https://matrix.to/#/#OpenVoiceOS-general:matrix.org)
+[![GitHub Discussions](https://img.shields.io/github/discussions/OpenVoiceOS/OpenVoiceOS?label=OVOS%20Discussions)](https://github.com/OpenVoiceOS/OpenVoiceOS/discussions)
+
+# OVOS-config
+
+helper package to interact with the OVOS configuration
+
+## Configuration stack
+
+OVOS merges several configuration files into a single configuration. They are
+loaded in the following order, with later layers overriding earlier ones:
+
+| Layer | Path | Written by |
+|-------|------|------------|
+| `DefaultConfig` | bundled `mycroft.conf` | OVOS (read only) |
+| `DistributionConfig` | `/usr/share/mycroft/mycroft.conf` | distribution/image maintainers (read only) |
+| `SystemConfig` | `/etc/mycroft/mycroft.conf` | system administrators (read only) |
+| `AssistantConfig` | `~/.config/mycroft/runtime.conf` | OVOS itself, at runtime |
+| `UserConfig` | `~/.config/mycroft/mycroft.conf` | the user |
+
+So the effective priority is `user > assistant > system > distribution > default`.
+
+`AssistantConfig` (`runtime.conf`) is the place for OVOS components (skills and
+plugins, e.g. automatic location detection) to persist runtime changes. Keeping
+these writes out of the user config means OVOS can never accidentally corrupt or
+overwrite settings the user authored. Use `update_assistant_config(config, bus)`
+to write to it programmatically.
+
+> Remote configuration (the old Mycroft Home / `mycroft.ai` backend) has been
+> removed. `RemoteConf` and the `Mycroft*`-prefixed config classes remain as
+> deprecated aliases and will be dropped in a future release.
+
+## Command Line usage
+
+A small helper tool is included to quickly show, get or set config values
+
+<img width="1214" alt="ovos-config" src="https://user-images.githubusercontent.com/25036977/219516755-b454f28f-2a34-4caf-a91f-6182ff68049a.png">
+
+Quick rundown (cli):
+
+* `ovos-config get`
+  
+  * Loose search (search a key or parts therof):\
+  \
+Given an entry of
+
+        {'PHAL': {
+                'ovos-PHAL-plugin-system': {
+                        'enabled': True
+                },
+                'ovos-PHAL-plugin-connectivity-events': {
+                        'enabled': True
+                },
+                ... 
+        }
+
+    `ovos-config get -k phal` would yield  **all**  PHAL entries and present it to the user (and the path where they were found)
+
+
+  * Strict search (search keys in a distinct location): 
+
+    `ovos-config get -k /PHAL/ovos-PHAL-plugin-system/enabled` 
+
+    This will output only the value or exit out if no key is found (root slash indicating a strict search)
+
+* `ovos-config set` 
+
+  * Searches loosely for keys containing the query string and presents a choice to the user to define a value
+
+    `ovos-config set -k phal`
+    
+    <img width="423" alt="ovos-config2" src="https://user-images.githubusercontent.com/25036977/219526126-dfc547e7-6110-461a-92ba-83e850d03c70.png">
+
+    The type is derived from the joined config and thus can be safely cast into the user conf.\
+    Optionally a value (`-v`) can be sent as an argument.
+
+
+* `ovos-config autoconfigure`
+  
+![image](https://github.com/user-attachments/assets/7a39707e-ac56-498c-a269-337f4de88442)
+
+![image](https://github.com/user-attachments/assets/01ee6b46-c3c2-4fd9-b048-5fe3f074f031)
+
+
+* `ovos-config show` 
+
+  * Get a full table of either the joined, user (`-u`), system (`-s`) or assistant (`-a`) configuration.
+    This can be further refined by passing a `--section`, which can be listed with `ovos-config show -l`

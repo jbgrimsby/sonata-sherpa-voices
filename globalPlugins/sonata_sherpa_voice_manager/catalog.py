@@ -183,6 +183,23 @@ def _kokoro_language_packs(model_id, model_name, quality, url, model, speaker_na
         })
     return packs
 
+def _phoonnx_frontend_models():
+    base='https://huggingface.co/OpenVoiceOS'
+    common={'language':'Portuguese (Portugal)','engine':'Kokoro','quality':'European Portuguese','speakers':1,'phoonnx_native':True,'shared_model_id':'tuga-kokoro-pt','model_url':base+'/phoonnx-styletts2/resolve/main/tuga-kokoro-pt/model.onnx','config_url':base+'/phoonnx-styletts2/resolve/main/tuga-kokoro-pt/config.json','phoneme_type':'tugaphone','alphabet':'ipa','lang':'pt-PT-x-lisbon','url':base+'/phoonnx-styletts2','source':'Phoonnx and Tuga Kokoro','license':'Phoonnx Apache-2.0; see upstream model card'}
+    styles=(
+        ('tuga','Tuga',base+'/phoonnx-styletts2/resolve/main/tuga-kokoro-pt/voices/tuga.bin'),
+        ('alex','Alex','https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/pm_alex.bin'),
+        ('santa','Santa','https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/pm_santa.bin'),
+        ('adam','Adam','https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/am_adam.bin'),
+    )
+    result=[]
+    for slug,name,url in styles:
+        result.append(dict(common,id='phoonnx-tuga-kokoro-pt-'+slug,name='Tuga Kokoro '+name,style_url=url,style_name=slug+'.bin'))
+    for name in ('irina','natasha','tamara'):
+        root=base+'/phoonnx-vits/resolve/main/vosk__'+name
+        result.append({'id':'phoonnx-vosk-'+name,'name':'Vosk '+name.title(),'language':'Russian','engine':'Vosk','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'model_url':root+'/model.onnx','config_url':root+'/config.json','dictionary_url':root+'/dictionary','phoneme_type':'vosk','alphabet':'vosk','lang':'ru-RU','url':base+'/phoonnx-vits','source':'Phoonnx and alphacep Vosk TTS','license':'Phoonnx Apache-2.0; see upstream model card'})
+    return result
+
 NATIVE_MODELS = [
  {'id':'nabra-82m-ar-v0_1-fp32','name':'Nabra 82M Arabic','language':'Arabic (Modern Standard)','engine':'Kokoro','quality':'FP32','speakers':1,'nabra_native':True,
   'model_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/nabra_fp32.onnx?download=true',
@@ -272,6 +289,7 @@ NATIVE_MODELS = [
  {'id':'vits-melo-tts-en','name':'Melo English','language':'English','engine':'Melo','quality':'Full precision','speakers':5,'speaker_names':['EN-Default','EN-US','EN-BR','EN_INDIA','EN-AU'],'url':f'{PIPER_PREFIX}/vits-melo-tts-en.tar.bz2','model':'model.onnx','lang':'en-us','source':'Hugging Face: myshell-ai/MeloTTS-English'},
  {'id':'vits-melo-tts-zh_en','name':'Melo Chinese-English','language':'Chinese / English','engine':'Melo','quality':'Full precision','speakers':1,'url':f'{PIPER_PREFIX}/vits-melo-tts-zh_en.tar.bz2','model':'model.onnx','lang':'zh-cn','languages':['zh-cn','en-us'],'source':'Hugging Face: myshell-ai/MeloTTS-Chinese'},
 ]
+NATIVE_MODELS += _phoonnx_frontend_models()
 NATIVE_MODELS += _kokoro_language_packs('kokoro-multi-lang-v1_0','Kokoro 1.0 Full','Full precision',f'{PIPER_PREFIX}/kokoro-multi-lang-v1_0.tar.bz2','model.onnx',KOKORO_V10)
 NATIVE_MODELS += _kokoro_language_packs('kokoro-multi-lang-v1_1','Kokoro 1.1 Full','Full precision',f'{PIPER_PREFIX}/kokoro-multi-lang-v1_1.tar.bz2','model.onnx',KOKORO_V11)
 NATIVE_MODELS += _glowtts_models()

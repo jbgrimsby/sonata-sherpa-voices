@@ -173,9 +173,13 @@ def _start():
     startup = subprocess.STARTUPINFO()
     startup.dwFlags |= subprocess.STARTF_USESHOWWINDOW
     startup.wShowWindow = subprocess.SW_HIDE
+    helper_env = os.environ.copy()
+    helper_env["PYTHONUTF8"] = "1"
+    helper_env["PYTHONIOENCODING"] = "utf-8"
     _process = subprocess.Popen(
         [os.fspath(PYTHONW), os.fspath(HELPER), command_pipe, event_pipe, authkey.hex()],
         cwd=os.fspath(BASE), startupinfo=startup, creationflags=subprocess.CREATE_NO_WINDOW,
+        env=helper_env,
     )
     deadline = time.monotonic() + 15
     _command = _connect(command_pipe, authkey, deadline)
@@ -340,6 +344,8 @@ def ensure_voice(config_path):
                         "espeak_data_parent": os.fspath(data_dir.resolve().parent),
                     })
                 command = "load_" + engine
+            elif engine == "phoonnx":
+                command = "load_phoonnx"
             else:
                 command = "load_sherpa"
             try:
