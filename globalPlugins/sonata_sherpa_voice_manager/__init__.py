@@ -348,7 +348,11 @@ class VoiceManager(wx.Dialog):
   self.installedPanel.SetName(_('Installed voices')); self.downloadPanel.SetName(_('Downloadable voices'))
   self.panelSizer.Add(self.installedPanel,1,wx.EXPAND); self.panelSizer.Add(self.downloadPanel,1,wx.EXPAND); self.downloadPanel.Hide()
   content.Add(self.panelHost,1,wx.EXPAND|wx.TOP|wx.RIGHT|wx.BOTTOM,8); s.Add(content,1,wx.EXPAND)
-  close=wx.Button(p,wx.ID_CANCEL,_('&Close')); s.Add(close,0,wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM,8); p.SetSizer(s)
+  closeLabel=_('&Close')
+  # English already reserves Alt+C for Categories. Localized labels retain
+  # their translator-selected accelerator.
+  if closeLabel=='&Close': closeLabel='Cl&ose'
+  close=wx.Button(p,wx.ID_CANCEL,closeLabel); s.Add(close,0,wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM,8); p.SetSizer(s)
   self.categoryList.Bind(wx.EVT_LIST_ITEM_FOCUSED,self.onCategoryChange); self.categoryList.Bind(wx.EVT_LIST_ITEM_SELECTED,self.onCategoryChange)
   self.Bind(wx.EVT_CHAR_HOOK,self.onCharHook); self.Bind(wx.EVT_BUTTON,self.onClose,close); self.Bind(wx.EVT_CLOSE,self.onClose)
   self.categoryList.Select(0); self.categoryList.Focus(0); self.SetEscapeId(wx.ID_CANCEL); self.loadCatalog(False); self.CentreOnParent()
