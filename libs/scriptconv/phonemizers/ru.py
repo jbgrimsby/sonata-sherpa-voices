@@ -5,6 +5,7 @@ Currently one backend: the Vosk-TTS front-end, wrapping the vendored
 Russian voices can be driven from text without the ``vosk-tts`` package.
 """
 import re
+from pathlib import Path
 from typing import Iterator, List, Optional
 
 from quebra_frases import sentence_tokenize
@@ -12,6 +13,7 @@ from quebra_frases import sentence_tokenize
 from scriptconv.phonemizers.base import BasePhonemizer, PhonemizedChunks
 from scriptconv.phonemizers.enums import Alphabet
 from scriptconv.phonemizers._thirdparty.vosk_g2p import convert, load_dictionary
+from scriptconv.phonemizers._thirdparty.russian_stress import RussianStressor
 
 __all__ = ["VoskPhonemizer"]
 
@@ -56,13 +58,14 @@ class VoskPhonemizer(BasePhonemizer):
                 f"{Alphabet(alphabet).value!r} — use Alphabet.VOSK")
         self._dict_path = model
         self._dictionary: Optional[dict] = None  # lazy: dictionaries are large
+        self._stressor = RussianStressor(model) if model and Path(model).is_dir() else None
         super().__init__(alphabet)
 
     @property
     def dictionary(self) -> dict:
         """The loaded ``word -> [phoneme, …]`` map (empty without a path)."""
         if self._dictionary is None:
-            self._dictionary = load_dictionary(self._dict_path)
+            self._dictionary = {} if self._stressor else load_dictionary(self._dict_path)
         return self._dictionary
 
     @classmethod
@@ -74,6 +77,8 @@ class VoskPhonemizer(BasePhonemizer):
         tokens: List[str] = []
         # the em dash is a pause, and vosk only knows the ASCII hyphen
         text = text.replace("—", "-")
+        if self._stressor:
+            text = self._stressor(text)
         for word in self._SPLIT.split(text.lower()):
             if word == "":
                 continue

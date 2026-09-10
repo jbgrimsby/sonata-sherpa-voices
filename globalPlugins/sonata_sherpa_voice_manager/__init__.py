@@ -606,9 +606,13 @@ class VoiceManager(wx.Dialog):
   try:
    downloads=[('model.onnx',v['model_url']),('config.json',v['config_url'])]
    if v.get('dictionary_url'): downloads.append(('dictionary',v['dictionary_url']))
+   stressRoot=MODELS/'phoonnx-russian-stress'
+   if v.get('stress_urls'):
+    stressRoot.mkdir(parents=True,exist_ok=True)
+    downloads.extend((os.fspath(Path('..')/'phoonnx-russian-stress'/name),url) for name,url in v['stress_urls'].items())
    modelRoot.mkdir(parents=True,exist_ok=True)
    for index,(name,url) in enumerate(downloads):
-    target=modelRoot/name
+    target=(modelRoot/name).resolve()
     if not target.exists() or target.stat().st_size==0:
      wx.CallAfter(dlg.Update,min(85,10+index*25),_('Downloading model files...'))
      partial=target.with_suffix(target.suffix+'.part')
@@ -622,6 +626,7 @@ class VoiceManager(wx.Dialog):
    rel=lambda p:os.path.relpath(os.fspath(p),os.fspath(staging)).replace('\\','/')
    config={'catalog_id':v['id'],'catalog_engine':v['engine'],'engine':'phoonnx','id':v['id'],'name':v['name'],'display_language':v['language'],'language':v['lang'].replace('-','_'),'quality':v['quality'],'model':rel(modelRoot/'model.onnx'),'model_config':rel(modelRoot/'config.json'),'phoneme_type':v['phoneme_type'],'alphabet':v['alphabet'],'speakers':{'0':'Default speaker'},'default_speaker':0}
    if v.get('dictionary_url'): config['dictionary']=rel(modelRoot/'dictionary')
+   if v.get('stress_urls'): config['stress_model']=rel(stressRoot)
    if v.get('style_url'): config['style']=v.get('style_name') or 'style.bin'
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
    if dest.exists(): shutil.rmtree(dest)

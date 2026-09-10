@@ -195,6 +195,11 @@ def _phoonnx_frontend_models():
     result=[]
     for slug,name,url in styles:
         result.append(dict(common,id='phoonnx-tuga-kokoro-pt-'+slug,name='Tuga Kokoro '+name,style_url=url,style_name=slug+'.bin'))
+    stress_base='https://huggingface.co/TigreGotico/stressonnx-models/resolve/b8ba7afdb78534afa1a7f4794b98d019c3866aef/ru'
+    stress_files=('accentor.onnx','embedding.npy','ngram_dict.txt.gz','exceptions.txt.gz','skip_stress_words.txt.gz','skip_yo_words.txt.gz','meta.json')
+    for name in ('irina','natasha','tamara'):
+        root=base+'/phoonnx-vits/resolve/main/vosk__'+name
+        result.append({'id':'phoonnx-vosk-'+name,'name':'Vosk '+name.title(),'language':'Russian','engine':'Vosk','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':'vosk-'+name,'model_url':root+'/model.onnx','config_url':root+'/config.json','stress_urls':{file:stress_base+'/'+file for file in stress_files},'phoneme_type':'vosk','alphabet':'vosk','lang':'ru-RU','url':base+'/phoonnx-vits','source':'Phoonnx, alphacep Vosk TTS, and Silero stress','license':'Phoonnx and stressonnx Apache-2.0; Silero stress MIT; see upstream model cards'})
     return result
 
 NATIVE_MODELS = [

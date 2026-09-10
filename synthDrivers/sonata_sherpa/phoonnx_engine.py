@@ -28,14 +28,14 @@ class PhoonnxEngine:
             engine_params=engine_params or None,
             providers=["CPUExecutionProvider"],
         )
-        dictionary = self.config.get("dictionary")
-        if dictionary:
-            dictionary = os.fspath(self.root / dictionary)
-            self.voice.config.phonemizer_model = dictionary
+        frontend = self.config.get("stress_model") or self.config.get("dictionary")
+        if frontend:
+            frontend = os.fspath(self.root / frontend)
+            self.voice.config.phonemizer_model = frontend
             self.voice.phonemizer = get_phonemizer(
                 self.voice.config.phoneme_type,
                 alphabet=self.voice.config.alphabet,
-                model=dictionary,
+                model=frontend,
             )
         self.sample_rate = int(self.voice.config.sample_rate)
 
