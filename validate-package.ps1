@@ -80,7 +80,14 @@ import soundfile
 import _miniaudio
 print("Sonata release dependency imports passed")
 '@
-    & $python -c $importTest $temporary
+    # Windows PowerShell 5 can split and requote a multiline -c argument.
+    # Pass ASCII-safe Base64 instead so the embedded interpreter receives the
+    # dependency check byte-for-byte.
+    $encodedImportTest = [Convert]::ToBase64String(
+        [Text.Encoding]::UTF8.GetBytes($importTest)
+    )
+    $bootstrap = "import base64;exec(base64.b64decode('$encodedImportTest'))"
+    & $python -c $bootstrap $temporary
     if ($LASTEXITCODE -ne 0) {
         throw "Embedded runtime dependency import test failed"
     }
