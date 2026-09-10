@@ -365,10 +365,20 @@ def _build_session(
         cache_dir: Optional[Union[str, Path]],
 ) -> onnxruntime.InferenceSession:
     """Load a fresh session; see :func:`make_session` for the sharing."""
+    def default_options() -> onnxruntime.SessionOptions:
+        # Sonata runs every speech model conservatively for responsive screen
+        # reader use on older CPUs.  Keep this vendored Phoonnx runtime within
+        # the same two-thread budget; do not let ORT consume every core.
+        options = onnxruntime.SessionOptions()
+        options.intra_op_num_threads = 2
+        options.inter_op_num_threads = 1
+        options.execution_mode = onnxruntime.ExecutionMode.ORT_SEQUENTIAL
+        return options
+
     if not cache_dir:
         session = onnxruntime.InferenceSession(
             str(model_path),
-            sess_options=sess_options or onnxruntime.SessionOptions(),
+            sess_options=sess_options or default_options(),
             providers=resolved,
         )
         _warn_on_provider_fallback(resolved, session)
@@ -379,7 +389,7 @@ def _build_session(
 
     if cache_path.is_file():
         try:
-            cached_options = onnxruntime.SessionOptions()
+            cached_options = default_options()
             cached_options.graph_optimization_level = (
                 onnxruntime.GraphOptimizationLevel.ORT_DISABLE_ALL
             )
@@ -398,7 +408,7 @@ def _build_session(
             except OSError:
                 pass
 
-    build_options = sess_options or onnxruntime.SessionOptions()
+    build_options = sess_options or default_options()
     build_options.optimized_model_filepath = str(cache_path)
     session = onnxruntime.InferenceSession(
         str(model_path), sess_options=build_options, providers=resolved,

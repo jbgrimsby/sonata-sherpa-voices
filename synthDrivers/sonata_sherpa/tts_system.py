@@ -168,6 +168,16 @@ def _voice_family_metadata(metadata, key, name, language):
             str(metadata.get("model_variant_name") or metadata["model_variant_id"]),
         )
 
+    tuga_kokoro = re.match(r"^phoonnx-tuga-kokoro-pt-(tuga|alex|santa|adam)$", catalog_id)
+    if tuga_kokoro:
+        style = tuga_kokoro.group(1)
+        return (
+            "phoonnx-tuga-kokoro-pt",
+            "Tuga Kokoro Portuguese",
+            style,
+            style.title(),
+        )
+
     kokoro = re.match(r"^(kokoro-multi-lang-v\d+_\d+)-([a-z]{2})$", catalog_id)
     if kokoro:
         version = kokoro.group(1).rsplit("-v", 1)[1].replace("_", ".")
