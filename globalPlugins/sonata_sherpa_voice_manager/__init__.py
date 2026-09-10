@@ -395,12 +395,26 @@ class VoiceManager(wx.Dialog):
   # last profile that references it has gone away.
   try:
    if sharedModelId:
-    stillUsed=any(x['config'].get('shared_model_id')==sharedModelId for x in readInstalledVoices())
-    modelFolder=MODELS/sharedModelId.replace('/','_')
+    sharedModelPath=voice['config'].get('shared_model_path')
+    stillUsed=any(
+     x['config'].get('shared_model_path')==sharedModelPath
+     if sharedModelPath else x['config'].get('shared_model_id')==sharedModelId
+     for x in readInstalledVoices()
+    )
+    modelFolder=(voice['folder']/sharedModelPath).resolve() if sharedModelPath else MODELS/sharedModelId.replace('/','_')
     if not stillUsed and modelFolder.exists():
      shutil.rmtree(modelFolder)
   except Exception:
    log.exception('Voice was removed, but its unused shared model could not be cleaned up')
+  try:
+   stressModel=voice['config'].get('stress_model')
+   if stressModel:
+    stillUsed=any(x['config'].get('stress_model')==stressModel for x in readInstalledVoices())
+    stressFolder=(voice['folder']/stressModel).resolve()
+    if not stillUsed and stressFolder.exists():
+     shutil.rmtree(stressFolder)
+  except Exception:
+   log.exception('Voice was removed, but its unused shared stress model could not be cleaned up')
   try:
    if gruutLanguage:
     stillUsed=any(
@@ -624,7 +638,7 @@ class VoiceManager(wx.Dialog):
     req=urllib.request.Request(v['style_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
     with urllib.request.urlopen(req,timeout=120) as src, open(styleTarget,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
    rel=lambda p:os.path.relpath(os.fspath(p),os.fspath(staging)).replace('\\','/')
-   config={'catalog_id':v['id'],'catalog_engine':v['engine'],'engine':'phoonnx','id':v['id'],'name':v['name'],'display_language':v['language'],'language':v['lang'].replace('-','_'),'quality':v['quality'],'model':rel(modelRoot/'model.onnx'),'model_config':rel(modelRoot/'config.json'),'phoneme_type':v['phoneme_type'],'alphabet':v['alphabet'],'speakers':{'0':'Default speaker'},'default_speaker':0}
+   config={'catalog_id':v['id'],'catalog_engine':v['engine'],'engine':'phoonnx','id':v['id'],'name':v['name'],'display_language':v['language'],'language':v['lang'].replace('-','_'),'quality':v['quality'],'model':rel(modelRoot/'model.onnx'),'model_config':rel(modelRoot/'config.json'),'phoneme_type':v['phoneme_type'],'alphabet':v['alphabet'],'speakers':{'0':'Default speaker'},'default_speaker':0,'shared_model_id':sharedId,'shared_model_path':rel(modelRoot)}
    if v.get('dictionary_url'): config['dictionary']=rel(modelRoot/'dictionary')
    if v.get('stress_urls'): config['stress_model']=rel(stressRoot)
    if v.get('style_url'): config['style']=v.get('style_name') or 'style.bin'
