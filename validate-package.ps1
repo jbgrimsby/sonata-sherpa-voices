@@ -44,8 +44,11 @@ try {
     } finally {
         $reader.Dispose()
     }
-    if ($manifest -notmatch '(?m)^version\s*=\s*2026\.1\.1\s*$') {
-        throw "Package manifest is not version 2026.1.1"
+    $sourceManifest = Get-Content -LiteralPath (Join-Path $PSScriptRoot 'manifest.ini') -Raw
+    $expectedVersion = [regex]::Match($sourceManifest, '(?m)^version\s*=\s*([^\r\n]+)\s*$').Groups[1].Value.Trim()
+    $packageVersion = [regex]::Match($manifest, '(?m)^version\s*=\s*([^\r\n]+)\s*$').Groups[1].Value.Trim()
+    if (-not $expectedVersion -or $packageVersion -ne $expectedVersion) {
+        throw "Package manifest version '$packageVersion' does not match source version '$expectedVersion'"
     }
     $buffer = New-Object byte[] (1024 * 1024)
     foreach ($entry in $files) {
