@@ -1,4 +1,18 @@
 ## Unreleased
+
+## 2026.2
+- Add Nabra Arabic Kokoro support with bounded cancellation and shared eSpeak
+  data.
+- Add tested Catalan, Spanish, Colombian Spanish, Portuguese, and Russian
+  model choices, including Phoonnx and Kokoro-based voices.
+- Add the licensed OpenVoiceOS Piper catalog and compact sanoTTS PiperLite
+  voices while excluding candidates that failed short-utterance testing.
+- Filter the Model family list by the selected language while preserving the
+  All languages workflow.
+- Integrate Fettah Pınar's human-reviewed Turkish translation and complete a
+  tool-assisted audit of the remaining beta translations.
+- Resolve the Voice Manager Close accelerator conflict and repair shared model
+  cleanup and helper-runtime validation.
 - Fix fresh AI restoration installation by pinning its verified PyPA bootstrap
   script to an immutable upstream revision.
 - Add five exceptionally small English sanoTTS PiperLite voices: Amy Compact,
