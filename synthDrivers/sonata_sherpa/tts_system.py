@@ -230,6 +230,16 @@ def _voice_family_metadata(metadata, key, name, language):
             variant_name,
         )
 
+    sanotts = re.match(r"^sanotts-(amy)-(1p1m|1p46m|1p8m)$", catalog_id)
+    if sanotts:
+        speaker, size = sanotts.groups()
+        variant_names = {
+            "1p1m": "Compact 1.1M",
+            "1p46m": "Standard 1.46M",
+            "1p8m": "Large 1.8M",
+        }
+        return "sanotts-amy", "sanoTTS Amy", size, variant_names[size]
+
     pocket = re.match(r"^pocket-tts-native-(.+)-int8$", catalog_id)
     if pocket:
         bundle = pocket.group(1)

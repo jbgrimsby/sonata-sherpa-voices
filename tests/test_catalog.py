@@ -30,6 +30,29 @@ class NativeCatalogTests(unittest.TestCase):
         self.assertTrue(model["matcha_fused_native"])
         self.assertEqual("Apache-2.0", model["license"])
 
+    def test_sanotts_piperlite_models(self):
+        models = [
+            model for model in self.models.values()
+            if model.get("sanotts_native")
+        ]
+        self.assertEqual(5, len(models))
+        self.assertEqual(
+            {
+                "sanotts-amy-1p1m",
+                "sanotts-amy-1p46m",
+                "sanotts-amy-1p8m",
+                "sanotts-hfc-1p8m",
+                "sanotts-kristin-1p4m",
+            },
+            {model["id"] for model in models},
+        )
+        for model in models:
+            self.assertEqual("sanoTTS", model["engine"])
+            self.assertEqual("en-us", model["lang"])
+            self.assertEqual("MIT", model["license"])
+            self.assertTrue(model["archive_url"].endswith(".tar.gz"))
+        self.assertFalse(any("heart" in model["id"] for model in models))
+
 
 class OpenVoiceOsPiperCatalogTests(unittest.TestCase):
     @staticmethod

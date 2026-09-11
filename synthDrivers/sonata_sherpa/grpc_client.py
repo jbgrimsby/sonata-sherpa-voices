@@ -304,6 +304,8 @@ def ensure_voice(config_path):
                 engine = None
             if engine == "tinytts":
                 command = "load_tiny"
+            elif engine == "sanotts":
+                command = "load_sanotts"
             elif engine == "fastpitch":
                 command = "load_fastpitch"
             elif engine in ("optispeech", "glowtts", "matcha_fused", "mixer_tts", "nabra"):

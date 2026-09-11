@@ -462,6 +462,9 @@ class VoiceManager(wx.Dialog):
    if v.get('tinytts_native'):
     self._installTinyTTS(v,dlg)
     return
+   if v.get('sanotts_native'):
+    self._installSanoTTS(v,dlg)
+    return
    if v.get('optispeech_native'):
     self._installOptiSpeech(v,dlg)
     return
@@ -1159,6 +1162,44 @@ class VoiceManager(wx.Dialog):
    if staging.exists(): shutil.rmtree(staging)
    raise
   wx.CallAfter(dlg.Update,100,_('Nabra voice installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+
+ def _installSanoTTS(self,v,dlg):
+  VOICES.mkdir(parents=True,exist_ok=True)
+  dest=VOICES/('catalog-'+v['id'].replace('/','_'))
+  staging=dest.with_name(dest.name+'-installing')
+  if staging.exists(): shutil.rmtree(staging)
+  staging.mkdir(parents=True)
+  try:
+   with tempfile.TemporaryDirectory() as td:
+    archive=Path(td)/'voice.tar.gz'
+    wx.CallAfter(dlg.Update,10,_('Downloading sanoTTS voice...'))
+    req=urllib.request.Request(v['archive_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+    with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+     shutil.copyfileobj(src,out,1024*1024)
+    wx.CallAfter(dlg.Update,75,_('Installing sanoTTS voice...'))
+    with tarfile.open(archive,'r:gz') as tf:
+     _safeExtractTar(tf,staging)
+   required=('manifest.json','weights.fp16.bin','piper-phoneme-config.json')
+   missing=[name for name in required if not (staging/name).is_file()]
+   if missing: raise RuntimeError('The sanoTTS voice package is incomplete: '+', '.join(missing))
+   manifest=json.loads((staging/'manifest.json').read_text(encoding='utf-8'))
+   sampleRate=int(manifest.get('sample_rate') or 0)
+   if sampleRate <= 0: raise RuntimeError('The sanoTTS voice has no valid sample rate')
+   config={
+    'catalog_id':v['id'],'catalog_engine':'sanoTTS','engine':'sanotts',
+    'id':v['id'],'name':v['name'],'display_language':v.get('language','English'),
+    'language':v.get('lang','en-us').replace('-','_'),'quality':v.get('quality','Compact'),
+    'voice_dir':'.','sano_voice':v['sano_voice'],'sample_rate':sampleRate,
+    'speakers':{},'license':v.get('license',''),'source':v.get('source',''),
+   }
+   (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+   if dest.exists(): shutil.rmtree(dest)
+   staging.rename(dest)
+  except Exception:
+   if staging.exists(): shutil.rmtree(staging)
+   raise
+  wx.CallAfter(dlg.Update,100,_('sanoTTS voice installed'))
   wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
 
  def _installNabraSherpa(self,v,dlg):

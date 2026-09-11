@@ -14,6 +14,7 @@ PIPER_CATALOG_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/vo
 PIPER_PREFIX = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models"
 SHERPA_ESPEAK_DATA_URL = f"{PIPER_PREFIX}/espeak-ng-data.tar.bz2"
 TINY_TTS_RAW = "https://raw.githubusercontent.com/tronghieuit/tiny-tts/develop"
+SANOTTS_VOICE_RELEASE = "https://github.com/Ampixa/sanoTTS/releases/download/voices-v1"
 PIPER_SAMPLES_PREFIX = "https://rhasspy.github.io/piper-samples/samples"
 SHERPA_TTS_RELEASE_API = "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/tts-models"
 OPENVOICEOS_PIPER_API = (
@@ -271,6 +272,11 @@ def _phoonnx_frontend_models():
     return result
 
 NATIVE_MODELS = [
+ {'id':'sanotts-amy-1p1m','name':'sanoTTS Amy','language':'English (United States)','engine':'sanoTTS','quality':'Compact 1.1M','speakers':1,'sanotts_native':True,'sano_voice':'amy-1p1m','archive_url':SANOTTS_VOICE_RELEASE+'/amy-en-1p1m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
+ {'id':'sanotts-amy-1p46m','name':'sanoTTS Amy','language':'English (United States)','engine':'sanoTTS','quality':'Standard 1.46M','speakers':1,'sanotts_native':True,'sano_voice':'amy','archive_url':SANOTTS_VOICE_RELEASE+'/amy-en-1p46m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
+ {'id':'sanotts-amy-1p8m','name':'sanoTTS Amy','language':'English (United States)','engine':'sanoTTS','quality':'Large 1.8M','speakers':1,'sanotts_native':True,'sano_voice':'amy-1p8m','archive_url':SANOTTS_VOICE_RELEASE+'/amy-en-1p8m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
+ {'id':'sanotts-hfc-1p8m','name':'sanoTTS HFC','language':'English (United States)','engine':'sanoTTS','quality':'1.8M','speakers':1,'sanotts_native':True,'sano_voice':'hfc','archive_url':SANOTTS_VOICE_RELEASE+'/hfc-en-1p8m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
+ {'id':'sanotts-kristin-1p4m','name':'sanoTTS Kristin','language':'English (United States)','engine':'sanoTTS','quality':'1.4M','speakers':1,'sanotts_native':True,'sano_voice':'kristin','archive_url':SANOTTS_VOICE_RELEASE+'/kristin-en-1p4m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
  {'id':'nabra-82m-ar-v0_1-fp32','name':'Nabra 82M Arabic','language':'Arabic (Modern Standard)','engine':'Kokoro','quality':'FP32','speakers':1,'nabra_native':True,
   'model_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/nabra_fp32.onnx?download=true',
   'vocab_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/vocab.json?download=true',

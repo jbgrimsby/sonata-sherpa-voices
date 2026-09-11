@@ -1,4 +1,8 @@
 ## Unreleased
+- Add five exceptionally small English sanoTTS PiperLite voices: Amy Compact,
+  Amy Standard, Amy Large, HFC, and Kristin.
+- Exclude the experimental Heart and Heart Nano voices after short-utterance
+  tests found pronunciation failures.
 - Add the Apache-2.0 Catalan Matcha Central grapheme model with 80 speakers.
 
 ## 2026.1

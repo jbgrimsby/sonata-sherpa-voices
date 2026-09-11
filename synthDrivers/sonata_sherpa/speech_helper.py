@@ -65,6 +65,7 @@ nabra_module = _load_module(
     BASE / "nabra_onnx_engine.py",
 )
 phoonnx_module = _load_module("sonata_helper_phoonnx", BASE / "phoonnx_engine.py")
+sanotts_module = _load_module("sonata_helper_sanotts", BASE / "sanotts_engine.py")
 espeak_module = _load_module(
     "sonata_helper_espeak",
     BASE / "espeak_fallback_engine.py",
@@ -177,6 +178,7 @@ class ModelHost:
         self.mixer_tts = None
         self.nabra = None
         self.phoonnx = None
+        self.sanotts = None
         self.sample_rate = 24000
         self.pocket_metrics = None
         self.pocket_banks = {}
@@ -273,6 +275,9 @@ class ModelHost:
         if self.phoonnx:
             self.phoonnx.close()
             self.phoonnx = None
+        if self.sanotts:
+            self.sanotts.close()
+            self.sanotts = None
 
     def load_sherpa(self, message):
         if not self.stop_generation(wait=True):
@@ -517,6 +522,30 @@ class ModelHost:
                 "options": dict(self.options),
             }
 
+    def load_sanotts(self, message):
+        if not self.stop_generation(wait=True):
+            raise RuntimeError("The previous Sonata utterance is still stopping")
+        with self.model_lock:
+            self._release_matcha_fused()
+            config_path = Path(message["config_path"])
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            self.sanotts = sanotts_module.SanoTTSEngine(config_path)
+            self.pocket = None
+            self.pocket_active_voice = None
+            self.tiny = None
+            self.optispeech = None
+            self.glowtts = None
+            self.fastpitch = None
+            self.engine = "sanotts"
+            self.sample_rate = self.sanotts.sample_rate
+            return {
+                "voice_id": config.get("id", config_path.parent.name),
+                "supports_streaming_output": False,
+                "sample_rate": self.sample_rate,
+                "speakers": {},
+                "options": dict(self.options),
+            }
+
     def load_phoonnx(self, message):
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
@@ -676,6 +705,8 @@ class ModelHost:
                 )
             elif self.engine == "tiny":
                 chunk_count = self._synthesize_tiny(message, emit_audio)
+            elif self.engine == "sanotts":
+                chunk_count = self._synthesize_sanotts(message, emit_audio)
             elif self.engine == "optispeech":
                 chunk_count = self._synthesize_optispeech(message, emit_audio)
             elif self.engine == "glowtts":
@@ -851,6 +882,24 @@ class ModelHost:
                 volume=message.get("volume", 100),
                 length_scale=1.0,
             )
+            if self.cancel_event.is_set():
+                break
+            emit_audio(pcm)
+            generated += 1
+        silence_ms = int(message.get("silence_ms") or 0)
+        if silence_ms and not self.cancel_event.is_set():
+            emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
+        return generated
+
+    def _synthesize_sanotts(self, message, emit_audio):
+        generated = 0
+        # sanoTTS voices have bounded phoneme buffers. Sonata's ordinary small
+        # chunks also keep cancellation responsive and queue completed audio
+        # ahead while the following chunk is generated.
+        for text in _split_sherpa_text(message["text"]):
+            if self.cancel_event.is_set():
+                break
+            pcm = self.sanotts.generate(text, volume=message.get("volume", 100))
             if self.cancel_event.is_set():
                 break
             emit_audio(pcm)
@@ -1039,6 +1088,9 @@ class ModelHost:
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_tiny":
             result = self.load_tiny(message)
+            self.send({"event": "response", "request_id": request_id, "result": result})
+        elif command == "load_sanotts":
+            result = self.load_sanotts(message)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_optispeech":
             result = self.load_optispeech(message)
