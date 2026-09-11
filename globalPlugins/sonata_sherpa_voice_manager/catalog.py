@@ -256,13 +256,18 @@ def _phoonnx_frontend_models():
         ('sv-SE_miro_espeak','Swedish Miro','Swedish','sv-SE','miro_sv-SE','espeak','ipa'),
         ('da-DK_miro_espeak','Danish Miro','Danish','da-DK','miro_da-DK','espeak','ipa'),
         ('es-ES_dii_espeak','Spanish Dii','Spanish (Spain)','es-ES','dii_es-ES','espeak','ipa'),
+        ('es-CO_miro_espeak','Colombian Spanish Miro','Spanish (Colombia)','es-CO','miro_es-CO','espeak','ipa'),
+        ('es-CO_dii_espeak','Colombian Spanish Dii','Spanish (Colombia)','es-CO','dii_es-CO','espeak','ipa'),
         ('pt-PT_miro_tugaphone','Portuguese Miro Tugaphone','Portuguese (Portugal)','pt-PT','miro_pt-PT','tugaphone','ipa'),
         ('pt-PT_dii_tugaphone','Portuguese Dii Tugaphone','Portuguese (Portugal)','pt-PT','dii_pt-PT','tugaphone','ipa'),
     )
     for repo_slug,name,language,lang,file_slug,phoneme_type,alphabet in frontend_voices:
         repo='phoonnx_'+repo_slug
         root=base+'/'+repo+'/resolve/main/'+file_slug
-        result.append({'id':'phoonnx-'+repo_slug.replace('_','-'),'name':name,'language':language,'engine':'Phoonnx','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':repo,'model_url':root+'.onnx','config_url':root+'.json','phoneme_type':phoneme_type,'alphabet':alphabet,'lang':lang,'url':base+'/'+repo,'source':'Phoonnx and TigreGotico Lda','license':'CC BY-NC-ND 4.0; noncommercial use only; attribution required; see upstream model card'})
+        license_text = ('CC BY-NC 2.0; noncommercial use only; attribution required; see upstream model card'
+                        if lang == 'es-CO' else
+                        'CC BY-NC-ND 4.0; noncommercial use only; attribution required; see upstream model card')
+        result.append({'id':'phoonnx-'+repo_slug.replace('_','-'),'name':name,'language':language,'engine':'Phoonnx','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':repo,'model_url':root+'.onnx','config_url':root+'.json','phoneme_type':phoneme_type,'alphabet':alphabet,'lang':lang,'url':base+'/'+repo,'source':'Phoonnx and TigreGotico Lda','license':license_text})
     return result
 
 NATIVE_MODELS = [
