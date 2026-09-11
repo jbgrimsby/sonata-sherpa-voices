@@ -1,4 +1,6 @@
 ## Unreleased
+- Fix fresh AI restoration installation by pinning its verified PyPA bootstrap
+  script to an immutable upstream revision.
 - Add five exceptionally small English sanoTTS PiperLite voices: Amy Compact,
   Amy Standard, Amy Large, HFC, and Kristin.
 - Exclude the experimental Heart and Heart Nano voices after short-utterance

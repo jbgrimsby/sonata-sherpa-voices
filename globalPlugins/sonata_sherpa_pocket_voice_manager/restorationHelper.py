@@ -17,8 +17,12 @@ PYTHON_VERSION = "3.11.9"
 PYTHON_ZIP = f"python-{PYTHON_VERSION}-embed-amd64.zip"
 PYTHON_URL = f"https://www.python.org/ftp/python/{PYTHON_VERSION}/{PYTHON_ZIP}"
 PYTHON_SHA256 = "009d6bf7e3b2ddca3d784fa09f90fe54336d5b60f0e0f305c37f400bf83cfd3b"
-GET_PIP_URL = "https://bootstrap.pypa.io/get-pip.py"
-GET_PIP_SHA256 = "a341e1a43e38001c551a1508a73ff23636a11970b61d901d9a1cad2a18f57055"
+# Pin the PyPA bootstrap script to an immutable upstream commit. The generic
+# bootstrap.pypa.io URL changes in place and therefore cannot safely be paired
+# with a fixed integrity hash.
+GET_PIP_COMMIT = "af54dfe793b24685f8dc4ebba0630d9f2d77653c"
+GET_PIP_URL = f"https://raw.githubusercontent.com/pypa/get-pip/{GET_PIP_COMMIT}/public/get-pip.py"
+GET_PIP_SHA256 = "fb24e693bab954209a063d90953621412ccad4a500905a726286e038f508ddf6"
 PIPELINE_VERSION = 19
 RUNTIME_ROOT = Path(os.environ.get("LOCALAPPDATA", globalVars.appArgs.configPath)) / "SonataSherpaVoices" / "restoration"
 PYTHON_DIR = RUNTIME_ROOT / "python"
