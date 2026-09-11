@@ -202,7 +202,9 @@ def load_json_spec(code: str) -> LanguageSpec:
     if code not in _index:
         raise KeyError(f"unsupported language: '{code}.json' not found. Available: {set(_index.keys())}")
     lang_file: Path = _index[code]
-    with lang_file.open() as f:
+    # Language specifications are UTF-8.  Relying on the Windows process
+    # locale makes non-ASCII specifications fail under cp1252.
+    with lang_file.open(encoding="utf-8") as f:
         raw = json.load(f)
 
     # Normalise the two accepted grapheme JSON shapes (plain list and the
