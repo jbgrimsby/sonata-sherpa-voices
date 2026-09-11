@@ -231,6 +231,22 @@ def _phoonnx_frontend_models():
     for name in ('irina','natasha','tamara'):
         root=base+'/phoonnx-vits/resolve/main/vosk__'+name
         result.append({'id':'phoonnx-vosk-'+name,'name':'Vosk '+name.title(),'language':'Russian','engine':'Vosk','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':'vosk-'+name,'model_url':root+'/model.onnx','config_url':root+'/config.json','stress_urls':{file:stress_base+'/'+file for file in stress_files},'phoneme_type':'vosk','alphabet':'vosk','lang':'ru-RU','url':base+'/phoonnx-vits','source':'Phoonnx, alphacep Vosk TTS, and Silero stress','license':'Phoonnx and stressonnx Apache-2.0; Silero stress MIT; see upstream model cards'})
+    unicode_voices=(
+        ('oc_miro','Occitan Miro','Occitan','oc-FR','miro_oc',True),
+        ('oc_dii','Occitan Dii','Occitan','oc-FR','dii_oc',True),
+        ('an_miro','Aragonese Miro','Aragonese','an-ES','miro_an',True),
+        ('an_dii','Aragonese Dii','Aragonese','an-ES','dii_an',True),
+        ('ast_miro','Asturian Miro','Asturian','ast','miro_ast',True),
+        ('ast_dii','Asturian Dii','Asturian','ast','dii_ast',True),
+        ('gl-ES_miro','Galician Miro','Galician','gl-ES','miro_gl-ES',True),
+        ('pt-PT_miro','Portuguese Miro Unicode','Portuguese (Portugal)','pt-PT','miro_pt-PT',True),
+        ('fy-NL_miro','West Frisian Miro','West Frisian','fy-NL','miro_fy-NL',False),
+        ('fy-NL_dii','West Frisian Dii','West Frisian','fy-NL','dii_fy-NL',False),
+    )
+    for repo_slug,name,language,lang,file_slug,lowercase_text in unicode_voices:
+        repo='phoonnx_'+repo_slug+'_unicode'
+        root=base+'/'+repo+'/resolve/main/'+file_slug
+        result.append({'id':'phoonnx-'+repo_slug.replace('_','-')+'-unicode','name':name,'language':language,'engine':'Phoonnx','quality':'VITS Unicode FP32','speakers':1,'phoonnx_native':True,'shared_model_id':repo,'model_url':root+'.onnx','config_url':root+'.json','phoneme_type':'unicode','alphabet':'unicode','lang':lang,'lowercase_text':lowercase_text,'url':base+'/'+repo,'source':'Phoonnx and TigreGotico Lda','license':'CC BY-NC-ND 4.0; noncommercial use only; attribution required; see upstream model card'})
     return result
 
 NATIVE_MODELS = [

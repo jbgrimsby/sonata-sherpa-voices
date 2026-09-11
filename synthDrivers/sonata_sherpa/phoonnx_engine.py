@@ -40,6 +40,11 @@ class PhoonnxEngine:
         self.sample_rate = int(self.voice.config.sample_rate)
 
     def stream(self, text, cancel_check=None):
+        # Several Unicode-fronted Phoonnx voices publish only lowercase symbols.
+        # Apply this only when the catalog explicitly marks that model; doing it
+        # globally would incorrectly alter frontends which preserve case.
+        if self.config.get("lowercase_text"):
+            text = text.lower()
         for chunk in self.voice.synthesize(text):
             if cancel_check and cancel_check():
                 return

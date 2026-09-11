@@ -646,6 +646,7 @@ class VoiceManager(wx.Dialog):
    if v.get('dictionary_url'): config['dictionary']=rel(modelRoot/'dictionary')
    if v.get('stress_urls'): config['stress_model']=rel(stressRoot)
    if v.get('style_url'): config['style']=v.get('style_name') or 'style.bin'
+   if v.get('lowercase_text'): config['lowercase_text']=True
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
    if dest.exists(): shutil.rmtree(dest)
    staging.rename(dest)
