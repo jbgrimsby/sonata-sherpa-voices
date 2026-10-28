@@ -121,8 +121,8 @@ msgstr "Kesalahan katalog"
 msgid "Confirm"
 msgstr "Konfirmasi"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "Mengontrol kapan Pocket mendeteksi akhir ucapan. Bawaan: -4.0."
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "Mengontrol kapan Pocket mendeteksi akhir ucapan. Bawaan: -2.0."
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "Tidak dapat menginstal {name}.\n\n{error}"
@@ -499,6 +499,7 @@ msgstr "Kategori"
 msgid "&Preview stop"
 msgstr "&Pratinjau / Hentikan pratinjau"
 
+# 2026.3 tool-assisted update; not independently native-language reviewed.
 # Newer interface strings added after the initial machine translation.
 msgid "&Add voice..."
 msgstr "&Tambahkan suara..."
@@ -634,3 +635,116 @@ msgstr "Suara {count} dibuat."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "Suara {count} gagal. Detailnya ditulis ke log NVDA."
+
+
+# Missing current interface messages; tool-assisted, not native-reviewed.
+msgid "&Inactive models to keep:"
+msgstr "Model tidak &aktif yang dipertahankan:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "&Simpan model yang tidak dipakai dalam memori untuk pergantian lebih cepat"
+
+msgid "&Update"
+msgstr "&Perbarui"
+
+msgid "&Warm model retention..."
+msgstr "&Retensi model dalam memori..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "Pemulihan ucapan AI harus diunduh atau ditingkatkan sebelum dipakai. Ini memasang berkas model ONNX terverifikasi dan komponen pemulihan tanpa PyTorch. Unduhan sekitar 1,5 GB. Pemulihan yang ada dipertahankan sampai peningkatan berhasil. Pasang sekarang?"
+
+msgid "Downloading Kokoro files..."
+msgstr "Mengunduh berkas Kokoro..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Mengunduh model Pocket Small dan Very small..."
+
+msgid "Downloading model files..."
+msgstr "Mengunduh berkas model..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "Mengunduh suara sanoTTS..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "Memasang suara sanoTTS..."
+
+msgid "Installing verified model files..."
+msgstr "Memasang berkas model terverifikasi..."
+
+msgid "Installing {name}"
+msgstr "Memasang {name}"
+
+msgid "Installing {name} voice..."
+msgstr "Memasang suara {name}..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Model Ito (*.bin)|*.bin|Semua berkas (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Ketentuan model Ito"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Bobot model Ito adalah unduhan nonkomersial dengan akses terbatas di bawah CC BY-NC-SA 4.0 beserta ketentuan tambahan dari penyedia. Sonata tidak mendistribusikannya kembali. Buka halaman resmi, setujui ketentuan dan unduh model, lalu pilih {filename}."
+
+msgid "Kokoro voice installed"
+msgstr "Suara Kokoro terpasang"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "Satu atau beberapa rekaman terkait tidak dapat dihapus. Rincian ditulis ke log NVDA."
+
+msgid "STEER model terms and download"
+msgstr "Ketentuan dan unduhan model STEER"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "Bobot model STEER adalah unduhan nonkomersial dengan akses terbatas di bawah CC BY-NC 4.0. Sonata tidak mengunduh atau mendistribusikannya kembali. Buka halaman resmi, setujui sendiri ketentuannya, dan unduh revisi ini dengan struktur folder tetap utuh. Lalu pilih folder berisi acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE dan native/front. Sonata memeriksa seluruh 13 berkas wajib sebelum memasang. Pembatalan tidak mengubah model terpasang."
+
+msgid "Select the downloaded Ito model"
+msgstr "Pilih model Ito yang diunduh"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "Pilih folder model STEER yang diunduh"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata tidak dapat menyelesaikan segmen ucapan Silero. Segmen berikutnya berlanjut; rincian ada di log NVDA."
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata tidak dapat menyelesaikan ucapan penggantinya. Segmen berikutnya berlanjut; rincian ada di log NVDA."
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata melewati segmen ucapan Silero yang tidak didukung. Segmen berikutnya berlanjut; rincian ada di log NVDA."
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Pembantu ucapan Sonata berhenti. Segmen berikutnya akan memulihkan suara terpilih dan berlanjut."
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "Model aktif tidak termasuk dalam jumlah ini. Model tidak aktif yang lebih lama dikeluarkan dari memori terlebih dahulu."
+
+msgid "The selected file is not the expected {filename}."
+msgstr "Berkas terpilih bukan {filename} yang diharapkan."
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "Suara dihapus, tetapi pembersihan tidak dapat diselesaikan.\n\n{error}"
+
+msgid "Update available"
+msgstr "Pembaruan tersedia"
+
+msgid "Update model"
+msgstr "Perbarui model"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "Perbarui {name}? Bank suara Pocket dan rekaman asli Anda akan dipertahankan."
+
+msgid "Verifying and installing STEER files..."
+msgstr "Memverifikasi dan memasang berkas STEER..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "Memverifikasi berkas STEER yang diunduh..."
+
+msgid "Warm Model Retention"
+msgstr "Retensi Model dalam Memori"
+
+msgid "Wrong model file"
+msgstr "Berkas model salah"
+
+msgid "sanoTTS voice installed"
+msgstr "Suara sanoTTS terpasang"

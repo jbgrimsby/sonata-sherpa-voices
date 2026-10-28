@@ -81,6 +81,13 @@ import regex
 import sentencepiece
 import soundfile
 import _miniaudio
+import importlib.util
+starter_path = os.path.join(root, "globalPlugins", "sonata_sherpa_voice_manager", "pocket_starters.py")
+spec = importlib.util.spec_from_file_location("validated_pocket_starters", starter_path)
+starters = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(starters)
+assert len(starters.inventory(root, True)) == 30
+assert len(starters.inventory(root, False)) == 4
 print("Sonata release dependency imports passed")
 '@
     # Windows PowerShell 5 can split and requote a multiline -c argument.

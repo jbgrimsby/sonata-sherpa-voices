@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><title>First 1.00.784 and Sonata 2026.2.105 — release notes</title>
+<body><h1>First 1.00.784 and Sonata 2026.2.105</h1>
+<p>This batch extends reviewed, bounded written-number fields. It includes the changes since package 783/104, with the same existing number and digit fallback policies outside the reviewed forms.</p>
+<h2>Currency fields</h2>
+<p>Bounded currency presence increases from 100 to 102 language profiles, including English. Tsakhur supports the exact RUB amounts 1, 2 and 10; Rajasthani supports the literal INR amounts 1 and 5 in the selected written register. This is finite coverage, not full currency parity or a general cardinal-number expansion.</p>
+<h2>Durations and calendar years</h2>
+<p>Dargwa supports individual positive hour, minute and second fields from 1 to 99. Siberian Tatar supports those individual fields from 1 to 999999. These additions do not introduce joined durations, days, milliseconds, zero or fractional quantities.</p>
+<p>Lezgin and Karachay-Balkar gain reviewed marked calendar-year fields from 1000 to 9999. Nine exact-hundred gaps in the existing Ingush date-year profile are filled; its documented context and label qualifications remain. Avar and Dargwa gain their reviewed native marked-year constructions from 1 to 9999. Bare four-digit numbers are not inferred to be years.</p>
+<h2>Clock fields and measured units</h2>
+<p>Hill Mari supports the twelve nominal whole-hour fields from 01:00 through 12:00. Khakas supports the reviewed hour-and-minute fields for hours 1–12 and minutes 00–59. These rules do not infer 24-hour readings, day periods or seconds.</p>
+<p>Moksha gains centimetres, and Komi and Udmurt gain millilitres, for positive canonical integer quantities from 1 to 999999. The rules retain each language’s reviewed counted forms, script eligibility and contextual guards.</p>
+<h2>Scope</h2>
+<p>The new fields follow their reviewed standalone and label conventions. Source-specific vocabulary and derived grammatical forms remain documented in the language coverage records. The bundled runtime versions and existing assets are retained; this batch adds no new voice-model weights. Sonata 2026.2.105 carries the coordinated version and release-note metadata with its retained runtime.</p>
+</body></html>

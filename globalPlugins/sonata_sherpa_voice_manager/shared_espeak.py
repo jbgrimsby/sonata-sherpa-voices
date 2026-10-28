@@ -143,6 +143,25 @@ def shared_relative_path(config_root, shared_parent):
     return os.path.relpath(os.fspath(shared), os.fspath(config_root)).replace("\\", "/")
 
 
+def configured_relative_path(model_root, config_root):
+    """Keep a reused archive installation's validated shared-data reference.
+
+    Extracted data is moved out of an archive model on first installation. A
+    subsequent staging copy therefore has voice.json, not a local data folder.
+    Never infer a frontend for a graph which did not previously configure one.
+    """
+    model_root = Path(model_root)
+    config_path = model_root / "voice.json"
+    if not config_path.is_file():
+        return None
+    config = json.loads(config_path.read_text(encoding="utf-8"))
+    if not config.get("data_dir"):
+        return None
+    selected = _configured_data_path(config_path, config)
+    _tree_info(selected)
+    return os.path.relpath(os.fspath(selected), os.fspath(config_root)).replace("\\", "/")
+
+
 def _configured_data_path(config_path, config):
     value = config.get("data_dir")
     if not value:

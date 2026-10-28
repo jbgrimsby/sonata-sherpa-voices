@@ -1,0 +1,11 @@
+Phonon native runtime for Sonata Sherpa Voices.
+Upstream: https://github.com/gradium-ai/xn-ptts
+Pinned revision: a390028fdf8c97954d2f10ec10adf08abfeecd14
+Unmodified upstream Rust C API, MIT OR Apache-2.0; see LICENSE-MIT and LICENSE-APACHE.
+Dependencies and corresponding source URLs: DEPENDENCY-LICENSES.txt.
+Model: gradium/phonon-31m-en, revision 92741c5b07d085ff840e26fea8ce43110b87852f.
+31M model and its included default voice are Apache-2.0, downloaded separately.
+Phonon builds on Kyutai's Pocket TTS and Mimi. No upstream endorsement implied.
+Sonata's Python streaming/installer adapter is GPL-3.0-or-later.
+Windows native build targets x86-64-v3 (AVX2-class CPU); not generic x64.
+The existing Pocket C++ and Rust backends are unchanged.

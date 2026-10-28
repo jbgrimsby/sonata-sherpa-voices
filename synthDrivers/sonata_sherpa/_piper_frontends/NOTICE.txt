@@ -1,0 +1,45 @@
+Piper language frontend subset
+=============================
+Upstream: https://github.com/OHF-Voice/piper1-gpl
+Revision: 619f513580c04dff5ef9a680f6f3f6979ed94d2e
+License: GPL-3.0-or-later (full text in ../_piper_hebrew/COPYING).
+
+phonemize_japanese.py, phonemize_thai.py and phonemize_lithuanian.py
+originate from that revision. phoneme_ids.py reuses the unchanged upstream
+framing and ID conversion retained in ../_piper_hebrew/phoneme_ids.py.
+The Japanese full-context-label mapping retains the upstream attribution to
+ESPnet's pyopenjtalk_prosody algorithm. phonemize_espeak.py is Sonata's ctypes
+adapter to NVDA's existing paired eSpeak NG DLL/data, preserving the upstream
+clause terminator, NFD and optional vowel-cluster semantics.
+
+Sonata changes: Thai imports the isolated TLTK transcription core instead of
+importing the entire NLP toolkit. Number expansion remains at the driver root.
+Language dependencies/dictionaries are downloaded, checksum-verified and shared,
+not bundled model weights. Their original license files remain in those assets.
+Lithuanian dictionary provenance and CC BY 4.0 notices travel with the download.
+
+TLTK transcription core
+=======================
+Wirote Aroonmanakun; Department of Linguistics, Chulalongkorn University.
+https://pypi.org/project/tltk/1.10/
+Source: tltk/nlp.py in tltk-1.10-py3-none-any.whl
+Wheel SHA256: ee4b280fe504e062e74b427b886d124b6e4371f5108c3c074b285c0b70390987
+License: BSD-3-Clause, retained in LICENSE.tltk.
+The distribution also retains its historical GPL license with the downloaded data.
+Its metadata states the project changed to BSD-3-Clause as of version 1.2.2.
+
+tltk_core.py retains the 25-function dependency closure for th2ipa and initial,
+without unrelated statistical taggers, import-time ML dependencies, dummy import
+modules or network downloads. Adaptations: explicit data path, UTF-8 data reads
+on Windows, AST formatting. thai_runtime.py bounds and caches regex work only
+inside this private module; it does not modify Python's global regex module.
+
+NVDATH's Sonata issue #3 supplied the Thai catalog/frontend diagnosis, native
+NVDA-use observations and the bounded-chunk/regex-cache latency approach:
+https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3
+Sonata retains its common model-retention and root language/number processing
+instead of the proposed Thai-only exceptions. NVDATH's listening observations
+do not constitute native approval of this independently adapted build.
+
+No acoustic weights are bundled. Model/dataset terms are separate from these
+code licenses and are displayed in the catalog and installed upstream model card.

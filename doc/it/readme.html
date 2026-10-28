@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ita">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices Guida utente</title>
 <style>
 :root { color-scheme: light dark; }
@@ -25,6 +25,10 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
+<p id="translation-review-status">Revisione delle traduzioni: i contributi precedenti in olandese e turco mantengono i crediti della revisione madrelingua. Le aggiunte alla documentazione 2026.3 sono assistite da strumenti e non sono ancora state revisionate da madrelingua. Gli altri manuali non inglesi restano traduzioni beta; in caso di differenze, consultare la guida inglese.</p>
+<p id="multilingual-update">Aggiornamento del driver multilingue: composti tamil/kannada, passaggio temporale sicuro e pronuncia esplicita della A inglese. <a href="../en/multilingual-driver-update.html">Aggiornamento del driver multilingue: modifiche, limiti di copertura e ripristino della versione precedente (inglese)</a></p>
+<p id="silero-character-number-coverage">Copertura di caratteri e numeri Silero: alcune lettere insolite usano identificazioni descrittive documentate anziché i suoni stranieri originali o i normali nomi alfabetici. Le parole native per zero non sono ancora verificate per tataro siberiano e tsakhur. Solo finché mancano tali dati, un numero contenente zero viene pronunciato da una voce inglese installata o temporaneamente da eSpeak; testo nativo circostante e voce selezionata restano invariati. I dati nativi verificati delle cifre hanno priorità. I controlli automatici di parlato e riconoscimento non approvano la pronuncia madrelingua.</p>
+
 <main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Guida degli utenti</h2>
@@ -48,7 +52,7 @@ li { margin: .3rem 0; }
 <li>Rilanciare NVDA quando richiesto.</li>
 </ol>
 <p>I modelli di discorso sono memorizzati al di fuori dell'add-on stesso. Ciò consente ai modelli installati di sopravvivere ad un aggiornamento add-on.</p>
-<p>Nella prima esecuzione, se nessun modello è installato, Sonata chiede se si desidera aprire il gestore vocale. Scegliere Sì per iniziare l'installazione di voci. Si può anche aprire il gestore in seguito dal menu Strumenti di NVDA.</p>
+<p id="long-path-setup">Ogni volta che Sonata si avvia, controlla silenziosamente se il supporto per percorsi lunghi di Windows è abilitato. Se l'impostazione è disabilitata, Sonata spiega che l'installazione della voce neurale potrebbe non riuscire e si offre di abilitarla con l'autorizzazione di amministratore. Dopo aver abilitato l'impostazione, Sonata offre di riavviare Windows in modo che la modifica possa avere effetto. Se il supporto a percorso lungo è già abilitato, non verrà visualizzato alcun messaggio e non verrà modificata alcuna impostazione di sistema.</p><p>Nella prima esecuzione, se nessun modello è installato, Sonata chiede se si desidera aprire il gestore vocale. Scegliere Sì per iniziare l'installazione di voci. Si può anche aprire il gestore in seguito dal menu Strumenti di NVDA.</p>
 <h2>Installazione di un modello di discorso</h2>
 <ol>
 <li>Apri il menu NVDA.</li>
@@ -60,10 +64,13 @@ li { margin: .3rem 0; }
 <li>Premere Enter o scegliere <strong>Installazione</strong>.</li>
 <li>Aspetta che il download e l'installazione siano terminati.</li>
 <li>La colonna Status del modello cambia da Disponibile a Installato.</li>
-<li>Installa qualsiasi modello aggiuntivo, quindi scegli <strong>Chiuso</strong>.</li>
+<li>Installare gli ulteriori modelli desiderati, quindi scegliere Chiudi (Close).</li>
 <li>Se i cambiamenti vocali richiedono un riavvio, Sonata chiede se NVDA dovrebbe riavviare.</li>
 </ol>
 <p>L'elenco dei modelli disponibili riporta quanti modelli sono attualmente visualizzati e il numero totale nel catalogo.</p>
+<section id="hosted-models"><h3>Modelli Silero, Ito, STEER, SupraTTS e AuroraTTS ospitati separatamente</h3><p>Questi modelli si installano con i normali comandi di download del gestore voci, senza account Hugging Face. Il catalogo usa risorse di modelli versionate ospitate da Sonata su GitHub e controlla l’archivio e ogni file. I pesi vengono scaricati separatamente e non sono mai inclusi nel componente aggiuntivo.</p><p>STEER offre 200 voci inglesi fisse, Ito modelli maschile e femminile separati, SupraTTS e AuroraTTS una voce inglese fissa ciascuno. Questi modelli non clonano voci. Silero offre voci di catalogo separate per lingua, condividendo i file acustici quando opportuno. Si applicano elaborazione del testo, annullamento e conservazione facoltativa dei modelli caricati già presenti nel driver.</p><p>I modelli hanno licenze separate. Controllare i Dettagli (Details) di ogni modello prima del download o dell’uso; il download include anche gli avvisi applicabili.</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Phonon 31M English è nella famiglia Phonon. Scarica direttamente dal repository ufficiale il modello pubblico Q8 e la sua unica voce predefinita, senza account e verificando dimensioni e checksum. Il runtime Rust nativo trasmette audio attraverso l&#x27;assistente, l&#x27;elaborazione del testo, l&#x27;annullamento e la conservazione facoltativa dei modelli caricati esistenti di Sonata. Questa versione Windows richiede un processore di classe x86-64-v3/AVX2. Non aggiunge clonazione cloud né i modelli 40M separati ad accesso limitato e non sostituisce modelli o backend Pocket.</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Noa Hebrew è disponibile in VITS / Piper per ebraico (Israele). Scarica il modello acustico originale e il frontend di pronuncia renikud corrispondente dai repository ufficiali, senza account e verificando dimensioni e checksum. È una voce ebraica aggiuntiva e non sostituisce SASPEECH; le due voci conservano frontend di pronuncia distinti. Noa usa l&#x27;elaborazione esistente di numeri e caratteri, il ripiego per inglese misto, l&#x27;annullamento e la conservazione facoltativa dei modelli caricati. Questo profilo ebraico non offre il parlante inglese LJSpeech del modello originale. La qualità della pronuncia madrelingua non è stata revisionata indipendentemente.</p></section>
 <h3>Trovare un modello</h3>
 <p>La categoria voci scaricabili fornisce tre modi per restringere il catalogo:</p>
 <ul>
@@ -85,11 +92,11 @@ li { margin: .3rem 0; }
 <h3>Utilizzo della tastiera nel gestore voce</h3>
 <ul>
 <li>Utilizzare Tab e Shift+Tab per spostarsi tra i controlli. Utilizzare Control+Tab o Control+Shift+Tab per passare tra le voci installate e le categorie di voci scaricabili da qualsiasi parte della finestra di dialogo.</li>
-<li>Utilizzare i tassi delle frecce nelle liste e nelle caselle combo.</li>
+<li>Usare i tasti freccia negli elenchi e nelle caselle combinate.</li>
 <li>Utilizzare Alt più la chiave di accesso annunciata per raggiungere i controlli come Lingua, Famiglia di modelli, Ricerca, Catalogo di aggiornamento, Installazione, disinstallazione, Dettagli, Speaker e Preview.</li>
 <li>Premere Enter su un modello disponibile per installarlo.</li>
 <li>Presi Enter su un modello installato per disinstallare.</li>
-<li>Presi Escape per chiudere il Voice Manager.</li>
+<li>Premere Escape per chiudere il gestore delle voci.</li>
 </ul>
 <p>Installare o disinstallare diventa il pulsante predefinito in base al modello selezionato.</p>
 <h2>Disinstallazione di un modello di discorso</h2>
@@ -124,10 +131,18 @@ li { margin: .3rem 0; }
 <ul>
 <li><strong>Voce</strong> seleziona una famiglia di modelli, come Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect o Supertonic.</li>
 <li><strong>Variante</strong> seleziona una particolare lingua, una versione del modello, un livello di qualità, un tipo di modello o un'opzione di qualità del suono all'interno di tale famiglia.</li>
-<li><strong>Presidente della Commissione</strong> seleziona una delle voci fornite dalla variante scelta. per Pocket, questo include le banche vocali installate e clonate.</li>
+<li>Parlante (Speaker) seleziona una delle voci della variante scelta. Per Pocket comprende le banche vocali installate e clonate.</li>
 </ul>
 <p>Le voci esatte dipendono da ciò che hai installato. Cambiare voce può cambiare le varianti disponibili, e cambiare variante può cambiare gli altoparlanti disponibili.</p>
-<p>Se due varianti servono a scopi diversi, i loro nomi descrivono la distinzione. Gli esempi includono i modelli Pocket veloci contro la qualità, le dimensioni Kitten diverse o i modelli Standard contro Speedy. Le varianti più piccole o veloci sono normalmente migliori per il discorso interattivo immediato.</p>
+<p id="pocket-english-sizes">Pocket English è una sola installazione con varianti Big, Small (6.9M) e Very small (1.9M), che condividono l’elenco dei parlanti installati. La clonazione usa una volta l’encoder di Big; Small e Very small derivano e memorizzano il proprio condizionamento quando necessario. Le varianti piccole richiedono una CPU x86-64-v3. Una vecchia banca di stato salvato senza embedding recuperabile va ricostruita dalla registrazione originale per queste varianti; Big conserva il supporto agli stati salvati. Le altre voci Pocket del catalogo sono scelte di Voce separate, non varianti inglesi.</p>
+<p id="pocket-variant-bank-selection">Ogni variante inglese Pocket ricorda la propria banca vocale nel profilo di configurazione NVDA. È voluto: una banca affidabile con una variante può esserlo meno con un’altra. Al primo uso, senza scelta salvata, la variante eredita la banca compatibile attualmente selezionata; in seguito ripristina la propria banca salvata quando si torna a usarla. Modificare ogni scelta tramite il controllo del parlante; non serve clonare la stessa voce per ogni dimensione del modello.</p>
+<p id="pocket-small-reliability">Affidabilità di Small e Very small: dipende dalla banca vocale, non solo dalle dimensioni del modello. Alcune banche funzionano bene; altre possono omettere o ripetere parole, produrre accenti inattesi o una pronuncia instabile. Il funzionamento con Big non garantisce lo stesso risultato con le varianti piccole; la sola durata della registrazione non predice la compatibilità. Ascoltare letture e navigazioni rappresentative con ogni banca e variante. Se una variante piccola non è affidabile, provare un’altra banca o Big. Le varianti piccole restano facoltative.</p>
+<p id="maintenance">All’installazione o aggiornamento del componente aggiuntivo, Sonata verifica revisioni cambiate, versioni richieste dei componenti e file obbligatori mancanti dei modelli installati del catalogo. Gli aggiornamenti necessari vengono presentati nel normale gestore voci. Quelli rifiutati o falliti restano in sospeso; un download non rende aggiornata un’installazione incompleta. Banche Pocket e registrazioni originali sono conservate; le sostituzioni preparate mantengono il modello precedente per il ripristino. Servono Internet e spazio libero sufficiente. Riavviare NVDA dopo gli aggiornamenti.</p>
+<p id="retention">Installare tutte e tre le dimensioni inglesi non le mantiene tutte in memoria. L’impostazione esistente di conservazione dei modelli caricati controlla quanti modelli inattivi restano caricati. I file di condizionamento dei parlanti sono dati generati nascosti, non parlanti aggiuntivi; sostituire, rinominare o eliminare una banca invalida o rimuove i suoi file derivati. Le registrazioni WAV originali non sono mai voci dell’elenco parlanti.</p>
+<p id="prepare">Con la conservazione dei modelli caricati attiva, Sonata può preparare il prossimo modello di lingua installato dal parlato già accodato da NVDA. Inizia dopo la generazione corrente, mentre viene riprodotto l’audio nel buffer. Usa il numero di riserve esistente, non cambia voce o parlante selezionato e non scarica mai modelli. L’opzione resta disattivata per impostazione predefinita. Un cambio può ancora causare una pausa se la lingua successiva non era nota abbastanza presto; l’annullamento scarta un risultato di preparazione obsoleto, anche se il caricatore nativo può richiedere tempo per terminare.</p>
+<p id="lookahead">Per un successivo segmento linguistico idoneo, Sonata può anche generare il parlato durante questa riproduzione senza attendere il cambio. Viene generato in anticipo un solo segmento; non viene riprodotto né annunciato prima del dovuto. L’audio futuro ha un limite fisso di memoria ed è scartato all’annullamento. Segmenti più grandi o oltre il limite usano la normale sintesi su richiesta. Questo può ridurre il ritardo di sintesi al cambio di modello, ma non elimina silenzi già presenti nell’audio né garantisce che ogni prossimo segmento sia pronto.</p>
+<p id="indexes">Il marcatore iniziale di posizione di Leggi tutto viene segnalato all’inizio del relativo parlato accodato; gli altri usano i confini esistenti di riproduzione del parlato/modello, anziché attendere tutti la fine del blocco multilingue. Ciò preserva volutamente raggruppamento del testo e generazione anticipata. I marcatori interni a un blocco combinato attendono ancora la fine di quel blocco; non è un tracciamento parola per parola né preciso al campione.</p>
+<p>Se due varianti servono a scopi diversi, i loro nomi descrivono la distinzione. Gli esempi includono i modelli Pocket veloci contro la qualità, le dimensioni Kitten diverse o i modelli Standard contro Speedy. Le varianti più piccole o veloci sono normalmente migliori per il discorso interattivo immediato. Le varianti orientate alla qualità possono essere più adatte alla lettura continua.</p>
 <h2>Velocità, velocità di aumento, tono e volume</h2>
 <p>Sonata supporta i controlli standard Rate, Rate boost, Pitch e Volume di NVDA.</p>
 <p>I modelli generano il linguaggio alla loro velocità normale. Sonata applica il proprio tasso finale e la lavorazione del tono in modo che i controlli si comportino in modo coerente tra le diverse famiglie di modelli.</p>
@@ -136,7 +151,7 @@ li { margin: .3rem 0; }
 <li>Valori inferiori a 50 rallentano il discorso.</li>
 <li>I valori superiori a 50 accelerano il discorso.</li>
 <li>L'aumento della velocità estende l'estremità superiore della fascia di velocità.</li>
-<li>Il lancio cambia il lancio indipendentemente dalla velocità.</li>
+<li>Altezza (Pitch) modifica l’altezza del suono indipendentemente dalla velocità (Rate).</li>
 <li>Il volume controlla il livello di uscita della Sonata.</li>
 </ul>
 <p>Se il linguaggio diventa difficile da capire, abbassare il tasso o disattivare il tasso di aumento.</p>
@@ -151,6 +166,7 @@ li { margin: .3rem 0; }
 <p>Quando il documento ritorna al linguaggio originale, Sonata ritorna alla voce selezionata manualmente.</p>
 <p>Il cambio di lingua è sperimentale perché la pronuncia in ogni lingua supportata non è stata valutata dall'autore dell'add-on. Il driver deve selezionare il percorso linguistico corretto, ma la qualità e la pronuncia dipendono comunque dal modello scelto.</p>
 <p>Opzione NVDA <strong>Confidare nel linguaggio della voce quando si elaborano caratteri e simboli</strong> La sua disattivazione non deve causare la perdita di parola di Sonata.</p>
+<p id="latin-fallback">Alcuni modelli non pronunciano lettere latine inserite nel loro testo nativo. Per questi percorsi limitati, Sonata mantiene il testo nativo con il suo modello e invia i tratti latini alla voce di base selezionata se capace, altrimenti a una voce inglese installata capace, un’altra voce installata capace o eSpeak di NVDA. Non cambia la voce salvata, non scarica modelli e non rimuove la generazione anticipata. La pronuncia dipende sempre dal modello; accettare caratteri latini non garantisce una pronuncia inglese corretta.</p>
 <h2>Il gestore di Pocket Voice</h2>
 <p>Il Pocket Voice Manager appare solo dopo l'installazione di un modello PocketTTS compatibile e il riavvio di NVDA.</p>
 <p>Per aprirlo:</p>
@@ -174,10 +190,10 @@ li { margin: .3rem 0; }
 <li>Selezionare Microfono predefinito o un altro microfono dalla lista.</li>
 <li>Scegliere <strong>Inizia la registrazione</strong> e parlare fino a 30 secondi. <strong>Smettere di registrare</strong> una volta terminata; la registrazione si ferma automaticamente anche dopo 30 secondi.</li>
 <li>Scegliere <strong>Preview</strong> lo stesso comando Alt+P diventa <strong>Sosta di preview</strong> durante la riproduzione.</li>
-<li>Se necessario, scegliere <strong>Inizia la registrazione</strong> e ricominciare da zero.</li>
+<li>Se necessario, scegliere di nuovo Avvia registrazione (Start recording) per scartare la ripresa corrente e ricominciare da zero.</li>
 <li>Scegliere <strong>Il prossimo .</strong>. Modificare il nome utente di Windows suggerito se necessario, scegliere se utilizzare il ripristino AI, quindi scegliere OK.</li>
 </ol>
-<p>La registrazione e la clonazione rimangono sul computer. La sonata riduce la voce attiva verso la voce più alta della registrazione, preservando il silenzio e impedendo il taglio. <code>voice-name-source.wav</code>Le riprese abbandonate o riavviate vengono scartate. Riprendi il backup del WAV sorgente con la banca vocale in modo che la voce possa essere ricostruita dopo un futuro cambiamento di formato bancario.</p>
+<p>Registrazione e clonazione rimangono sul computer. Sonata regola il livello del parlato attivo verso quello del parlato più forte della registrazione, preservando i silenzi ed evitando la saturazione. Anteprima e clonazione usano questo audio regolato, conservato accanto alla banca generata come <code>voice-name-source.wav</code>. Le riprese abbandonate o riavviate vengono scartate. Salvare una copia del WAV originale insieme alla banca vocale per ricostruire la voce dopo un futuro cambiamento del formato della banca.</p>
 <h3>Raccomandazioni per il microfono e il rumore della stanza</h3>
 <ul>
 <li>Utilizzare un auricolare durante la registrazione quando possibile, impedendo così che la voce NVDA e altri audio del computer vengano catturati con la voce.</li>
@@ -212,13 +228,13 @@ li { margin: .3rem 0; }
 <li>Se il risultato non suona, esita o non assomiglia al speaker, prova un altro estratto e clona di nuovo.</li>
 </ul>
 <p>Conservare le registrazioni originali in un luogo sicuro. Pocket viene eseguito dalla banca vocale generata, quindi non ha bisogno della registrazione sorgente per il discorso quotidiano. Avrete bisogno di quella registrazione di nuovo se successivamente volete ricostruire il clone.</p>
-<p>Controllare i diritti e i requisiti di consenso che si applicano alla registrazione e all'uso previsto.</p>
+<p>Clonare solo voci che si è autorizzati a utilizzare. Controllare i diritti e i requisiti di consenso applicabili alla registrazione e all’uso previsto.</p>
 <h3>La voce di Jim Grimsby Jr.</h3>
 <p>Il modello English Pocket include una voce sintetica di Jim Grimsby Jr. creata da una registrazione fornita da Jim Grimsby Jr. Dimostra il risultato della registrazione integrata di Sonata e del flusso di lavoro di livellamento della parola.</p>
-<p>Copyright 2026 Jim Grimsby Jr. Il permesso è concesso per usare, copiare, ridistribuire e generare la voce con questa voce sintetica per qualsiasi scopo legale.</p>
+<p>Copyright 2026 Jim Grimsby Jr. È consentito usare, copiare, ridistribuire e generare parlato con questa voce sintetica per qualsiasi scopo lecito. Il parlato generato non deve essere presentato come una registrazione autentica di Jim Grimsby Jr.; l’uso della voce non implica il suo sostegno.</p>
 <h3>Restauro opzionale dell'IA</h3>
-<p>Selezionare <strong>Pulire e ripristinare la registrazione con AI</strong> quando l'altoparlante è mescolato con musica, rumore della folla, rumore ambientale, silenzio, eco o gravi danni alla registrazione.</p>
-<p>Il primo utilizzo richiede un grande download contenente un tempo di esecuzione separato di Python, CPU PyTorch, Resemble Enhance e file di modello. Sonata chiede il permesso prima di installare.</p>
+<p>Selezionare <strong>Pulire e ripristinare la registrazione con AI</strong> quando l'altoparlante è mescolato con musica, rumore della folla, rumore ambientale, silenzio, eco o gravi danni alla registrazione. Il sistema di ripristino può isolare il parlante e recuperare registrazioni che la normale riduzione del rumore non può riparare.</p>
+<p id="restoration-onnx">Il primo utilizzo, anche dopo un aggiornamento di una vecchia installazione di ripristino, richiede circa 1,5 GB di modelli ONNX e componenti numerici verificati. Sonata chiede il permesso prima del download. Riutilizza Python e ONNX Runtime di Sonata; PyTorch non viene installato. Un download fallito lascia intatta la vecchia installazione. Dopo il primo ripristino riuscito con il nuovo runtime, Sonata rimuove il vecchio Python, PyTorch e i modelli dedicati esclusivamente al ripristino. Registrazioni originali e banche vocali vengono conservate. Il ripristino può richiedere molto più tempo della clonazione ordinaria.</p>
 <p>La registrazione ripristinata viene salvata accanto alla banca vocale Pocket generata con <code>-resemble-enhanced.wav</code> in nome, in modo da poterla ascoltare direttamente.</p>
 <p>Durante lo sviluppo, il restauro ha recuperato la voce di Robert Browning da una registrazione del 1888. Ha anche isolato una voce utilizzabile da un'identificazione di stazione miscelata con musica e un pubblico di baseball dal vivo. Infine, ha recuperato informazioni vocali sufficienti dalla rumorosa trasmissione Apollo 11 atterraggio sulla Luna per creare una voce PocketTTS chiara, intelligibile, anche se il clone ha mantenuto il suono radio-come la trasmissione. Molti cloni vocali PocketTTS realizzati durante lo sviluppo non sarebbero stati possibili senza questo passo di restauro.</p>
 <p>La restaurazione dell'IA è opzionale e una fonte pulita dovrebbe generalmente essere clonata senza di essa. I risultati dipendono ancora dalla registrazione, quindi ascoltate sia la registrazione restaurata conservata che il clone finito. Alcune fonti possono contenere manufatti o non produrre una voce utilizzabile.</p>
@@ -241,7 +257,7 @@ li { margin: .3rem 0; }
 <li>Scegli una voce.</li>
 <li>Premere Enter o scegliere <strong>Preview</strong>.</li>
 </ol>
-<p>La preview è il pulsante predefinito perché è il modo più veloce per controllare una voce appena installata o clonata. L'elenco di voce installata supporta la digitazione a caratteri multipli, quindi digitare CR può rapidamente passare direttamente a un nome come Crystal. La prima preview carica e riscalderà Pocket per questo dialogo; le preview successive la riutilizzano e iniziano più velocemente. Durante la riproduzione, Alt+P diventa Preview stop. Puoi selezionare un'altra voce senza interrompere la preview corrente, quindi premere Alt+P una volta per fermarla e di nuovo per avviare la nuova selezione. Pocket viene scaricato da NVDA quando questa finestra di dialogo si chiude.</p>
+<p>Anteprima (Preview) è il pulsante predefinito perché controlla più rapidamente una voce appena installata o clonata. L’elenco supporta la digitazione di più caratteri: digitare rapidamente CR può passare direttamente a un nome come Crystal. La prima anteprima carica e prepara Pocket per la finestra; le successive lo riutilizzano e iniziano prima. Il campione lungo usa la stessa riproduzione a blocchi in coda della lettura Pocket ordinaria. Durante la riproduzione Alt+P diventa Interrompi anteprima (Preview stop). Si può scegliere un’altra voce senza interrompere il campione corrente, quindi premere Alt+P una volta per fermarlo e ancora per avviare la nuova scelta. Pocket viene scaricato dalla memoria di NVDA alla chiusura della finestra.</p>
 <h3>Rinalizzare una voce</h3>
 <ol>
 <li>Scegli la voce.</li>
@@ -262,9 +278,9 @@ li { margin: .3rem 0; }
 <p>Apri <strong>Sonata Pocket Voice Manager</strong> e scegliere <strong>Parametri</strong>.</p>
 <p>Il dialogo prevede:</p>
 <ul>
-<li><strong>Temperatura</strong>I valori inferiori generalmente producono un linguaggio più coerente e prevedibile.</li>
-<li><strong>Soglia di fine intervento</strong>Questo controlla quando Pocket decide che la parola è finita.</li>
-<li><strong>Ristabilire le impostazioni predefinite</strong>, che ripristina i default attuali.</li>
+<li>Temperatura (Temperature), da 0.0 a 2.0. I valori inferiori producono generalmente parlato più coerente e prevedibile; 0.0 disattiva la casualità del campionamento. Il valore predefinito è 0.1.</li>
+<li>Soglia di fine parlato (End-of-speech threshold), da -10.0 a 0.0. Controlla quando Pocket considera terminato il parlato. Il valore predefinito è -2.0.</li>
+<li>Ripristina valori predefiniti (Restore defaults) ripristina questi valori predefiniti attuali.</li>
 </ul>
 <p>Utilizzare Up e Down Arrow in entrambi i campi di modifica per modificare il valore di 0.1.</p>
 <p>Le impostazioni predefinite sono intese a fornire una prevedibile voce del lettore di schermo. Una particolare banca clonata può funzionare meglio con valori diversi. Cambiare una impostazione alla volta, prevedere o testare la voce, e tornare alle impostazioni predefinite se il risultato diventa meno affidabile.</p>
@@ -319,7 +335,7 @@ li { margin: .3rem 0; }
 <li>Salva il registro NVDA.</li>
 <li>Ritorna il livello di taglio alla sua impostazione normale al termine della prova.</li>
 </ol>
-<p>Un registro di errori non modificato può contenere testo che hai digitato o letto, percorsi di file, nomi di account e altre informazioni private.</p>
+<p>Un registro di debug non revisionato può contenere testo digitato o letto, percorsi di file, nomi di account e altri dati privati. Controllarlo prima di condividerlo pubblicamente.</p>
 <p>Quando si segnala un problema, include la versione aggiuntiva, la versione NVDA, la voce, la variante, lo speaker selezionate, cosa hai fatto, cosa ti aspettavi e cosa è successo invece.</p>
 <h2>Referenza rapida</h2>
 <p>Per installare o rimuovere i modelli:</p>
@@ -329,6 +345,7 @@ li { margin: .3rem 0; }
 <p>Per clonare, scaricare, prevedere, rinominare o eliminare Pocket voces:</p>
 <p><strong>Menù NVDA &gt; Preferenze &gt; Impostazioni &gt; Sonata Pocket Voice Manager</strong></p>
 <p>La categoria Pocket viene visualizzata solo quando è installato un modello Pocket compatibile.</p>
-<section id="release-project-information"><h2>Informazioni sul progetto</h2><p><strong>Autore e contatto: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Licenza: </strong>Sonata Sherpa Voices è un software libero rilasciato sotto la GNU General Public License versione 3 o qualsiasi versione successiva. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL versione 3</a> — <a href="../../LICENSE.txt">Licenza.txt</a></p><h2>Crediti e licenze</h2><p>Sonata Sherpa Voices incorpora o si basa sul lavoro delle seguenti persone e progetti.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Sonata originale NVDA add-on  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa contribuenti</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Access e i contribuenti</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 o successivi con eccezione di NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai e i contribuenti</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">Codice MIT; le licenze di modello e di voce variano</a></li><li><a href="https://github.com/timonvanhasselt">Integrazione Pocket-TTS NVDA  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 con il permesso</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX esportazioni e inferenze  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Codice Apache 2.0, pesi del modello CC BY 4.0</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft e i collaboratori</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">3rd_PARTY_NOTICES.txt</a></p><h2>Traduzioni</h2><p>Le traduzioni non in inglese sono state prodotte con strumenti di traduzione automatizzata e sono fornite come traduzioni beta.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>Novità della versione 2026.3</h2><p id="whats-new-models">Nuove famiglie e voci: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS e AuroraTTS; Kokoro 7M English, Nabra Arabic e Noa Hebrew; altre voci sanoTTS e modelli Pocket hindi e indonesiano ospitati ufficialmente. Consultare i dettagli di ogni modello per disponibilità, requisiti hardware e restrizioni di licenza.</p><p id="whats-new-features">Nuove funzioni: Pocket English offre tre dimensioni con una libreria di banche vocali condivisa e scelte di banca salvate separatamente. La conservazione facoltativa dei modelli caricati e la preparazione anticipata di lingua e parlato riducono le pause nei cambi. Il ripristino IA non richiede più PyTorch. Le nuove voci Pocket appaiono nell’anello delle voci senza riavviare NVDA; il parlato breve di digitazione e navigazione inizia prima. Le sezioni precedenti spiegano funzioni e limiti di affidabilità dei modelli Pocket piccoli.</p><p id="whats-new-fixes">Correzioni importanti: riparati download mancanti e segnalazioni di installazione/aggiornamento; corretti cambi di parlante Pocket e ridenominazione/rimozione delle voci; migliorati testo multilingue, formattazione invisibile e confini delle parole nelle lingue senza spazi. Migliorati recupero del parlato e posizioni di Leggi tutto senza rimuovere la generazione anticipata. I download usano la verifica Windows di certificati e nomi host.</p></section>
+<section id="release-project-information"><h2>Informazioni sul progetto</h2><p><strong>Autore e contatto: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Licenza: </strong>Sonata Sherpa Voices è un software gratuito rilasciato sotto la GNU General Public License versione 3 o qualsiasi versione successiva. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Crediti e licenze</h2><p>Sonata Sherpa Voices incorpora o si basa sul lavoro delle seguenti persone e progetti. I loro contributi rimangono soggetti alle rispettive licenze.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Traduzioni</h2><p>Revisione delle traduzioni: i contributi precedenti in olandese e turco mantengono i crediti della revisione madrelingua. Le aggiunte alla documentazione 2026.3 sono assistite da strumenti e non sono ancora state revisionate da madrelingua. Gli altri manuali non inglesi restano traduzioni beta; in caso di differenze, consultare la guida inglese.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
 </body>
 </html>

@@ -5,6 +5,7 @@
 
 from collections import OrderedDict
 from contextlib import suppress
+from copy import copy
 from time import perf_counter
 
 import config
@@ -15,6 +16,7 @@ from nvwave import WavePlayer
 from logHandler import log
 from speech import sayAll
 from speech.commands import (
+    CharacterModeCommand,
     BreakCommand,
     IndexCommand,
     LangChangeCommand,
@@ -31,6 +33,11 @@ from synthDriverHandler import (
 
 from . import grpc_client
 from . import rate_processing
+from . import speech_ahead
+from . import _spokenWords
+from ._spokenWords.uniseg.graphemecluster import grapheme_clusters
+from . import text_sanitization
+from . import script_routing
 from ._config import SonataConfig
 from .helpers import update_displaied_params_on_voice_change
 from .language_switching import select_default_voice_for_family, select_voice_for_language
@@ -77,6 +84,8 @@ class DoneSpeakingTask:
         self.on_index_reached = onIndexReached
 
     async def __call__(self):
+        if callable(self.player):
+            self.player = self.player()
         await run_in_executor(self.player.idle)
         await run_in_executor(self.on_index_reached, None)
 
@@ -97,11 +106,38 @@ class SpeechTask:
     __slots__ = [
         "task",
         "player",
+        "next_voice",
+        "next_speech",
+        "ahead_audio",
     ]
 
     def __init__(self, task, player):
         self.task = task
         self.player = player
+        self.next_voice = None
+        self.next_speech = None
+        self.ahead_audio = None
+
+    def start_ahead(self, epoch):
+        lines = self.task.text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
+        self.task.text = "\n".join(" ".join(line.split()) for line in lines if line.strip())
+        text = self.task.text
+        if (self.ahead_audio is not None or not text or len(text) > speech_ahead.MAX_TEXT
+                or self.task.speech_options.voice.properties.get("engine") == "espeak"):
+            return False
+        if sayAll.SayAllHandler.isRunning():
+            self.task.speech_options.sentence_silence_ms = 50
+        def diagnostic(event, milliseconds):
+            log.debug("Sonata speech lookahead: event=%s voice=%s ms=%d",
+                      event, self.task.speech_options.voice.key, milliseconds)
+        self.ahead_audio = speech_ahead.AheadAudio(self.task, run_in_executor, epoch,
+                                                 grpc_client.preparation_epoch, diagnostic)
+        return True
+
+    async def close_ahead(self):
+        if self.ahead_audio is not None:
+            await self.ahead_audio.close()
+            self.ahead_audio = None
 
     async def __call__(self):
         # Preserve boundaries between NVDA text fragments for helper-side
@@ -109,7 +145,22 @@ class SpeechTask:
         lines = self.task.text.replace("\r\n", "\n").replace("\r", "\n").split("\n")
         normalized_lines = [" ".join(line.split()) for line in lines]
         self.task.text = "\n".join(line for line in normalized_lines if line)
-        if sayAll.SayAllHandler.isRunning():
+        # A language-tagged separator has neither speech nor a playback window.
+        # Keep its surrounding index/break tasks, but do not activate a model or
+        # create a player for the separator itself.
+        if not self.task.text:
+            return
+        voice = self.task.speech_options.voice
+        # Queue construction must not activate a future language just to obtain
+        # its sample rate. Resolve the actual model/player only at execution.
+        if self.ahead_audio is not None:
+            await self.ahead_audio.wait_metadata()
+        if not hasattr(voice, "sample_rate"):
+            await speech_ahead.initialize_voice(voice, run_in_executor)
+        if callable(self.player):
+            self.player = self.player()
+        is_say_all = sayAll.SayAllHandler.isRunning()
+        if is_say_all:
             self.task.speech_options.sentence_silence_ms = 50
         voice = self.task.speech_options.voice
         plan = rate_processing.create_plan(
@@ -123,32 +174,97 @@ class SpeechTask:
         )
         engine = voice.properties.get("engine", "vits")
         startup_target_ms = rate_processing.pocket_startup_buffer_ms(plan, engine)
+        startup_controller = rate_processing.PocketStartupBuffer(
+            voice.sample_rate,
+            startup_target_ms,
+            adaptive=rate_processing.pocket_uses_adaptive_startup(
+                self.task.text,
+                engine,
+                is_say_all=is_say_all,
+            ),
+        )
         startup_audio = bytearray()
         playback_started = startup_target_ms == 0
         first_feed_at = None
         started_at = perf_counter()
+        fed_bytes = 0
 
         async def feed_processed(processed):
-            nonlocal playback_started, first_feed_at
+            nonlocal playback_started, first_feed_at, fed_bytes
             if not processed:
                 return
             if not playback_started:
                 startup_audio.extend(processed)
-                buffered_ms = len(startup_audio) * 1000 / (voice.sample_rate * 2)
-                if buffered_ms < startup_target_ms:
+                if not startup_controller.should_start(
+                    len(startup_audio),
+                    perf_counter() * 1000.0,
+                ):
                     return
                 processed = bytes(startup_audio)
                 startup_audio.clear()
                 playback_started = True
             if first_feed_at is None:
                 first_feed_at = perf_counter()
+            fed_bytes += len(processed)
             await run_in_executor(feed_func, processed)
 
-        speech_stream = await self.task.generate_audio()
+        allow_ahead = self.next_speech is not None and grpc_client._model_retention_values()[0]
+        if self.ahead_audio is not None:
+            speech_stream = self.ahead_audio.stream()
+        elif allow_ahead or speech_ahead.busy():
+            speech_stream = speech_ahead.serialized_stream(self.task, run_in_executor)
+        else:
+            speech_stream = await self.task.generate_audio()
         feed_func = self.player.feed
+        producer = None
+        if self.next_voice is not None and grpc_client._model_retention_values()[0]:
+            # Native WavePlayer.feed applies backpressure. Waiting until its last
+            # feed returns misses the playback window. Drain already-generated
+            # request PCM independently, then hint only after audio_end. This
+            # transfers existing stream bytes, not new synthesis or a page scan.
+            import asyncio
+            pending = asyncio.Queue()
+            hint_epoch = grpc_client.preparation_epoch()
+
+            async def collect_generated_audio():
+                generated_bytes = 0
+                try:
+                    async for samples in speech_stream:
+                        generated_bytes += len(samples)
+                        pending.put_nowait((True, samples))
+                    buffered_seconds = generated_bytes / (2 * voice.sample_rate * plan.sonic_speed) - (perf_counter() - first_feed_at if first_feed_at else 0)
+                    if buffered_seconds >= .5:
+                        try:
+                            if self.next_speech is None or not self.next_speech.start_ahead(hint_epoch):
+                                await run_in_executor(self.next_voice.prepare, hint_epoch)
+                        except Exception:
+                            log.debugWarning("Sonata reserve-model preparation was skipped", exc_info=True)
+                except asyncio.CancelledError:
+                    raise
+                except Exception as error:
+                    pending.put_nowait((False, error))
+                finally:
+                    await speech_stream.aclose()
+                    pending.put_nowait(None)
+
+            producer = asyncio.create_task(collect_generated_audio())
+
+            async def generated_audio():
+                while True:
+                    item = await pending.get()
+                    if item is None:
+                        return
+                    ok, value = item
+                    if not ok:
+                        raise value
+                    yield value
+
+            output_stream = generated_audio()
+        else:
+            output_stream = speech_stream
         completed = False
         try:
-            async for wave_samples in speech_stream:
+            async for wave_samples in output_stream:
                 processed = processor.process(wave_samples)
                 await feed_processed(processed)
             tail = processor.finish()
@@ -161,19 +277,123 @@ class SpeechTask:
                 await feed_processed(bytes(startup_audio))
                 startup_audio.clear()
             completed = True
-            self.player.sync()
+            if allow_ahead or self.ahead_audio is not None:
+                await run_in_executor(self.player.sync)
+            else:
+                self.player.sync()
         finally:
+            if producer is not None:
+                producer.cancel()
+                with suppress(asyncio.CancelledError):
+                    await producer
             first_feed_ms = (
                 -1
                 if first_feed_at is None
                 else int((first_feed_at - started_at) * 1000)
             )
             log.debug(
-                "Sonata final audio timing: %s startupBufferTargetMs=%d firstFeedMs=%d",
+                "Sonata final audio timing: %s startupBufferTargetMs=%d "
+                "startupBufferEffectiveMs=%d startupBufferAdaptive=%s firstFeedMs=%d",
                 processor.diagnostic(completed),
                 startup_target_ms,
+                int(startup_controller.effective_target_ms),
+                startup_controller.adaptive,
                 first_feed_ms,
             )
+
+
+def _partition_rejected_graphemes(text, codepoints):
+    """Partition only rejected original units, without joining across them."""
+    if not isinstance(text, str) or len(text) > _spokenWords.MAX_TEXT:
+        return None
+    try:
+        rejected = set(codepoints)
+    except TypeError:
+        return None
+    if not rejected or len(rejected) > 512 or not rejected.issubset({ord(ch) for ch in text}):
+        return None
+    parts = []
+    for unit in grapheme_clusters(text):
+        blocked = any(ord(ch) in rejected for ch in unit)
+        if parts and parts[-1][0] == blocked:
+            parts[-1] = blocked, parts[-1][1] + unit
+        else:
+            parts.append((blocked, unit))
+        if len(parts) > 256:
+            return None
+    return parts if any(not blocked and part.strip() for blocked, part in parts) else None
+
+
+class ConfiguredInputRecoveryTask:
+    """Recover at playback turn without changing the user's selected voice."""
+    def __init__(self, primary, original_text, language, character_mode=False, *, player_for_voice=None):
+        self.primary = primary
+        self.original_text = original_text
+        self.language = language
+        self.character_mode = character_mode
+        self.player_for_voice = player_for_voice
+
+    async def __call__(self):
+        try:
+            await self.primary()
+        except grpc_client.TextBoundaryRequestError as error:
+            # Native chunk admission occurs before its first PCM. Never replay
+            # a request if an engine has nevertheless already emitted audio.
+            if getattr(error, "partial_audio", False):
+                if self.primary.player is not None:
+                    await run_in_executor(self.primary.player.sync)
+                raise
+            if not callable(self.player_for_voice) or not EspeakFallbackVoice.is_available():
+                raise
+            provider = copy(self.primary.task)
+            provider.speech_options = provider.speech_options.copy()
+            fallback = EspeakFallbackVoice(self.language, provider.speech_options.voice)
+            provider.speech_options.set_voice(fallback)
+            # Keep the already prepared words, parameters and indexes. Resolve
+            # the registered fallback-rate player only at this playback turn.
+            await SpeechTask(provider, lambda: self.player_for_voice(fallback))()
+        except grpc_client.UnsupportedSileroInputError as error:
+            if getattr(error, "partial_audio", False):
+                if self.primary.player is not None:
+                    await run_in_executor(self.primary.player.sync)
+                raise
+            if self.character_mode:
+                raise
+            parts = _partition_rejected_graphemes(
+                self.original_text, getattr(error, "unsupported_codepoints", ()),
+            )
+            prepared_parts = _partition_rejected_graphemes(
+                self.primary.task.text, getattr(error, "unsupported_codepoints", ()),
+            )
+            if parts is None or prepared_parts is None or len(parts) != len(prepared_parts):
+                raise
+            for (blocked, original), (prepared_blocked, prepared) in zip(parts, prepared_parts):
+                if blocked != prepared_blocked:
+                    raise
+                expected = original if blocked else _spokenWords.basic(original, self.language)
+                if " ".join(expected.split()) != " ".join(prepared.split()):
+                    # Do not reinterpret a split numeric identifier, map through
+                    # a transliteration guess, or drop newly expanded letters.
+                    raise
+            reported = False
+            for blocked, text in prepared_parts:
+                if blocked:
+                    if not reported:
+                        if self.primary.player is not None:
+                            await run_in_executor(self.primary.player.sync)
+                        _report_unsupported_silero_segment(error)
+                        reported = True
+                    continue
+                if not text.strip():
+                    continue
+                provider = copy(self.primary.task)
+                provider.text = text
+                try:
+                    await SpeechTask(provider, self.primary.player)()
+                except (grpc_client.SileroRequestError, grpc_client.HelperDisconnectedError) as segment_error:
+                    if getattr(segment_error, "partial_audio", False) and self.primary.player is not None:
+                        await run_in_executor(self.primary.player.sync)
+                    _report_unsupported_silero_segment(segment_error)
 
 
 class BreakTask:
@@ -187,6 +407,10 @@ class BreakTask:
         self.player = player
 
     async def __call__(self):
+        if callable(self.player):
+            self.player = self.player()
+        if callable(self.task):
+            self.task = self.task()
         await run_in_executor(self.player.feed, self.task.generate_audio())
         await run_in_executor(self.player.sync)
 
@@ -211,16 +435,88 @@ def create_wave_player(sample_rate):
     )
 
 
-async def _process_speech_sequence(speech_seq):
-    for callable in speech_seq:
+def _report_unsupported_silero_segment(error):
+    # Do not synthesize the warning through the same rejecting voice. Keep an
+    # accessible braille notification, audible cue and visible warning log,
+    # without opening a dialog or moving focus. Never log the user's full text.
+    message = (_("Sonata's speech helper stopped. Later segments will restore the selected voice and continue.")
+               if isinstance(error, grpc_client.HelperDisconnectedError) else
+               _("Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log.")
+               if isinstance(error, grpc_client.EspeakRequestError) else
+               _("Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log.")
+               if isinstance(error, grpc_client.UnsupportedSileroInputError) else
+               _("Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."))
+    log.warning("%s %s", message, error)
+    def notify():
+        import braille
+        import tones
         try:
-            await callable()
-        except Exception as e:
-            if isinstance(e, CancelledError):
-                log.debug("Canceld speech task {callable}", exc_info=True)
-            else:
-                log.exception(f"Failed to execute speech task {callable}", exc_info=True)
-            break
+            braille.handler.message(message)
+        except Exception:
+            log.exception("Could not display the unsupported Silero input braille notification")
+        finally:
+            tones.beep(440, 80)
+    try:
+        import queueHandler
+        queueHandler.queueFunction(queueHandler.eventQueue, notify)
+    except Exception:
+        log.exception("Could not queue the unsupported Silero input notification")
+
+
+def _speech_text_segments(text_list, engine):
+    # An NVDA string is one semantic speech segment. Keep its own atomic
+    # preflight for Silero; preserve batching for every other engine.
+    return list(text_list) if engine == "silero" else ["\n".join(text_list)]
+
+
+async def _reject_unsupported_spelling(codepoints):
+    raise grpc_client.UnsupportedSileroInputError("Conventional letter names unavailable: " + codepoints)
+
+
+async def _process_speech_sequence(speech_seq):
+    # Inspect only NVDA's already submitted speech, never the page/document.
+    following = upcoming = following_task = None
+    for item in reversed(speech_seq):
+        primary = getattr(item, "primary", item)
+        if not hasattr(primary, "next_voice"):
+            continue
+        # NVDA can tag an inter-span space with the document's base language.
+        # It must not hide the next genuinely spoken model from lookahead.
+        if not primary.task.text.strip():
+            continue
+        voice = primary.task.speech_options.voice
+        if following is not None and getattr(following, "key", None) != getattr(voice, "key", None):
+            upcoming = following
+            if hasattr(primary, "next_speech"):
+                primary.next_speech = following_task
+        if upcoming is not None and getattr(upcoming, "prepare", None) is not None:
+            primary.next_voice = upcoming
+        following = voice
+        following_task = primary
+    try:
+        for callable in speech_seq:
+            try:
+                await callable()
+            except (grpc_client.SpeechRequestError, grpc_client.HelperDisconnectedError) as error:
+                _report_unsupported_silero_segment(error)
+                continue
+            except Exception as e:
+                if isinstance(e, CancelledError):
+                    log.debug("Canceld speech task {callable}", exc_info=True)
+                else:
+                    log.exception(f"Failed to execute speech task {callable}", exc_info=True)
+                break
+    finally:
+        for item in speech_seq:
+            primary = getattr(item, "primary", item)
+            cleanup = getattr(primary, "close_ahead", None)
+            if cleanup is not None:
+                await cleanup()
+
+
+@asyncio_coroutine_to_concurrent_future
+async def prepare_voice(voice, hint_epoch):
+    return await run_in_executor(voice.prepare, hint_epoch)
 
 
 @asyncio_coroutine_to_concurrent_future
@@ -242,6 +538,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         SynthDriver.PitchSetting(),
     )
     supportedCommands = {
+        CharacterModeCommand,
         IndexCommand,
         BreakCommand,
         LangChangeCommand,
@@ -367,31 +664,63 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             self._fast_prepare_and_run_speech_task(speechSequence)
 
     def _fast_prepare_and_run_speech_task(self, speechSequence):
-        self.cancel()
+        # Starting ordinary speech is not a user navigation/cancel signal; an
+        # explicit structural lookahead hint may have just preceded this call.
+        self.cancel(_invalidate_preparation=False)
         speech_seq = []
         text_list = []
+        original_text_list = []
+        character_mode_list = []
         index_command_list = []
+        pocket_low_latency = False
         base_voice = self.tts.speech_options.voice
         active_voice = base_voice
+        character_mode = False
+        latin_fallback = None
+        speechSequence = text_sanitization.repair_bidi_language_switching(
+            speechSequence,
+            LangChangeCommand,
+        )
 
         def flush_text():
             if not text_list:
                 return
-            speech_seq.append(
-                SpeechTask(
-                    self.tts.create_speech_provider(
-                        "\n".join(text_list),
-                        voice=active_voice,
-                    ),
-                    self._get_player_for_voice(active_voice),
+            for text_index, text in enumerate(_speech_text_segments(text_list, active_voice.properties.get("engine", "vits"))):
+                task = SpeechTask(
+                    self.tts.create_speech_provider(text, voice=active_voice,
+                                                    pocket_low_latency=pocket_low_latency),
+                    lambda voice=active_voice: self._get_player_for_voice(voice))
+                task = ConfiguredInputRecoveryTask(
+                    task, original_text_list[text_index], active_voice.language,
+                    character_mode_list[text_index],
+                    player_for_voice=self._get_player_for_voice,
                 )
-            )
+                speech_seq.append(task)
+            # Keep the original model text/request intact. We cannot locate
+            # an interior marker within its PCM without splitting synthesis;
+            # report those markers at this existing playback boundary instead
+            # of delaying them through every later language/model in the batch.
+            if index_command_list:
+                speech_seq.append(IndexReachedTask(self._on_index_reached, list(index_command_list)))
+                index_command_list.clear()
             text_list.clear()
+            original_text_list.clear()
+            character_mode_list.clear()
 
         for item in speechSequence:
             item_type = type(item)
+            if getattr(item, "sonataPocketLowLatency", False):
+                flush_text()
+                pocket_low_latency = True
+                continue
             if item_type is IndexCommand:
-                index_command_list.append(item.index)
+                if text_list:
+                    index_command_list.append(item.index)
+                else:
+                    # Say All's lineReached marker precedes its text. It must
+                    # not wait for that entire paragraph to finish. This task
+                    # runs at playback turn, never during speculative synthesis.
+                    speech_seq.append(IndexReachedTask(self._on_index_reached, [item.index]))
                 continue
             elif item_type is LangChangeCommand:
                 flush_text()
@@ -436,18 +765,54 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                         active_voice.key,
                     )
                 continue
+            elif item_type is CharacterModeCommand:
+                flush_text()
+                character_mode = item.state
+                continue
             elif item_type is str:
-                text_list.append(item)
+                original_voice = active_voice
+                for segment_voice, segment in script_routing.input_segments(
+                        item, original_voice, base_voice, getattr(self, "voices", ())):
+                    if segment_voice is None:
+                        if latin_fallback is None:
+                            latin_fallback = EspeakFallbackVoice("en", original_voice)
+                        segment_voice = latin_fallback
+                    if segment_voice is not active_voice:
+                        flush_text()
+                        active_voice = segment_voice
+                    expanded = segment
+                    if character_mode:
+                        packet = _spokenWords.character_packet(segment, active_voice.language)
+                        if any(words is None for _, words, _ in packet):
+                            flush_text()
+                            for raw, words, kind in packet:
+                                if words is None:
+                                    codes = ", ".join("U+%04X" % ord(ch) for ch in raw)
+                                    speech_seq.append(lambda value=codes: _reject_unsupported_spelling(value))
+                                else:
+                                    spoken = _spokenWords.spell(raw, active_voice.language) if kind == 'sourced_name' else words
+                                    task = SpeechTask(self.tts.create_speech_provider(spoken, voice=active_voice),
+                                                      lambda voice=active_voice: self._get_player_for_voice(voice))
+                                    speech_seq.append(task)
+                            continue
+                        expanded = _spokenWords.join_character_packet(packet, active_voice.language)
+                    else:
+                        words = _spokenWords.isolated_character_words(segment, active_voice.language)
+                        if words is not None:
+                            expanded = words
+                    text_list.append(expanded)
+                    original_text_list.append(segment)
+                    character_mode_list.append(character_mode)
+                if active_voice is not original_voice:
+                    flush_text()
+                    active_voice = original_voice
                 continue
             flush_text()
             if item_type is BreakCommand:
-                player = self._get_player_for_voice(active_voice)
+                player = lambda voice=active_voice: self._get_player_for_voice(voice)
                 speech_seq.append(
                     BreakTask(
-                        self.tts.create_break_provider(
-                            item.time,
-                            voice=active_voice,
-                        ),
+                        lambda voice=active_voice, ms=item.time: self.tts.create_break_provider(ms, voice=voice),
                         player,
                     )
                 )
@@ -458,11 +823,9 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             elif item_type is PitchCommand:
                 self.tts.pitch = item.newValue
         flush_text()
-        if any(index_command_list):
-            speech_seq.append(IndexReachedTask(self._on_index_reached, index_command_list))
         speech_seq.append(
             DoneSpeakingTask(
-                self._get_player_for_voice(active_voice),
+                lambda voice=active_voice: self._get_player_for_voice(voice),
                 self._on_index_reached,
             )
         )
@@ -470,11 +833,25 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             speech_seq
         ).result()
 
-    def cancel(self):
+    def cancel(self, _invalidate_preparation=True):
+        if _invalidate_preparation:
+            grpc_client.invalidate_preparation()
         if self._current_task is not None:
             asyncio_cancel_task(self._current_task)
         for player in self._players.values():
             player.stop()
+
+    def prepare_language(self, language):
+        """Optional structural-language hint from First or another caller.
+
+        No settings change, page query, download or speech. Existing retention
+        opt-in and reserve count apply. A hint never selects the target voice.
+        """
+        base = self.tts.speech_options.voice
+        voice = select_voice_for_language(self.voices, base, language)
+        if voice is None or not callable(getattr(voice, "prepare", None)):
+            return None
+        return prepare_voice(voice, grpc_client.preparation_epoch())
 
     def pause(self, switch):
         for player in self._players.values():
@@ -657,9 +1034,9 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         variant_config = SonataConfig[target.key] if target.key in SonataConfig else {}
         saved_speaker = variant_config.get("speaker", family_config.get("speaker"))
         if saved_speaker in target.speaker_names:
-            target.speaker = saved_speaker
+            self.tts.speaker = saved_speaker
         elif previous_speaker in target.speaker_names:
-            target.speaker = previous_speaker
+            self.tts.speaker = previous_speaker
         family_config["variant"] = target.variant_key
         voice = self.tts.speech_options.voice
         self._player = self._get_or_create_player(voice.sample_rate)
@@ -738,6 +1115,10 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             renamed_from=renamedFromSpeaker,
             renamed_to=renamedToSpeaker,
         )
+        # SpeechOptions snapshots the name independently of SonataVoice's
+        # numeric helper ID. Keep both aligned after rename/removal; otherwise
+        # the ring and new queued utterances still advertise the old bank.
+        self.tts.speaker = voice.speaker
         with suppress(AttributeError):
             del self._availableSpeakers
         family_config = SonataConfig.setdefault(self.voice, {})

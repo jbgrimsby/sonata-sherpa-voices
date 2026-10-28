@@ -1,12 +1,16 @@
 # coding: utf-8
-import os, json, shutil, tarfile, tempfile, threading, urllib.request, sys, hashlib
+import os, json, shutil, tarfile, tempfile, threading, urllib.parse, urllib.request, sys, hashlib, subprocess
 from pathlib import Path
 import wx, gui, globalPluginHandler, addonHandler, core, globalVars, config, ui
 from nvwave import WavePlayer
 from logHandler import log
-from .catalog import load_catalog, SHERPA_ESPEAK_DATA_URL
+from .catalog import load_catalog, SHERPA_ESPEAK_DATA_URL, NATIVE_MODELS, piper_preview_url, network
 from .language_catalog import families_for_language, language_groups
 from . import shared_espeak
+from .model_updates import catalog_update_available, preserve_pocket_user_files, pending_model_updates, promote_model_staging, remove_model_tree, finish_model_update, remove_model_backups
+from . import pocket_sizes
+from . import pocket_starters
+from . import piper_assets
 addonHandler.initTranslation()
 ADDON=Path(__file__).resolve().parents[2]
 DATA=Path(globalVars.appArgs.configPath)/'sonataSherpaVoices'
@@ -15,8 +19,11 @@ MODELS=VOICES/'_models'
 SHARED=DATA/'shared'
 CACHE=DATA/'catalog'/'sherpa-piper-voices.json'
 PROMPT_MARKER=DATA/'voice-manager-offered'
+MODEL_UPGRADE_MARKER=DATA/'pending-model-updates.json'
+LONG_PATH_FIX=ADDON/'resources'/'tools'/'SonataLongPathFix.exe'
 
 ENGINE_LABELS={'kokoro':'Kokoro','kitten':'Kitten','matcha':'Matcha','matcha_fused':'Matcha','mixer_tts':'Mixer-TTS','nabra':'Nabra','supertonic':'Supertonic','pocket':'PocketTTS','pocket_native':'PocketTTS Native','tinytts':'TinyTTS','optispeech':'OptiSpeech','glowtts':'GlowTTS','fastpitch':'FastPitch','vits':'Piper'}
+ENGINE_LABELS['silero']='Silero'
 LARYNX_VOCODERS=(
  {'id':'small','name':'Small','folder':'main-larynx-hifigan-vctk-small','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/larynx-hifigan-vctk-small/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/larynx-hifigan-vctk-small/vocoder.json'},
  {'id':'medium','name':'Medium','folder':'main-larynx-hifigan-vctk-medium','archive_url':'https://github.com/rhasspy/larynx/releases/download/v1.0/hifi_gan_vctk_medium.tar.gz'},
@@ -57,6 +64,30 @@ def _appendOnnxMetadata(modelPath,values):
    model.write(_protobufVarint(len(entry)))
    model.write(entry)
 
+def _downloadPiperFile(url,target,expected=None):
+ """Download to private installation staging; verify pinned assets before use."""
+ req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+ with network.urlopen(req,timeout=120) as src, open(target,'wb') as out:
+  shutil.copyfileobj(src,out,1024*1024)
+ if expected:
+  with Path(target).open('rb') as stream:
+   actual=hashlib.file_digest(stream,'sha256').hexdigest()
+  if actual != expected:
+   raise RuntimeError('The downloaded Piper asset checksum does not match')
+
+def _rawPiperFrontend(v,modelConfig):
+ """Never silently feed a non-eSpeak model to the eSpeak frontend."""
+ frontend=str(modelConfig.get('phoneme_type') or 'espeak').casefold()
+ if frontend not in ('espeak','hebrew','japanese','thai','lithuanian','text'):
+  raise RuntimeError('Unsupported Piper phoneme frontend: '+frontend)
+ if frontend in ('japanese','thai','lithuanian','text') and v.get('phoneme_frontend') != frontend:
+  raise RuntimeError('This Piper model requires an explicit matching frontend installation')
+ if frontend == 'hebrew' and not v.get('hebrew_frontend'):
+  raise RuntimeError('This Piper model requires an explicit Hebrew frontend installation')
+ if v.get('hebrew_frontend') and frontend != 'hebrew':
+  raise RuntimeError('The downloaded model does not use the selected Hebrew frontend')
+ return frontend
+
 def _safeExtractTar(archive,destination):
  """Extract a downloaded archive without traversal paths or unsafe links."""
  # Python's data filter rejects absolute paths, parent traversal, devices,
@@ -77,6 +108,7 @@ def readInstalledVoices():
  for root in _voiceRoots():
   if not root.exists(): continue
   for configPath in sorted(root.rglob('voice.json'),key=lambda p:str(p).lower()):
+   if '.sonata-model-update-backups' in configPath.parts or any(part.endswith(('-installing','.staging')) for part in configPath.parts):continue
    folder=configPath.parent; folderKey=os.path.normcase(os.path.abspath(os.fspath(folder)))
    if folderKey in seenFolders: continue
    seenFolders.add(folderKey)
@@ -86,7 +118,7 @@ def readInstalledVoices():
     log.exception('Could not read installed Sonata Sherpa voice configuration: %s',configPath)
     continue
    engine=config.get('engine','vits'); speakers=config.get('speakers') or {}
-   engineLabel=config.get('catalog_engine') or ENGINE_LABELS.get(engine,engine.title())
+   engineLabel=config.get('catalog_engine') or ('STEER' if config.get('pipeline')=='steer_native' else ENGINE_LABELS.get(engine,engine.title()))
    language=config.get('display_language') or config.get('language') or config.get('lang') or 'Unknown'
    quality=config.get('quality','standard')
    catalogId=str(config.get('catalog_id') or '')
@@ -115,6 +147,11 @@ def _voiceIdentity(value):
 def showDetails(item,title=None):
  if title is None: title=_('Model details')
  hidden={'url','model_url','config_url','speaker_names','extra_files','reference_voices','folder','config'}
+ # Installed entries retain their full profile under config; expose its terms
+ # as well as the downloadable catalog's terms without showing raw config data.
+ item=dict(item)
+ for key in ('license','source'):
+  if not item.get(key) and item.get('config',{}).get(key):item[key]=item['config'][key]
  lines=[]
  for key,value in item.items():
   if key in hidden: continue
@@ -157,6 +194,38 @@ class InstalledVoicesPanel(wx.Panel):
   v=self.selected()
   if v:self.manager.uninstallVoice(v)
 
+class WarmModelRetentionDialog(wx.Dialog):
+ def __init__(self,parent):
+  super().__init__(parent,title=_('Warm Model Retention'))
+  path=DATA/'model-retention.json'
+  try: values=json.loads(path.read_text(encoding='utf-8'))
+  except Exception: values={}
+  s=wx.BoxSizer(wx.VERTICAL)
+  self.enabled=wx.CheckBox(self,label=_('&Keep unused models in memory for faster switching'))
+  self.enabled.SetValue(bool(values.get('enabled',False))); s.Add(self.enabled,0,wx.ALL,10)
+  row=wx.BoxSizer(wx.HORIZONTAL); row.Add(wx.StaticText(self,label=_('&Inactive models to keep:')),0,wx.ALIGN_CENTER_VERTICAL|wx.RIGHT,8)
+  self.count=wx.SpinCtrl(self,min=1,max=16,initial=max(1,min(16,int(values.get('count',1)))))
+  row.Add(self.count,0); s.Add(row,0,wx.LEFT|wx.RIGHT|wx.BOTTOM,10)
+  note=wx.StaticText(self,label=_('The active model is not included in this number. Older inactive models are unloaded first.'))
+  s.Add(note,0,wx.LEFT|wx.RIGHT|wx.BOTTOM,10)
+  buttons=self.CreateButtonSizer(wx.OK|wx.CANCEL); s.Add(buttons,0,wx.EXPAND|wx.ALL,10)
+  self.SetSizerAndFit(s)
+  self.enabled.Bind(wx.EVT_CHECKBOX,self.onToggle)
+  self.Bind(wx.EVT_BUTTON,self.onOk,id=wx.ID_OK)
+  self.Bind(wx.EVT_BUTTON,self.onCancel,id=wx.ID_CANCEL)
+  self.Bind(wx.EVT_CLOSE,self.onClose)
+  self.onToggle(None); self.CentreOnParent()
+ def onToggle(self,event):
+  self.count.Enable(self.enabled.IsChecked())
+ def onOk(self,event):
+  DATA.mkdir(parents=True,exist_ok=True)
+  (DATA/'model-retention.json').write_text(json.dumps({'enabled':self.enabled.IsChecked(),'count':self.count.GetValue()},indent=2),encoding='utf-8')
+  self.EndModal(wx.ID_OK)
+ def onCancel(self,event):
+  self.EndModal(wx.ID_CANCEL)
+ def onClose(self,event):
+  event.Skip()
+
 class DownloadableVoicesPanel(wx.Panel):
  def __init__(self,parent,manager):
   super().__init__(parent); self.manager=manager; self.visible=[]; self._previewActive=False; self._previewToken=0; self._previewCancel=None; self._previewPlayer=None
@@ -180,6 +249,7 @@ class DownloadableVoicesPanel(wx.Panel):
   buttons.Add(self.install,0,wx.ALL,4); buttons.Add(self.uninstall,0,wx.ALL,4); buttons.Add(self.details,0,wx.ALL,4); s.Add(buttons,0,wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM,4); self.SetSizer(s)
   self.Bind(wx.EVT_CHOICE,self.onLanguageFilter,self.language)
   self.Bind(wx.EVT_CHOICE,self.onFamilyFilter,self.family)
+  self.Bind(wx.EVT_CHOICE,self.onPreviewSpeaker,self.speaker)
   self.Bind(wx.EVT_TEXT,lambda e:self.populate(),self.search); self.Bind(wx.EVT_BUTTON,lambda e:self.manager.loadCatalog(True),self.refresh)
   self.Bind(wx.EVT_BUTTON,self.onInstall,self.install); self.Bind(wx.EVT_BUTTON,self.onUninstall,self.uninstall); self.Bind(wx.EVT_BUTTON,self.onDetails,self.details); self.Bind(wx.EVT_BUTTON,self.onPreview,self.preview); self.Bind(wx.EVT_LIST_ITEM_SELECTED,lambda e:self.updateButtons(),self.list)
   self.Bind(wx.EVT_LIST_ITEM_ACTIVATED,self.onActivate,self.list)
@@ -213,7 +283,8 @@ class DownloadableVoicesPanel(wx.Panel):
   self.populate()
  def populate(self,selectId=None,installedId=None):
   catalog=getattr(self,'catalog',[]); lang=self.language.GetStringSelection(); family=self.family.GetStringSelection(); q=self.search.GetValue().strip().lower()
-  installedIds={_voiceIdentity(item.get('id')) for item in readInstalledVoices()}
+  installedVoices={_voiceIdentity(item.get('id')):item for item in readInstalledVoices()}
+  installedIds=set(installedVoices)
   if installedId is not None:
    installedIds.add(_voiceIdentity(installedId))
   self.visible=[]
@@ -226,9 +297,12 @@ class DownloadableVoicesPanel(wx.Panel):
   try:
    self.list.DeleteAllItems()
    for i,v in enumerate(self.visible):
-    installed=_voiceIdentity(v.get('id')) in installedIds
+    identity=_voiceIdentity(v.get('id'))
+    installed=installedVoices.get(identity)
+    installedFlag=bool(installed or identity in installedIds)
+    updateAvailable=bool(installed and catalog_update_available(v,installed['config'],installed['folder']))
     row=self.list.InsertItem(self.list.GetItemCount(),str(v.get('name','Unnamed model')))
-    self.list.SetItem(row,1,str(v.get('language',_('Unknown')))); self.list.SetItem(row,2,_familyLabel(v.get('engine'))); self.list.SetItem(row,3,str(v.get('quality','')).title()); self.list.SetItem(row,4,_speakerDisplay(v)); self.list.SetItem(row,5,_('Installed') if installed else _('Available')); self.list.SetItemData(row,i)
+    self.list.SetItem(row,1,str(v.get('language',_('Unknown')))); self.list.SetItem(row,2,_familyLabel(v.get('engine'))); self.list.SetItem(row,3,str(v.get('quality','')).title()); self.list.SetItem(row,4,_speakerDisplay(v)); self.list.SetItem(row,5,_('Update available') if updateAvailable else (_('Installed') if installedFlag else _('Available'))); self.list.SetItemData(row,i)
   finally:
    self.list.Thaw(); self.list.Refresh()
    listName=_('Available models; {shown} models shown; {total} total.').format(shown=len(self.visible),total=len(catalog))
@@ -247,9 +321,9 @@ class DownloadableVoicesPanel(wx.Panel):
  def selected(self):
   i=self.list.GetFirstSelected(); return self.visible[i] if 0<=i<len(self.visible) else None
  def updateButtons(self):
-  v=self.selected(); installed=bool(v and self.manager.installedFolder(v)); canInstall=bool(v and (v.get('url') or v.get('raw_piper')) and not installed); self.install.Enable(canInstall); self.uninstall.Enable(installed); self.details.Enable(bool(v))
-  if installed:self.uninstall.SetDefault()
-  elif canInstall:self.install.SetDefault()
+  v=self.selected(); installedVoice=self.manager.installedVoice(v) if v else None; installed=bool(installedVoice); updateAvailable=bool(v and installedVoice and catalog_update_available(v,installedVoice['config'],installedVoice['folder'])); canInstall=bool(v and (v.get('url') or v.get('raw_piper')) and (not installed or updateAvailable)); self.install.Enable(canInstall); self.install.SetLabel(_('&Update') if updateAvailable else _('&Install')); self.uninstall.Enable(installed); self.details.Enable(bool(v))
+  if updateAvailable or (canInstall and not installed):self.install.SetDefault()
+  elif installed:self.uninstall.SetDefault()
   names=list(v.get('speaker_names') or []) if v else []
   ids=list(v.get('speaker_ids') or range(len(names))) if v else []
   if not names and v:
@@ -258,8 +332,12 @@ class DownloadableVoicesPanel(wx.Panel):
   self.speaker.Set(names)
   if names:self.speaker.SetSelection(0)
   canPreview=bool(v and _familyLabel(v.get('engine'))=='Piper' and v.get('preview_base') and names)
-  self.speaker.Enable(bool(canPreview and len(names)>1 and not self._previewActive)); self.preview.Enable(bool(canPreview or self._previewActive))
+  self.speaker.Enable(bool(canPreview and len(names)>1 and not self._previewActive)); self.preview.Enable(bool((canPreview and piper_preview_url(v,ids[0])) or self._previewActive))
   self.preview.SetLabel(_('&Preview stop') if self._previewActive else _('&Preview'))
+ def onPreviewSpeaker(self,e):
+  ids=getattr(self,'_previewSpeakerIds',[0]); selection=self.speaker.GetSelection()
+  speakerId=ids[selection] if 0<=selection<len(ids) else 0
+  self.preview.Enable(bool(self._previewActive or piper_preview_url(self.selected(),speakerId)))
  def onDetails(self,e):
   v=self.selected()
   if v: showDetails(v)
@@ -274,12 +352,13 @@ class DownloadableVoicesPanel(wx.Panel):
   if selection<0: selection=0
   ids=getattr(self,'_previewSpeakerIds',[0])
   speakerId=ids[selection] if selection<len(ids) else selection
-  url=f"{v['preview_base']}/speaker_{speakerId}.mp3"
+  url=piper_preview_url(v,speakerId)
+  if not url:return
   self._previewToken+=1; token=self._previewToken; cancel=threading.Event(); self._previewCancel=cancel; self._previewActive=True
   self.updateButtons(); self.status.SetLabel(_('Playing preview for {name}...').format(name=v.get('name',_('voice'))))
   def work():
    try:
-    with urllib.request.urlopen(url,timeout=30) as response: mp3=response.read()
+    with network.urlopen(url,timeout=30) as response: mp3=response.read()
     if cancel.is_set():return wx.CallAfter(self._previewFinished,token,None,True)
     libPath=ADDON/'synthDrivers'/'sonata_sherpa'/'lib'
     sys.path.insert(0,str(libPath))
@@ -331,7 +410,9 @@ class DownloadableVoicesPanel(wx.Panel):
  def onActivate(self,e):
   v=self.selected()
   if not v:return
-  if self.manager.installedFolder(v):self.onUninstall(e)
+  installed=self.manager.installedVoice(v)
+  if installed and catalog_update_available(v,installed['config'],installed['folder']):self.onInstall(e)
+  elif installed:self.onUninstall(e)
   else:self.onInstall(e)
 
 class VoiceManager(wx.Dialog):
@@ -352,9 +433,12 @@ class VoiceManager(wx.Dialog):
   # English already reserves Alt+C for Categories. Localized labels retain
   # their translator-selected accelerator.
   if closeLabel=='&Close': closeLabel='Cl&ose'
-  close=wx.Button(p,wx.ID_CANCEL,closeLabel); s.Add(close,0,wx.ALIGN_RIGHT|wx.LEFT|wx.RIGHT|wx.BOTTOM,8); p.SetSizer(s)
+  bottom=wx.BoxSizer(wx.HORIZONTAL); bottom.AddStretchSpacer()
+  self.retention=wx.Button(p,label=_('&Warm model retention...')); close=wx.Button(p,wx.ID_CANCEL,closeLabel)
+  bottom.Add(self.retention,0,wx.RIGHT,8); bottom.Add(close,0)
+  s.Add(bottom,0,wx.EXPAND|wx.LEFT|wx.RIGHT|wx.BOTTOM,8); p.SetSizer(s)
   self.categoryList.Bind(wx.EVT_LIST_ITEM_FOCUSED,self.onCategoryChange); self.categoryList.Bind(wx.EVT_LIST_ITEM_SELECTED,self.onCategoryChange)
-  self.Bind(wx.EVT_CHAR_HOOK,self.onCharHook); self.Bind(wx.EVT_BUTTON,self.onClose,close); self.Bind(wx.EVT_CLOSE,self.onClose)
+  self.Bind(wx.EVT_CHAR_HOOK,self.onCharHook); self.Bind(wx.EVT_BUTTON,self.onRetention,self.retention); self.Bind(wx.EVT_BUTTON,self.onClose,close); self.Bind(wx.EVT_CLOSE,self.onClose)
   self.categoryList.Select(0); self.categoryList.Focus(0); self.SetEscapeId(wx.ID_CANCEL); self.loadCatalog(False); self.CentreOnParent()
  def onCategoryChange(self,e):
   index=self.categoryList.GetFirstSelected()
@@ -377,6 +461,21 @@ class VoiceManager(wx.Dialog):
   self.downloadPanel.stopPreview()
   if self.IsModal():self.EndModal(wx.ID_CANCEL)
   else:self.Destroy()
+ def onRetention(self,e):
+  dialog=WarmModelRetentionDialog(self)
+  try:
+   result=dialog.ShowModal()
+   if result==wx.ID_OK:
+    enabled=dialog.enabled.IsChecked(); count=dialog.count.GetValue()
+    def applyRetention():
+     try:
+      from synthDrivers.sonata_sherpa import grpc_client
+      grpc_client.configure_model_retention(enabled,count)
+     except Exception:
+      log.debugWarning('Warm-model retention will apply on the next model load',exc_info=True)
+    threading.Thread(target=applyRetention,name='SonataModelRetention',daemon=True).start()
+  finally:
+   dialog.Destroy()
  def installedFolder(self,item):
   installed=self.installedVoice(item)
   return installed['folder'] if installed else None
@@ -384,17 +483,27 @@ class VoiceManager(wx.Dialog):
   itemId=_voiceIdentity(item.get('id'))
   for installed in readInstalledVoices():
    if _voiceIdentity(installed['id'])==itemId: return installed
+  if item.get('upgrade_source_id'):
+   for installed in readInstalledVoices():
+    if _voiceIdentity(installed['id'])==_voiceIdentity(item['upgrade_source_id']):return installed
   return None
  def uninstallVoice(self,voice):
   if gui.messageBox(_('Uninstall {name}?').format(name=voice['name']),_('Uninstall model'),wx.YES_NO|wx.ICON_WARNING)!=wx.YES:return
   sharedModelId=voice['config'].get('shared_model_id')
   gruutLanguage=voice['config'].get('gruut_language')
   try:
-   shutil.rmtree(voice['folder'])
+   remove_model_tree(voice['folder'])
   except Exception as ex:
    log.exception('Failed to uninstall sherpa voice'); gui.messageBox(_('Could not uninstall {name}.\n\n{error}').format(name=voice['name'],error=ex),_('Uninstall failed'),wx.OK|wx.ICON_ERROR); return
   # The voice is now removed. Optional shared-data cleanup must not turn that
   # completed operation into a false failure or leave the manager stale.
+  try:
+   identities={voice['id']}
+   for item in NATIVE_MODELS:
+    if item['id']==voice['id']:identities.update(item.get('replaces_catalog_ids',()))
+   remove_model_backups(voice['folder'],identities)
+  except Exception:
+   log.exception('Voice was removed, but its identified update backups could not be cleaned up')
   # A Kokoro language profile is tiny. Remove the shared model only after the
   # last profile that references it has gone away.
   try:
@@ -407,7 +516,7 @@ class VoiceManager(wx.Dialog):
     )
     modelFolder=(voice['folder']/sharedModelPath).resolve() if sharedModelPath else MODELS/sharedModelId.replace('/','_')
     if not stillUsed and modelFolder.exists():
-     shutil.rmtree(modelFolder)
+     remove_model_tree(modelFolder)
   except Exception:
    log.exception('Voice was removed, but its unused shared model could not be cleaned up')
   try:
@@ -416,7 +525,7 @@ class VoiceManager(wx.Dialog):
     stillUsed=any(x['config'].get('stress_model')==stressModel for x in readInstalledVoices())
     stressFolder=(voice['folder']/stressModel).resolve()
     if not stillUsed and stressFolder.exists():
-     shutil.rmtree(stressFolder)
+     remove_model_tree(stressFolder)
   except Exception:
    log.exception('Voice was removed, but its unused shared stress model could not be cleaned up')
   try:
@@ -427,7 +536,7 @@ class VoiceManager(wx.Dialog):
     )
     languageFolder=SHARED/'gruut-languages'/f'gruut_lang_{gruutLanguage}'
     if not stillUsed and languageFolder.exists():
-     shutil.rmtree(languageFolder)
+     remove_model_tree(languageFolder)
   except Exception:
    log.exception('Voice was removed, but its unused pronunciation data could not be cleaned up')
   self.restartRequired=True
@@ -452,12 +561,88 @@ class VoiceManager(wx.Dialog):
   self.downloadPanel.setCatalog(self.catalog); self.installedPanel.populate()
  def installVoice(self,v):
   if not v or not (v.get('url') or v.get('raw_piper')):return
+  installed=self.installedVoice(v)
+  if installed and catalog_update_available(v,installed['config'],installed['folder']):
+   message=_('Update {name}? Your Pocket voice banks and source recordings will be preserved.').format(name=v['name'])
+   if gui.messageBox(message,_('Update model'),wx.YES_NO|wx.ICON_INFORMATION)!=wx.YES:return
+  if v.get('steer_manual') and not v.get('model_archive'):
+   self._installSteer(v)
+   return
+  if v.get('ito_native') and not v.get('model_archive'):
+   self._installIto(v)
+   return
   dlg=wx.ProgressDialog(_('Downloading {name}').format(name=v['name']),_('Starting download...'),100,parent=self,style=wx.PD_APP_MODAL|wx.PD_AUTO_HIDE)
   threading.Thread(target=self._install,args=(v,dlg),daemon=True).start()
+ def _installSteer(self,v):
+  warning=_('STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged.')
+  if gui.messageBox(warning,_('STEER model terms and download'),wx.OK|wx.CANCEL|wx.ICON_INFORMATION)!=wx.OK:return
+  wx.LaunchDefaultBrowser(v['manual_download_url'])
+  with wx.DirDialog(self,_('Select the downloaded STEER model folder'),style=wx.DD_DEFAULT_STYLE|wx.DD_DIR_MUST_EXIST) as picker:
+   if picker.ShowModal()!=wx.ID_OK:return
+   source=Path(picker.GetPath())
+  dlg=wx.ProgressDialog(_('Installing {name}').format(name=v['name']),_('Verifying downloaded STEER files...'),100,parent=self,style=wx.PD_APP_MODAL|wx.PD_AUTO_HIDE)
+  threading.Thread(target=self._importSteer,args=(v,source,dlg),daemon=True).start()
+ def _importSteer(self,v,source,dlg):
+  try:
+   from .steer_install import install
+   install(v,source,VOICES,lambda percent:wx.CallAfter(dlg.Update,percent,_('Verifying and installing STEER files...')))
+  except Exception as error:
+   wx.CallAfter(self._finishInstallDialog,dlg,self._installFailed,v,error)
+   return
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+ def _installIto(self,v):
+  warning=_('Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}.').format(filename=v['ito_filename'])
+  if gui.messageBox(warning,_('Ito model terms'),wx.OK|wx.CANCEL|wx.ICON_INFORMATION)!=wx.OK:return
+  wx.LaunchDefaultBrowser(v['url'])
+  with wx.FileDialog(self,_('Select the downloaded Ito model'),wildcard=_('Ito model (*.bin)|*.bin|All files (*.*)|*.*'),style=wx.FD_OPEN|wx.FD_FILE_MUST_EXIST) as picker:
+   if picker.ShowModal()!=wx.ID_OK:return
+   source=Path(picker.GetPath())
+  import hashlib
+  digest=hashlib.sha256(source.read_bytes()).hexdigest().upper()
+  if digest!=v['sha256']:
+   gui.messageBox(_('The selected file is not the expected {filename}.').format(filename=v['ito_filename']),_('Wrong model file'),wx.OK|wx.ICON_ERROR)
+   return
+  dest=VOICES/('catalog-'+v['id'])
+  staging=dest.with_name(dest.name+'.staging')
+  try:
+   if staging.exists():shutil.rmtree(staging)
+   staging.mkdir(parents=True)
+   shutil.copy2(source,staging/'model.bin')
+   modelConfig={'catalog_id':v['id'],'catalog_engine':'Ito','engine':'ito','id':v['id'],'name':v['name'],'display_language':'English','language':'en_US','quality':v['quality'],'model':'model.bin','sample_rate':24000,'chunk_frames':4,'activation_bits':8,'speakers':{'0':v['name']},'default_speaker':0,'license':v['license'],'source':v['source']}
+   (staging/'voice.json').write_text(json.dumps(modelConfig,indent=2),encoding='utf-8')
+   promote_model_staging(staging,dest)
+  except Exception as error:
+   if staging.exists():shutil.rmtree(staging)
+   self._installFailed(v,error); return
+  self._success(v)
  def _install(self,v,dlg):
   try:
+   if v.get('noa_native'):
+    from .noa_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('model_archive'):
+    self._installHosted(v,dlg)
+    return
+   if v.get('paradis_native'):
+    from .paradis_install import install
+    install(v,VOICES,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading Kokoro files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('phonon_native'):
+    from .phonon_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('silero_native'):
+    self._installSilero(v,dlg)
+    return
    if v.get('native_pocket'):
     self._installNativePocket(v,dlg)
+    return
+   if v.get('kokoro_misaki_native'):
+    self._installKokoroMisaki(v,dlg)
     return
    if v.get('tinytts_native'):
     self._installTinyTTS(v,dlg)
@@ -486,6 +671,12 @@ class VoiceManager(wx.Dialog):
    if v.get('nabra_native'):
     self._installNabra(v,dlg)
     return
+   if v.get('supra_native'):
+    self._installSupra(v,dlg)
+    return
+   if v.get('vaniq_native'):
+    self._installVaniq(v,dlg)
+    return
    if v.get('phoonnx_native'):
     self._installPhoonnx(v,dlg)
     return
@@ -497,6 +688,16 @@ class VoiceManager(wx.Dialog):
    isProfile=bool(v.get('profile_only') and sharedModelId)
    modelDest=MODELS/sharedModelId.replace('/','_') if isProfile else VOICES/('catalog-'+v['id'].replace('/','_'))
    profileDest=VOICES/('catalog-'+v['id'].replace('/','_'))
+   finalDest=profileDest
+   # Build an ordinary archive replacement away from the working installation.
+   # Existing profiles may continue sharing their immutable model store.
+   if not isProfile:
+    modelDest=finalDest.with_name(finalDest.name+'-installing')
+    if modelDest.exists():shutil.rmtree(modelDest)
+    if finalDest.exists():
+     oldConfig=finalDest/'voice.json'
+     oldMetadata=json.loads(oldConfig.read_text(encoding='utf-8')) if oldConfig.is_file() else {}
+     if not catalog_update_available(v,oldMetadata,finalDest):shutil.copytree(finalDest,modelDest)
 
    # Migrate an old all-speakers Kokoro installation into the shared model
    # store. This avoids downloading the same large archive merely to add the
@@ -518,7 +719,7 @@ class VoiceManager(wx.Dialog):
     with tempfile.TemporaryDirectory() as td:
      archive=Path(td)/'model.tar.bz2'
      req=urllib.request.Request(v['url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=60) as src, open(archive,'wb') as out:
+     with network.urlopen(req,timeout=60) as src, open(archive,'wb') as out:
       total=int(src.headers.get('Content-Length') or 0); got=0
       while True:
        block=src.read(1024*256)
@@ -535,7 +736,8 @@ class VoiceManager(wx.Dialog):
 
    dest=profileDest if isProfile else modelDest
    if isProfile:
-    if dest.exists(): shutil.rmtree(dest)
+    dest=profileDest.with_name(profileDest.name+'-installing')
+    if dest.exists():shutil.rmtree(dest)
     dest.mkdir(parents=True)
    onnx=list(modelDest.rglob('*.onnx'))
    if not onnx:raise RuntimeError('Downloaded archive contains no ONNX model')
@@ -552,14 +754,16 @@ class VoiceManager(wx.Dialog):
     extra_name=extra['name']; extra_dest=modelDest/extra_name
     if not extra_dest.exists():
      req=urllib.request.Request(extra['url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=60) as src, open(extra_dest,'wb') as out:
+     with network.urlopen(req,timeout=60) as src, open(extra_dest,'wb') as out:
       shutil.copyfileobj(src,out,1024*256)
 
    def find(name):
     xs=list(modelDest.rglob(name)); return rel(xs[0]) if xs else name
 
    sharedData=shared_espeak.share_extracted_data(modelDest,dest,SHARED)
-   if sharedData is None and isProfile and engine=='kokoro':
+   if sharedData is None:
+    sharedData=shared_espeak.configured_relative_path(modelDest,dest)
+   if sharedData is None and (v.get('data_dir')=='espeak-ng-data' or (isProfile and engine=='kokoro')):
     sharedData=shared_espeak.shared_relative_path(dest,SHARED)
 
    if engine=='kokoro':
@@ -610,10 +814,177 @@ class VoiceManager(wx.Dialog):
      speakers={str(speakerId):name for speakerId,name in zip(speakerIds,speakerNames)}
      config.update({'speakers':speakers,'default_speaker':speakerIds[0]})
    (dest/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+   promote_model_staging(dest,finalDest)
    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
   except Exception as ex:
    log.exception('Failed to install sherpa voice')
    wx.CallAfter(self._finishInstallDialog,dlg,self._installFailed,v,ex)
+
+ def _installHosted(self,v,dlg):
+  """Normal catalog download; exact archive/member hashes and retained licences."""
+  from .hosted_archive import prepared,local_item
+  shared=MODELS/('silero-'+v['shared_model_id']) if v.get('silero_native') else None
+  with prepared(v,_downloadPiperFile,shared_root=shared) as source:
+   if v.get('silero_native'):
+    item=local_item(v,source)
+    self._installSilero(item,dlg)
+    return
+   if v.get('steer_hosted'):
+    from .steer_install import install
+    install(v,source,VOICES,lambda percent:wx.CallAfter(dlg.Update,percent,_('Installing verified model files...')))
+   else:
+    dest=VOICES/('catalog-'+v['id'])
+    VOICES.mkdir(parents=True,exist_ok=True)
+    staging=Path(tempfile.mkdtemp(prefix=dest.name+'-',suffix='-installing',dir=VOICES))
+    try:
+     for asset in v['files']:
+      target=staging/asset['path']
+      target.parent.mkdir(parents=True,exist_ok=True)
+      shutil.copy2(source/asset['path'],target)
+     data={'catalog_id':v['id'],'catalog_engine':v['engine'],'id':v['id'],
+       'name':v['name'],'display_language':v['language'],'language':v['lang'].replace('-','_'),
+       'quality':v['quality'],'speakers':{'0':'Default voice'},'default_speaker':0,
+       'model_revision':v['model_revision'],'license':v['license'],'source':v['source'],
+       'model_archive':v['model_archive']}
+     if v.get('ito_hosted'):
+      data.update(engine='ito',model='model.bin',sample_rate=24000,chunk_frames=4,activation_bits=8)
+      data['speakers']={'0':v['name']}
+     elif v.get('supra_native'):
+      from .supra_catalog import SUPRA_PENDING
+      metadata=json.loads((staging/'config.json').read_text('utf-8'))
+      if metadata.get('sample_rate')!=24000 or metadata.get('model_type')!='supratts' or metadata.get('params')!=1031754:
+       raise ValueError('Unsupported Supra model configuration')
+      data.update(engine='phoonnx',pipeline='supra_onnx',sample_rate=24000,model='duration.onnx',
+        supra_files={a['path']:a['sha256'] for a in v['files'] if a['path'] in SUPRA_PENDING['required_files']},components={'supra_onnx':1})
+     elif v.get('aurora_hosted'):
+      metadata=json.loads((staging/'bundle.json').read_text('utf-8'))
+      if metadata['config']['sr']!=22050 or len(metadata['symbols'])!=79:
+       raise ValueError('Unsupported Aurora model configuration')
+      data.update(engine='phoonnx',pipeline='aurora_onnx',sample_rate=22050,model='encoder.onnx',
+        aurora_files=v['files'],components={'aurora_onnx':1})
+     else:
+      raise ValueError('Unknown hosted model backend')
+     (staging/'voice.json').write_text(json.dumps(data,indent=2),encoding='utf-8')
+     promote_model_staging(staging,dest)
+    finally:
+     if staging.exists():shutil.rmtree(staging)
+  wx.CallAfter(dlg.Update,100,_('Voice installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+
+ def _installSilero(self,v,dlg):
+  from .silero_catalog import validate_item
+  validate_item(v)
+  VOICES.mkdir(parents=True,exist_ok=True); MODELS.mkdir(parents=True,exist_ok=True)
+  modelRoot=MODELS/('silero-'+v['shared_model_id'])
+  dest=VOICES/('catalog-'+v['id'])
+  # Shared assets are content-verified and installed individually with atomic
+  # replacement. Never remove another language profile's complete model.
+  for index,asset in enumerate(v['files']):
+   target=modelRoot/asset['path']
+   target.parent.mkdir(parents=True,exist_ok=True)
+   if not target.resolve().is_relative_to(modelRoot.resolve()):raise ValueError('Silero asset escapes model storage')
+   if target.is_file():
+    with target.open('rb') as stream:existingHash=hashlib.file_digest(stream,'sha256').hexdigest()
+    if existingHash==asset['sha256']:continue
+   wx.CallAfter(dlg.Update,min(90,int(90*index/max(1,len(v['files'])))),_('Downloading model files...'))
+   descriptor,tempName=tempfile.mkstemp(prefix='silero-',suffix='.part',dir=target.parent)
+   try:
+    request=urllib.request.Request(asset['url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+    with os.fdopen(descriptor,'wb') as out,network.urlopen(request,timeout=180) as src:
+     shutil.copyfileobj(src,out,1024*1024)
+    with open(tempName,'rb') as stream:digest=hashlib.file_digest(stream,'sha256').hexdigest()
+    if digest!=asset['sha256']:raise ValueError('Silero asset checksum mismatch: '+asset['path'])
+    os.replace(tempName,target)
+   finally:
+    if os.path.exists(tempName):os.unlink(tempName)
+  dest.mkdir(parents=True,exist_ok=True)
+  runtimeHash=next(x['sha256'] for x in v['files'] if x['path']=='runtime.py')
+  rel=os.path.relpath(modelRoot,dest).replace('\\','/')
+  voice={'id':v['id'],'catalog_id':v['id'],'engine':'silero','catalog_engine':'Silero',
+   'name':v['name'],'language':v['lang'],'display_language':v['language'],'quality':'ONNX FP32',
+   'model_dir':rel,'shared_model_id':'silero-'+v['shared_model_id'],'shared_model_path':rel,
+   'runtime_sha256':runtimeHash,'lower_memory':True,'speakers':v['voice_ids'],
+   'default_speaker':min(map(int,v['voice_ids'])),'indic_romanization':bool(v.get('indic_romanization')),
+   'license':v['license'],'source':v['source'],'model_revision':v.get('model_revision','')}
+  descriptor,tempName=tempfile.mkstemp(prefix='voice-',suffix='.part',dir=dest)
+  try:
+   with os.fdopen(descriptor,'w',encoding='utf-8') as stream:json.dump(voice,stream,indent=2,ensure_ascii=False)
+   os.replace(tempName,dest/'voice.json')
+  finally:
+   if os.path.exists(tempName):os.unlink(tempName)
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+
+ def _installSupra(self,v,dlg):
+  """Model-only downloads; bundled frontend and verified shared pronunciation data."""
+  from .supra_catalog import SUPRA_PENDING
+  import re
+  assets=v.get('files',[])
+  required=set(SUPRA_PENDING['required_files'])
+  if (not v.get('model_revision') or len(assets)!=len(required)
+      or {a.get('path') for a in assets}!=required):
+   raise ValueError('Incomplete Supra installation contract')
+  for asset in assets:
+   if (not re.fullmatch('[0-9a-f]{64}',str(asset.get('sha256','')))
+       or not asset.get('url') or not str(asset['url']).startswith(('https://','file:///'))):
+    raise ValueError('Supra needs pinned model assets and verified download URLs')
+  VOICES.mkdir(parents=True,exist_ok=True)
+  dest=VOICES/('catalog-'+v['id'])
+  staging=dest.with_name(dest.name+'-installing')
+  if staging.exists():shutil.rmtree(staging)
+  staging.mkdir(parents=True)
+  try:
+   for index,asset in enumerate(assets):
+    wx.CallAfter(dlg.Update,index*100//len(assets),_('Downloading model files...'))
+    _downloadPiperFile(asset['url'],staging/asset['path'],asset['sha256'])
+   config={'catalog_id':v['id'],'catalog_engine':v['engine'],'engine':'phoonnx',
+     'pipeline':'supra_onnx','id':v['id'],'name':v['name'],'display_language':v['language'],
+     'language':v['lang'].replace('-','_'),'quality':v['quality'],'sample_rate':24000,
+     'model':'duration.onnx','supra_files':{a['path']:a['sha256'] for a in assets},
+     'speakers':{'0':'Default voice'},'default_speaker':0,
+     'model_revision':v['model_revision'],'components':{'supra_onnx':1},
+     'license':v['license'],'source':v['source']}
+   (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+   # Validate metadata before replacing a working model. Graph input checks and
+   # actual inference are helper-only; never import NumPy/ORT into NVDA here.
+   metadata=json.loads((staging/'config.json').read_text(encoding='utf-8'))
+   if metadata.get('sample_rate')!=24000 or metadata.get('model_type')!='supratts' or metadata.get('params')!=1031754:
+    raise ValueError('Unsupported Supra model configuration')
+   promote_model_staging(staging,dest)
+  except Exception:
+   if staging.exists():shutil.rmtree(staging)
+   raise
+  wx.CallAfter(dlg.Update,100,_('Voice installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+
+ def _installVaniq(self,v,dlg):
+  """Install the pinned official Vaniq graph with its exact frontend contract."""
+  VOICES.mkdir(parents=True,exist_ok=True)
+  dest=VOICES/('catalog-'+v['id'])
+  staging=dest.with_name(dest.name+'-installing')
+  if staging.exists():shutil.rmtree(staging)
+  staging.mkdir(parents=True)
+  try:
+   for index,asset in enumerate(v['files']):
+    name=asset['path']
+    if Path(name).name!=name or not asset.get('sha256'):
+     raise ValueError('Invalid Vaniq asset contract')
+    wx.CallAfter(dlg.Update,index*20,_('Downloading model files...'))
+    _downloadPiperFile(asset['url'],staging/name,asset['sha256'])
+   config={'catalog_id':v['id'],'catalog_engine':v['engine'],'engine':'phoonnx',
+     'pipeline':'vaniq_vits','id':v['id'],'name':v['name'],'display_language':v['language'],
+     'language':v['lang'].replace('-','_'),'quality':v['quality'],'sample_rate':24000,
+     'model':'model.onnx','model_sha256':v['files'][0]['sha256'],
+     'model_config':'config.json','model_config_sha256':v['files'][1]['sha256'],
+     'speakers':{'0':'Default voice'},'default_speaker':0,
+     'model_revision':v['model_revision'],'components':{'vaniq_vits':1},
+     'license':v['license'],'source':v['source']}
+   (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+   promote_model_staging(staging,dest)
+  except Exception:
+   if staging.exists():shutil.rmtree(staging)
+   raise
+  wx.CallAfter(dlg.Update,100,_('Voice installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
 
  def _installPhoonnx(self,v,dlg):
   """Install a Phoonnx voice and share identical acoustic-model files."""
@@ -638,12 +1009,12 @@ class VoiceManager(wx.Dialog):
      wx.CallAfter(dlg.Update,min(85,10+index*25),_('Downloading model files...'))
      partial=target.with_suffix(target.suffix+'.part')
      req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=180) as src, open(partial,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
+     with network.urlopen(req,timeout=180) as src, open(partial,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
      os.replace(partial,target)
    if v.get('style_url'):
     styleName=v.get('style_name') or 'style.bin'; styleTarget=staging/styleName
     req=urllib.request.Request(v['style_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=120) as src, open(styleTarget,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
+    with network.urlopen(req,timeout=120) as src, open(styleTarget,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
    rel=lambda p:os.path.relpath(os.fspath(p),os.fspath(staging)).replace('\\','/')
    config={'catalog_id':v['id'],'catalog_engine':v['engine'],'engine':'phoonnx','id':v['id'],'name':v['name'],'display_language':v['language'],'language':v['lang'].replace('-','_'),'quality':v['quality'],'model':rel(modelRoot/'model.onnx'),'model_config':rel(modelRoot/'config.json'),'phoneme_type':v['phoneme_type'],'alphabet':v['alphabet'],'speakers':{'0':'Default speaker'},'default_speaker':0,'shared_model_id':sharedId,'shared_model_path':rel(modelRoot)}
    if v.get('dictionary_url'): config['dictionary']=rel(modelRoot/'dictionary')
@@ -651,8 +1022,7 @@ class VoiceManager(wx.Dialog):
    if v.get('style_url'): config['style']=v.get('style_name') or 'style.bin'
    if v.get('lowercase_text'): config['lowercase_text']=True
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -673,13 +1043,19 @@ class VoiceManager(wx.Dialog):
    for i,(name,url,status) in enumerate(downloads):
     wx.CallAfter(dlg.Update,i*40,status)
     target=staging/name
-    req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=120) as src, open(target,'wb') as out:
-     shutil.copyfileobj(src,out,1024*1024)
+    expected=v.get('model_sha256' if name == 'model.onnx' else 'model_config_sha256')
+    if v.get('hebrew_frontend') and not expected:
+     raise RuntimeError('The Hebrew Piper asset must have a pinned checksum')
+    _downloadPiperFile(url,target,expected)
    model=staging/'model.onnx'
    if model.stat().st_size < 1024*1024:
     raise RuntimeError('The downloaded Piper model is unexpectedly small')
    piperConfig=json.loads((staging/'model.onnx.json').read_text(encoding='utf-8'))
+   frontend=_rawPiperFrontend(v,piperConfig)
+   speakerCount=int(piperConfig.get('num_speakers') or 1)
+   if speakerCount<1: raise RuntimeError('The Piper speaker count is invalid')
+   speakerNames={str(int(value)):str(name) for name,value in (piperConfig.get('speaker_id_map') or {}).items()}
+   speakers={str(i):speakerNames.get(str(i),f'Speaker {i+1}' if speakerCount>1 else 'Default speaker') for i in range(speakerCount)}
    phonemes=piperConfig.get('phoneme_id_map')
    if not isinstance(phonemes,dict) or not phonemes:
     raise RuntimeError('The Piper configuration has no phoneme ID map')
@@ -701,6 +1077,65 @@ class VoiceManager(wx.Dialog):
     ''.join(f'{token} {tokenId}\n' for tokenId,token in tokenRows),
     encoding='utf-8',
    )
+   if v.get('model_card_url'):
+    _downloadPiperFile(v['model_card_url'],staging/'MODEL_CARD',v.get('model_card_sha256'))
+   if frontend in ('japanese','thai','lithuanian','text') or (frontend=='espeak' and any(len(token)>1 for token in phonemes)):
+    frontendPath,frontendHash=(piper_assets.install_frontend(ADDON,SHARED,frontend,_downloadPiperFile)
+                               if frontend not in ('espeak','text') else (None,None))
+    sampleRate=int((piperConfig.get('audio') or {}).get('sample_rate') or 0)
+    if sampleRate<=0: raise RuntimeError('The Piper model has no valid sample rate')
+    installedHashes={}
+    for name in ('model.onnx','model.onnx.json'):
+     with (staging/name).open('rb') as stream:
+      installedHashes[name]=hashlib.file_digest(stream,'sha256').hexdigest()
+    voiceConfig={
+     'catalog_id':v['id'],'catalog_engine':'VITS / Piper','engine':'phoonnx',
+     'pipeline':'piper_native','phoneme_type':frontend,
+     'id':v['id'],'name':v['name'],'display_language':v.get('language','Unknown'),
+     'language':str(v.get('lang') or 'und').replace('-','_'),'quality':v.get('quality','medium'),
+     'model':'model.onnx','model_sha256':installedHashes['model.onnx'],
+     'model_config':'model.onnx.json','model_config_sha256':installedHashes['model.onnx.json'],
+     'piper_frontend_path':os.path.relpath(frontendPath,staging).replace('\\','/') if frontendPath else None,
+     'piper_frontend_sha256':frontendHash,
+     'sample_rate':sampleRate,'speakers':speakers,'default_speaker':0,
+     'model_revision':v.get('model_revision'),'components':{'piper_raw':1},
+     'license':v.get('license',''),'source':v.get('source',''),
+    }
+    (staging/'voice.json').write_text(json.dumps(voiceConfig,indent=2),encoding='utf-8')
+    promote_model_staging(staging,dest)
+    wx.CallAfter(dlg.Update,100,_('Piper voice installed'))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if frontend == 'hebrew':
+    if len(tokenRows) != 166 or piperConfig.get('num_speakers') != 1:
+     raise RuntimeError('The Hebrew model requires the single-speaker 166-token contract')
+    sampleRate=int((piperConfig.get('audio') or {}).get('sample_rate') or 0)
+    if sampleRate <= 0:
+     raise RuntimeError('The Piper configuration has no valid sample rate')
+    files=v.get('frontend_files') or []
+    if {item.get('name') for item in files} != {'nakdimon.onnx','MODEL_CARD'} or len(files) != 2:
+     raise RuntimeError('The Hebrew frontend file inventory is incomplete')
+    for item in files:
+     if not item.get('sha256'):
+      raise RuntimeError('The Hebrew frontend asset must have a pinned checksum')
+     _downloadPiperFile(item['url'],staging/item['name'],item['sha256'])
+    nakdimon=next(item for item in files if item['name']=='nakdimon.onnx')
+    voiceConfig={
+     'catalog_id':v['id'],'catalog_engine':'VITS / Piper','engine':'phoonnx',
+     'pipeline':'piper_hebrew','phoneme_type':'hebrew',
+     'id':v['id'],'name':v['name'],'display_language':v.get('language','Hebrew'),
+     'language':'he_IL','quality':v.get('quality','medium'),
+     'model':'model.onnx','model_sha256':v['model_sha256'],
+     'model_config':'model.onnx.json','model_config_sha256':v['model_config_sha256'],
+     'nakdimon':'nakdimon.onnx','nakdimon_sha256':nakdimon['sha256'],
+     'sample_rate':sampleRate,'speakers':{'0':'Default speaker'},'default_speaker':0,
+     'license':v.get('license',''),'source':v.get('source',''),
+    }
+    (staging/'voice.json').write_text(json.dumps(voiceConfig,indent=2),encoding='utf-8')
+    promote_model_staging(staging,dest)
+    wx.CallAfter(dlg.Update,100,_('Piper voice installed'))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
    wx.CallAfter(dlg.Update,85,_('Preparing shared eSpeak data...'))
    try:
     sharedData=shared_espeak.shared_relative_path(staging,SHARED)
@@ -708,7 +1143,7 @@ class VoiceManager(wx.Dialog):
     with tempfile.TemporaryDirectory() as td:
      archive=Path(td)/'espeak-ng-data.tar.bz2'
      req=urllib.request.Request(SHERPA_ESPEAK_DATA_URL,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+     with network.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
       shutil.copyfileobj(src,out,1024*1024)
      extracted=Path(td)/'extract'; extracted.mkdir()
      with tarfile.open(archive,'r:bz2') as tf:
@@ -735,12 +1170,12 @@ class VoiceManager(wx.Dialog):
     'id':v['id'],'name':v['name'],'display_language':v.get('language','Unknown'),
     'language':languageCode.replace('-','_'),'quality':v.get('quality','Community'),
     'model':'model.onnx','tokens':'tokens.txt','data_dir':sharedData,
-    'sample_rate':sampleRate,'speakers':{'0':'Default speaker'},'default_speaker':0,
+    'sample_rate':sampleRate,'speakers':speakers,'default_speaker':0,
+    'model_revision':v.get('model_revision'),'components':{'piper_raw':1},
     'license':v.get('license',''),'source':v.get('source',''),
    }
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -749,11 +1184,15 @@ class VoiceManager(wx.Dialog):
  def _installNativePocket(self,v,dlg):
   VOICES.mkdir(parents=True,exist_ok=True)
   dest=VOICES/('catalog-'+v['id'].replace('/','_'))
+  previous=[dest]
+  if v.get('upgrade_source_folder'):previous.append(Path(v['upgrade_source_folder']))
+  upgrading=any((folder/'voice.json').is_file() for folder in previous)
   staging=dest.with_name(dest.name+'-installing')
   if staging.exists(): shutil.rmtree(staging)
   modelDir=staging/'onnx'; voicesDir=staging/'voices'
   modelDir.mkdir(parents=True); voicesDir.mkdir(parents=True)
   try:
+   if not upgrading:pocket_starters.inventory(ADDON,bool(v.get('english_sizes')))
    repo=v['repo_url'].rstrip('/')
    files=list(v.get('model_files') or [])
    total=max(1,len(files))
@@ -761,57 +1200,32 @@ class VoiceManager(wx.Dialog):
     wx.CallAfter(dlg.Update,int(i*80/total),_('Downloading {name}...').format(name=Path(remote).name))
     target=modelDir/Path(remote).name
     req=urllib.request.Request(f'{repo}/{remote}',headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=180) as src, open(target,'wb') as out:
+    with network.urlopen(req,timeout=180) as src, open(target,'wb') as out:
      shutil.copyfileobj(src,out,1024*1024)
-   upstreamVoices=(
-    'alba','anna','azelma','bill_boerst','caro_davy','charles','cosette',
-    'eponine','estelle','eve','fantine','george','giovanni','jane','javert',
-    'jean','juergen','lola','marius','mary','michael','paul','peter_yearsley',
-    'rafael','stuart_bell','vera',
-   )
-   defaultVoice=v.get('default_voice') or 'alba'
-   orderedVoices=(defaultVoice,)+tuple(name for name in upstreamVoices if name != defaultVoice)
-   voiceBundle=v.get('pocket_voice_bundle',v['pocket_bundle'])
-   banks=[]
-   for i,voice in enumerate(orderedVoices):
-    voiceName=voice+'.safetensors'
-    voiceUrl=(
-     'https://huggingface.co/OpenVoiceOS/phoonnx-pocket-tts/resolve/main/'
-     +voiceBundle+'/voices/'+voiceName
-    )
-    wx.CallAfter(
-     dlg.Update,80+int((i+1)*15/len(orderedVoices)),
-     _('Downloading {name} voice...').format(name=voice),
-    )
-    req=urllib.request.Request(voiceUrl,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    bank=voicesDir/voiceName
-    with urllib.request.urlopen(req,timeout=180) as src, open(bank,'wb') as out:
-     shutil.copyfileobj(src,out,1024*1024)
-    banks.append(bank)
-   # These additional banks are unavailable from the shared collection. They
-   # were cloned for the current English Pocket model and are added only there.
-   if v.get('lang','').lower().startswith('en'):
-    bundled=ADDON/'pocketVoices'
-    bundledBanks=sorted(bundled.glob('*.npy'))
-    if not bundledBanks: raise RuntimeError('No bundled PocketTTS voice banks were found')
-    for sourceBank in bundledBanks:
-     bank=voicesDir/sourceBank.name
-     shutil.copy2(sourceBank,bank)
-     sourceRecording=sourceBank.with_name(sourceBank.stem+'-source.wav')
-     if sourceRecording.is_file():
-      shutil.copy2(sourceRecording,voicesDir/sourceRecording.name)
-     banks.append(bank)
+   preserve_pocket_user_files(dest/'voices',voicesDir)
+   if v.get('upgrade_source_folder'):
+    preserve_pocket_user_files(Path(v['upgrade_source_folder'])/'voices',voicesDir)
+   banks=pocket_starters.install(ADDON,staging,bool(v.get('english_sizes')),fresh=not upgrading)
+   if not banks:raise RuntimeError('The existing Pocket installation has no usable voice banks; no deleted starter voices were restored')
+   if upgrading:
+    for previousRoot in previous:
+     for noticeName in ('starter-bank-manifest.json','POCKET-STARTER-NOTICES.txt'):
+      if (previousRoot/noticeName).is_file():shutil.copy2(previousRoot/noticeName,staging/noticeName)
    speakers={str(i):bank.stem.replace('_',' ').title() for i,bank in enumerate(banks)}
    voiceBanks={str(i):f'voices/{bank.name}' for i,bank in enumerate(banks)}
    config={
     'catalog_id':v['id'],'engine':'pocket_native','id':v['id'],'name':v['name'],
     'display_language':v.get('language','English'),'language':v.get('lang','en-us').replace('-','_'),'quality':v.get('quality','INT8'),
-    'model_dir':'onnx','tokenizer':'onnx/tokenizer.model','pocket_bundle':v.get('pocket_bundle'),
+    'model_dir':'onnx','tokenizer':'onnx/tokenizer.model','pocket_bundle':v.get('pocket_bundle'),'model_revision':v.get('model_revision'),
     'speakers':speakers,'voice_banks':voiceBanks,'default_speaker':0,'sample_rate':24000,
+    'components':{} if upgrading else {'pocket_starters':pocket_starters.REVISION},
+    'license':v.get('license',''),'source':v.get('source',''),
    }
+   if v.get('english_sizes'):
+    wx.CallAfter(dlg.Update,90,_('Downloading Small and Very small Pocket models...'))
+    config=pocket_sizes.install_sizes(ADDON,staging,config,_downloadPiperFile)
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest,v.get('upgrade_source_folder'))
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -830,15 +1244,14 @@ class VoiceManager(wx.Dialog):
     local=staging/item['local']; local.parent.mkdir(parents=True,exist_ok=True)
     wx.CallAfter(dlg.Update,int(i*95/max(1,len(files))),_('Downloading {name}...').format(name=local.name))
     req=urllib.request.Request(v['repo_url'].rstrip('/')+'/'+item['remote'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=120) as src, open(local,'wb') as out:
+    with network.urlopen(req,timeout=120) as src, open(local,'wb') as out:
      shutil.copyfileobj(src,out,1024*1024)
    required=['text_encoder.onnx','duration_predictor.onnx','flow.onnx','decoder.onnx']
    missing=[name for name in required if not (staging/'onnx'/name).is_file()]
    if missing: raise RuntimeError('TinyTTS model files are missing: '+', '.join(missing))
    config={'catalog_id':v['id'],'engine':'tinytts','id':v['id'],'name':v['name'],'display_language':v.get('language','English'),'language':v.get('lang','en-us').replace('-','_'),'quality':v.get('quality','ONNX FP32'),'model_dir':'onnx','cmudict':'cmudict.rep','symbols':'symbols.py','speakers':{}}
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -858,7 +1271,7 @@ class VoiceManager(wx.Dialog):
    )):
     wx.CallAfter(dlg.Update,i*45,_('Downloading {name}...').format(name=name))
     req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=120) as src, open(staging/name,'wb') as out:
+    with network.urlopen(req,timeout=120) as src, open(staging/name,'wb') as out:
      shutil.copyfileobj(src,out,1024*1024)
    if (staging/'model.onnx').stat().st_size < 1024*1024:
     raise RuntimeError('The downloaded OptiSpeech model is unexpectedly small')
@@ -875,7 +1288,7 @@ class VoiceManager(wx.Dialog):
     with tempfile.TemporaryDirectory() as td:
      archive=Path(td)/'espeak-ng-data.tar.bz2'
      req=urllib.request.Request(SHERPA_ESPEAK_DATA_URL,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+     with network.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
       shutil.copyfileobj(src,out,1024*1024)
      extracted=Path(td)/'extract'; extracted.mkdir()
      with tarfile.open(archive,'r:bz2') as tf:
@@ -892,8 +1305,7 @@ class VoiceManager(wx.Dialog):
     'speakers':{},'license':v.get('license',''),'source':v.get('source',''),
    }
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -918,7 +1330,7 @@ class VoiceManager(wx.Dialog):
    wx.CallAfter(dlg.Update,82,_('Downloading {name} pronunciation data...').format(name=base))
    digest=hashlib.sha256()
    req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-   with urllib.request.urlopen(req,timeout=180) as src, open(archive,'wb') as out:
+   with network.urlopen(req,timeout=180) as src, open(archive,'wb') as out:
     while True:
      block=src.read(1024*1024)
      if not block: break
@@ -956,7 +1368,7 @@ class VoiceManager(wx.Dialog):
     wx.CallAfter(dlg.Update,int(index*55/max(1,len(variantSpecs))),_('Downloading {name} FastPitch model...').format(name=spec['name']))
     for name,url in ((modelName,spec['model_url']),(modelConfigName,spec['config_url'])):
      req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=300) as src, open(staging/name,'wb') as out:
+     with network.urlopen(req,timeout=300) as src, open(staging/name,'wb') as out:
       shutil.copyfileobj(src,out,1024*1024)
     if (staging/modelName).stat().st_size < 1024*1024:
      raise RuntimeError(f"The downloaded {spec['name']} FastPitch model is unexpectedly small")
@@ -978,7 +1390,7 @@ class VoiceManager(wx.Dialog):
       wx.CallAfter(dlg.Update,55+int(index*30/max(1,len(variantSpecs))),_('Downloading {name} FastPitch vocoder...').format(name=spec['name']))
       for name,url in (('model.onnx',spec['vocoder_url']),('vocoder.json',spec['vocoder_config_url'])):
        req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-       with urllib.request.urlopen(req,timeout=300) as src, open(temp/name,'wb') as out:
+       with network.urlopen(req,timeout=300) as src, open(temp/name,'wb') as out:
         shutil.copyfileobj(src,out,1024*1024)
       if (temp/'model.onnx').stat().st_size < 1024*1024:
        raise RuntimeError(f"The downloaded {spec['name']} FastPitch vocoder is unexpectedly small")
@@ -1012,8 +1424,7 @@ class VoiceManager(wx.Dialog):
    baseConfig=json.loads((staging/variants[defaultId]['config']).read_text(encoding='utf-8'))
    baseConfig['variants']=variants
    (staging/'voice.json').write_text(json.dumps(baseConfig,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -1030,7 +1441,7 @@ class VoiceManager(wx.Dialog):
    for index,(name,url) in enumerate((('model.onnx',v['model_url']),('config.json',v['config_url']))):
     wx.CallAfter(dlg.Update,index*40,_('Downloading {name}...').format(name=name))
     req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=300) as src, open(staging/name,'wb') as out:
+    with network.urlopen(req,timeout=300) as src, open(staging/name,'wb') as out:
      shutil.copyfileobj(src,out,1024*1024)
    if (staging/'model.onnx').stat().st_size < 1024*1024:
     raise RuntimeError('The downloaded Matcha model is unexpectedly small')
@@ -1048,7 +1459,7 @@ class VoiceManager(wx.Dialog):
      with tempfile.TemporaryDirectory() as td:
       archive=Path(td)/'espeak-ng-data.tar.bz2'
       req=urllib.request.Request(SHERPA_ESPEAK_DATA_URL,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-      with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+      with network.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
        shutil.copyfileobj(src,out,1024*1024)
       extracted=Path(td)/'extract'; extracted.mkdir()
       with tarfile.open(archive,'r:bz2') as tf: _safeExtractTar(tf,extracted)
@@ -1065,8 +1476,7 @@ class VoiceManager(wx.Dialog):
    }
    if sharedData: config['data_dir']=sharedData
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -1084,7 +1494,7 @@ class VoiceManager(wx.Dialog):
   try:
    wx.CallAfter(dlg.Update,10,_('Downloading Mixer-TTS model...'))
    req=urllib.request.Request(v['model_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-   with urllib.request.urlopen(req,timeout=300) as src, open(staging/'model.onnx','wb') as out:
+   with network.urlopen(req,timeout=300) as src, open(staging/'model.onnx','wb') as out:
     shutil.copyfileobj(src,out,1024*1024)
    if (staging/'model.onnx').stat().st_size < 10*1024*1024:
     raise RuntimeError('The downloaded Mixer-TTS model is unexpectedly small')
@@ -1094,7 +1504,7 @@ class VoiceManager(wx.Dialog):
     with tempfile.TemporaryDirectory() as td:
      archive=Path(td)/'espeak-ng-data.tar.bz2'
      req=urllib.request.Request(SHERPA_ESPEAK_DATA_URL,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+     with network.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
       shutil.copyfileobj(src,out,1024*1024)
      extracted=Path(td)/'extract'; extracted.mkdir()
      with tarfile.open(archive,'r:bz2') as tf: _safeExtractTar(tf,extracted)
@@ -1107,8 +1517,7 @@ class VoiceManager(wx.Dialog):
     'data_dir':sharedData,'license':v.get('license',''),'source':v.get('source',''),
    }
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -1122,26 +1531,35 @@ class VoiceManager(wx.Dialog):
   if staging.exists(): shutil.rmtree(staging)
   staging.mkdir(parents=True)
   try:
+   modelFilename=v.get('model_filename','model.onnx')
+   vocabFilename=v.get('vocab_filename','vocab.json')
+   voiceFilename=v.get('voice_filename','voices_af_msa.pt')
    files=(
-    ('model.onnx',v['model_url'],10),
-    ('vocab.json',v['vocab_url'],82),
-    ('voices_af_msa.pt',v['voice_url'],86),
+    (modelFilename,v['model_url'],v.get('model_sha256'),10),
+    (vocabFilename,v['vocab_url'],v.get('vocab_sha256'),82),
+    (voiceFilename,v['voice_url'],v.get('voice_sha256'),86),
    )
-   for filename,url,percent in files:
+   for filename,url,expectedHash,percent in files:
     wx.CallAfter(dlg.Update,percent,_('Downloading Nabra files...'))
+    digest=hashlib.sha256()
     req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=300) as src, open(staging/filename,'wb') as out:
-     shutil.copyfileobj(src,out,1024*1024)
-   if (staging/'model.onnx').stat().st_size < 300*1024*1024:
-    raise RuntimeError('The downloaded Nabra FP32 model is unexpectedly small')
-   if (staging/'voices_af_msa.pt').stat().st_size < 500*1024:
+    with network.urlopen(req,timeout=300) as src, open(staging/filename,'wb') as out:
+     while True:
+      block=src.read(1024*1024)
+      if not block: break
+      digest.update(block); out.write(block)
+    if expectedHash and digest.hexdigest().casefold()!=expectedHash.casefold():
+     raise RuntimeError(f'The downloaded {filename} failed verification')
+   if (staging/modelFilename).stat().st_size < int(v.get('model_min_bytes',300*1024*1024)):
+    raise RuntimeError('The downloaded Nabra model is unexpectedly small')
+   if (staging/voiceFilename).stat().st_size < 500*1024:
     raise RuntimeError('The downloaded Nabra speaker pack is unexpectedly small')
    try: sharedData=shared_espeak.shared_relative_path(staging,SHARED)
    except Exception:
     with tempfile.TemporaryDirectory() as td:
      archive=Path(td)/'espeak-ng-data.tar.bz2'
      req=urllib.request.Request(SHERPA_ESPEAK_DATA_URL,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+     with network.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
       shutil.copyfileobj(src,out,1024*1024)
      extracted=Path(td)/'extract'; extracted.mkdir()
      with tarfile.open(archive,'r:bz2') as tf: _safeExtractTar(tf,extracted)
@@ -1149,19 +1567,68 @@ class VoiceManager(wx.Dialog):
    config={
     'catalog_id':v['id'],'catalog_engine':'Kokoro','engine':'nabra',
     'id':v['id'],'name':v['name'],'display_language':'Arabic',
-    'language':'ar','lang':'ar','quality':'FP32','model':'model.onnx',
-    'vocab':'vocab.json','voice':'voices_af_msa.pt','sample_rate':24000,
+    'language':'ar','lang':'ar','quality':v.get('quality','FP32'),'model':modelFilename,
+    'vocab':vocabFilename,'voice':voiceFilename,'sample_rate':24000,
     'speakers':{'0':'Arabic female'},'default_speaker':0,
+    'model_revision':v.get('model_revision'),
     'data_dir':sharedData,
     'license':v.get('license',''),'source':v.get('source',''),
    }
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
   wx.CallAfter(dlg.Update,100,_('Nabra voice installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+
+ def _installKokoroMisaki(self,v,dlg):
+  VOICES.mkdir(parents=True,exist_ok=True)
+  dest=VOICES/('catalog-'+v['id'].replace('/','_'))
+  staging=dest.with_name(dest.name+'-installing')
+  if staging.exists(): shutil.rmtree(staging)
+  staging.mkdir(parents=True)
+  try:
+   files=[('model.onnx',v['model_url'],v['model_sha256'],10)]
+   if not v.get('fixed_voice'):
+    files.append(('voices.bin',v['voice_url'],v['voice_sha256'],82))
+   files.append(('config.json',v['config_url'],v['config_sha256'],88))
+   for filename,url,expectedHash,percent in files:
+    wx.CallAfter(dlg.Update,percent,_('Downloading Kokoro files...'))
+    digest=hashlib.sha256()
+    req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+    with network.urlopen(req,timeout=300) as src, open(staging/filename,'wb') as out:
+     while True:
+      block=src.read(1024*1024)
+      if not block: break
+      digest.update(block); out.write(block)
+    if digest.hexdigest().casefold()!=expectedHash.casefold():
+     raise RuntimeError(f'The downloaded {filename} failed verification')
+   if (staging/'model.onnx').stat().st_size < int(v.get('model_min_bytes',20*1024*1024)):
+    raise RuntimeError('The downloaded Kokoro model is unexpectedly small')
+   sourceConfig=json.loads((staging/'config.json').read_text(encoding='utf-8'))
+   vocab=sourceConfig.get('vocab') or {}
+   if not isinstance(vocab,dict) or not vocab:
+    raise RuntimeError('The downloaded Kokoro configuration has no vocabulary')
+   tokens=''.join(f'{token} {value}\n' for token,value in vocab.items())
+   (staging/'tokens.txt').write_text(tokens,encoding='utf-8')
+   config={
+    'catalog_id':v['id'],'catalog_engine':'Kokoro','engine':'kokoro_misaki',
+    'id':v['id'],'name':v['name'],'display_language':v.get('language','English (United States)'),
+    'language':'en_US','lang':'en-us','quality':v.get('quality','7M FP32 native Misaki'),
+    'model':'model.onnx','tokens':'tokens.txt','fixed_voice':bool(v.get('fixed_voice')),
+    'phonemizer':'sonata-misaki.dll','sample_rate':24000,
+    'speakers':{'0':(v.get('speaker_names') or ['af_msa'])[0]},'default_speaker':0,
+    'model_revision':v.get('model_revision'),
+    'license':v.get('license',''),'source':v.get('source',''),
+   }
+   if not config['fixed_voice']:config['voices']='voices.bin'
+   (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
+   promote_model_staging(staging,dest)
+  except Exception:
+   if staging.exists(): shutil.rmtree(staging)
+   raise
+  wx.CallAfter(dlg.Update,100,_('Kokoro voice installed'))
   wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
 
  def _installSanoTTS(self,v,dlg):
@@ -1172,18 +1639,48 @@ class VoiceManager(wx.Dialog):
   staging.mkdir(parents=True)
   try:
    with tempfile.TemporaryDirectory() as td:
-    archive=Path(td)/'voice.tar.gz'
     wx.CallAfter(dlg.Update,10,_('Downloading sanoTTS voice...'))
-    req=urllib.request.Request(v['archive_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
-     shutil.copyfileobj(src,out,1024*1024)
-    wx.CallAfter(dlg.Update,75,_('Installing sanoTTS voice...'))
-    with tarfile.open(archive,'r:gz') as tf:
-     _safeExtractTar(tf,staging)
-   required=('manifest.json','weights.fp16.bin','piper-phoneme-config.json')
+    if v.get('hf_package'):
+     package=v['hf_package'].strip('/')
+     apiReq=urllib.request.Request(
+      'https://huggingface.co/api/models/ampixa/sanoTTS',
+      headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+     with network.urlopen(apiReq,timeout=60) as src:
+      listing=json.loads(src.read().decode('utf-8'))
+     prefix=package+'/'
+     files=[item.get('rfilename','') for item in listing.get('siblings',())
+            if item.get('rfilename','').startswith(prefix)]
+     if not files: raise RuntimeError('The sanoTTS voice package was not found upstream')
+     for index,rfilename in enumerate(files):
+      relative=Path(rfilename[len(prefix):])
+      if not relative.parts or relative.is_absolute() or '..' in relative.parts:
+       raise RuntimeError('The sanoTTS package contains an unsafe file path')
+      target=staging/relative
+      target.parent.mkdir(parents=True,exist_ok=True)
+      url='https://huggingface.co/ampixa/sanoTTS/resolve/main/'+urllib.parse.quote(rfilename,safe='/')+'?download=true'
+      req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+      with network.urlopen(req,timeout=120) as src, open(target,'wb') as out:
+       shutil.copyfileobj(src,out,1024*1024)
+      wx.CallAfter(dlg.Update,10+int(65*(index+1)/len(files)),_('Downloading sanoTTS voice...'))
+    else:
+     archive=Path(td)/'voice.tar.gz'
+     req=urllib.request.Request(v['archive_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+     with network.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+      shutil.copyfileobj(src,out,1024*1024)
+     wx.CallAfter(dlg.Update,75,_('Installing sanoTTS voice...'))
+     with tarfile.open(archive,'r:gz') as tf:
+      _safeExtractTar(tf,staging)
+   if v.get('sano_runtime') == 'nano':
+    required=('meta.json',)
+    meta=json.loads((staging/'meta.json').read_text(encoding='utf-8')) if (staging/'meta.json').is_file() else {}
+    required=required+tuple(meta.get(key,'') for key in ('front','dec'))+('nano_q8_meta.h',)
+    required=tuple(name for name in required if name)
+   else:
+    required=('manifest.json','weights.fp16.bin','piper-phoneme-config.json')
    missing=[name for name in required if not (staging/name).is_file()]
    if missing: raise RuntimeError('The sanoTTS voice package is incomplete: '+', '.join(missing))
-   manifest=json.loads((staging/'manifest.json').read_text(encoding='utf-8'))
+   metadataFile=staging/('meta.json' if v.get('sano_runtime') == 'nano' else 'manifest.json')
+   manifest=json.loads(metadataFile.read_text(encoding='utf-8'))
    sampleRate=int(manifest.get('sample_rate') or 0)
    if sampleRate <= 0: raise RuntimeError('The sanoTTS voice has no valid sample rate')
    config={
@@ -1194,8 +1691,7 @@ class VoiceManager(wx.Dialog):
     'speakers':{},'license':v.get('license',''),'source':v.get('source',''),
    }
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -1217,7 +1713,7 @@ class VoiceManager(wx.Dialog):
    with tempfile.TemporaryDirectory() as td:
     archive=Path(td)/'model.tar.bz2'
     req=urllib.request.Request(v['url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=300) as src, open(archive,'wb') as out:
+    with network.urlopen(req,timeout=300) as src, open(archive,'wb') as out:
      total=int(src.headers.get('Content-Length') or 0); got=0
      while True:
       block=src.read(1024*1024)
@@ -1250,8 +1746,7 @@ class VoiceManager(wx.Dialog):
     'data_dir':sharedData,'license':v.get('license',''),'source':v.get('source',''),
    }
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -1282,7 +1777,7 @@ class VoiceManager(wx.Dialog):
     try:
      wx.CallAfter(dlg.Update,55,_('Downloading shared Arabic Vocos vocoder...'))
      req=urllib.request.Request(v['vocoder_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-     with urllib.request.urlopen(req,timeout=300) as src, open(temp/'model.onnx','wb') as out:
+     with network.urlopen(req,timeout=300) as src, open(temp/'model.onnx','wb') as out:
       shutil.copyfileobj(src,out,1024*1024)
      if (temp/'model.onnx').stat().st_size < 10*1024*1024:
       raise RuntimeError('The downloaded Arabic Vocos model is unexpectedly small')
@@ -1298,7 +1793,7 @@ class VoiceManager(wx.Dialog):
     modelName=f'model-{variantId}.onnx'
     wx.CallAfter(dlg.Update,65+int(index*25/max(1,len(variantSpecs))),_('Downloading {name} Arabic Mixer-TTS model...').format(name=spec['name']))
     req=urllib.request.Request(spec['model_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=300) as src, open(staging/modelName,'wb') as out:
+    with network.urlopen(req,timeout=300) as src, open(staging/modelName,'wb') as out:
      shutil.copyfileobj(src,out,1024*1024)
     if (staging/modelName).stat().st_size < 5*1024*1024:
      raise RuntimeError(f"The downloaded {spec['name']} Arabic Mixer-TTS model is unexpectedly small")
@@ -1320,8 +1815,7 @@ class VoiceManager(wx.Dialog):
    baseConfig=json.loads((staging/variants[defaultId]['config']).read_text(encoding='utf-8'))
    baseConfig['variants']=variants
    (staging/'voice.json').write_text(json.dumps(baseConfig,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -1338,7 +1832,7 @@ class VoiceManager(wx.Dialog):
    for i,(name,url) in enumerate((('model.onnx',v['model_url']),('config.json',v['config_url']))):
     wx.CallAfter(dlg.Update,i*35,_('Downloading {name}...').format(name=name))
     req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with urllib.request.urlopen(req,timeout=180) as src, open(staging/name,'wb') as out:
+    with network.urlopen(req,timeout=180) as src, open(staging/name,'wb') as out:
      shutil.copyfileobj(src,out,1024*1024)
    if (staging/'model.onnx').stat().st_size < 1024*1024:
     raise RuntimeError('The downloaded GlowTTS model is unexpectedly small')
@@ -1368,7 +1862,7 @@ class VoiceManager(wx.Dialog):
       if spec.get('archive_url'):
        archive=temp/'vocoder.tar.gz'
        req=urllib.request.Request(spec['archive_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-       with urllib.request.urlopen(req,timeout=300) as src, open(archive,'wb') as out:
+       with network.urlopen(req,timeout=300) as src, open(archive,'wb') as out:
         shutil.copyfileobj(src,out,1024*1024)
        with tarfile.open(archive,'r:gz') as tf:
         files={Path(member.name).name:member for member in tf.getmembers() if member.isfile()}
@@ -1382,7 +1876,7 @@ class VoiceManager(wx.Dialog):
       else:
        for name,url in (('model.onnx',spec['model_url']),('vocoder.json',spec['config_url'])):
         req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-        with urllib.request.urlopen(req,timeout=180) as src, open(temp/name,'wb') as out:
+        with network.urlopen(req,timeout=180) as src, open(temp/name,'wb') as out:
          shutil.copyfileobj(src,out,1024*1024)
       if (temp/'model.onnx').stat().st_size < 1024*1024:
        raise RuntimeError(f"The downloaded {spec['name']} GlowTTS vocoder is unexpectedly small")
@@ -1401,7 +1895,7 @@ class VoiceManager(wx.Dialog):
      with tempfile.TemporaryDirectory() as td:
       archive=Path(td)/'espeak-ng-data.tar.bz2'
       req=urllib.request.Request(SHERPA_ESPEAK_DATA_URL,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-      with urllib.request.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
+      with network.urlopen(req,timeout=120) as src, open(archive,'wb') as out:
        shutil.copyfileobj(src,out,1024*1024)
       extracted=Path(td)/'extract'; extracted.mkdir()
       with tarfile.open(archive,'r:bz2') as tf:
@@ -1446,8 +1940,7 @@ class VoiceManager(wx.Dialog):
    baseConfig=json.loads((staging/variants[defaultId]['config']).read_text(encoding='utf-8'))
    baseConfig['vocoder_variants']=variants
    (staging/'voice.json').write_text(json.dumps(baseConfig,indent=2),encoding='utf-8')
-   if dest.exists(): shutil.rmtree(dest)
-   staging.rename(dest)
+   promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
@@ -1473,17 +1966,76 @@ class VoiceManager(wx.Dialog):
   )
 
  def _success(self,v):
+  installed=self.installedVoice(v)
+  if not installed:
+   self._installFailed(v,'Installed model profile was not found; update remains pending')
+   return
+  if installed:
+   configPath=installed['folder']/'voice.json'
+   metadata=json.loads(configPath.read_text(encoding='utf-8'))
+   if v.get('model_revision'):
+    metadata['model_revision']=v['model_revision']
+    temporary=configPath.with_suffix('.json.tmp')
+    temporary.write_text(json.dumps(metadata,indent=2),encoding='utf-8')
+    os.replace(temporary,configPath)
+   if catalog_update_available(v,metadata,installed['folder']):
+    self._installFailed(v,'Required model components were not installed; update remains pending')
+    return
+   try:
+    finish_model_update(installed['folder'],{v['id'],v.get('upgrade_source_id'),*v.get('replaces_catalog_ids',())})
+   except Exception:
+    log.exception('Model update completed, but older update backups could not be cleaned up')
   self.restartRequired=True
   self.installedPanel.populate()
   # Return directly to the installed model. Its Status column now confirms
   # installation without requiring a redundant modal message.
   self.downloadPanel.populate(v.get('id'),v.get('id'))
   self.downloadPanel.list.SetFocus()
+  queue=getattr(self,'pendingUpgradeItems',[])
+  if queue and queue[0]['id']==v['id']:
+   queue.pop(0)
+   wx.CallLater(250,self._installNextUpgrade)
+
+ def _installNextUpgrade(self):
+  queue=getattr(self,'pendingUpgradeItems',[])
+  if queue:
+   self.installVoice(queue[0])
+  else:
+   MODEL_UPGRADE_MARKER.unlink(missing_ok=True)
 
 class GlobalPlugin(globalPluginHandler.GlobalPlugin):
  def __init__(self):
   super().__init__(); self.menu=gui.mainFrame.sysTrayIcon.toolsMenu; self.item=self.menu.Append(wx.ID_ANY,_('Sonata Sherpa &Voice Manager...')); gui.mainFrame.sysTrayIcon.Bind(wx.EVT_MENU,self.onOpen,self.item)
-  wx.CallAfter(self._offerManagerWhenEmpty)
+  wx.CallAfter(self._finishFirstRunSetup)
+ def _finishFirstRunSetup(self):
+  """Finish the Windows prerequisite before offering the first voice."""
+  if LONG_PATH_FIX.is_file():
+   try:
+    completed=subprocess.run(
+     [os.fspath(LONG_PATH_FIX),'--check'],
+     timeout=10,
+     creationflags=getattr(subprocess,'CREATE_NO_WINDOW',0),
+     check=False,
+    )
+    if completed.returncode==10:
+     subprocess.Popen([os.fspath(LONG_PATH_FIX)])
+     return
+    if completed.returncode!=0:
+     log.error('Sonata long-path prerequisite check exited with code %d',completed.returncode)
+   except Exception:
+    log.exception('Could not run the Sonata long-path prerequisite check')
+  else:
+   log.error('Sonata long-path prerequisite checker is missing: %s',LONG_PATH_FIX)
+  if not self._offerInstalledUpdates(): self._offerManagerWhenEmpty()
+
+ def _offerInstalledUpdates(self):
+  if not MODEL_UPGRADE_MARKER.exists(): return False
+  updates=pending_model_updates(NATIVE_MODELS,readInstalledVoices())
+  if not updates:
+   MODEL_UPGRADE_MARKER.unlink(missing_ok=True)
+   return False
+  self._openManager(updates)
+  return True
  def _hasInstalledVoices(self):
   return bool(readInstalledVoices())
  def _offerManagerWhenEmpty(self):
@@ -1492,12 +2044,14 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
   except Exception: log.exception('Could not record Sonata Sherpa first-run prompt state')
   answer=gui.messageBox(_('Sonata Sherpa Voices has no speech models installed. Open the Voice Manager now to choose and install voices?'),_('No voices installed'),wx.YES_NO|wx.ICON_INFORMATION)
   if answer==wx.YES:self._openManager()
- def _openManager(self):
+ def _openManager(self,updates=()):
   manager=VoiceManager(gui.mainFrame)
+  manager.pendingUpgradeItems=list(updates)
   def onClosed(*args):
    if manager.restartRequired:
     wx.CallAfter(self._offerRestart)
   gui.runScriptModalDialog(manager,onClosed)
+  if updates: wx.CallAfter(manager._installNextUpgrade)
  def _offerRestart(self):
   answer=gui.messageBox(_('Voice changes will take effect after NVDA restarts. Restart NVDA now?'),_('Restart NVDA'),wx.YES_NO|wx.ICON_INFORMATION)
   if answer==wx.YES:

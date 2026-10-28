@@ -121,8 +121,8 @@ msgstr "خطأ في الكتالوج"
 msgid "Confirm"
 msgstr "تأكيد"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "يتحكم عندما يكتشف Pocket نهاية الكلام. الافتراضي: -4.0."
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "يتحكم عندما يكتشف Pocket نهاية الكلام. الافتراضي: -2.0."
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "تعذر تثبيت {name}.\n\n{error}"
@@ -499,6 +499,7 @@ msgstr "الفئات"
 msgid "&Preview stop"
 msgstr "&معاينة / إيقاف المعاينة"
 
+# 2026.3 tool-assisted update; not independently native-language reviewed.
 # Newer interface strings added after the initial machine translation.
 msgid "&Add voice..."
 msgstr "&إضافة صوت..."
@@ -634,3 +635,116 @@ msgstr "تم إنشاء أصوات {count}."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "فشل أصوات {count}. تمت كتابة التفاصيل في سجل NVDA."
+
+
+# Missing current interface messages; tool-assisted, not native-reviewed.
+msgid "&Inactive models to keep:"
+msgstr "النماذج غير &النشطة للاحتفاظ بها:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "&الاحتفاظ بالنماذج غير المستخدمة في الذاكرة لتبديل أسرع"
+
+msgid "&Update"
+msgstr "&تحديث"
+
+msgid "&Warm model retention..."
+msgstr "&الاحتفاظ بالنماذج المحمّلة..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "يجب تنزيل استعادة الكلام بالذكاء الاصطناعي أو ترقيتها قبل الاستخدام. يُثبّت ذلك ملفات ONNX متحققًا منها ومكونات الاستعادة دون PyTorch. التنزيل نحو 1.5 جيجابايت. تُحفظ الاستعادة الحالية حتى نجاح الترقية. أتريد التثبيت الآن؟"
+
+msgid "Downloading Kokoro files..."
+msgstr "جارٍ تنزيل ملفات Kokoro..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "جارٍ تنزيل نموذجي Pocket Small وVery small..."
+
+msgid "Downloading model files..."
+msgstr "جارٍ تنزيل ملفات النموذج..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "جارٍ تنزيل صوت sanoTTS..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "جارٍ تثبيت صوت sanoTTS..."
+
+msgid "Installing verified model files..."
+msgstr "جارٍ تثبيت ملفات النموذج المتحقق منها..."
+
+msgid "Installing {name}"
+msgstr "جارٍ تثبيت {name}"
+
+msgid "Installing {name} voice..."
+msgstr "جارٍ تثبيت صوت {name}..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "نموذج Ito (*.bin)|*.bin|كل الملفات (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "شروط نموذج Ito"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "أوزان Ito تنزيل غير تجاري مقيد الوصول بترخيص CC BY-NC-SA 4.0 وشروط إضافية من المطور الأصلي. لا تعيد Sonata توزيعها. افتح الصفحة الرسمية واقبل الشروط ونزّل النموذج، ثم اختر {filename}."
+
+msgid "Kokoro voice installed"
+msgstr "ثُبّت صوت Kokoro"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "تعذر حذف تسجيل مرتبط واحد أو أكثر. كُتبت التفاصيل في سجل NVDA."
+
+msgid "STEER model terms and download"
+msgstr "شروط نموذج STEER وتنزيله"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "أوزان STEER تنزيل غير تجاري مقيد الوصول بترخيص CC BY-NC 4.0. لا تنزّلها Sonata ولا تعيد توزيعها. افتح الصفحة الرسمية واقبل الشروط بنفسك ونزّل هذا الإصدار مع الحفاظ على بنية المجلدات. ثم اختر المجلد المحتوي على acoustic.safetensors وvocoder.safetensors وvoices.safetensors وconfig.json وvoices.json وLICENSE.md وNOTICE وnative/front. تتحقق Sonata من جميع الملفات الإلزامية الثلاثة عشر قبل التثبيت. لا يغير الإلغاء النماذج المثبتة."
+
+msgid "Select the downloaded Ito model"
+msgstr "اختر نموذج Ito المنزّل"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "اختر مجلد نموذج STEER المنزّل"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "تعذر على Sonata إكمال مقطع كلام Silero. تستمر المقاطع التالية؛ التفاصيل في سجل NVDA."
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "تعذر على Sonata إكمال الكلام البديل. تستمر المقاطع التالية؛ التفاصيل في سجل NVDA."
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "تجاوزت Sonata مقطع كلام Silero غير مدعوم. تستمر المقاطع التالية؛ التفاصيل في سجل NVDA."
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "توقف مساعد كلام Sonata. تستعيد المقاطع التالية الصوت المحدد وتستمر."
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "لا يدخل النموذج النشط في هذا العدد. تُفرّغ النماذج غير النشطة الأقدم أولًا."
+
+msgid "The selected file is not the expected {filename}."
+msgstr "الملف المحدد ليس {filename} المتوقع."
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "حُذف الصوت، لكن تعذر إكمال التنظيف.\n\n{error}"
+
+msgid "Update available"
+msgstr "يتوفر تحديث"
+
+msgid "Update model"
+msgstr "تحديث النموذج"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "تحديث {name}؟ ستُحفظ بنوك أصوات Pocket والتسجيلات الأصلية."
+
+msgid "Verifying and installing STEER files..."
+msgstr "جارٍ التحقق من ملفات STEER وتثبيتها..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "جارٍ التحقق من ملفات STEER المنزلة..."
+
+msgid "Warm Model Retention"
+msgstr "الاحتفاظ بالنماذج المحمّلة"
+
+msgid "Wrong model file"
+msgstr "ملف نموذج غير صحيح"
+
+msgid "sanoTTS voice installed"
+msgstr "ثُبّت صوت sanoTTS"

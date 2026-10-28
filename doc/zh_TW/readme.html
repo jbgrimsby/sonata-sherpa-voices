@@ -1,7 +1,8 @@
-<html lang="zho">
+<!DOCTYPE html>
+<html lang="zh-TW">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices 使用者指南</title>
 <style>
 :root { color-scheme: light dark; }
@@ -24,10 +25,10 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
-<main>
+<p id="translation-review-status">翻譯審核：此前荷蘭語和土耳其語貢獻者的母語審核署名予以保留。新增的 2026.3 內容由 AI 輔助翻譯，尚未經母語審核。其他非英語手冊仍為測試版翻譯；如有歧義，以英語指南為準。</p><p>多語言驅動更新：泰米爾語和卡納達語復合詞、安全的時間表達式交接，以及英語字母 A 的明確發音。<a href="../en/multilingual-driver-update.html">變更、覆蓋范圍限制和回滾說明（英語）</a></p><p>Silero 字符和數字覆蓋：某些不常見的字母采用有來源依據的描述性識別方式，而非原語言的發音或慣用字母名稱。西伯利亞韃靼語和查庫爾語表示零的本族語詞仍未經驗證。僅在缺少這類證據時，包含零的數字才由已安裝的英語語音或臨時 eSpeak 朗讀；周圍的本族語文本及所選語音保持不變。已驗證的本族語數字數據優先使用。自動化語音與識別檢查不代表母語發音認可。</p><main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>使用者指南</h2>
-<p><strong>致敬已故拉基爾維加.</strong></p>
+<p> (Raquel Vega)<strong>致敬已故拉基爾維加.</strong></p>
 <p>歡迎來到 Sonata Sherpa Voices. 這個附加程式讓 NVDA 用戶在自己的電腦上運行的廣泛的聲音,從適合日常屏幕讀者使用的快速聲音到更高質量的聲音,以便持續閱讀.</p>
 <p>索納塔包括一個可访问的模型管理器,一個 Pocket 聲管理器,獨立的速度和音速控制,自動的語言切換,以及一個獨立的語音助手,旨在保持NVDA的反應.</p>
 <p>在下載模型後,所有說話都是本地生成的,並不需要網路連接. 網路連接只需要覽模型目錄,下載模型和預覽,獲得 Pocket 聲音,或安裝可選的 AI 恢復元件.</p>
@@ -47,7 +48,7 @@ li { margin: .3rem 0; }
 <li>在要求時重新啟動 NVDA.</li>
 </ol>
 <p>語言模型在補充程式本身之外存储. 這使得安裝的模型能夠存活補充程式更新.安裝補充程式並不自動安裝語言模型.</p>
-<p>在第一次運行時,如果沒有安裝模型, Sonata 詢問您是否想要打開聲管理器. 選擇"是"來開始安裝聲. 您也可以稍後從 NVDA 的工具菜單打開管理器.</p>
+<p id="long-path-setup">每當 Sonata 啟動時，它都會默默地檢查是否啟用了 Windows 長路徑支援。如果禁用該設置，索納塔解釋說，神經語音安裝可能會失敗，並建議在管理員權限下啟用它。啟用設定後，Sonata 會建議重新啟動 Windows，以便變更生效。如果已啟用長路徑支持，則不會顯示任何訊息，也不會變更系統設定。</p><p>在第一次運行時,如果沒有安裝模型, Sonata 詢問您是否想要打開聲管理器. 選擇"是"來開始安裝聲. 您也可以稍後從 NVDA 的工具菜單打開管理器.</p>
 <h2>設置語音模型</h2>
 <ol>
 <li>打開NVDA菜單.</li>
@@ -59,10 +60,18 @@ li { margin: .3rem 0; }
 <li>按 Enter 或選擇 <strong>裝置</strong>.</li>
 <li>請等待下載和安裝完成.</li>
 <li>模型的狀況欄位從可用到安裝變更.</li>
-<li>請安裝您想要的任何其他模型, <strong>靠近</strong>.</li>
+<li>安裝所需的其他模型，然後選擇關閉（Close）。</li>
 <li>如果聲音變更需要重新啟動, Sonata 請問是否重新啟動 NVDA.</li>
 </ol>
 <p>在可用模型列表中, 報告目前顯示的模型數量和目錄中的總數. 每一行包含模型名稱,語言,模型家族,品質,音箱數量和安裝狀態.</p>
+<h3>單獨托管的 Silero、Ito、STEER、SupraTTS 和 AuroraTTS 模型</h3>
+<p>這些模型透過語音管理員的一般下載控制項安裝，無需 Hugging Face 帳戶。目錄使用由 Sonata 在 GitHub 託管的附版本模型資源，並檢查壓縮檔及每個檔案。模型權重獨立下載，從不隨附於附加元件內。</p>
+<p>STEER 提供 200 個固定英語語音；Ito 提供獨立的男聲和女聲模型；SupraTTS 和 AuroraTTS 各提供一個固定英語語音。這些模型不提供聲音克隆。Silero 提供獨立的語言條目，并在適當情況下共享聲學文件。現有的驅動輸入處理、取消操作及可選的模型保溫功能同樣適用。</p>
+<p>各模型有各自的授權條款。下載或使用前，請查閱該模型的詳細資訊（Details）；下載內容亦包含適用的聲明。</p>
+<h3>Phonon 31M English</h3>
+<p>Phonon 31M English 位于 Phonon 系列。它直接從官方倉庫下載公開的  Q8 模型及其唯一默認語音，校驗大小和校驗和，無需賬戶。其原生 Rust 運行時通過 Sonata 現有的輔助進程、文本處理、取消及可選模型保溫路徑流式輸出音頻。此 Windows 版本需要 x86-64-v3/AVX2 級處理器。它不增加云端克隆或獨立受限的 40M 模型，也不替換 Pocket 的模型或后端。</p>
+<h3>Noa Hebrew</h3>
+<p>Noa Hebrew 位于 VITS / Piper 系列，語言為希伯來語（以色列）。它從各自官方倉庫下載原始  聲學模型及配套的 renikud 發音前端，校驗大小和校驗和，無需賬戶。這是新增的希伯來語語音，不替換 SASPEECH；兩者保留不同的發音前端。Noa 使用現有的數字和字符處理、混合英語備用路徑、取消及可選模型保溫功能。此希伯來語配置不提供原始模型中的英語 LJSpeech 說話人。其母語發音質量尚未經獨立審核。</p>
 <h3>找一個模型</h3>
 <p>這裡有三種方式縮小目錄:</p>
 <ul>
@@ -88,8 +97,7 @@ li { margin: .3rem 0; }
 <li>使用Alt加上公佈的接入關鍵, 來接觸如語言,模型家族,搜索,更新目錄,安裝,卸載,詳細,音箱和預覽等控制.</li>
 <li>在可用模型上按 Enter,</li>
 <li>在安裝的模型上按 Enter,</li>
-<li>請按 "逃離" 來關閉聲音管理器.</li>
-</ul>
+<li>按 Escape 關閉語音管理員。</li></ul>
 <p>根據選定的模型,安裝或卸載會成為預設按.</p>
 <h2>卸载演說模型</h2>
 <p>您可以從聲音管理器的任何類別中移除模型.</p>
@@ -123,9 +131,17 @@ li { margin: .3rem 0; }
 <ul>
 <li><strong>聲音</strong> 選擇一個模型家族,例如 Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect或 Supertonic.</li>
 <li><strong>變量</strong> 在該家庭內選擇特定的語言,模型版本,質量水平,模型類型或音質選擇.</li>
-<li><strong>發言人</strong> 選取由選定的變體提供的聲音之一.</li>
+<li>說話者（Speaker）選擇目前變體提供的某個聲音。對 Pocket 而言，包括已安裝和複製的聲庫。</li>
 </ul>
 <p>取決於您安裝的產品. 變更聲音可以更改可用的變量,更改變量可以更改可用的發音機.</p>
+<p>Pocket English 一次安裝提供 Big、Small（6.9M）和 Very small（1.9M）變體，共享已安裝的說話人列表。克隆僅使用一次 Big 編碼器；Small 和 Very small 在需要時生成并緩存各自的條件數據。較小變體需要 x86-64-v3 CPU。缺少可恢復嵌入的舊保存狀態聲庫，必須先用原始錄音重建才能用于較小變體；Big 保留現有保存狀態支持。目錄中的其他 Pocket 條目是獨立的語音選項，而不是英語變體。</p>
+<p id="pocket-variant-bank-selection">每個 Pocket English 變體在 NVDA 配置中分別記住所選聲庫。這是有意設計的：適合某個變體的聲庫，在另一個變體上可能不可靠。首次使用時，沒有已保存選擇的變體會沿用當前選中的兼容聲庫；之后返回該變體時，會恢復它自己的已保存聲庫。可通過說話人控件更改各變體的選擇，無需為每種模型大小分別克隆同一個聲音。</p>
+<p id="pocket-small-reliability">Small 和 Very small 的可靠性：結果取決于聲庫，而不僅僅是模型大小。有些聲庫表現良好，另一些可能漏字、重復、出現意外口音或輸出不穩定。適合 Big 的聲庫不保證同樣適合較小變體，錄音長度本身也不能預測兼容性。請逐一試聽各聲庫與變體在代表性閱讀和導航中的表現。較小變體不可靠時，可嘗試其他聲庫或使用 Big。較小變體始終是可選的。</p>
+<p>安裝或升級插件時，Sonata 會檢查已安裝目錄模型的修訂版變更、必需組件版本和缺失文件。必要更新通過常規語音管理器提供。拒絕或失敗的更新仍待處理；僅下載模型不會使未完成的安裝被標記為最新。Pocket 聲庫和原始錄音會保留，暫存替換也會保留舊模型用于回滾。需要網絡連接及足夠存儲空間。完成更新后請重啟 NVDA。</p>
+<p>安裝三種英語大小并不意味著三者都常駐內存。現有模型保溫設置控制保留多少個非活動模型。說話人條件數據是隱藏的生成數據，不是額外說話人；替換、重命名或刪除聲庫會使相關派生數據失效或被刪除。原始 WAV 錄音絕不會成為說話人條目。</p>
+<p>啟用模型保溫后，Sonata 還可根據 NVDA 已排隊的語音，預先準備即將使用的已安裝語言模型。準備在當前語音生成完成后、緩沖音頻播放期間開始，沿用現有保留數量，不改變所選語音或說話人，也不會下載模型。默認仍為關閉。若下一語言未能足夠早確定，切換仍可能停頓。取消會丟棄過期的準備結果，但原生加載器可能仍需要時間才能完成。</p>
+<p>對于符合條件的下一語言片段，Sonata 還可在該播放窗口內生成語音，無需等到切換時才開始合成。僅提前生成一個后續片段，不會提前播放或報告。未來音頻有固定內存上限，取消時會丟棄。較大片段或超過緩沖上限時使用常規按需合成。這可縮短切換模型的合成延遲，但無法消除語音音頻本身的靜音，也不保證下一片段總能及時準備好。</p>
+<p>全文朗讀的起始位置標記會在其排隊語音開始時報告，其他標記使用現有語音/模型播放邊界，而非全部等到整批多語言語音結束。此設計保留模型文本批處理和提前語音生成。單個合并語音塊內部的標記仍等到該塊結束；這并非逐字或采樣精度的跟蹤。</p>
 <p>如果兩種變體為不同的目的,他們的名稱描述了區別. 範例包括快與質量 Pocket 模型,不同的 Kitten 尺寸,或標準與快的模型. 較小或快的變體通常更適合即時交互式說話.</p>
 <h2>速率,速率增長,音量,音量</h2>
 <p>Sonata 支持 NVDA 的標準速率,速率提升,音速和音量控制.</p>
@@ -135,7 +151,7 @@ li { margin: .3rem 0; }
 <li>低於50的數值會放慢說話.</li>
 <li>超過50的數值會加速說話.</li>
 <li>速度提升延伸速度範圍的上端.</li>
-<li>沒有任何變化,</li>
+<li>Pitch（音高）獨立於 Rate（語速）調整音高。</li>
 <li>這樣的音量控制了索納塔的輸出水平.</li>
 </ul>
 <p>如果說話變得難以理解,</p>
@@ -148,6 +164,7 @@ li { margin: .3rem 0; }
 <li>NVDA在沒有安裝相匹配的神經聲音時,</li>
 </ol>
 <p>當文件返回原始語言時, Sonata會返回手動選定的聲音. 這些暫時變更並不取代在 Speech 設定中顯示的聲音和變量.</p>
+<p>某些模型無法朗讀本族語文本中嵌入的拉丁字母。對于這些受限輸入路徑，Sonata 將本族語文本交給原模型，將拉丁片段交給有能力的已選基礎語音；否則依次使用有能力的已安裝英語語音、其他有能力的已安裝語音或 NVDA 的 eSpeak。這不會改變已保存語音、下載模型或移除語音預生成。發音仍取決于模型；接受拉丁輸入并不保證英語發音正確。</p>
 <p>語言切換是實驗性的,因為每一種支持的語言中發音並未由添加程式作者評估. 驅動程式員應該選擇正確的語言路徑,但質量和發音仍然取決於選擇的模型.</p>
 <p>選擇 NVDA <strong>在處理字符和符號時, 相信聲音的語言</strong> 這樣的禁用不應該導致索納塔失語.</p>
 <h2>這位"口袋聲音經理"</h2>
@@ -171,13 +188,11 @@ li { margin: .3rem 0; }
 <h3>錄取一個聲音</h3>
 <ol>
 <li>在列表中選擇預設麥克風或其他麥克風.</li>
-<li>選擇 <strong>開始錄音</strong> 請選擇: <strong>停止錄音</strong> 在完成時; 30秒後,錄音也會自動停止.</li>
-<li>選擇 <strong>預覽</strong> 這樣的 Alt+P 命令會變成 <strong>預覽停止</strong> 在播放過程中.</li>
+<li>選擇開始錄音（Start recording），說話時間最多為 30 秒。完成後選擇停止錄音（Stop recording）；錄音也會在 30 秒時自動停止。</li><li>選擇 <strong>預覽</strong> 這樣的 Alt+P 命令會變成 <strong>預覽停止</strong> 在播放過程中.</li>
 <li>如果需要,選擇 <strong>開始錄音</strong> 這樣就能從零開始.</li>
 <li>選擇 <strong>接下來</strong>如果需要, 編輯建議的Windows用戶名稱,選擇是否使用人工智能恢復,然後選擇OK.</li>
 </ol>
-<p>錄音和克隆仍在電腦上. 索納塔在保持沉默和防止剪辑的同時,向錄音的最聲的演講保持活跃的演講水平. 預覽和克隆使用了平衡的音频, <code>voice-name-source.wav</code>隨著將來銀行格式變更, 聲可以重建.</p>
-<h3>麥克風和室內噪音的建議</h3>
+<p>錄音和複製都留在本機。Sonata 將有效語音的音量調整至接近錄音中最響的語音，同時保留靜音並防止削波。預覽及複製使用此調整後的音訊，並將其以 <code>voice-name-source.wav</code> 保存在產生的聲庫旁。放棄或重新開始的錄音會被丟棄。請將來源 WAV 與聲庫一起備份，以便日後聲庫格式改變時重建聲音。</p><h3>麥克風和室內噪音的建議</h3>
 <ul>
 <li>隨時可能,在錄音時使用耳機. 這樣不讓NVDA聲和其他電腦音響被用你的聲音捕捉.</li>
 <li>在支持的 Windows 11 系統上,打開選定的麥克風的聲音屬性.如果有聲隔離或聲焦,則設定為自動.可用性和語法取決於電腦,麥克風和音頻驅動器.</li>
@@ -211,13 +226,12 @@ li { margin: .3rem 0; }
 <li>如果結果不太好聽, 猶或不像說話者,</li>
 </ul>
 <p>存储原始源錄音在安全的地方. 包由生成的聲音銀行運行,所以它不需要源錄音,</p>
-<p>檢查該錄音及您的預期使用所適用的權利和同意要求.</p>
-<h3>包裝了吉姆·格林斯比小孩的聲音</h3>
+<p>只複製您獲准使用的聲音。請檢查錄音及預期用途所適用的權利和同意要求。</p><h3>包裝了吉姆·格林斯比小孩的聲音</h3>
 <p>這款 English Pocket 模型包括由 Jim Grimsby Jr. 提供的一段錄音, 合成的 Jim Grimsby Jr. 的聲音.</p>
 <p>版權所有 2026 Jim Grimsby Jr. 授權使用,複製,再發行和生成使用此合成聲音的言論,任何合法目的.生成的言論不得被表達為 Jim Grimsby Jr 的真實錄音,使用聲音並不意味著他的支持.</p>
 <h3>選擇性人工智能恢復</h3>
 <p>選擇 <strong>使用人工智能清理和恢復錄音</strong> 當音箱與音樂,人群噪音,環境噪音,聲,聲響或嚴重錄音損壞混雜時, 恢復系統可以隔離音箱, 恢復平常減少噪音無法修復的錄音.</p>
-<p>首次使用需要下載大量包含個別的 Python 執行時間,CPU PyTorch,Rememble Enhance和模型檔案. Sonata 在安裝之前要求許可.恢復可能比普通克隆更長時間.</p>
+<p id="restoration-onnx">首次使用，或舊修復組件升級后的首次使用，需要約 1.5 GB 經過校驗的 ONNX 模型和數值計算組件。Sonata 會先請求下載許可，并復用自身的 Python 和 ONNX Runtime；不會安裝 PyTorch。下載失敗會保留舊安裝。新運行時成功修復一段錄音后，Sonata 才刪除舊的修復專用 Python、PyTorch 和模型安裝。原始錄音及聲庫會保留。修復可能比普通克隆耗時長得多。</p>
 <p>還原的錄音將保存在生成的 Pocket 聲庫旁邊, <code>-resemble-enhanced.wav</code> 您可以直接參加試聽.</p>
 <p>在開發過程中,修復還原了羅伯特布朗寧的聲音,從1888年的錄音中. 它也隔離了一個可用的聲音,由一台與音樂混合的電台識別和生動棒球群眾. 最后,它還原了足夠的聲音信息,從聲的阿波羅11月球登陸傳輸,以創造一個清晰的,可理解的 PocketTTS 聲音,雖然克隆保留了傳輸的無線聲音. 沒有這個復原步伐, 很多在開發過程中製作的 PocketTTS 聲音克隆都不可能.</p>
 <p>還原人工智能是可選的,而一個清潔的源頭通常應該沒有被克隆.結果仍然取決於錄音,所以聽取保存的復原錄音和已完成的克隆.有些源頭可能包含文物或可能不會產生可用的聲音.</p>
@@ -261,8 +275,8 @@ li { margin: .3rem 0; }
 <p>打開 <strong>Sonata Pocket Voice Manager</strong> 並選擇 <strong>參數</strong>.</p>
 <p>這裡提供:</p>
 <ul>
-<li><strong>溫度</strong>低值通常會產生更一致和可預測的說話.默認是0.1.</li>
-<li><strong>演說結束的值</strong>預設是 -4.0.</li>
+<li>Temperature（溫度），範圍 0.0 到 2.0。較低值通常產生較一致、可預測的語音；0.0 停用取樣隨機性。預設值為 0.1。</li>
+<li>End-of-speech threshold（語音結束閾值），範圍 -10.0 到 0.0。此參數控制 Pocket 何時判定語音結束。預設值為 -2.0。</li>
 <li><strong>恢復預設的情況</strong>還原了目前的預設情況.</li>
 </ul>
 <p>在任何編輯欄位中使用上下箭頭以0.1改變值.</p>
@@ -318,8 +332,7 @@ li { margin: .3rem 0; }
 <li>保存NVDA日志.</li>
 <li>檢測完成時,將伐木水平恢復正常設定.</li>
 </ol>
-<p>沒有編輯的處理日志可能包含您輸入或閱讀的文字,檔案路徑,帳戶名稱和其他私人信息.</p>
-<p>在報告問題時, 請包含附加版本, NVDA版本, 選取的聲音,變量,音箱,</p>
+<p>未經刪改的偵錯記錄可能包含您輸入或閱讀的文字、檔案路徑、帳戶名稱及其他私人資訊。公開分享前請先檢查。</p><p>在報告問題時, 請包含附加版本, NVDA版本, 選取的聲音,變量,音箱,</p>
 <h2>快速參考</h2>
 <p>裝置或拆除模型:</p>
 <p><strong>NVDA菜單 &gt; 工具 &gt; Sonata Sherpa 聲音管理器</strong></p>
@@ -328,6 +341,6 @@ li { margin: .3rem 0; }
 <p>要複製,下載,預覽,更名或删除 Pocket 聲:</p>
 <p><strong>NVDA 菜單 &gt; 偏好 &gt; 設定 &gt; Sonata Pocket Voice Manager</strong></p>
 <p>只有在安裝相容的 Pocket 模型時才會顯示 Pocket 類別.</p>
-<section id="release-project-information"><h2>計畫資訊</h2><p><strong>作者及聯絡人: </strong><a href="mailto:jbgrimsby@gmail.com">沒有任何樓盤符合您的搜尋結果</a> jbgrimsby@gmail.com</p><p><strong>許可證: </strong>Sonata Sherpa Voices 是免費軟體,在GNU通用公眾許可證版本3或任何更晚版本下發行. <a href="https://www.gnu.org/licenses/gpl-3.0.html">關于 GNU GPL版本 3</a> — <a href="../../LICENSE.txt">授權.txt</a></p><h2>信用和許可證</h2><p>Sonata Sherpa Voices 包含或建立在以下人與項目的工作上.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">原始的歌曲 NVDA 穆沙拉夫奧默</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">麻省理工大學</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">k2-fsa 的貢獻者</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">果版 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV 接入及參與者</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 或以后,除了 NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  九泰與參與者</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT 代碼;模型和聲音授權不同</a></li><li><a href="https://github.com/timonvanhasselt">提蒙·凡·哈塞爾特 集成了"口袋-TTS NVDA"</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">通過許可的 Apache 2.0</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX出口和推斷  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 代碼; CC BY 4.0 模型重量</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX 運行時間 微軟與參與者</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">麻省理工大學</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">沒有任何問題</a></p><h2>翻譯</h2><p>沒有英語翻譯是由自動翻譯工具製作的,並提供為貝塔翻譯.來自母語社群成員的修正是歡迎的.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>2026.3 新增內容</h2><p id="whats-new-models">新模型系列和語音：Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS, AuroraTTS; Kokoro 7M English, Nabra Arabic, Noa Hebrew；新增 sanoTTS 語音，以及官方托管的印地語和印度尼西亞語 Pocket 模型。請查閱各模型的詳細信息，了解可用性、硬件要求和許可證限制。</p><p id="whats-new-features">新功能：Pocket English 提供三種模型大小，共享一個聲庫資料庫，并分別保存所選聲庫。可選模型保溫與提前準備語言/語音功能可減少切換停頓。AI 修復不再需要 PyTorch。新的 Pocket 語音無需重啟 NVDA 即可出現在語音設置環中，簡短的輸入和導航語音也能更早開始。上文相關章節說明這些功能，以及較小 Pocket 模型的可靠性限制。</p><p id="whats-new-fixes">重要修復：修復缺失的模型下載及安裝/更新結果報告；更正 Pocket 說話人切換以及語音重命名/刪除；改進混合語言文本、不可見格式及無空格語言的詞邊界處理。在保留提前生成功能的同時，改進語音恢復和全文朗讀的位置報告。下載使用 Windows 的證書和主機名驗證。</p></section><section id="release-project-information"><h2>專案資訊</h2><p><strong>作者及聯絡方式: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>執照: </strong>Sonata Sherpa Voices 是根據 GNU 通用公共授權版本 3 或任何更高版本發布的免費軟體。 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>學分和許可證</h2><p>Sonata Sherpa Voices 合併或建立在以下人員和專案的工作之上。他們的貢獻仍然在各自的許可下。</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>翻譯</h2><p>翻譯審核：此前荷蘭語和土耳其語貢獻者的母語審核署名予以保留。新增的 2026.3 內容由 AI 輔助翻譯，尚未經母語審核。其他非英語手冊仍為測試版翻譯；如有歧義，以英語指南為準。 歡迎母語社群成員的更正。若措詞不同，則以英文文件為準。</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p>Dutch translation and human review: Timon van Hasselt</p></section></main>
 </body>
 </html>

@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ces">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices Příručka pro uživatele</title>
 <style>
 :root { color-scheme: light dark; }
@@ -25,6 +25,10 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
+<p id="translation-review-status">Kontrola překladů: dřívější nizozemské a turecké příspěvky si zachovávají uvedení kontroly rodilými mluvčími. Nové dodatky dokumentace 2026.3 vznikly s pomocí nástrojů a rodilí mluvčí je dosud nekontrolovali. Ostatní neanglické příručky zůstávají beta překlady; při rozdílném znění je rozhodující anglická příručka.</p>
+<p id="multilingual-update">Aktualizace mnohojazyčného ovladače: tamilské/kannadské složeniny, bezpečné časové předání a výslovná anglická výslovnost A. <a href="../en/multilingual-driver-update.html">Změny, omezení pokrytí a návrat mnohojazyčného ovladače (anglicky)</a></p>
+<p id="silero-character-number-coverage">Pokrytí znaků a čísel Silero: některá neobvyklá písmena používají zdrojově doložené popisy místo původních cizích zvuků či běžných názvů písmen. Rodná slova pro nulu dosud nejsou ověřena pro sibiřskou tatarštinu a cachurštinu. Jen dokud tyto údaje chybějí, číslo obsahující nulu vysloví instalovaný anglický hlas nebo dočasně eSpeak; okolní rodný text i vybraný hlas se zachovají. Ověřené rodné údaje číslic mají přednost. Automatické zkoušky řeči a rozpoznávání nejsou schválením rodné výslovnosti.</p>
+
 <main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Příručka uživatelů</h2>
@@ -48,7 +52,7 @@ li { margin: .3rem 0; }
 <li>Zpětovné spuštění NVDA při požádání.</li>
 </ol>
 <p>Modely řeči jsou ukládány mimo samotný doplněk. To umožňuje instalované modely přežít aktualizaci doplňku.</p>
-<p>Při prvním spuštění, pokud není nainštalován žádný model, Sonata se zeptá, zda chcete otevřít Voice Manager. Vyberte Ano, abyste mohli začít instalaci hlasů. Můžete také otevřít manažer později z nabídky NVDA nástrojů.</p>
+<p id="long-path-setup">Kdykoli se Sonata spustí, tiše zkontroluje, zda je povolena podpora dlouhých cest systému Windows. Pokud je toto nastavení zakázáno, Sonata vysvětluje, že instalace neuronového hlasu může selhat, a nabízí povolení s oprávněním správce. Po povolení nastavení Sonata nabídne restartování systému Windows, aby se změna projevila. Pokud je již povolena podpora dlouhých cest, nezobrazí se žádná zpráva a nezmění se žádné systémové nastavení.</p><p>Při prvním spuštění, pokud není nainštalován žádný model, Sonata se zeptá, zda chcete otevřít Voice Manager. Vyberte Ano, abyste mohli začít instalaci hlasů. Můžete také otevřít manažer později z nabídky NVDA nástrojů.</p>
 <h2>Instalace modelu řeči</h2>
 <ol>
 <li>Otevři menu NVDA.</li>
@@ -60,10 +64,13 @@ li { margin: .3rem 0; }
 <li>Stiskněte Enter nebo vyberte <strong>Instalace</strong>.</li>
 <li>Počkej až bude stažení a instalace hotová.</li>
 <li>Složka Status modelu se mění z Dostupný na nainstalovaný.</li>
-<li>Nainstalovat jakékoli další modely, které chcete, a pak vybrat <strong>V blízkosti</strong>.</li>
+<li>Nainstalujte další požadované modely a poté zvolte Zavřít (Close).</li>
 <li>Pokud změny hlasu vyžadují restart, Sonata se zeptá, zda by měl NVDA restartovat.</li>
 </ol>
 <p>Seznam dostupných modelů uvádí, kolik modelů je v současné době zobrazeno a celkový počet v katalogu.</p>
+<section id="hosted-models"><h3>Samostatně hostované modely Silero, Ito, STEER, SupraTTS a AuroraTTS</h3><p>Tyto modely se instalují běžnými ovládacími prvky stahování ve Správci hlasů bez účtu Hugging Face. Katalog používá verzované soubory modelů hostované Sonatou na GitHubu a kontroluje archiv i každý soubor. Váhy modelů se stahují samostatně a nikdy nejsou součástí doplňku.</p><p>STEER nabízí 200 pevných anglických hlasů, Ito oddělené mužské a ženské modely, SupraTTS a AuroraTTS po jednom pevném anglickém hlasu. Tyto modely neumožňují klonování hlasu. Silero má oddělené jazykové položky, které podle potřeby sdílejí akustické soubory. Platí dosavadní zpracování vstupu, rušení a volitelné ponechávání načtených modelů ovladače.</p><p>Modely mají samostatné licence. Před stažením nebo použitím zkontrolujte Podrobnosti (Details) každého modelu; stažení obsahuje také příslušná upozornění.</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Phonon 31M English je v rodině Phonon. Veřejný model Q8 a jeho jediný výchozí hlas se stahují přímo z oficiálního repozitáře, bez účtu, s kontrolou velikosti a kontrolního součtu. Nativní prostředí Rust streamuje zvuk přes dosavadní pomocný proces, zpracování textu, rušení a volitelné ponechávání načtených modelů Sonaty. Tato sestava pro Windows vyžaduje procesor třídy x86-64-v3/AVX2. Nepřidává cloudové klonování ani samostatné 40M modely s omezeným přístupem a nenahrazuje modely ani backendy Pocket.</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Noa Hebrew je dostupná pod VITS / Piper pro hebrejštinu (Izrael). Původní akustický model a odpovídající výslovnostní frontend renikud se stahují z oficiálních repozitářů, bez účtu, s kontrolou velikosti a součtu. Jde o další hebrejský hlas, nikoli náhradu SASPEECH; oba si ponechávají odlišné výslovnostní frontendy. Noa využívá dosavadní zpracování čísel a znaků, náhradní řeč pro vloženou angličtinu, rušení a volitelné ponechávání načtených modelů. Tento hebrejský profil nenabízí anglického mluvčího LJSpeech původního modelu. Kvalita výslovnosti nebyla nezávisle ověřena rodilými mluvčími.</p></section>
 <h3>Hledání modelu</h3>
 <p>V kategorii "Downloadable voices" jsou uvedeny tři způsoby, jak katalog omezit:</p>
 <ul>
@@ -124,10 +131,18 @@ li { margin: .3rem 0; }
 <ul>
 <li><strong>Hlas</strong> vybírají rodinu modelů, jako jsou Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect nebo Supertonic.</li>
 <li><strong>Varianční</strong> vybírají konkrétní jazyk, modelovou verzi, úroveň kvality, typ modelu nebo možnost kvality zvuku v rámci této rodiny.</li>
-<li><strong>Řečník</strong> pro Pocket zahrnuje instalované a klonované hlasové banky.</li>
+<li>Mluvčí (Speaker) vybírá jeden z hlasů zvoleného variantu. U Pocket zahrnuje instalované a klonované banky hlasů.</li>
 </ul>
 <p>Přesné údaje závisí na tom, co jste nainstalovali. Změna hlasu může změnit dostupné varianty a změna varianty může změnit dostupné reproduktory.</p>
-<p>Pokud dvě varianty slouží různým účelům, jejich jména popisují rozdíl. Příklady zahrnují rychlé versus kvalitní kapesní modely, různé velikosti Kitten nebo standardní versus rychlé modely. Menší nebo rychlé varianty jsou obvykle lepší pro okamžitou interaktivní řeč. Kvalitní varianty mohou být vhodnější pro nepřetržitý čtení.</p>
+<p id="pocket-english-sizes">Pocket English je jedna instalace modelu s variantami Big, Small (6.9M) a Very small (1.9M), které sdílejí seznam instalovaných mluvčích. Klonování jednou použije enkodér Big; Small a Very small podle potřeby odvodí a uloží do mezipaměti vlastní podmiňovací data. Menší varianty vyžadují CPU x86-64-v3. Starší banku uloženého stavu bez obnovitelného embeddingu je pro ně nutné znovu vytvořit z původní nahrávky; Big nadále podporuje uložené stavy. Ostatní položky Pocket v katalogu jsou samostatné volby hlasu, nikoli anglické varianty.</p>
+<p id="pocket-variant-bank-selection">Každá anglická varianta Pocket si v konfiguračním profilu NVDA pamatuje vlastní banku hlasu. Je to záměr: banka spolehlivá s jednou variantou může být méně spolehlivá s jinou. Při prvním použití bez uložené volby převezme aktuálně vybranou kompatibilní banku; při návratu pak obnoví vlastní uloženou banku. Volbu měňte ovládáním mluvčího; stejný hlas není nutné klonovat pro každou velikost modelu zvlášť.</p>
+<p id="pocket-small-reliability">Spolehlivost Small a Very small závisí na bance hlasu, nejen velikosti modelu. Některé banky fungují dobře, jiné mohou vynechávat či opakovat slova, vytvářet nečekané přízvuky nebo nestabilní řeč. Funkčnost s Big nezaručuje stejné výsledky s menšími variantami; samotná délka nahrávky nepředpovídá kompatibilitu. Poslechněte si reprezentativní čtení a navigaci s každou bankou i variantou. Při nespolehlivosti zkuste jinou banku nebo Big. Menší varianty zůstávají volitelné.</p>
+<p id="maintenance">Při instalaci či aktualizaci doplňku Sonata kontroluje změněné revize, požadované verze komponent a chybějící povinné soubory instalovaných katalogových modelů. Potřebné aktualizace zobrazí běžný Správce hlasů. Odmítnuté či neúspěšné aktualizace zůstávají nevyřízené; stažení neoznačí neúplnou instalaci za aktuální. Banky Pocket a zdrojové nahrávky se zachovají; připravené náhrady uchovají předchozí model pro návrat. Je nutný internet a dostatek volného místa. Po dokončení aktualizací restartujte NVDA.</p>
+<p id="retention">Instalace všech tří anglických velikostí je neudržuje všechny v paměti. Dosavadní nastavení ponechávání načtených modelů určuje počet neaktivních modelů v paměti. Doprovodná podmiňovací data mluvčího jsou skrytá generovaná data, nikoli další mluvčí; nahrazení, přejmenování či smazání banky je zneplatní nebo odstraní. Zdrojové WAV nahrávky nikdy nejsou položkami mluvčích.</p>
+<p id="prepare">Při zapnutém ponechávání modelů může Sonata připravit příští instalovaný jazykový model z řeči, kterou NVDA již zařadilo do fronty. Příprava začne po dokončení aktuálního generování, během přehrávání zvuku v mezipaměti. Používá dosavadní počet rezerv, nemění vybraný hlas ani mluvčího a nikdy nestahuje model. Nastavení zůstává ve výchozím stavu vypnuté. Přepnutí se může pozdržet, nebyl-li příští jazyk znám včas; zrušení zahodí zastaralý výsledek přípravy, i když nativní načítání může ještě potřebovat čas k dokončení.</p>
+<p id="lookahead">Pro vhodný následující jazykový úsek může Sonata během tohoto přehrávání také generovat řeč, místo čekání na přepnutí. Předem se generuje jen jeden úsek a nepřehraje ani neohlásí se dříve. Budoucí zvuk má pevný paměťový limit a při zrušení se zahodí. Větší úseky či překročení limitu použijí běžné generování na vyžádání. To může zkrátit prodlevu syntézy při přepnutí modelu, ale neodstraní ticho již obsažené ve zvuku ani nezaručí připravenost každého dalšího úseku.</p>
+<p id="indexes">Úvodní značka polohy Plynulého čtení se hlásí při začátku příslušné řeči ve frontě; další značky využívají dosavadní hranice přehrávání řeči/modelu místo čekání všech na konec mnohojazyčné dávky. Záměrně se zachovává seskupování textu a generování dopředu. Značky uvnitř jednoho spojeného bloku čekají na jeho konec; nejde o sledování po slovech ani s přesností na zvukové vzorky.</p>
+<p>Pokud dvě varianty slouží různým účelům, jejich jména popisují rozdíl. Příklady zahrnují rychlé versus kvalitní kapesní modely, různé velikosti Kitten nebo standardní versus rychlé modely. Menší nebo rychlé varianty jsou obvykle lepší pro okamžitou interaktivní řeč. Kvalitní varianty mohou být vhodnější pro nepřetržitý čtení. Kvalitativní varianty mohou být vhodnější pro souvislé čtení.</p>
 <h2>Rate, rate boost, pitch a volume</h2>
 <p>Sonata podporuje NVDA standardní Rate, Rate boost, Pitch a Volume ovládání.</p>
 <p>Modely vytvářejí řeč ve své normální rychlosti. Sonata používá vlastní konečnou rychlost a zpracování hnutí, takže ovládací prvky se chovají konzistentně v různých rodinách modelů.</p>
@@ -151,6 +166,7 @@ li { margin: .3rem 0; }
 <p>Když se dokument vrátí k původnímu jazyku, Sonata se vrátí k ručně vybranému hlasu. Tyto dočasné změny nenahradí hlas a varianty zobrazené v nastavení řeči.</p>
 <p>Přepínání jazyka je experimentální, protože výrok v každém podporovaném jazyce nebyl vyhodnocen autorem doplňku. Řidič by měl vybrat správnou jazykovou cestu, ale kvalita a výrok stále závisí na zvoleném modelu.</p>
 <p>Možnost NVDA <strong>Při zpracování znaků a symbolů věřte jazyku hlasu</strong> Pokud je vypnout, nesmí způsobit, že Sonata ztrácí řeč.</p>
+<p id="latin-fallback">Některé modely neumějí vyslovit latinská písmena vložená do textu svého jazyka. Na těchto omezených cestách Sonata ponechá rodný text jeho modelu a latinské úseky předá vybranému základnímu hlasu, pokud to umí; jinak vhodnému instalovanému anglickému hlasu, jinému vhodnému instalovanému hlasu nebo eSpeaku NVDA. Nemění uložený hlas, nestahuje model ani neodstraňuje generování dopředu. Výslovnost stále závisí na modelu; přijetí latinky nezaručuje správnou anglickou výslovnost.</p>
 <h2>Pocket Voice Manager</h2>
 <p>Pocket Voice Manager se objeví pouze po instalaci kompatibilního modelu PocketTTS a restartování NVDA.</p>
 <p>K otevření:</p>
@@ -177,7 +193,7 @@ li { margin: .3rem 0; }
 <li>V případě potřeby si vyberte <strong>Začněte nahrávání</strong> Opět se zbavit toho a začít znovu od nuly.</li>
 <li>Vyberte si <strong>Další .</strong>Pokud je to nutné, upravte navrhované uživatelské jméno Windows, vyberte, zda chcete použít obnovení AI, a pak vyberte OK.</li>
 </ol>
-<p>Zhlášení a klonování zůstávají na počítači. Sonata vyvíjí aktivní řeč směrem k nejhlasitějšímu řeči při zachování ticha a zabránění klipu. <code>voice-name-source.wav</code>V záložce je nahrávka WAV, která je zdaněna nebo znovu spuštěna, takže hlas může být obnovován po změně budoucího formátu.</p>
+<p>Nahrávání i klonování zůstává v počítači. Sonata vyrovnává hlasitost aktivní řeči směrem k nejhlasitější řeči v nahrávce, zachovává ticho a brání přebuzení. Náhled i klonování používají tento upravený zvuk, uložený vedle vytvořené banky jako <code>voice-name-source.wav</code>. Opuštěné nebo znovu zahájené pokusy se zahazují. Zálohujte zdrojový WAV spolu s bankou hlasu, aby bylo možné hlas znovu vytvořit po budoucí změně formátu banky.</p>
 <h3>Doporučení pro mikrofon a hluk v místnosti</h3>
 <ul>
 <li>Použijte při nahrávání sluchátko, kdykoli je to možné. Tím se zabrání zachytávání řeči NVDA a jiného počítačového zvuku hlasem.</li>
@@ -212,13 +228,13 @@ li { margin: .3rem 0; }
 <li>Pokud výsledek zvuky, váhá nebo není podobný reproduktorovi, zkuste jiný výtržek a klonujte znovu.</li>
 </ul>
 <p>Originální nahrávky si nech na bezpečném místě. Pocket běží z generované hlasové banky, takže pro každodenní řeč nepotřebuje zdrojové nahrávky.</p>
-<p>Zkontrolujte práva a požadavky na souhlas, které se vztahují na nahrávku a na váš zamýšlený použití.</p>
+<p>Klonujte pouze hlasy, které máte povolení používat. Ověřte práva a požadavky na souhlas vztahující se k nahrávce a zamýšlenému použití.</p>
 <h3>Zapojený Jim Grimsby Jr. hlas</h3>
 <p>Model English Pocket obsahuje syntetický Jim Grimsby Jr. hlas vytvořený z nahrávky poskytnuté Jimem Grimsby Jr. Dokazuje výsledek vestavěného záznamu Sonaty a pracovního toku s vyrovnáváním řeči.</p>
 <p>Autorská práva 2026 Jim Grimsby Jr. Je uděleno povolení k použití, kopírování, redistribuci a vytváření řeči s tímto syntetickým hlasem pro jakýkoli zákonný účel. Generované řeči nesmějí být představovány jako autentické nahrávky Jima Grimsby Jr., a používání hlasu neznamená jeho souhlas.</p>
 <h3>Opční obnovení AI</h3>
-<p>Vyberte <strong>Čistěte a obnovte nahrávky pomocí umělé inteligence</strong> Když je reproduktor smíchán s hudbou, hlukem davů, okolním hlukem, šiknutím, echo nebo vážným poškozením nahrávky, systém obnovy dokáže izolovat reproduktor a obnovit nahrávky, které běžné snížení hluku nemůže napravit.</p>
-<p>První použití vyžaduje velké stahování obsahující samostatný runtime Python, CPU PyTorch, Resemble Enhance a modelové soubory. Sonata požaduje povolení před instalací.</p>
+<p>Vyberte <strong>Čistěte a obnovte nahrávky pomocí umělé inteligence</strong> Když je reproduktor smíchán s hudbou, hlukem davů, okolním hlukem, šiknutím, echo nebo vážným poškozením nahrávky, systém obnovy dokáže izolovat reproduktor a obnovit nahrávky, které běžné snížení hluku nemůže napravit. Systém obnovy dokáže izolovat mluvčího a obnovit nahrávky, které běžné potlačení šumu neopraví.</p>
+<p id="restoration-onnx">První použití, také po upgradu starší obnovovací instalace, vyžaduje asi 1,5 GB ověřených modelů ONNX a numerických komponent. Sonata před stahováním požádá o svolení. Znovu využije Python a ONNX Runtime Sonaty; PyTorch se neinstaluje. Neúspěšné stažení zachová starou instalaci. Jakmile nové prostředí úspěšně obnoví nahrávku, Sonata odstraní starý Python, PyTorch a modely používané jen pro obnovu. Zdrojové nahrávky a banky hlasů zůstanou zachovány. Obnova může trvat výrazně déle než běžné klonování.</p>
 <p>Z obnovené nahrávky je uloženo vedle generované hlasové banky Pocket s <code>-resemble-enhanced.wav</code> - V jeho jménu, abyste ho mohli vyslechnout přímo.</p>
 <p>V průběhu vývoje obnovil hlas Roberta Browningova z nahrávky z roku 1888. Také izoloval použitelný hlas z identifikační stanice smíšené s hudbou a živým baseballovým davem. Nakonec získal dostatečnou hlasovou informaci z hlučné přenosové jednotky Apollo 11 na Měsíci, aby vytvořil jasný, pochopitelný hlas PocketTTS, i když klon zachoval zvuk jako rádio. Mnoho hlasových klonů PocketTTS vytvořených během vývoje by nebylo možné bez tohoto kroku obnovy.</p>
 <p>Využití umělé inteligence je volitelné a čistý zdroj by měl být obvykle klonován bez něj. Výsledky stále závisí na nahrávce, takže poslouchejte zachované obnovené nahrávky i dokončený klon. Některé zdroje mohou obsahovat artefakty nebo nemusí vytvářet použitelný hlas.</p>
@@ -241,7 +257,7 @@ li { margin: .3rem 0; }
 <li>Vyber hlas.</li>
 <li>Stiskněte Enter nebo vyberte <strong>Předchozí přehled</strong>.</li>
 </ol>
-<p>Předchozí tlačítko je výchozí tlačítko, protože je to nejrychlejší způsob, jak zkontrolovat nově nainstalovaný nebo klonovaný hlas. Nainstalovaný hlasový seznam podporuje písemnost více znaků, takže písemnost CR se může rychle přesunout přímo k názvu, jako je Crystal. První předchozí tlačítko načítá a zahřeje Pocket pro tento dialog; pozdější předchozí zobrazení ho opětovně využívá a začíná rychleji. Dlouhý předchozí zobrazení používá stejný štýl přehrávání v řadě, jako běžné čtení Pocket. Zatímco se hraje, Alt+P se stává Zobrazovací zastávkou. Můžete vybrat jiný hlas bez přerušení současného předehledu, pak stiskněte Alt+P jednou, abyste ho zastavili a znovu, abyste zahájili nový výběr. Pocket se vyloží z NVDA, když se tento dialog uzavře.</p>
+<p>Náhled (Preview) je výchozí tlačítko, protože nejrychleji ověří nově instalovaný nebo klonovaný hlas. Seznam podporuje psaní více znaků: rychlé napsání CR může přejít přímo na jméno jako Crystal. První náhled načte a připraví Pocket pro tento dialog; další jej znovu použijí a začnou rychleji. Delší náhled se přehrává po částech ve frontě stejně jako běžné čtení Pocket. Během přehrávání se Alt+P změní na Zastavit náhled (Preview stop). Můžete vybrat jiný hlas bez přerušení aktuálního náhledu, potom Alt+P jednou zastavit přehrávání a dalším stiskem spustit nový výběr. Při zavření dialogu se Pocket uvolní z paměti NVDA.</p>
 <h3>Přejmenovat hlas</h3>
 <ol>
 <li>Vyber hlas.</li>
@@ -262,9 +278,9 @@ li { margin: .3rem 0; }
 <p>Otevřeno <strong>Sonata Pocket Voice Manager</strong> a vybrat <strong>Parametry</strong>.</p>
 <p>V dialogu je uvedeno:</p>
 <ul>
-<li><strong>Temperatura</strong>Větší hodnoty obvykle vytvářejí více konzistentní a předvídatelný řeč.</li>
-<li><strong>Prah konce řeči</strong>Pocket se rozhodne, že řeč skončila.</li>
-<li><strong>Vrátit výchozí nastavení</strong>, který obnoví ty stávající defaults.</li>
+<li>Teplota (Temperature), od 0.0 do 2.0. Nižší hodnoty obvykle dávají konzistentnější a předvídatelnější řeč; 0.0 vypíná náhodnost vzorkování. Výchozí hodnota je 0.1.</li>
+<li>Práh konce řeči (End-of-speech threshold), od -10.0 do 0.0. Určuje, kdy Pocket považuje řeč za ukončenou. Výchozí hodnota je -2.0.</li>
+<li>Obnovit výchozí hodnoty (Restore defaults) obnoví tyto aktuální výchozí hodnoty.</li>
 </ul>
 <p>Použijte Up a Down Arrow v obou úpravných poli, abyste změnili hodnotu o 0.1.</p>
 <p>Předchozí nastavení jsou určeny k poskytování předvídatelného řeči čtenáře obrazovky. konkrétní klonovaná banka může pracovat lépe s různými hodnotami. Změňte jedno nastavení najednou, předvedení nebo testování hlasu a vraťte se k předchozímu nastavení, pokud výsledek stane méně spolehlivý.</p>
@@ -319,7 +335,7 @@ li { margin: .3rem 0; }
 <li>Uložte deník NVDA.</li>
 <li>Po dokončení zkoušek vrátí úroveň deskování na normální nastavení.</li>
 </ol>
-<p>Nedokonalý deník debugů může obsahovat text, který jste napsal nebo četl, cesty souborů, jména účtů a další soukromé informace.</p>
+<p>Neupravený protokol ladění může obsahovat napsaný nebo přečtený text, cesty souborů, názvy účtů a další soukromé údaje. Před veřejným sdílením jej zkontrolujte.</p>
 <p>Při hlášení problému zahrněte doplňkovou verzi, verzi NVDA, vybraný hlas, variant, reproduktor, co jste udělal, co jste očekával a co se místo toho stalo.</p>
 <h2>Rychlá odkaza</h2>
 <p>Na instalaci nebo odstranění modelů:</p>
@@ -329,6 +345,7 @@ li { margin: .3rem 0; }
 <p>K klonování, stahování, přehled, přejmenování nebo odstranění hlasů Pocket:</p>
 <p><strong>Menu NVDA &gt; Předměty &gt; Nastavení &gt; Sonata Pocket Voice Manager</strong></p>
 <p>Kategorie Pocket se zobrazí pouze při instalaci kompatibilního modelu Pocket.</p>
-<section id="release-project-information"><h2>Informace o projektech</h2><p><strong>Autor a kontakt: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Licence: </strong>Sonata Sherpa Voices je volný software vydaný pod GNU General Public License verze 3 nebo jakoukoli novější verzi. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL verze 3</a> — <a href="../../LICENSE.txt">Licence.txt</a></p><h2>Úvěry a licence</h2><p>Společnost Sonata Sherpa Voices začleňuje nebo vychází z práce následujících lidí a projektů.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Originální Sonata NVDA doplněk  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa přispěvatelé</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Přístup a přispěvatelé</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 nebo novější s výjimkou NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai a přispěvatelé</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">kód MIT; licence typu a hlasu se liší</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integrace  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 s povolením</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX vývozy a závěry  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Kód Apache 2.0, váhy modelů CC BY 4.0</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft a přispěvatelé</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Překlady</h2><p>Překlady, které nejsou v angličtině, byly vytvořeny pomocí automatizovaných překladových nástrojů a jsou poskytovány jako beta překlady. Korekce od rodně mluvících členů komunity jsou vítány.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>Novinky ve verzi 2026.3</h2><p id="whats-new-models">Nové rodiny modelů a hlasy: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS a AuroraTTS; Kokoro 7M English, Nabra Arabic a Noa Hebrew; další hlasy sanoTTS a oficiálně hostované hindské a indonéské modely Pocket. Dostupnost, hardwarové požadavky a licenční omezení ověřte v podrobnostech každého modelu.</p><p id="whats-new-features">Nové funkce: Pocket English nabízí tři velikosti se společnou knihovnou bank hlasů a samostatně uloženými volbami banky. Volitelné ponechávání modelů v paměti a příprava jazyka/řeči dopředu zkracují pauzy při přepínání. Obnova pomocí AI již nevyžaduje PyTorch. Nové hlasy Pocket se objeví v kruhu hlasů bez restartu NVDA; krátká řeč při psaní a navigaci začíná dříve. Příslušné oddíly výše vysvětlují funkce i omezení spolehlivosti menších modelů Pocket.</p><p id="whats-new-fixes">Důležité opravy: chybějící stažení modelů a hlášení instalace/aktualizace; přepínání mluvčích Pocket a přejmenování/odstranění hlasů; mnohojazyčný text, neviditelné formátování a hranice slov v jazycích bez mezer. Obnovení řeči a hlášení polohy Plynulého čtení jsou lepší při zachování generování dopředu. Stahování využívá ověřování certifikátů a názvů serverů systému Windows.</p></section>
+<section id="release-project-information"><h2>Informace o projektu</h2><p><strong>Autor a kontakt: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Licence: </strong>Sonata Sherpa Voices je svobodný software vydaný pod licencí GNU General Public License verze 3 nebo jakékoli pozdější verze. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Kredity a licence</h2><p>Sonata Sherpa Voices zahrnuje nebo staví na práci následujících lidí a projektů. Jejich příspěvky zůstávají pod jejich příslušnými licencemi.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Překlady</h2><p>Kontrola překladů: dřívější nizozemské a turecké příspěvky si zachovávají uvedení kontroly rodilými mluvčími. Nové dodatky dokumentace 2026.3 vznikly s pomocí nástrojů a rodilí mluvčí je dosud nekontrolovali. Ostatní neanglické příručky zůstávají beta překlady; při rozdílném znění je rozhodující anglická příručka.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
 </body>
 </html>

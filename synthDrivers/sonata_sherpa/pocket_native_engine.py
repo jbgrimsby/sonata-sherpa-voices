@@ -48,7 +48,7 @@ class PocketTTSOnnx:
         device: str = "auto",
         temperature: float = 0.1,
         lsd_steps: int = 1,
-        eos_threshold: float = -4.0,
+        eos_threshold: float = -2.0,
     ):
         if precision not in self.VALID_PRECISIONS:
             raise ValueError(f"precision must be one of {self.VALID_PRECISIONS}, got '{precision}'")
@@ -176,10 +176,12 @@ class PocketTTSOnnx:
         opts = self._make_session_options()
 
         self.mimi_encoder = ort.InferenceSession(
-            str(self.bundle_dir / "mimi_encoder.onnx"), sess_options=opts, providers=self.providers
+            str(self.bundle_dir / self._model_file("mimi_encoder")),
+            sess_options=opts,
+            providers=self.providers,
         )
         self.text_conditioner = ort.InferenceSession(
-            str(self.bundle_dir / "text_conditioner.onnx"),
+            str(self.bundle_dir / self._model_file("text_conditioner")),
             sess_options=opts,
             providers=self.providers,
         )

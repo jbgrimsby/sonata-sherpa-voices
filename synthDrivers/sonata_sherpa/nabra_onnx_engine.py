@@ -1,6 +1,6 @@
 # coding: utf-8
 
-"""ONNX inference and Arabic text preparation for Nabra-82M."""
+"""ONNX inference and Arabic text preparation for Nabra models."""
 
 import ctypes
 import json
@@ -45,12 +45,20 @@ class NabraOnnxEngine:
         )
         if not vocab and vocab_path.is_file():
             if vocab_path.suffix.casefold() == ".json":
-                vocab = json.loads(vocab_path.read_text(encoding="utf-8"))
+                vocab_data = json.loads(vocab_path.read_text(encoding="utf-8"))
+                # Official distilled Nabra exports keep the vocabulary inside
+                # config.json; older 82M packages use a flat vocab.json.
+                vocab = vocab_data.get("vocab", vocab_data)
             else:
                 vocab = self._load_tokens(vocab_path)
         self.vocab = {str(key): int(value) for key, value in vocab.items()}
         if not self.vocab:
             raise RuntimeError("The Nabra model has no usable vocabulary")
+        # Nabra trains Arabic ayn and hah in two otherwise unused Kokoro
+        # vocabulary slots.  The original 82M vocab.json names them, while the
+        # official 7M config expects frontends to add them explicitly.
+        self.vocab.setdefault("ʕ", 7)
+        self.vocab.setdefault("ħ", 8)
         self.voice = self._load_voice(self.voice_path.parent / config.get("voice", "voices_af_msa.pt"))
         input_names = {item.name for item in self.session.get_inputs()}
         self._style_input = "ref_s" if "ref_s" in input_names else "style"

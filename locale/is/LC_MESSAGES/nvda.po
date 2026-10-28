@@ -121,8 +121,8 @@ msgstr "Vörulisti villa"
 msgid "Confirm"
 msgstr "Staðfestu"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "Stjórnar því hvenær Pocket skynjar endalok talsins. Sjálfgefið: -4,0."
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "Stjórnar því hvenær Pocket skynjar endalok talsins. Sjálfgefið: -2,0."
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "Gat ekki sett upp {name}.\n\n{error}"
@@ -499,6 +499,7 @@ msgstr "Flokkar"
 msgid "&Preview stop"
 msgstr "&Forskoðun / Stöðva forskoðun"
 
+# 2026.3 tool-assisted update; not independently native-language reviewed.
 # Newer interface strings added after the initial machine translation.
 msgid "&Add voice..."
 msgstr "&Bæta við rödd..."
@@ -634,3 +635,116 @@ msgstr "{count} raddir búnar til."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "{count} raddir mistókust. Upplýsingar voru skrifaðar í NVDA log."
+
+
+# Missing current interface messages; tool-assisted, not native-reviewed.
+msgid "&Inactive models to keep:"
+msgstr "&Óvirk líkön til að halda:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "&Halda ónotuðum líkönum í minni fyrir hraðari skipti"
+
+msgid "&Update"
+msgstr "&Uppfæra"
+
+msgid "&Warm model retention..."
+msgstr "&Varðveisla hlaðinna líkana..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "Sækja eða uppfæra þarf gervigreindartalendurheimt fyrir notkun. Þetta setur upp sannprófaðar ONNX-líkanaskrár og endurheimtaríhluti án PyTorch. Niðurhalið er um 1,5 GB. Núverandi endurheimt helst þar til uppfærsla tekst. Setja upp núna?"
+
+msgid "Downloading Kokoro files..."
+msgstr "Sæki Kokoro-skrár..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Sæki Pocket-líkönin Small og Very small..."
+
+msgid "Downloading model files..."
+msgstr "Sæki líkanaskrár..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "Sæki sanoTTS-rödd..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "Set upp sanoTTS-rödd..."
+
+msgid "Installing verified model files..."
+msgstr "Set upp sannprófaðar líkanaskrár..."
+
+msgid "Installing {name}"
+msgstr "Set upp {name}"
+
+msgid "Installing {name} voice..."
+msgstr "Set upp röddina {name}..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Ito-líkan (*.bin)|*.bin|Allar skrár (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Skilmálar Ito-líkans"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Vægi Ito-líkans eru aðgangstakmarkað niðurhal án viðskiptanota undir CC BY-NC-SA 4.0 ásamt viðbótarskilmálum útgefanda. Sonata dreifir þeim ekki. Opnaðu opinberu síðuna, samþykktu skilmálana og sæktu líkanið, veldu síðan {filename}."
+
+msgid "Kokoro voice installed"
+msgstr "Kokoro-rödd uppsett"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "Ekki tókst að fjarlægja eina eða fleiri tengdar upptökur. Upplýsingar voru skrifaðar í NVDA-annálinn."
+
+msgid "STEER model terms and download"
+msgstr "Skilmálar og niðurhal STEER-líkans"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "Vægi STEER-líkans eru aðgangstakmarkað niðurhal án viðskiptanota undir CC BY-NC 4.0. Sonata sækir þau ekki né endurdreifir þeim. Opnaðu opinberu síðuna, samþykktu sjálf(ur) skilmálana og sæktu þessa útgáfu með óbreyttri möppuskipan. Veldu síðan möppuna með acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE og native/front. Sonata athugar allar 13 skylduskrár fyrir uppsetningu. Afturköllun breytir ekki uppsettum líkönum."
+
+msgid "Select the downloaded Ito model"
+msgstr "Veldu sótta Ito-líkanið"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "Veldu möppu sótta STEER-líkansins"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata gat ekki lokið Silero-talhluta. Síðari hlutar halda áfram; upplýsingar eru í NVDA-annálnum."
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata gat ekki lokið varatali. Síðari hlutar halda áfram; upplýsingar eru í NVDA-annálnum."
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata sleppti óstuddum Silero-talhluta. Síðari hlutar halda áfram; upplýsingar eru í NVDA-annálnum."
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Talhjálparferli Sonata stöðvaðist. Síðari hlutar endurheimta valda rödd og halda áfram."
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "Virka líkanið er ekki talið með. Eldri óvirk líkön eru losuð fyrst úr minni."
+
+msgid "The selected file is not the expected {filename}."
+msgstr "Valda skráin er ekki væntanleg {filename}."
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "Röddinni var eytt en ekki tókst að ljúka hreinsun.\n\n{error}"
+
+msgid "Update available"
+msgstr "Uppfærsla í boði"
+
+msgid "Update model"
+msgstr "Uppfæra líkan"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "Uppfæra {name}? Pocket-raddbankar og frumupptökur varðveitast."
+
+msgid "Verifying and installing STEER files..."
+msgstr "Sannprófa og set upp STEER-skrár..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "Sannprófa sóttar STEER-skrár..."
+
+msgid "Warm Model Retention"
+msgstr "Varðveisla hlaðinna líkana"
+
+msgid "Wrong model file"
+msgstr "Röng líkanaskrá"
+
+msgid "sanoTTS voice installed"
+msgstr "sanoTTS-rödd uppsett"

@@ -1,5 +1,7 @@
 # coding: utf-8
 """Pure language metadata helpers for the downloadable model catalog."""
+import json
+from pathlib import Path
 
 LANGUAGE_GROUP_NAMES = {
     "sq": "Albanian", "ar": "Arabic", "hy": "Armenian", "eu": "Basque",
@@ -18,6 +20,11 @@ LANGUAGE_GROUP_NAMES = {
     "et": "Estonian", "hr": "Croatian",
     "cy": "Welsh",
 }
+
+_SILERO_LANGUAGES = Path(__file__).resolve().parents[2] / "resources" / "silero-languages.json"
+LANGUAGE_GROUP_NAMES.update({
+    code: name for code, name in json.loads(_SILERO_LANGUAGES.read_text(encoding="utf-8")).values()
+})
 
 
 def language_groups(item):

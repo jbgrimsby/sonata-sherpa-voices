@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="vie">
+<html lang="vi">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices hướng dẫn người dùng</title>
 <style>
 :root { color-scheme: light dark; }
@@ -25,7 +25,7 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
-<main>
+<p id="translation-review-status">Rà soát bản dịch: Các đóng góp tiếng Hà Lan và tiếng Thổ Nhĩ Kỳ trước đây vẫn giữ ghi nhận rà soát của người bản ngữ. Phần bổ sung 2026.3 được dịch với hỗ trợ AI và chưa được người bản ngữ rà soát. Các hướng dẫn khác ngoài tiếng Anh vẫn là bản dịch beta; khi diễn đạt khác nhau, hãy lấy bản tiếng Anh làm chuẩn.</p><p>Cập nhật trình điều khiển đa ngôn ngữ: từ ghép Tamil/Kannada, chuyển giao an toàn biểu thức thời gian và phát âm rõ chữ A tiếng Anh. <a href="../en/multilingual-driver-update.html">Thay đổi, giới hạn hỗ trợ và hoàn tác (tiếng Anh)</a></p><p>Hỗ trợ ký tự và số của Silero: Một số chữ hiếm dùng được nhận diện bằng mô tả có nguồn chứng minh thay vì âm gốc hoặc tên chữ thông thường. Từ bản ngữ chỉ số không trong tiếng Tatar Siberia và Tsakhur vẫn chưa được xác minh. Chỉ khi còn thiếu bằng chứng này, số chứa chữ số không mới được đọc bằng giọng tiếng Anh đã cài hoặc eSpeak tạm thời; văn bản bản ngữ xung quanh và giọng đã chọn được giữ nguyên. Dữ liệu chữ số bản ngữ đã xác minh được ưu tiên. Kiểm tra giọng nói và nhận dạng tự động không phải là xác nhận phát âm bản ngữ.</p><main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Hướng dẫn người dùng</h2>
 <p><strong>Dành cho bà Raquel Vega.</strong></p>
@@ -48,7 +48,7 @@ li { margin: .3rem 0; }
 <li>Khởi động lại NVDA khi được yêu cầu.</li>
 </ol>
 <p>Các mô hình giọng nói được lưu trữ bên ngoài bản tiện ích bổ sung. Điều này cho phép các mô hình được cài đặt tồn tại trong một bản cập nhật bổ sung.</p>
-<p>Trong lần chạy đầu tiên, nếu không có mô hình nào được cài đặt, Sonata hỏi bạn có muốn mở Voice Manager hay không. Chọn Yes để bắt đầu cài đặt giọng nói. Bạn cũng có thể mở trình quản lý sau đó từ menu Tools của NVDA.</p>
+<p id="long-path-setup">Bất cứ khi nào Sonata khởi động, nó sẽ âm thầm kiểm tra xem hỗ trợ đường dài của Windows có được bật hay không. Nếu cài đặt này bị tắt, Sonata giải thích rằng quá trình cài đặt giọng nói thần kinh có thể không thành công và đề nghị bật cài đặt này với sự cho phép của quản trị viên. Sau khi cài đặt được bật, Sonata đề nghị khởi động lại Windows để thay đổi có hiệu lực. Nếu hỗ trợ đường dài đã được bật thì sẽ không có thông báo nào xuất hiện và không có cài đặt hệ thống nào được thay đổi.</p><p>Trong lần chạy đầu tiên, nếu không có mô hình nào được cài đặt, Sonata hỏi bạn có muốn mở Voice Manager hay không. Chọn Yes để bắt đầu cài đặt giọng nói. Bạn cũng có thể mở trình quản lý sau đó từ menu Tools của NVDA.</p>
 <h2>Thiết lập mô hình phát biểu</h2>
 <ol>
 <li>Mở menu NVDA.</li>
@@ -60,10 +60,18 @@ li { margin: .3rem 0; }
 <li>Nhấn Enter hoặc chọn <strong>Thiết lập</strong>.</li>
 <li>Chờ cho việc tải xuống và cài đặt kết thúc.</li>
 <li>Cột Tình trạng của mô hình thay đổi từ Có sẵn để cài đặt.</li>
-<li>Thiết lập bất kỳ mô hình bổ sung nào bạn muốn, sau đó chọn <strong>Gần</strong>.</li>
+<li>Cài các mô hình bổ sung mong muốn, rồi chọn Đóng (Close).</li>
 <li>Nếu thay đổi giọng nói yêu cầu khởi động lại, Sonata hỏi liệu NVDA có nên khởi động lại hay không. Chọn Ừ để đưa các mô hình mới ra ngay lập tức.</li>
 </ol>
-<p>Danh sách các mô hình có sẵn báo cáo số lượng mô hình hiện được hiển thị và tổng số trong danh mục. Mỗi hàng bao gồm tên mô hình, ngôn ngữ, gia đình mô hình, chất lượng, số lượng loa và tình trạng cài đặt.</p>
+<p>Danh sách các mô hình có sẵn báo cáo số lượng mô hình hiện được hiển thị và tổng số trong danh mục. Mỗi hàng bao gồm tên mô hình, ngôn ngữ, gia đình mô hình, chất lượng, số lượng Người nói và tình trạng cài đặt.</p>
+<h3>Mô hình Silero, Ito, STEER, SupraTTS và AuroraTTS được lưu trữ riêng</h3>
+<p>Các mô hình này được cài bằng chức năng tải thông thường của Trình quản lý giọng, không cần tài khoản Hugging Face. Danh mục dùng tài nguyên mô hình có phiên bản do Sonata lưu trên GitHub và kiểm tra kho lưu trữ cùng từng tệp. Trọng số mô hình được tải riêng, không bao giờ đóng gói trong tiện ích.</p>
+<p>STEER có 200 giọng tiếng Anh cố định; Ito có mô hình nam và nữ riêng; SupraTTS và AuroraTTS mỗi loại có một giọng tiếng Anh cố định. Các mô hình này không hỗ trợ nhân bản giọng. Silero có mục riêng theo ngôn ngữ, dùng chung tệp âm học khi phù hợp. Cơ chế xử lý đầu vào, hủy và tùy chọn giữ mô hình sẵn trong bộ nhớ hiện có vẫn áp dụng.</p>
+<p>Các mô hình có giấy phép riêng. Xem Chi tiết (Details) của từng mô hình trước khi tải hoặc sử dụng; bản tải cũng bao gồm các thông báo áp dụng.</p>
+<h3>Phonon 31M English</h3>
+<p>Phonon 31M English thuộc họ Phonon. Mô hình Q8  công khai và giọng mặc định duy nhất được tải trực tiếp từ kho chính thức, có kiểm tra kích thước và mã kiểm, không cần tài khoản. Môi trường chạy Rust bản địa truyền âm thanh qua tiến trình trợ giúp, xử lý văn bản, hủy và tùy chọn giữ mô hình trong bộ nhớ hiện có của Sonata. Bản Windows này cần bộ xử lý cấp x86-64-v3/AVX2. Nó không thêm nhân bản đám mây hay mô hình 40M riêng có kiểm soát truy cập, và không thay thế mô hình hay bộ máy Pocket.</p>
+<h3>Noa Hebrew</h3>
+<p>Noa Hebrew nằm trong VITS / Piper cho tiếng Hebrew (Israel). Mô hình âm học  gốc và bộ tiền xử lý phát âm renikud tương ứng được tải từ các kho chính thức, có kiểm tra kích thước và mã kiểm, không cần tài khoản. Đây là giọng Hebrew bổ sung, không thay SASPEECH. Hai giọng giữ bộ tiền xử lý phát âm khác nhau. Noa dùng xử lý số và ký tự hiện có, giọng dự phòng cho phần tiếng Anh xen kẽ, hủy và tùy chọn giữ mô hình trong bộ nhớ. Hồ sơ Hebrew này không cung cấp người nói LJSpeech tiếng Anh trong mô hình gốc. Chất lượng phát âm bản ngữ chưa được rà soát độc lập.</p>
 <h3>Tìm một mô hình</h3>
 <p>Các loại âm thanh có thể tải xuống cung cấp ba cách để thu hẹp danh mục:</p>
 <ul>
@@ -76,7 +84,7 @@ li { margin: .3rem 0; }
 <p>Có thể xem trước trực tuyến cho các mô hình Piper được hỗ trợ.</p>
 <ol>
 <li>Chọn mô hình Piper.</li>
-<li>Nếu nó có nhiều hơn một loa, hãy chọn một loa từ hộp loa.</li>
+<li>Nếu nó có nhiều hơn một Người nói, hãy chọn một Người nói từ hộp Người nói.</li>
 <li>Chọn <strong>Xem trước</strong>.</li>
 </ol>
 <p>Một bản xem trước không cài đặt mô hình. Trong khi một bản xem trước đang chơi, cùng một lệnh Alt+P trở thành lệnh xem trước dừng. Bạn có thể chọn mô hình khác trong khi nghe; nhấn Alt+P một lần để dừng bản xem trước hiện tại và một lần nữa để xem trước sự lựa chọn mới. Bấm bị vô hiệu hóa khi không có bản xem trước tương thích.</p>
@@ -118,15 +126,23 @@ li { margin: .3rem 0; }
 <li>Chọn <strong>Sonata Sherpa Voices</strong>.</li>
 <li>Chọn OK.</li>
 </ol>
-<p>Sau đó bạn có thể chọn mô hình và loa từ cài đặt Speech của NVDA hoặc từ vòng cài đặt bộ tổng hợp.</p>
+<p>Sau đó bạn có thể chọn mô hình và Người nói từ cài đặt Speech của NVDA hoặc từ vòng cài đặt bộ tổng hợp.</p>
 <h2>Hiểu tiếng nói, biến thể và người nói</h2>
 <p>Sonata nhóm các mô hình cài đặt liên quan để các điều khiển của NVDA vẫn có thể quản lý.</p>
 <ul>
 <li><strong>Tiếng nói</strong> chọn một gia đình mô hình, chẳng hạn như Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect, hoặc Supertonic.</li>
 <li><strong>Phân biến</strong> chọn một ngôn ngữ cụ thể, phiên bản mô hình, mức độ chất lượng, loại mô hình hoặc lựa chọn chất lượng âm thanh trong gia đình đó.</li>
-<li><strong>Chủ tịch</strong> chọn một trong những giọng nói được cung cấp bởi biến thể được chọn. Đối với Pocket, điều này bao gồm các ngân hàng giọng nói được cài đặt và sao chép.</li>
+<li>Người nói (Speaker) chọn một giọng do biến thể đã chọn cung cấp. Với Pocket, gồm ngân hàng giọng đã cài và nhân bản.</li>
 </ul>
-<p>Các mục chính xác phụ thuộc vào những gì bạn đã cài đặt. Thay đổi giọng nói có thể thay đổi các biến thể có sẵn, và thay đổi biến thể có thể thay đổi các loa có sẵn.</p>
+<p>Các mục chính xác phụ thuộc vào những gì bạn đã cài đặt. Thay đổi giọng nói có thể thay đổi các biến thể có sẵn, và thay đổi biến thể có thể thay đổi các Người nói có sẵn.</p>
+<p>Pocket English là một bản cài mô hình gồm biến thể Big, Small (6.9M) và Very small (1.9M), dùng chung danh sách người nói đã cài. Nhân bản dùng bộ mã hóa Big một lần; Small và Very small suy ra rồi lưu đệm dữ liệu điều kiện riêng khi cần. Biến thể nhỏ cần CPU x86-64-v3. Ngân hàng trạng thái cũ không có biểu diễn nhúng khôi phục được phải được dựng lại từ bản ghi gốc trước khi biến thể nhỏ dùng được; Big vẫn hỗ trợ trạng thái đã lưu như trước. Mục Pocket khác trong danh mục là lựa chọn Giọng riêng, không phải biến thể tiếng Anh.</p>
+<p id="pocket-variant-bank-selection">Mỗi biến thể Pocket English nhớ ngân hàng giọng đã chọn riêng trong hồ sơ cấu hình NVDA. Đây là chủ ý: ngân hàng hoạt động tốt với biến thể này có thể kém ổn định với biến thể khác. Lần đầu dùng, biến thể chưa có lựa chọn đã lưu sẽ kế thừa ngân hàng tương thích đang chọn. Sau đó khi quay lại, nó khôi phục ngân hàng riêng đã lưu. Có thể đổi lựa chọn từng biến thể bằng điều khiển Người nói; không cần nhân bản cùng giọng riêng cho mỗi cỡ mô hình.</p>
+<p id="pocket-small-reliability">Độ ổn định của Small và Very small: Kết quả phụ thuộc ngân hàng giọng, không chỉ cỡ mô hình. Một số ngân hàng hoạt động tốt; số khác có thể bỏ hoặc lặp từ, đổi giọng vùng miền ngoài ý muốn hay phát âm thiếu ổn định. Hoạt động tốt với Big không bảo đảm kết quả tương tự với biến thể nhỏ, và độ dài bản ghi riêng lẻ không dự đoán được tương thích. Hãy nghe thử việc đọc và điều hướng tiêu biểu với từng ngân hàng và biến thể. Nếu biến thể nhỏ không ổn định, thử ngân hàng khác hoặc dùng Big. Các biến thể nhỏ vẫn là tùy chọn.</p>
+<p>Khi cài hoặc nâng cấp tiện ích, Sonata kiểm tra mô hình danh mục đã cài để tìm thay đổi phiên bản, phiên bản thành phần bắt buộc và tệp bắt buộc còn thiếu. Cập nhật cần thiết được đưa ra qua Trình quản lý giọng thông thường. Cập nhật bị từ chối hoặc thất bại vẫn chờ xử lý; tải mô hình không khiến bản cài chưa hoàn tất thành mới nhất. Ngân hàng Pocket và bản ghi nguồn được giữ; việc chuẩn bị thay thế cũng giữ mô hình cũ để hoàn tác. Cần Internet và đủ dung lượng trống. Khởi động lại NVDA sau khi cập nhật xong.</p>
+<p>Cài cả ba cỡ tiếng Anh không giữ cả ba trong bộ nhớ. Thiết lập giữ mô hình hiện có kiểm soát số mô hình không hoạt động vẫn được nạp. Dữ liệu điều kiện kèm theo người nói là dữ liệu tạo ẩn, không phải người nói bổ sung; thay thế, đổi tên hay xóa ngân hàng sẽ làm mất hiệu lực hoặc xóa dữ liệu dẫn xuất. Bản ghi WAV nguồn không bao giờ là mục người nói.</p>
+<p>Khi bật giữ mô hình trong bộ nhớ, Sonata còn có thể chuẩn bị mô hình ngôn ngữ đã cài sắp dùng dựa trên lời nói NVDA đã xếp hàng. Chuẩn bị bắt đầu sau khi tạo xong lời nói hiện tại, trong lúc phát âm thanh đã đệm. Nó dùng số lượng dự trữ hiện có, không đổi giọng hay người nói đã chọn và không tải mô hình. Thiết lập vẫn tắt mặc định. Chuyển giọng vẫn có thể ngắt quãng nếu không biết ngôn ngữ tiếp theo đủ sớm. Hủy sẽ bỏ kết quả chuẩn bị lỗi thời, dù bộ nạp bản địa có thể cần thời gian hoàn tất.</p>
+<p>Với đoạn ngôn ngữ tiếp theo đủ điều kiện, Sonata cũng có thể tạo lời nói trong khoảng phát này thay vì đợi đến lúc chuyển mới tổng hợp. Chỉ một đoạn sắp tới được tạo trước; không phát hay thông báo sớm. Âm thanh tương lai có giới hạn bộ nhớ cố định và bị bỏ khi hủy. Đoạn lớn hơn hoặc vượt giới hạn đệm dùng tổng hợp theo yêu cầu thông thường. Điều này có thể giảm độ trễ tổng hợp khi đổi mô hình nhưng không loại bỏ im lặng trong âm thanh giọng và không bảo đảm đoạn tiếp luôn sẵn sàng.</p>
+<p>Dấu vị trí đầu của Đọc tất cả được báo lúc bắt đầu lời nói đã xếp hàng; các dấu khác dùng ranh giới phát lời nói/mô hình hiện có thay vì đều đợi cả nhóm đa ngôn ngữ kết thúc. Điều này cố ý giữ việc gom văn bản theo lô và tạo lời nói trước. Dấu bên trong một khối lời nói kết hợp vẫn đợi khối đó kết thúc; đây không phải theo dõi từng từ hay chính xác đến mẫu âm thanh.</p>
 <p>Nếu hai biến thể phục vụ các mục đích khác nhau, tên của chúng mô tả sự khác biệt. Ví dụ bao gồm mô hình túi nhanh so với chất lượng, kích thước Kitten khác nhau, hoặc mô hình tiêu chuẩn so với tốc độ.</p>
 <h2>Tốc độ, tăng tốc độ, độ phát và khối lượng</h2>
 <p>Sonata hỗ trợ kiểm soát tốc độ, tăng tốc, độ chơi và khối lượng tiêu chuẩn của NVDA.</p>
@@ -136,8 +152,7 @@ li { margin: .3rem 0; }
 <li>Giá trị dưới 50 làm chậm lời nói.</li>
 <li>Các giá trị trên 50 tăng tốc độ phát biểu.</li>
 <li>Tăng tốc độ mở rộng phần cuối trên của phạm vi tốc độ.</li>
-<li>Động cơ thay đổi độ cao độc lập với tốc độ.</li>
-<li>Tầm âm kiểm soát mức sản xuất của Sonata.</li>
+<li>Cao độ (Pitch) thay đổi cao độ độc lập với tốc độ nói (Rate).</li><li>Tầm âm kiểm soát mức sản xuất của Sonata.</li>
 </ul>
 <p>Tỷ lệ rất cao có thể làm giảm độ rõ ràng. Nếu ngôn ngữ trở nên khó hiểu, giảm Tỷ lệ hoặc tắt Tỷ lệ tăng.</p>
 <h2>Đổi ngôn ngữ tự động</h2>
@@ -149,6 +164,7 @@ li { margin: .3rem 0; }
 <li>Thậm chí, tiếng điện thoại eSpeak của NVDA là một sự cố tạm thời khi không có giọng nói thần kinh phù hợp được cài đặt.</li>
 </ol>
 <p>Khi tài liệu trở lại ngôn ngữ gốc, Sonata trở lại giọng nói được chọn bằng tay. Những thay đổi tạm thời này không thay thế cho giọng nói và biến thể được hiển thị trong cài đặt Phát biểu.</p>
+<p>Một số mô hình không đọc được chữ Latin xen trong văn bản ngôn ngữ bản địa. Với đường nhập bị giới hạn này, Sonata giữ phần bản ngữ cho mô hình đó và chuyển phần Latin sang giọng cơ sở đã chọn nếu phù hợp; nếu không, dùng giọng tiếng Anh đã cài phù hợp, giọng đã cài khác phù hợp hoặc eSpeak của NVDA. Điều này không đổi giọng đã lưu, tải mô hình hay bỏ tạo giọng trước. Phát âm vẫn tùy mô hình; nhận đầu vào Latin không bảo đảm phát âm tiếng Anh đúng.</p>
 <p>Thay đổi ngôn ngữ là thử nghiệm vì phát âm trong mỗi ngôn ngữ được hỗ trợ đã không được đánh giá bởi tác giả của phần bổ sung. Người lái xe nên chọn con đường ngôn ngữ chính xác, nhưng chất lượng và phát âm vẫn phụ thuộc vào mô hình được chọn.</p>
 <p>Tùy chọn NVDA <strong>Hãy tin vào ngôn ngữ của giọng nói khi xử lý các ký tự và biểu tượng</strong> Việc vô hiệu hóa nó không nên làm cho Sonata mất giọng nói.</p>
 <h2>Người quản lý tiếng nói túi</h2>
@@ -177,8 +193,7 @@ li { margin: .3rem 0; }
 <li>Nếu cần thiết, chọn <strong>Bắt đầu ghi lại</strong> một lần nữa để loại bỏ cái lấy và bắt đầu lại từ không.</li>
 <li>Chọn <strong>Tiếp theo</strong>. chỉnh sửa tên người dùng Windows đề xuất nếu cần thiết, chọn sử dụng AI phục hồi, sau đó chọn OK.</li>
 </ol>
-<p>Sonata giữ âm thanh hoạt động hướng tới âm thanh lớn nhất trong khi vẫn giữ im lặng và ngăn chặn cắt. <code>voice-name-source.wav</code>. Lập lại nguồn WAV với ngân hàng giọng nói để giọng nói có thể được xây dựng lại sau khi thay đổi định dạng ngân hàng trong tương lai.</p>
-<h3>Lời khuyên về micrô và tiếng ồn trong phòng</h3>
+<p>Việc ghi âm và nhân bản đều diễn ra trên máy tính. Sonata cân bằng phần giọng nói đang có âm thanh theo mức lời nói lớn nhất trong bản ghi, đồng thời giữ khoảng lặng và ngăn vỡ tiếng. Nghe thử và nhân bản dùng âm thanh đã cân bằng này; nó được giữ cạnh ngân hàng giọng tạo ra với tên <code>voice-name-source.wav</code>. Những lần thu bị bỏ hoặc bắt đầu lại sẽ bị loại bỏ. Hãy sao lưu WAV nguồn cùng ngân hàng giọng để có thể dựng lại giọng sau thay đổi định dạng ngân hàng trong tương lai.</p><h3>Lời khuyên về micrô và tiếng ồn trong phòng</h3>
 <ul>
 <li>Sử dụng tai nghe khi ghi âm bất cứ khi nào có thể. Điều này ngăn chặn giọng nói NVDA và âm thanh máy tính khác được ghi lại với giọng nói của bạn.</li>
 <li>Trong các hệ thống Windows 11 được hỗ trợ, hãy mở các thuộc tính âm thanh của micrô đã chọn. Nếu có khả năng cô lập giọng nói hoặc tập trung giọng nói, hãy đặt nó lên tự động.</li>
@@ -196,15 +211,15 @@ li { margin: .3rem 0; }
 <li>Chọn OK và chờ việc nhân bản kết thúc.</li>
 <li>Một hộp thoại xác nhận báo cáo rằng giọng nói đã được tạo và sẵn sàng để sử dụng.</li>
 </ol>
-<p>Tiếng nói mới xuất hiện trong danh sách loa cho mô hình Pocket được cài đặt.</p>
+<p>Tiếng nói mới xuất hiện trong danh sách Người nói cho mô hình Pocket được cài đặt.</p>
 <h3>Thêm giọng từ thư mục</h3>
 <p>Công cụ di chuyển này xây dựng lại nhiều ngân hàng Pocket sau khi thay đổi định dạng ngân hàng. Chọn một thư mục chứa các bản ghi nguồn WAV, FLAC hoặc OGG. Các thư mục phụ không được quét. Mỗi tên tệp mà không có mở rộng của nó trở thành tên giọng nói.</p>
 <p>Việc sao chép thư mục không sử dụng khôi phục AI và không bao giờ thay đổi các bản ghi âm nguồn. Các giọng nói được xử lý một tại một thời điểm. Một ngân hàng được cài đặt phù hợp chỉ được thay thế sau khi ngân hàng mới được tạo của nó vượt qua xác thực. Một bản ghi âm thất bại không dừng phần còn lại của lô. Bạn có thể hủy sau khi giọng nói hiện tại kết thúc, và một báo cáo tóm tắt cuối cùng đã hoàn thành, thất bại và bỏ qua giọng nói.</p>
 <h3>Chọn một bản ghi</h3>
-<p>Pocket có thể tạo ra kết quả rất khác nhau từ các đoạn trích khác nhau của cùng một loa. Không có quy tắc chỉnh sửa duy nhất đảm bảo một bản sao hoàn hảo.</p>
+<p>Pocket có thể tạo ra kết quả rất khác nhau từ các đoạn trích khác nhau của cùng một Người nói. Không có quy tắc chỉnh sửa duy nhất đảm bảo một bản sao hoàn hảo.</p>
 <p>Để có cơ hội thành công tốt nhất:</p>
 <ul>
-<li>Sử dụng một loa mà không có giọng nói chồng chéo.</li>
+<li>Sử dụng một Người nói mà không có giọng nói chồng chéo.</li>
 <li>Tránh âm nhạc và tiếng ồn đằng sau.</li>
 <li>Nếu có thể, hãy tránh những lời nói bị cắt, tiếng vang và xử lý nặng.</li>
 <li>Sử dụng một mẫu đại diện cho phong cách nói mà bạn muốn.</li>
@@ -215,10 +230,9 @@ li { margin: .3rem 0; }
 <p>Chỉ sao chép âm thanh mà bạn có quyền sử dụng. Kiểm tra các yêu cầu quyền và sự đồng ý áp dụng cho bản ghi và sử dụng dự định của bạn.</p>
 <h3>Gói âm thanh Jim Grimsby Jr.</h3>
 <p>Mô hình English Pocket bao gồm một giọng nói tổng hợp của Jim Grimsby Jr. được tạo ra từ một bản ghi âm được cung cấp bởi Jim Grimsby Jr. Nó chứng minh kết quả của Sonata tích hợp trong bản ghi âm và dòng công việc cấp độ nói.</p>
-<p>Bản quyền 2026 Jim Grimsby Jr. Cho phép sử dụng, sao chép, phân phối lại và tạo ra giọng nói với giọng nói tổng hợp này cho bất kỳ mục đích hợp pháp nào.</p>
-<h3>Khôi phục AI tùy chọn</h3>
-<p>Chọn <strong>Làm sạch và khôi phục ghi âm bằng AI</strong> khi loa bị trộn với âm nhạc, tiếng ồn của đám đông, tiếng ồn xung quanh, tiếng ồn, tiếng vang hoặc thiệt hại lớn.</p>
-<p>Việc sử dụng lần đầu tiên đòi hỏi một tải xuống lớn chứa một thời gian chạy Python riêng biệt, CPU PyTorch, Resemble Enhance và các tệp mô hình. Sonata yêu cầu sự cho phép trước khi cài đặt nó. Khôi phục có thể mất nhiều thời gian hơn so với việc nhân bản thông thường.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Cho phép sử dụng, sao chép, phân phối lại và tạo lời nói bằng giọng tổng hợp này cho mọi mục đích hợp pháp. Không được trình bày lời nói được tạo ra như bản ghi âm thật của Jim Grimsby Jr.; việc sử dụng giọng không có nghĩa là ông ủng hộ việc đó.</p><h3>Khôi phục AI tùy chọn</h3>
+<p>Chọn <strong>Làm sạch và khôi phục ghi âm bằng AI</strong> khi Người nói bị trộn với âm nhạc, tiếng ồn của đám đông, tiếng ồn xung quanh, tiếng ồn, tiếng vang hoặc thiệt hại lớn.</p>
+<p id="restoration-onnx">Lần đầu dùng, hoặc lần đầu sau khi nâng cấp bản phục hồi cũ, cần khoảng 1,5 GB mô hình ONNX và thành phần tính toán số đã kiểm tra. Sonata hỏi phép trước khi tải, dùng lại Python và ONNX Runtime của Sonata; không cài PyTorch. Tải thất bại vẫn giữ bản cài cũ. Sau khi môi trường mới phục hồi thành công một bản ghi, Sonata mới xóa bản Python, PyTorch và mô hình cũ chỉ dành cho phục hồi. Bản ghi nguồn và ngân hàng giọng được giữ. Phục hồi có thể lâu hơn nhiều so với nhân bản thông thường.</p>
 <p>Các bản ghi được khôi phục được lưu bên cạnh ngân hàng giọng nói Pocket được tạo với <code>-resemble-enhanced.wav</code> trong tên của nó để bạn có thể thử trực tiếp.</p>
 <p>Trong quá trình phát triển, việc khôi phục đã khôi phục giọng nói của Robert Browning từ một bản ghi năm 1888. Nó cũng cô lập một giọng nói có thể sử dụng từ một đài xác định kết hợp với âm nhạc và một đám đông bóng chày trực tiếp. Cuối cùng, nó đã khôi phục đủ thông tin âm thanh từ truyền tải Apollo 11 đổ bộ mặt trăng gây ồn ào để tạo ra một giọng nói PocketTTS rõ ràng, dễ hiểu, mặc dù bản sao đã giữ lại âm thanh giống như vô tuyến của truyền tải. Nhiều bản sao thoại PocketTTS được tạo ra trong quá trình phát triển sẽ không thể có được nếu không có bước khôi phục này.</p>
 <p>Khôi phục AI là tùy chọn, và một nguồn sạch thường nên được nhân bản mà không có nó. Kết quả vẫn phụ thuộc vào ghi âm, vì vậy hãy lắng nghe cả ghi âm được khôi phục được bảo tồn và nhân bản hoàn chỉnh. Một số nguồn có thể chứa các hiện vật hoặc có thể không tạo ra một giọng nói có thể sử dụng.</p>
@@ -248,7 +262,7 @@ li { margin: .3rem 0; }
 <li>Chọn <strong>Thay đổi tên</strong>.</li>
 <li>Nhập tên mới và chọn OK.</li>
 </ol>
-<p>Danh sách loa được cập nhật ngay lập tức. Nếu giọng nói được đổi tên được chọn, Sonata giữ cho giọng nói được đổi tên được chọn khi có thể.</p>
+<p>Danh sách Người nói được cập nhật ngay lập tức. Nếu giọng nói được đổi tên được chọn, Sonata giữ cho giọng nói được đổi tên được chọn khi có thể.</p>
 <p>Đổi tên một giọng nói cũng đổi tên được lưu <code>-source.wav</code> và <code>-resemble-enhanced.wav</code> ghi âm khi hiện diện.</p>
 <h3>Xóa một giọng nói</h3>
 <ol>
@@ -262,8 +276,8 @@ li { margin: .3rem 0; }
 <p>Mở ra <strong>Sonata Pocket Voice Manager</strong> và chọn <strong>Các tham số</strong>.</p>
 <p>Các đối thoại cung cấp:</p>
 <ul>
-<li><strong>Nhiệt độ</strong>, từ 0.1 đến 2.0. giá trị thấp hơn thường tạo ra lời nói nhất quán và dự đoán hơn.</li>
-<li><strong>Tỉ lệ cuối bài phát biểu</strong>, từ -10.0 đến 0.0. Điều khiển khi Pocket quyết định rằng bài phát biểu đã kết thúc.</li>
+<li>Nhiệt độ (Temperature), từ 0.0 đến 2.0. Giá trị thấp hơn thường tạo lời nói nhất quán và dễ đoán hơn; 0.0 tắt tính ngẫu nhiên khi lấy mẫu. Mặc định là 0.1.</li>
+<li>Ngưỡng kết thúc lời nói (End-of-speech threshold), từ -10.0 đến 0.0. Điều khiển khi nào Pocket xác định lời nói đã kết thúc. Mặc định là -2.0.</li>
 <li><strong>Khôi phục mặc định</strong>, phục hồi các mặc định hiện tại.</li>
 </ul>
 <p>Sử dụng Up và Down Arrow trong cả hai trường chỉnh sửa để thay đổi giá trị bằng 0.1.</p>
@@ -298,7 +312,7 @@ li { margin: .3rem 0; }
 <ul>
 <li>Chuyển tạm thời vào một bộ tổng hợp hoạt động được biết đến để bạn giữ lại giọng nói trong khi giải quyết vấn đề.</li>
 <li>Khởi động lại NVDA.</li>
-<li>Trở lại Sonata và chọn một tiếng nói, biến thể và loa được biết đến.</li>
+<li>Trở lại Sonata và chọn một tiếng nói, biến thể và Người nói được biết đến.</li>
 <li>Nếu chỉ có một mô hình thất bại, gỡ bỏ và cài đặt lại mô hình đó.</li>
 </ul>
 <h3>Nói chuyện chậm bắt đầu</h3>
@@ -329,6 +343,6 @@ li { margin: .3rem 0; }
 <p>Để sao chép, tải xuống, xem trước, đổi tên hoặc xóa Pocket voices:</p>
 <p><strong>Menu NVDA &gt; Ưu tiên &gt; Cài đặt &gt; Sonata Pocket Voice Manager</strong></p>
 <p>Loại Pocket chỉ được hiển thị khi một mô hình Pocket tương thích được cài đặt.</p>
-<section id="release-project-information"><h2>Thông tin về dự án</h2><p><strong>Tác giả và liên lạc: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Giấy phép: </strong>Sonata Sherpa Voices là phần mềm miễn phí được phát hành theo GNU General Public License phiên bản 3 hoặc bất kỳ phiên bản nào sau đó. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL phiên bản 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Các khoản tín dụng và giấy phép</h2><p>Sonata Sherpa Voices kết hợp hoặc xây dựng trên công việc của các người và dự án sau đây.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa đóng góp</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Access và những người đóng góp</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 hoặc mới hơn với ngoại lệ NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai và những người đóng góp</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">Mã MIT; mô hình và giấy phép giọng nói khác nhau</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA tích hợp  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 bằng sự cho phép</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX xuất khẩu và suy luận  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Mã Apache 2.0, trọng lượng mô hình CC BY 4.0</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft và những người đóng góp</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Các bản dịch</h2><p>Các bản dịch không bằng tiếng Anh được sản xuất với các công cụ dịch thuật tự động và được cung cấp dưới dạng bản dịch beta.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>Điểm mới trong 2026.3</h2><p id="whats-new-models">Họ mô hình và giọng mới: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS, AuroraTTS; Kokoro 7M English, Nabra Arabic, Noa Hebrew; thêm giọng sanoTTS và mô hình Pocket tiếng Hindi, Indonesia được lưu trữ chính thức. Xem Chi tiết từng mô hình về khả dụng, yêu cầu phần cứng và hạn chế giấy phép.</p><p id="whats-new-features">Tính năng mới: Pocket English cung cấp ba cỡ mô hình dùng chung thư viện ngân hàng giọng, với lựa chọn ngân hàng được lưu riêng. Tùy chọn giữ mô hình trong bộ nhớ và chuẩn bị trước ngôn ngữ/giọng nói giúp giảm ngắt quãng khi chuyển. Phục hồi bằng AI không còn cần PyTorch. Giọng Pocket mới xuất hiện trong vòng thiết lập giọng mà không khởi động lại NVDA; lời nói ngắn khi gõ/điều hướng bắt đầu sớm hơn. Các phần trên giải thích tính năng và giới hạn ổn định của mô hình Pocket nhỏ.</p><p id="whats-new-fixes">Sửa lỗi quan trọng: Sửa bản tải mô hình bị thiếu và báo cáo cài đặt/cập nhật; sửa chuyển người nói Pocket, đổi tên/xóa giọng; cải thiện văn bản trộn ngôn ngữ, xử lý định dạng vô hình và ranh giới từ trong ngôn ngữ không có dấu cách. Cải thiện khôi phục giọng nói và báo vị trí Đọc tất cả mà vẫn giữ tạo giọng trước. Tải xuống dùng xác minh chứng chỉ và tên máy chủ của Windows.</p></section><section id="release-project-information"><h2>Thông tin dự án</h2><p><strong>Tác giả và liên hệ: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Giấy phép: </strong>Sonata Sherpa Voices là phần mềm miễn phí được phát hành theo Giấy phép Công cộng GNU phiên bản 3 hoặc bất kỳ phiên bản nào mới hơn. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Tín dụng và giấy phép</h2><p>Sonata Sherpa Voices kết hợp hoặc xây dựng dựa trên công việc của những người và dự án sau. Đóng góp của họ vẫn theo giấy phép tương ứng của họ.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Bản dịch</h2><p>Rà soát bản dịch: Các đóng góp tiếng Hà Lan và tiếng Thổ Nhĩ Kỳ trước đây vẫn giữ ghi nhận rà soát của người bản ngữ. Phần bổ sung 2026.3 được dịch với hỗ trợ AI và chưa được người bản ngữ rà soát. Các hướng dẫn khác ngoài tiếng Anh vẫn là bản dịch beta; khi diễn đạt khác nhau, hãy lấy bản tiếng Anh làm chuẩn. Sự sửa chữa từ các thành viên cộng đồng nói tiếng bản địa đều được hoan nghênh. Tài liệu tiếng Anh có thẩm quyền nếu cách diễn đạt khác nhau.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p>Dutch translation and human review: Timon van Hasselt</p></section></main>
 </body>
 </html>

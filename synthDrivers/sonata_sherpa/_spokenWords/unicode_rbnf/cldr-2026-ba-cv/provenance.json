@@ -1,0 +1,179 @@
+{
+  "pin": "8ed394566f9364759a772179b76056b9f31c08ae",
+  "scope": "Unsigned integers0..999999999999, explicit Cyrillic tags only. Numbering ruleset preserves isolated counting forms and source compound-cardinal references. No decimal/sign/ordinal capability added.",
+  "conversion": "Existing structural converter from ml/te; lexical literals unchanged. Zero/nonzero alternatives expanded into explicit base/base+1 rules and private remainder helpers.",
+  "files": [
+    {
+      "language": "ba",
+      "original_ruleset_count": 5,
+      "conditional_alternatives_expanded": 21,
+      "private_helpers": 21,
+      "source_sha256": "e17f53e2495bab7ce2823181c0fd95b2585811db079f621494a39c1e525eacb4",
+      "adapted_sha256": "37483f126bc28c9bdb1ed1e4812065380640f9d02d87e0399ded1bc35e1fa59c",
+      "adapted_path": "unicode_rbnf/rbnf/ba.xml"
+    },
+    {
+      "language": "cv",
+      "original_ruleset_count": 5,
+      "conditional_alternatives_expanded": 2,
+      "private_helpers": 2,
+      "source_sha256": "9ff2da3ecae01507e16ca5e016c929a74d2841fd51de20249db31e0ea3121a55",
+      "adapted_sha256": "2a9976a3378edc1ae0fa9c12bbcc5b3f54f63ed4275d3e88983f57817ab721fa",
+      "adapted_path": "unicode_rbnf/rbnf/cv.xml"
+    }
+  ],
+  "directoryAudit": {
+    "pin": "8ed394566f9364759a772179b76056b9f31c08ae",
+    "directorySource": "https://api.github.com/repos/unicode-org/cldr/contents/common/rbnf?ref=8ed394566f9364759a772179b76056b9f31c08ae",
+    "directorySha256": "93b31ac6eee53ac5adedafaa46e92f6fcb75fd9167359595eeccf3483bc2c0fa",
+    "exactCodeAudit": [
+      {
+        "code": "abq",
+        "filePresent": false
+      },
+      {
+        "code": "ady",
+        "filePresent": false
+      },
+      {
+        "code": "agx",
+        "filePresent": false
+      },
+      {
+        "code": "av",
+        "filePresent": false
+      },
+      {
+        "code": "ba",
+        "filePresent": true,
+        "url": "https://raw.githubusercontent.com/unicode-org/cldr/8ed394566f9364759a772179b76056b9f31c08ae/common/rbnf/ba.xml",
+        "sha256": "e17f53e2495bab7ce2823181c0fd95b2585811db079f621494a39c1e525eacb4",
+        "cardinalMarker": true,
+        "numberingMarker": true
+      },
+      {
+        "code": "crh",
+        "filePresent": false
+      },
+      {
+        "code": "cv",
+        "filePresent": true,
+        "url": "https://raw.githubusercontent.com/unicode-org/cldr/8ed394566f9364759a772179b76056b9f31c08ae/common/rbnf/cv.xml",
+        "sha256": "9ff2da3ecae01507e16ca5e016c929a74d2841fd51de20249db31e0ea3121a55",
+        "cardinalMarker": true,
+        "numberingMarker": true
+      },
+      {
+        "code": "dar",
+        "filePresent": false
+      },
+      {
+        "code": "gag",
+        "filePresent": false
+      },
+      {
+        "code": "inh",
+        "filePresent": false
+      },
+      {
+        "code": "kaa",
+        "filePresent": false
+      },
+      {
+        "code": "kbd",
+        "filePresent": false
+      },
+      {
+        "code": "kjh",
+        "filePresent": false
+      },
+      {
+        "code": "krc",
+        "filePresent": false
+      },
+      {
+        "code": "ku",
+        "filePresent": false
+      },
+      {
+        "code": "kum",
+        "filePresent": false
+      },
+      {
+        "code": "kv",
+        "filePresent": false
+      },
+      {
+        "code": "lbe",
+        "filePresent": false
+      },
+      {
+        "code": "lez",
+        "filePresent": false
+      },
+      {
+        "code": "mdf",
+        "filePresent": false
+      },
+      {
+        "code": "mhr",
+        "filePresent": false
+      },
+      {
+        "code": "mni",
+        "filePresent": false
+      },
+      {
+        "code": "mrj",
+        "filePresent": false
+      },
+      {
+        "code": "myv",
+        "filePresent": false
+      },
+      {
+        "code": "nog",
+        "filePresent": false
+      },
+      {
+        "code": "os",
+        "filePresent": false
+      },
+      {
+        "code": "raj",
+        "filePresent": false
+      },
+      {
+        "code": "sah",
+        "filePresent": false
+      },
+      {
+        "code": "sty",
+        "filePresent": false
+      },
+      {
+        "code": "tab",
+        "filePresent": false
+      },
+      {
+        "code": "tkr",
+        "filePresent": false
+      },
+      {
+        "code": "tyv",
+        "filePresent": false
+      },
+      {
+        "code": "udm",
+        "filePresent": false
+      },
+      {
+        "code": "xal",
+        "filePresent": false
+      }
+    ],
+    "limitation": "Exact filename audit at pinned common/rbnf only; absence does not prove no source under dialect/alias or outside CLDR. No related-language grammar assumed.",
+    "reusableAdapter": "unicode_rbnf/cldr-2026-provenance/convert_cldr_ml_te.py"
+  },
+  "newlinePolicy": "Canonical UTF-8 LF in generated and pinned original XML; scoped Git attributes retain bytes across Windows checkout/archive. Adapter writes bytes, not platform-translated text."
+}

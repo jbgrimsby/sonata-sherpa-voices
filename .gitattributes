@@ -1,7 +1,41 @@
 .gitignore export-ignore
+# Preserve the pinned upstream wheel bytes, including its original line endings.
+libs/_sonata_truststore/** -text
 .gitattributes export-ignore
 AGENTS.md export-ignore
 RELEASE_NOTES.md export-ignore
+CHANGELOG.md export-ignore
+ROADMAP.md export-ignore
 build-release.ps1 export-ignore
 validate-package.ps1 export-ignore
 release-required-files.txt export-ignore
+validation-records export-ignore
+validation-records/catalog-audit-20261023/boundary120-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+validation-records/catalog-audit-20261023/input121-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+validation-records/catalog-audit-20261023/audit119-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+validation-records/resemble-onnx-assets-provenance-20261024.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+validation-records/resemble-onnx-source-fixtures-20261024.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+synthDrivers/sonata_sherpa/_spokenWords/unicode_rbnf/cldr-2026-ba-cv/*-upstream.xml text eol=lf
+synthDrivers/sonata_sherpa/_spokenWords/unicode_rbnf/rbnf/ba.xml text eol=lf
+synthDrivers/sonata_sherpa/_spokenWords/unicode_rbnf/rbnf/cv.xml text eol=lf
+
+# Release packages contain runtime and user documentation,not private developer evidence.
+tests export-ignore
+/tools export-ignore
+/diagnostics export-ignore
+reference export-ignore
+doc/dev export-ignore
+.github export-ignore
+MULTILINGUAL_CONTINUATION_2026-10-17.txt export-ignore
+SILERO_*.md export-ignore
+HINDI_ONNX_*.md export-ignore
+MODEL_UPSTREAM_*.md export-ignore
+SANOTTS_RETEST_*.md export-ignore
+
+synthDrivers/sonata_sherpa/_spokenWords/unicode_rbnf/cldr-2026-ta/ta-upstream.xml text eol=lf
+
+# pocketVoices contains the four explicitly approved production starter banks.
+# Experimental banks/recordings must never be added to this release directory.
+thirdParty/PocketTTS-rust export-ignore
+thirdParty/SteerTTS export-ignore
+thirdParty/Phonon export-ignore

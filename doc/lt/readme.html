@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="lit">
+<html lang="lt">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices naudotojo vadovas</title>
 <style>
 :root { color-scheme: light dark; }
@@ -25,10 +25,10 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
-<main>
+<p id="translation-review-status">Vertimo peržiūra: Išsaugomi ankstesnių olandiškų ir turkiškų vertimų gimtakalbių peržiūros nuopelnai. Nauji 2026.3 papildymai išversti padedant DI ir gimtakalbių dar neperžiūrėti. Kiti neangliški vadovai lieka bandomaisiais vertimais; nesutapus formuluotėms, vadovaukitės anglišku vadovu.</p><p>Daugiakalbio tvarkyklės atnaujinimas: tamilų/kannadų sudurtiniai žodžiai, saugus laiko išraiškų perdavimas ir aiškus angliškas A tarimas. <a href="../en/multilingual-driver-update.html">Pakeitimai, aprėpties ribos ir grįžimas atgal (angliškai)</a></p><p>Silero ženklų ir skaičių aprėptis: Kai kurios retos raidės įvardijamos šaltiniais pagrįstais aprašais, o ne originaliais garsais ar įprastais raidžių pavadinimais. Sibiro totorių ir cachurų savi žodžiai nuliui dar nepatikrinti. Tik kol nėra šių įrodymų, skaičių su nuliu skaito įdiegtas angliškas balsas arba laikinas eSpeak; aplinkinis gimtosios kalbos tekstas ir pasirinktas balsas išlaikomi. Patikrinti gimtosios kalbos skaitmenų duomenys turi pirmenybę. Automatiniai kalbos ir atpažinimo bandymai nėra gimtosios kalbos tarimo patvirtinimas.</p><main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Naudotojo vadovas</h2>
-<p><strong>Pasidėvinta mirusiam Raquel Vegui.</strong></p>
+<p> (Raquel Vega)<strong>Pasidėvinta mirusiam Raquel Vegui.</strong></p>
 <p>Sveiki atvykę į Sonata Sherpa Voices. Šis papildymas suteikia NVDA naudotojams platų balso spektrą, kuris veikia savo kompiuteriuose, nuo greito balso, tinkamų kasdieniniam ekrano skaitytojui naudojimui iki aukštesnės kokybės balso nuolatiniam skaitymui. Jis taip pat leidžia kurti "Pocket" balsus iš savo pasirinktų įrašų.</p>
 <p>Sonata apima prieinamą modelio valdytoją, "Pocket" balso valdytoją, nepriklausomą dažnio ir garsumo kontrolę, automatišką kalbų perjungimą ir atskirą kalbos pagalbininką, sukurtą, kad NVDA būtų atsakingas.</p>
 <p>Po to, kai modelis atsisiunčiamas, visa kalba yra sukurta vietiniu būdu ir nereikia interneto ryšio.</p>
@@ -48,7 +48,7 @@ li { margin: .3rem 0; }
 <li>Pakartokite NVDA, kai paprašysite.</li>
 </ol>
 <p>Kalbos modeliai yra saugomi už paties papildymo ribų. Tai leidžia įrengti modeliams išgyventi papildymo atnaujinimą.</p>
-<p>Pirmą kartą, jei nėra įrengtos modelės, Sonata klausia, ar norite atidaryti balso valdytoją. Pasirinkite Taip, kad pradėtumėte įdiegti balso. Galite atidaryti valdytoją vėliau iš NVDA įrankių meniu.</p>
+<p id="long-path-setup">Kai Sonata paleidžiama, ji tyliai patikrina, ar įjungtas Windows ilgojo kelio palaikymas. Jei nustatymas išjungtas, Sonata paaiškina, kad neuroninio balso diegimas gali nepavykti, ir siūlo jį įjungti gavus administratoriaus leidimą. Įjungus nustatymą, „Sonata“ siūlo iš naujo paleisti „Windows“, kad pakeitimas įsigaliotų. Jei ilgojo kelio palaikymas jau įjungtas, joks pranešimas nepasirodo ir jokie sistemos nustatymai nepakeičiami.</p><p>Pirmą kartą, jei nėra įrengtos modelės, Sonata klausia, ar norite atidaryti balso valdytoją. Pasirinkite Taip, kad pradėtumėte įdiegti balso. Galite atidaryti valdytoją vėliau iš NVDA įrankių meniu.</p>
 <h2>Kalbos modelio įdiegimas</h2>
 <ol>
 <li>Atidarykite NVDA meniu.</li>
@@ -60,10 +60,18 @@ li { margin: .3rem 0; }
 <li>Paspauskite Enter arba pasirinkite <strong>Įmontuoti</strong>.</li>
 <li>Palaukite, kol atsisiųsti ir įdiegti.</li>
 <li>Modelo statusas skiltyje pasikeičia nuo prieinamosios į įdiegtos.</li>
-<li>Įdėkite bet kokius papildomus modelius norite, tada pasirinkite <strong>Užsičiaupimas</strong>.</li>
+<li>Įdiekite norimus papildomus modelius, tada pasirinkite Uždaryti (Close).</li>
 <li>Jei balso pokyčiai reikalauja atnaujinimo, Sonata klausia, ar NVDA turėtų būti atnaujintas.</li>
 </ol>
 <p>Įmanomas modelių sąrašas praneša, kiek modelių šiuo metu rodomi ir kiek jų yra kataloje.</p>
+<h3>Atskirai talpinami Silero, Ito, STEER, SupraTTS ir AuroraTTS modeliai</h3>
+<p>Šie modeliai diegiami įprastais Balsų tvarkytuvės atsisiuntimo valdikliais be Hugging Face paskyros. Katalogas naudoja versijuotus Sonata GitHub talpinamus modelių išteklius ir tikrina archyvą bei kiekvieną failą. Modelių svoriai atsisiunčiami atskirai, jie niekada neįtraukiami į priedą.</p>
+<p>STEER turi 200 pastovių angliškų balsų, Ito atskirus vyrišką ir moterišką modelius, o SupraTTS ir AuroraTTS po vieną pastovų anglišką balsą. Šie modeliai nesuteikia balso klonavimo. Silero turi atskirus kalbų įrašus, prireikus bendrai naudojančius akustinius failus. Taikomas esamas įvesties apdorojimas, atšaukimas ir pasirenkamas įkeltų modelių laikymas atmintyje.</p>
+<p>Modeliai turi atskiras licencijas. Prieš atsisiųsdami ar naudodami modelį, perskaitykite jo Išsamią informaciją (Details); atsisiunčiamame pakete taip pat yra taikomi pranešimai.</p>
+<h3>Phonon 31M English</h3>
+<p>Phonon 31M English pasiekiamas Phonon šeimoje. Viešą  Q8 modelį ir vienintelį numatytąjį balsą atsisiunčia tiesiai iš oficialios saugyklos, tikrindamas dydį ir kontrolinę sumą, be paskyros. Savoji Rust aplinka srautu perduoda garsą per esamą Sonata pagalbinį procesą, teksto apdorojimą, atšaukimą ir pasirenkamą modelių laikymą atmintyje. Šiai Windows versijai reikia x86-64-v3/AVX2 klasės procesoriaus. Ji neprideda debesijos klonavimo ar atskirų ribotos prieigos 40M modelių ir nepakeičia Pocket modelių ar variklių.</p>
+<h3>Noa Hebrew</h3>
+<p>Noa Hebrew pasiekiamas VITS / Piper šeimoje hebrajų kalbai (Izraelis). Originalų  akustinį modelį ir atitinkamą renikud tarimo apdorojimą atsisiunčia iš oficialių saugyklų, tikrindamas dydį ir kontrolinę sumą, be paskyros. Tai papildomas hebrajų balsas, ne SASPEECH pakaitalas. Abu išlaiko skirtingus tarimo apdorojimo modulius. Noa naudoja esamą skaičių ir ženklų apdorojimą, atsarginį kelią angliškiems intarpams, atšaukimą ir pasirenkamą modelių laikymą atmintyje. Šis hebrajų profilis nesiūlo originalaus modelio angliško LJSpeech kalbėtojo. Gimtakalbiško tarimo kokybė nepriklausomai neperžiūrėta.</p>
 <h3>Rasti modelią</h3>
 <p>Atsisiunčiamųjų balsų kategorija suteikia tris būdus, kaip sutrumpinti katalogą:</p>
 <ul>
@@ -85,14 +93,12 @@ li { margin: .3rem 0; }
 <h3>Klaviatūros naudojimas Balso valdytoje</h3>
 <ul>
 <li>Naudokite "Tab" ir "Shift+Tab", kad galėtumėte pereiti tarp valdiklių. Naudokite "Control+Tab" arba "Control+Shift+Tab", kad galėtumėte pereiti tarp "Instaluotų" balsų ir "Downloadable" balsų kategorijų iš bet kokio dialoge.</li>
-<li>Naudokite strėlės klavišus sąrašuose ir junginių dėžutėse.</li>
+<li>Sąrašuose ir kombinuotuosiuose laukeliuose naudokite rodyklių klavišus.</li>
 <li>Naudokite Alt plus skelbiamą prieigos raktą, kad pasiektumėte valdiklius, tokius kaip kalba, modelio šeima, paieškos, atnaujinimo katalogas, įdiegimas, atstatymas, detalės, kalbėtojas ir išankstinis vaizdas.</li>
 <li>Paspauskite įkelti prieinamą modelį, kad jį įdiegtumėte.</li>
 <li>Paspauskite įkelti į įrengtą modelį, kad jį išinstaluotumėte.</li>
-<li>Paspauskite "Skrydimas", kad uždarytumėte balso valdytoją.</li>
-</ul>
-<p>Įstatymas arba atstatymas tampa numatytas mygtukas pagal pasirinktą modelį.</p>
-<h2>Išinstaluoti kalbos modelį</h2>
+<li>Paspauskite Escape, kad uždarytumėte Balsų tvarkytuvę.</li></ul>
+<p>Įdiegti (Install) arba Išdiegti (Uninstall) tampa numatytuoju mygtuku priklausomai nuo pasirinkto modelio.</p><h2>Išinstaluoti kalbos modelį</h2>
 <p>Galite pašalinti modelį iš abiejų balso valdymo kategorijų.</p>
 <p>Iš Įstatytų balsų, paspauskite Alt+V, kad grįžtumėte prie įstatytų balsų sąrašo:</p>
 <ol>
@@ -124,9 +130,17 @@ li { margin: .3rem 0; }
 <ul>
 <li><strong>Balsas</strong> pasirinkia modelių šeimą, pvz., Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect arba Supertonic.</li>
 <li><strong>Variantas</strong> pasirinkia tam tikrą kalbą, modelį, kokybės lygį, modelį arba garso kokybę toje šeimoje.</li>
-<li><strong>Kalbėtojas</strong> pasirinktas variantas gali pasirinkti vieną iš balsų. Pocket'ui tai apima įrengtus ir klonuotus balso bankus.</li>
+<li>Kalbėtojas (Speaker) pasirenka vieną iš pasirinkto varianto teikiamų balsų. Pocket atveju tai apima įdiegtus ir klonuotus balsų bankus.</li>
 </ul>
 <p>Tiksliai įrašai priklauso nuo to, ką įdiegėte. Pasikeičiant balsą gali pakeisti turimus variantus, o pakeičiant variantus gali pakeisti turimus kalbėjimus.</p>
+<p>Pocket English yra viena modelio įdiegtis su Big, Small (6.9M) ir Very small (1.9M) variantais. Jie bendrai naudoja įdiegtų kalbėtojų sąrašą. Klonuojant vieną kartą naudojamas Big koduotuvas; Small ir Very small prireikus išveda ir kaupia savus sąlygojimo duomenis. Mažesniems variantams reikia x86-64-v3 CPU. Seną išsaugotų būsenų banką be atkuriamo įterpinio reikia atkurti iš originalaus įrašo, prieš naudojant su mažesniais variantais; Big išlaiko esamą išsaugotų būsenų palaikymą. Kiti Pocket katalogo įrašai yra atskiri Balso pasirinkimai, ne anglų variantai.</p>
+<p id="pocket-variant-bank-selection">Kiekvienas Pocket English variantas NVDA konfigūracijos profilyje prisimena savo balsų banką. Tai sąmoninga: vienam variantui tinkamas bankas kitame gali būti mažiau patikimas. Pirmą kartą variantas be išsaugoto pasirinkimo perima pasirinktą suderinamą banką; vėliau grįžus atkuria savą išsaugotą banką. Pasirinkimą keiskite Kalbėtojo valdikliu; nereikia to paties balso klonuoti kiekvienam dydžiui atskirai.</p>
+<p id="pocket-small-reliability">Small ir Very small patikimumas: Rezultatai priklauso nuo balsų banko, ne tik modelio dydžio. Kai kurie bankai veikia gerai, kiti gali praleisti ar kartoti žodžius, sukelti netikėtą akcentą ar nestabilią kalbą. Veikimas su Big negarantuoja to paties su mažesniais variantais, o vien įrašo trukmė nenuspėja suderinamumo. Išklausykite būdingą skaitymą ir naršymą su kiekvienu banku ir variantu. Jei mažesnis variantas nepatikimas, bandykite kitą banką arba Big. Mažesni variantai lieka pasirenkami.</p>
+<p>Diegiant ar atnaujinant priedą Sonata tikrina įdiegtų katalogo modelių pakeistas revizijas, reikiamas komponentų versijas ir trūkstamus privalomus failus. Būtini atnaujinimai pateikiami įprastoje Balsų tvarkytuvėje. Atmesti ar nepavykę atnaujinimai lieka laukiantys; atsisiuntimas nepadaro neužbaigto diegimo naujausiu. Pocket bankai ir pradiniai įrašai išsaugomi, paruošti pakeitimai išlaiko ankstesnį modelį grįžimui atgal. Reikia interneto ir pakankamai vietos. Baigę atnaujinimus paleiskite NVDA iš naujo.</p>
+<p>Visų trijų angliškų dydžių įdiegimas nelaiko visų trijų atmintyje. Esamas nustatymas valdo, kiek neaktyvių modelių lieka įkelta. Kalbėtojų sąlygojimo papildiniai yra paslėpti generuoti duomenys, ne papildomi kalbėtojai; pakeitus, pervadinus ar ištrynus banką išvestiniai duomenys panaikinami arba tampa negaliojantys. Pradiniai WAV įrašai niekada nėra kalbėtojų įrašai.</p>
+<p>Įjungus modelių laikymą, Sonata gali paruošti kitą įdiegtą kalbos modelį iš NVDA jau į eilę įtrauktos kalbos. Paruošimas prasideda baigus dabartinį generavimą, kol groja buferizuotas garsas. Naudojamas esamas atsargos skaičius, pasirinktas balsas ar kalbėtojas nekeičiamas, modeliai neatsisiunčiami. Pagal numatymą nustatymas lieka išjungtas. Perjungimas vis dar gali stabtelėti, jei kita kalba nežinoma pakankamai anksti. Atšaukimas atmeta pasenusį rezultatą, nors savajam įkėlikliui gali reikėti laiko užbaigti.</p>
+<p>Tinkamam kitam kalbos segmentui Sonata gali generuoti kalbą per šį atkūrimo laikotarpį, nelaukdama perjungimo. Iš anksto generuojamas tik vienas būsimas segmentas; jis neatkuriamas ir nepranešamas per anksti. Būsimas garsas turi fiksuotą atminties ribą ir atšaukus atmetamas. Didesni segmentai ar viršyta buferio riba naudoja įprastą kalbą pagal poreikį. Tai gali sumažinti sintezės delsą keičiant modelį, bet nepašalina tylos pačiame balse ir negarantuoja kiekvieno kito segmento parengties.</p>
+<p>Pirmasis Skaityti viską padėties žymeklis pranešamas pradėjus eilėje esančią kalbą, kiti naudoja esamas kalbos/modelių atkūrimo ribas, užuot laukę visos daugiakalbės grupės pabaigos. Taip sąmoningai išlaikomas teksto grupavimas ir išankstinis generavimas. Žymekliai vieno sujungto bloko viduje vis dar laukia jo pabaigos; tai nėra sekimas po žodį ar garso ėminio tikslumu.</p>
 <p>Jei du variantai tarnauja skirtingiems tikslams, jų pavadinimai apibūdina skirtumą. Pavyzdžiai apima greitas prieš kokybišką kišenę modelius, skirtingus Kitten dydžius arba standartinius prieš greitą modelius. Mažesni ar greiti variantai paprastai yra geresni tiesioginiam interaktyviam kalbėjimui. Kokybiški variantai gali būti tinkami nuolatiniam skaitymui.</p>
 <h2>Pasirinkimas, pasirinkimas, bandymas ir apimtis</h2>
 <p>Sonata palaiko NVDA standartinius Rate, Rate boost, Pitch ir Volume valdiklius.</p>
@@ -136,8 +150,7 @@ li { margin: .3rem 0; }
 <li>Vertybės, mažesnės nei 50, lėtina kalbą.</li>
 <li>Vertybės virš 50 paspartina kalbą.</li>
 <li>Greitis padidėja, padidinant viršutinį greitį.</li>
-<li>Piltis keičiasi neatsižvelgiant į dažnį.</li>
-<li>Volumenas kontroliuoja Sonatos išėjimo lygį.</li>
+<li>Balso aukštis (Pitch) keičiamas nepriklausomai nuo kalbos greičio (Rate).</li><li>Volumenas kontroliuoja Sonatos išėjimo lygį.</li>
 </ul>
 <p>Jei kalbą sunku suprasti, sumažinkite dažnį arba išjunkite dažnio stiprinimą.</p>
 <h2>Automatinis kalbos keitimas</h2>
@@ -149,6 +162,7 @@ li { margin: .3rem 0; }
 <li>NVDA eSpeak balsas kaip laikinas grįžtamas laikas, kai nėra įrengtas atitinkamas neuroninis balsas.</li>
 </ol>
 <p>Kai dokumentas grįžo į originalią kalbą, Sonata grįžo į rankiniu būdu pasirinktą balsą. Šie laikiniai pakeitimai ne pakeičia balso ir varianto, rodomų kalbų nustatymuose.</p>
+<p>Kai kurie modeliai negali tarti lotyniškų raidžių savo kalbos tekste. Šiuose ribotuose įvesties keliuose Sonata palieka savos kalbos tekstą jo modeliui, o lotyniškas dalis siunčia pasirinktam pagrindiniam balsui, jei jis geba jas ištarti; kitaip tinkamam įdiegtam angliškam balsui, kitam tinkamam balsui ar NVDA eSpeak. Tai nekeičia išsaugoto balso, neatsisiunčia modelių ir nepašalina išankstinio generavimo. Tarimas priklauso nuo modelio; lotyniška įvestis negarantuoja taisyklingo angliško tarimo.</p>
 <p>Kalbos keitimas yra eksperimentinis, nes išraiška kiekvieno palaikomoje kalba nebuvo įvertinta papildymo autorius. Vairuotojas turėtų pasirinkti tinkamą kalbos kelią, tačiau kokybė ir išraiška vis tiek priklauso nuo pasirinkto modelio.</p>
 <p>NVDA pasirinkimas <strong>Pasitikėkite balso kalba, kai tvarkote simbolius ir simbolius</strong> Jei Sonata gali būti išjungta, ji negali prarasti kalbos.</p>
 <h2>"Pocket Voice" vadovas</h2>
@@ -215,10 +229,9 @@ li { margin: .3rem 0; }
 <p>Tik klonuokite balsus, kuriuos turite teisę naudoti. Patikrinkite registracijai taikomus teises ir sutikimo reikalavimus ir numatytą naudojimą.</p>
 <h3>Bendras Jimas Grimsby Jr. balsas</h3>
 <p>"English Pocket" modelis apima sintetinį "Jim Grimsby Jr". balsą, sukurtą iš įrašų, kuriuos pateikė "Jim Grimsby Jr". Jis rodo "Sonata" įmontuoto įrašymo ir kalbos lyginėjimo darbo srauto rezultatus.</p>
-<p>Copyright 2026 Jim Grimsby Jr. Leidimas naudoti, kopijuoti, perskirstyti ir gaminti kalbą su šiuo sintetiniu balsu bet kokiu teisėtu tikslu.</p>
-<h3>Priimtinis KI atkūrimas</h3>
-<p>Pasirink <strong>Išvalyti ir atkurti įrašą naudojant DI</strong> kai garsiakalbis yra sumaišytas su muzika, žmonių triukšmu, aplinkinio triukšmo, šiksmingo, ekono ar sunkių įrašų pažeidimų.</p>
-<p>Pirmoji įranga turi būti atsisiųsta, kurioje yra atskiras "Python" veikimo laikas, "CPU PyTorch", "Resemble Enhance" ir modelio failų.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Leidžiama naudoti, kopijuoti, platinti ir generuoti kalbą šiuo sintetiniu balsu bet kokiu teisėtu tikslu. Sugeneruotos kalbos negalima pateikti kaip autentiško Jim Grimsby Jr. įrašo, o balso naudojimas nereiškia jo pritarimo.</p><h3>Priimtinis KI atkūrimas</h3>
+<p>Pasirink <strong>Išvalyti ir atkurti įrašą naudojant DI</strong> kai Kalbėtojas yra sumaišytas su muzika, žmonių triukšmu, aplinkinio triukšmo, šiksmingo, ekono ar sunkių įrašų pažeidimų.</p>
+<p id="restoration-onnx">Pirmą kartą naudojant arba pirmą kartą po senesnio atkūrimo atnaujinimo reikia apie 1,5 GB patikrintų ONNX modelių ir skaitinių komponentų. Sonata prieš atsisiuntimą prašo leidimo. Pakartotinai naudoja savo Python ir ONNX Runtime; PyTorch neįdiegiamas. Nepavykus atsisiųsti sena įdiegtis lieka. Tik naujai aplinkai sėkmingai atkūrus įrašą, Sonata pašalina seną tik atkūrimui skirtą Python, PyTorch ir modelių įdiegtį. Pradiniai įrašai ir balsų bankai išsaugomi. Atkūrimas gali trukti daug ilgiau nei įprastas klonavimas.</p>
 <p>Atkurtas įrašas yra išsaugotas šalia sukurtos "Pocket" balso banko su <code>-resemble-enhanced.wav</code> ir jos vardu, kad galėtumėte tiesiogiai perskaityti.</p>
 <p>Gaminimo metu atkūrimas atgavo Robert Browning balso iš 1888 m. įrašymo. Jis taip pat izoliuoja naudingas balsą iš stotinės identifikavimo, sumaišytos su muzika ir gyvas beisbolo auditorija. Pagaliau, jis atgavo pakankamai balso informacijos iš triukšmingo Apollo 11 Mėnulio nusileidimo transmisijos, kad sukurtų aiškią, suprantamą PocketTTS balsą, nors klonas išlaikė transmisijos radijo panašų garsą. Be šio atkūrimo žingsnio daugelis PocketTTS balso klonų, sukurtų vystymosi metu, nebūtų įmanoma.</p>
 <p>Šią metodą galima naudoti, kai iš jos gaunama tik viena, o iš jos galima gauti tik vieną iš jų.</p>
@@ -232,8 +245,7 @@ li { margin: .3rem 0; }
 <li>Pasirinkite <strong>Įdėkite balsą</strong>, arba paspauskite Enter, kad sukurtumėte ir įdiegtumėte savo "Pocket" balso banką.</li>
 <li>Laukite pranešimo, patvirtinančio, kad balsas yra įdiegtas ir paruoštas naudoti.</li>
 </ol>
-<p>Install voice yra numatytas mygtukas šiame dialogyje. Išankstinis vaizdas atsisiunčia ir paleido šaltinio pavyzdį, tačiau jį instaluoja.</p>
-<p>Licencija gali skirtis nuo vieno atsisiųsti balso iki kito.</p>
+<p>Įdiegti balsą (Install voice) yra numatytasis šio dialogo mygtukas. Peržiūra (Preview) atsisiunčia ir paleidžia šaltinio garso pavyzdį, bet jo neįdiegia.</p><p>Licencija gali skirtis nuo vieno atsisiųsti balso iki kito.</p>
 <h2>Įdiegtų "Pocket voices" valdymas</h2>
 <p>Atvira <strong>Sonata Pocket Voice Manager</strong>, tada pasirinkti <strong>Valdyti įdiegtus balsus</strong>.</p>
 <h3>Išankstinis vaizdo įrašas</h3>
@@ -262,9 +274,9 @@ li { margin: .3rem 0; }
 <p>Atvira <strong>Sonata Pocket Voice Manager</strong> ir pasirinkti <strong>Parametrai</strong>.</p>
 <p>Dialogoje pateikiami:</p>
 <ul>
-<li><strong>Temperatūra</strong>, nuo 0,1 iki 2.0. Mažesnės vertės paprastai sukelia nuoseklią ir prognozuojamą kalbą.</li>
-<li><strong>Kalbų pabaigos riba</strong>, nuo -10.0 iki 0.0. Tai valdo, kai "Pocket" nusprendžia, kad kalbėtis baigtas.</li>
-<li><strong>Atkurti numatytinius parametrus</strong>, kuris atgavo dabartinius įsipareigojimų neįvykdytus duomenis.</li>
+<li>Temperatūra (Temperature), nuo 0.0 iki 2.0. Mažesnės vertės paprastai suteikia nuoseklesnę ir nuspėjamesnę kalbą; 0.0 išjungia atrankos atsitiktinumą. Numatytoji vertė 0.1.</li>
+<li>Kalbos pabaigos slenkstis (End-of-speech threshold), nuo -10.0 iki 0.0. Valdo, kada Pocket nusprendžia, kad kalba baigta. Numatytoji vertė -2.0.</li>
+<li>Atkurti numatytąsias reikšmes (Restore defaults) grąžina šias dabartines numatytąsias reikšmes.</li>
 </ul>
 <p>Naudokite aukštyn ir žemyn Piltį bet kuriame išdavinimo laukyje pakeisti vertę 0,1.</p>
 <p>Įvairios klaidų yra skirtos numatyti ekraną skaitytojo kalbos teikimui. Tam tikras klonuotas bankas gali geriau dirbti su skirtingais vertymais. Iš karto pakeiskite vieną nustatymą, išankstinkite arba išbandykite balso, ir grįžkite prie numatytų klaidų, jei rezultatas tampa mažiau patikimas.</p>
@@ -297,7 +309,7 @@ li { margin: .3rem 0; }
 <h3>Modelis užkrenta, bet nesugebina kalbėti.</h3>
 <ul>
 <li>Laikiniai pereikite prie žinomo darbo sintetizatoriaus, kad ištaisytumėte kalbą, kai ištaisytumėte klaidas.</li>
-<li>Iš naujo pradėkite NVDA.</li>
+<li>Paleiskite NVDA iš naujo.</li>
 <li>Grįžkite į Sonatą ir pasirinkite žinomą veikiančią balsą, variantą ir kalbėtoją.</li>
 <li>Jei tik vienas modelis nesėkminga, išinstaluokite ir instaluokite tą modelį.</li>
 </ul>
@@ -319,8 +331,7 @@ li { margin: .3rem 0; }
 <li>Išsaugokite NVDA žurnalis.</li>
 <li>Kai bandymas baigtas, atverkite lazdinimo lygį į įprastą nustatymą.</li>
 </ol>
-<p>Neprirengtas ištaisymo įrašas gali turėti tekstą, kurį užrašėte arba perskaičiau, failų kelius, paskyrų pavadinimus ir kitą asmeninę informaciją.</p>
-<p>Kai pranešate apie problemą, įtraukite papildomą versiją, NVDA versiją, pasirinktą balso, varianto, kalbėtojo, tai, ką padarėte, ką tikėjotės ir kas atsitiko vietoj to.</p>
+<p>Neredaguotame derinimo žurnale gali būti įvestas ar skaitytas tekstas, failų keliai, paskyrų vardai ir kita privati informacija. Prieš viešai dalydamiesi žurnalu jį peržiūrėkite.</p><p>Kai pranešate apie problemą, įtraukite papildomą versiją, NVDA versiją, pasirinktą balso, varianto, kalbėtojo, tai, ką padarėte, ką tikėjotės ir kas atsitiko vietoj to.</p>
 <h2>Greitas nuorodas</h2>
 <p>Įmontuoti arba pašalinti modelius:</p>
 <p><strong>NVDA meniu &gt; Įrankiai &gt; Sonata Sherpa balso valdytojas</strong></p>
@@ -329,6 +340,6 @@ li { margin: .3rem 0; }
 <p>Klonuoti, atsisiųsti, peržiūrėti, pakeisti pavadinimą arba ištrinti "Pocket voices":</p>
 <p><strong>NVDA meniu &gt; Nustatymai &gt; Pastabos &gt; Sonata Pocket Voice Manager</strong></p>
 <p>"Pocket" kategorija rodoma tik tada, kai yra įrengtas suderinamas "Pocket" modelis.</p>
-<section id="release-project-information"><h2>Projekto informacija</h2><p><strong>Autorius ir kontaktas: </strong><a href="mailto:jbgrimsby@gmail.com">Džimas Grimsbis jaunesnis.</a> jbgrimsby@gmail.com</p><p><strong>Licencija: </strong>Sonata Sherpa Voices yra laisva programinė įranga, išleista pagal GNU General Public License versiją 3 arba bet kurią vėlesnę versiją. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL versija 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Kreditai ir licencijos</h2><p>"Sonata Sherpa Voices" sudaro arba remiasi šiais žmonėmis ir projektais.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Originalinis Sonatas NVDA papildomas  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa prisideda</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV prieiga ir prisidėjėjai</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 arba senesnis, išskyrus NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai ir prisidėjėjai</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT kodas; varijuoja modeliai ir balso licencijos</a></li><li><a href="https://github.com/timonvanhasselt">"Pocket-TTS NVDA" integracija  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 su leidimu</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX eksporto ir išvados  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 kodas; CC BY 4.0 modelio svoris</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  "Microsoft" ir prisidėjėjai</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Vertimas</h2><p>Neanglų kalbos vertimas buvo pagamintos su automatiniais vertimo įrankais ir pateikiamos kaip beta vertimas.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>Kas naujo 2026.3</h2><p id="whats-new-models">Naujos modelių šeimos ir balsai: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS, AuroraTTS; Kokoro 7M English, Nabra Arabic, Noa Hebrew; papildomi sanoTTS balsai bei oficialiai talpinami hindi ir indoneziečių Pocket modeliai. Prieinamumą, aparatinės įrangos reikalavimus ir licencijos ribojimus rasite modelio Išsamioje informacijoje.</p><p id="whats-new-features">Naujos funkcijos: Pocket English siūlo tris dydžius su bendra balsų bankų biblioteka ir atskirai išsaugomais bankų pasirinkimais. Pasirenkamas modelių laikymas atmintyje ir išankstinis kalbos paruošimas mažina perjungimo pauzes. DI atkūrimui nebereikia PyTorch. Nauji Pocket balsai atsiranda balsų žiede nepaleidus NVDA iš naujo, trumpa rašymo/naršymo kalba prasideda anksčiau. Aukščiau paaiškintos funkcijos ir mažesnių Pocket modelių patikimumo ribos.</p><p id="whats-new-fixes">Svarbūs pataisymai: Sutvarkyti trūkstami modelių atsisiuntimai ir diegimo/atnaujinimo ataskaitos; pataisytas Pocket kalbėtojų perjungimas ir balsų pervadinimas/šalinimas; pagerintas mišrių kalbų tekstas, nematomo formatavimo ir žodžių ribų kalbose be tarpų apdorojimas. Pagerintas kalbos atkūrimas ir Skaityti viską padėties pranešimas išlaikant išankstinį generavimą. Atsisiuntimai naudoja Windows sertifikato ir kompiuterio vardo tikrinimą.</p></section><section id="release-project-information"><h2>Informacija apie projektą</h2><p><strong>Autorius ir kontaktas: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Licencija: </strong>Sonata Sherpa Voices yra nemokama programinė įranga, išleista pagal GNU General Public License 3 versiją arba bet kurią vėlesnę versiją. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Kreditai ir licencijos</h2><p>Sonata Sherpa Voices apima arba remiasi toliau nurodytų žmonių ir projektų darbais. Jų įnašai lieka pagal atitinkamas licencijas.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Vertimai</h2><p>Vertimo peržiūra: Išsaugomi ankstesnių olandiškų ir turkiškų vertimų gimtakalbių peržiūros nuopelnai. Nauji 2026.3 papildymai išversti padedant DI ir gimtakalbių dar neperžiūrėti. Kiti neangliški vadovai lieka bandomaisiais vertimais; nesutapus formuluotėms, vadovaukitės anglišku vadovu. Laukiami gimtakalbių bendruomenės narių pataisymai. Angliška dokumentacija yra patikima, jei formuluotė skiriasi.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p>Dutch translation and human review: Timon van Hasselt</p></section></main>
 </body>
 </html>

@@ -168,6 +168,40 @@ class Synthesizer:
         return SynthesisResult(audio=np.clip(audio, -1.0, 1.0).astype(np.float32),
                                sample_rate=self.sample_rate)
 
+    def synthesize_piper_ids(
+        self, phoneme_ids, *, duration_length_scale: float | None = None
+    ) -> SynthesisResult:
+        """Render an already framed PiperLite phoneme-id sequence.
+
+        This narrow entry point lets embedded hosts use their own eSpeak NG
+        library without adding sanotts' optional Python phonemizer packages.
+        """
+        if self.is_nano:
+            raise NotImplementedError(
+                f"synthesize_piper_ids is not available for nano voice {self.pack.name!r}"
+            )
+        scale = (
+            float(duration_length_scale)
+            if duration_length_scale is not None
+            else self.pack.duration_length_scale
+        )
+        if scale <= 0.0:
+            raise ValueError(f"duration_length_scale must be positive, got {scale}")
+        ids = np.asarray(phoneme_ids, dtype=np.int64)
+        durations = models.duration_forward(
+            self._duration_tensors, self._duration_config, ids, length_scale=scale
+        )
+        latent = models.acoustic_forward(
+            self._acoustic_tensors, self._acoustic_config, ids, durations
+        )
+        audio = models.decoder_forward(
+            self._decoder_tensors, self._decoder_config, latent
+        )
+        return SynthesisResult(
+            audio=np.clip(audio, -1.0, 1.0).astype(np.float32),
+            sample_rate=self.sample_rate,
+        )
+
     def synthesize(self, text: str, *, duration_length_scale: float | None = None) -> SynthesisResult:
         if self.is_nano:
             if self.nano_g2p == "lexicon":
@@ -189,22 +223,29 @@ class Synthesizer:
 
         if self.piperlite_g2p in ("lexicon", "indo"):
             from . import piper_g2p  # noqa: PLC0415
-            ids, unmapped = piper_g2p.text_to_phoneme_ids(
-                text, self.phoneme_table,
-                path="indo" if self.piperlite_g2p == "indo" else "lexicon")
-            if unmapped:
-                logger.warning(
-                    "sanotts: %d symbol(s) have no id in this voice's phoneme_id_map "
-                    "and were skipped: %r", len(unmapped), unmapped)
+            try:
+                ids, unmapped = piper_g2p.text_to_phoneme_ids(
+                    text, self.phoneme_table,
+                    path="indo" if self.piperlite_g2p == "indo" else "lexicon")
+            except piper_g2p.PiperG2PError as exc:
+                if exc.kind != "language":
+                    raise
+                # No espeak-free front end exists for this language yet. espeak
+                # is not a degraded fallback here -- it is the front end these
+                # weights were distilled on, so it is the correct path and the
+                # only reason it is not the default is the GPL-3.0 dependency.
+                # Routing here beats raising at the caller, who did nothing wrong.
+                logger.debug("sanotts: no espeak-free front end for %r; using espeak",
+                             self.phoneme_table.espeak_voice)
+                ids = frontend.text_to_phoneme_ids(text, self.phoneme_table)
+            else:
+                if unmapped:
+                    logger.warning(
+                        "sanotts: %d symbol(s) have no id in this voice's phoneme_id_map "
+                        "and were skipped: %r", len(unmapped), unmapped)
         else:
             ids = frontend.text_to_phoneme_ids(text, self.phoneme_table)
-        durations = models.duration_forward(
-            self._duration_tensors, self._duration_config, ids, length_scale=scale
-        )
-        latent = models.acoustic_forward(self._acoustic_tensors, self._acoustic_config, ids, durations)
-        audio = models.decoder_forward(self._decoder_tensors, self._decoder_config, latent)
-        audio = np.clip(audio, -1.0, 1.0).astype(np.float32)
-        return SynthesisResult(audio=audio, sample_rate=self.sample_rate)
+        return self.synthesize_piper_ids(ids, duration_length_scale=scale)
 
 
 def synthesize(

@@ -8,9 +8,63 @@ import numpy as np
 
 
 class PhoonnxEngine:
-    def __init__(self, config_path):
+    def __init__(self, config_path, espeak_data_parent=None):
         self.root = Path(config_path).parent
         self.config = json.loads(Path(config_path).read_text(encoding="utf-8"))
+        self.hebrew = None
+        self.piper = None
+        self.vaniq = None
+        self.supra = None
+        self.paradis = None
+        self.steer = None
+        self.aurora = None
+        self.phonon = None
+        self.noa = None
+        if self.config.get("pipeline") == "piper_renikud":
+            from piper_renikud_engine import NoaPiperEngine
+            self.noa = NoaPiperEngine(config_path)
+            self.sample_rate = self.noa.sample_rate
+            return
+        if self.config.get("pipeline") == "phonon_native":
+            from phonon_engine import PhononEngine
+            self.phonon = PhononEngine(config_path)
+            self.sample_rate = self.phonon.sample_rate
+            return
+        if self.config.get("pipeline") == "aurora_onnx":
+            from aurora_engine import AuroraEngine
+            self.aurora = AuroraEngine(config_path)
+            self.sample_rate = self.aurora.sample_rate
+            return
+        if self.config.get("pipeline") == "steer_native":
+            from steer_engine import SteerEngine
+            self.steer = SteerEngine(config_path)
+            self.sample_rate = self.steer.sample_rate
+            return
+        if self.config.get("pipeline") == "paradis_onnx":
+            from paradis_engine import ParadisEngine
+            self.paradis = ParadisEngine(config_path, espeak_data_parent=espeak_data_parent)
+            self.sample_rate = self.paradis.sample_rate
+            return
+        if self.config.get("pipeline") == "supra_onnx":
+            from supra_engine import SupraEngine
+            self.supra = SupraEngine(config_path)
+            self.sample_rate = self.supra.sample_rate
+            return
+        if self.config.get("pipeline") == "vaniq_vits":
+            from vaniq_engine import VaniqEngine
+            self.vaniq = VaniqEngine(config_path, espeak_data_parent=espeak_data_parent)
+            self.sample_rate = self.vaniq.sample_rate
+            return
+        if self.config.get("pipeline") == "piper_native":
+            from piper_frontend_engine import PiperFrontendEngine
+            self.piper = PiperFrontendEngine(config_path, espeak_data_parent=espeak_data_parent)
+            self.sample_rate = self.piper.sample_rate
+            return
+        if self.config.get("pipeline") == "piper_hebrew":
+            from piper_hebrew_engine import HebrewPiperEngine
+            self.hebrew = HebrewPiperEngine(config_path)
+            self.sample_rate = self.hebrew.sample_rate
+            return
         runtime = Path(__file__).resolve().parents[2] / "libs" / "phoonnx_runtime"
         if os.fspath(runtime) not in sys.path:
             sys.path.insert(0, os.fspath(runtime))
@@ -39,7 +93,34 @@ class PhoonnxEngine:
             )
         self.sample_rate = int(self.voice.config.sample_rate)
 
-    def stream(self, text, cancel_check=None):
+    def stream(self, text, cancel_check=None, speaker=None):
+        if self.noa is not None:
+            yield from self.noa.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.phonon is not None:
+            yield from self.phonon.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.aurora is not None:
+            yield from self.aurora.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.steer is not None:
+            yield from self.steer.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.paradis is not None:
+            yield from self.paradis.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.supra is not None:
+            yield from self.supra.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.vaniq is not None:
+            yield from self.vaniq.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.piper is not None:
+            yield from self.piper.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.hebrew is not None:
+            yield from self.hebrew.stream(text, cancel_check)
+            return
         # Several Unicode-fronted Phoonnx voices publish only lowercase symbols.
         # Apply this only when the catalog explicitly marks that model; doing it
         # globally would incorrectly alter frontends which preserve case.
@@ -56,4 +137,31 @@ class PhoonnxEngine:
                 yield pcm
 
     def close(self):
+        if self.noa is not None:
+            self.noa.close()
+            self.noa = None
+        if self.phonon is not None:
+            self.phonon.close()
+            self.phonon = None
+        if self.aurora is not None:
+            self.aurora.close()
+            self.aurora = None
+        if self.steer is not None:
+            self.steer.close()
+            self.steer = None
+        if self.paradis is not None:
+            self.paradis.close()
+            self.paradis = None
+        if self.supra is not None:
+            self.supra.close()
+            self.supra = None
+        if self.vaniq is not None:
+            self.vaniq.close()
+            self.vaniq = None
+        if self.piper is not None:
+            self.piper.close()
+            self.piper = None
+        if self.hebrew is not None:
+            self.hebrew.close()
+            self.hebrew = None
         self.voice = None

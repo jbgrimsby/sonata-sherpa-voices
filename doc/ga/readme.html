@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="gle">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices Taispeántas úsáideora</title>
 <style>
 :root { color-scheme: light dark; }
@@ -25,6 +25,10 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
+<p id="translation-review-status">Athbhreithniú aistriúchán: coinníonn na sean-ranníocaíochtaí Ollainnise agus Tuircise a gcreidiúintí d&#x27;athbhreithniú cainteoirí dúchais. Rinneadh breiseanna doiciméadachta 2026.3 le cúnamh uirlisí agus níl athbhreithniú dúchais déanta orthu fós. Is aistriúcháin bhéite iad na lámhleabhair eile nach bhfuil i mBéarla; is é an treoir Bhéarla an t-údarás má tá difríocht sa téacs.</p>
+<p id="multilingual-update">Nuashonrú ilteangach: comhfhocail Tamailise/Cannadaise, aistriú ama sábháilte agus foghraíocht shoiléir A Bhéarla. <a href="../en/multilingual-driver-update.html">Athruithe, teorainneacha clúdaigh agus filleadh siar an tiománaí ilteangaigh (Béarla)</a></p>
+<p id="silero-character-number-coverage">Clúdach carachtar agus uimhreacha Silero: úsáideann roinnt litreacha neamhchoitianta tuairiscí bunaithe ar fhoinsí in ionad a bhfuaimeanna bunaidh eachtracha nó gnáthainmneacha litreacha. Níl focail dhúchais do náid deimhnithe fós don Tatairis Shibéarach ná don Tsakhur. Ach amháin fad atá na sonraí sin ar iarraidh, léann guth Béarla suiteáilte nó eSpeak sealadach uimhir le náid; coinnítear an téacs dúchais timpeall uirthi agus an guth roghnaithe. Bíonn tosaíocht ag sonraí dúchais deimhnithe digití. Ní ceadú foghraíochta dúchais iad tástálacha uathoibríocha cainte agus aitheantais.</p>
+
 <main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Rannóg úsáideora</h2>
@@ -48,7 +52,7 @@ li { margin: .3rem 0; }
 <li>Athghníomhú NVDA nuair a iarrtar ort.</li>
 </ol>
 <p>Cuirtear samhlacha labhairt i stór taobh amuigh den breiseán féin. Ligeann sé seo do samhlacha suiteáilte a mhaireachtáil ar nuashonrú breiseán. Ní suiteálann an breiseán samhlaíocht teanga go huathoibríoch.</p>
-<p>Ar an gcéad rith, má tá aon múnla suiteáilte, iarrann Sonata ar mhaith leat an Bainisteoir Glas a oscailt. Roghnaigh Sea chun tús a chur le glas a shuiteáil. Is féidir leat an bainisteoir a oscailt níos déanaí freisin ón roghchlár uirlisí NVDA.</p>
+<p id="long-path-setup">Aon uair a thosaíonn Sonáid, seiceálann sé go ciúin cibé an bhfuil tacaíocht cosán fada Windows cumasaithe. Má tá an socrú díchumasaithe, míníonn Sonata go bhféadfadh go dteipfidh ar shuiteáil néar-ghuth agus tairgeann sé é a chumasú le cead riarthóra. Tar éis an socrú a bheith cumasaithe, tairgeann Sonáid Windows a atosú ionas gur féidir leis an athrú teacht i bhfeidhm. Má tá tacaíocht cosáin fhada cumasaithe cheana féin, ní fheictear aon teachtaireacht agus ní athraítear socrú córais.</p><p>Ar an gcéad rith, má tá aon múnla suiteáilte, iarrann Sonata ar mhaith leat an Bainisteoir Glas a oscailt. Roghnaigh Sea chun tús a chur le glas a shuiteáil. Is féidir leat an bainisteoir a oscailt níos déanaí freisin ón roghchlár uirlisí NVDA.</p>
 <h2>Módáil a shuiteáil</h2>
 <ol>
 <li>Oscail an liosta NVDA.</li>
@@ -60,10 +64,13 @@ li { margin: .3rem 0; }
 <li>Tac isteach nó roghnaigh <strong>Install</strong>.</li>
 <li>Fan go mbeidh an íoslódáil agus an suiteáil críochnaithe.</li>
 <li>Athraíonn colún Stádas an mhúnla ó Tá ar fáil go Tá suiteáilte.</li>
-<li>Install aon mhonarcha breise is mian leat, ansin roghnaigh <strong>Dlúth</strong>.</li>
+<li>Suiteáil aon samhlacha breise atá uait, ansin roghnaigh Dún (Close).</li>
 <li>Má tá gá le hathruithe fuaime athghníomhú, iarrann Sonata ar NVDA athghníomhú. Roghnaigh Sea chun na modhanna nua a chur ar fáil láithreach.</li>
 </ol>
 <p>Taispeánann liosta na múnlaí atá ar fáil cé mhéad múnla atá le feiceáil faoi láthair agus an líon iomlán sa chatagál. Cuimsíonn gach sreang an t-ainm múnla, an teanga, teaghlach múnla, an caighdeán, líon na n-aisteoirí agus stádas an suiteála.</p>
+<section id="hosted-models"><h3>Samhlacha Silero, Ito, STEER, SupraTTS agus AuroraTTS a óstáiltear ar leithligh</h3><p>Suiteáiltear na samhlacha seo le gnáthrialuithe íoslódála an bhainisteora guthanna gan cuntas Hugging Face. Úsáideann an chatalóg comhaid mhúnla le leaganacha a óstálann Sonata ar GitHub agus seiceálann sí an chartlann agus gach comhad. Íoslódáiltear meáchain samhla ar leithligh agus ní bhíonn siad sa bhreiseán riamh.</p><p>Tá 200 guth seasta Béarla ag STEER, samhlacha fear agus ban ar leith ag Ito, agus guth seasta Béarla amháin an ceann ag SupraTTS agus AuroraTTS. Ní sholáthraíonn siad clónáil gutha. Tá iontrálacha teanga ar leith ag Silero a roinneann comhaid fhuaimiúla nuair is cuí. Baineann an phróiseáil ionchuir, an cealú agus coinneáil roghnach samhlacha luchtaithe atá ann cheana leo.</p><p>Tá ceadúnais ar leith ag samhlacha. Seiceáil Sonraí (Details) gach samhla sula n-íoslódálann nó sula n-úsáideann tú í; tá na fógraí is infheidhme san íoslódáil freisin.</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Tá Phonon 31M English sa teaghlach Phonon. Íoslódáiltear an tsamhail phoiblí Q8 agus a guth réamhshocraithe aonair go díreach ón stór oifigiúil, gan chuntas, le seiceáil méide agus suime seiceála. Sruthaíonn an timpeallacht dhúchasach Rust fuaim trí chúntóir, próiseáil téacs, cealú agus coinneáil roghnach samhlacha Sonata atá ann cheana. Teastaíonn próiseálaí den aicme x86-64-v3/AVX2 ón leagan Windows seo. Ní chuireann sé clónáil néil ná na samhlacha ar leith 40M le rochtain theoranta leis, agus ní ionadaíonn sé samhlacha ná cúlchórais Pocket.</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Tá Noa Hebrew faoi VITS / Piper don Eabhrais (Iosrael). Íoslódáiltear an tsamhail fhuaimiúil bhunaidh agus an réamhphróiseálaí foghraíochta renikud comhfhreagrach óna stórtha oifigiúla, gan chuntas, le seiceáil méide agus suime seiceála. Is guth Eabhraise breise é, ní ionadaí SASPEECH; coinníonn an dá cheann a réamhphróiseálaithe éagsúla. Úsáideann Noa próiseáil uimhreacha agus carachtar, malairt don Bhéarla measctha, cealú agus coinneáil roghnach samhlacha atá ann cheana. Ní thairgtear cainteoir Béarla LJSpeech na samhla bunaidh sa phróifíl Eabhraise seo. Ní dhearnadh athbhreithniú neamhspleách ar cháilíocht foghraíochta dúchais.</p></section>
 <h3>Múnla a aimsiú</h3>
 <p>Tugann an chatagóir guthanna a íoslódáiltear trí bhealach chun an catalóg a mhéilleadh:</p>
 <ul>
@@ -85,11 +92,11 @@ li { margin: .3rem 0; }
 <h3>Úsáid caibinéid i mBreithiúnaí guth</h3>
 <ul>
 <li>Úsáid Tab agus Shift+Tab chun bogadh idir na rialacháin. Úsáid Control+Tab nó Control+Shift+Tab chun bogadh idir na catagóirí guthanna suiteáilte agus guthanna íoslódaithe ó áit ar bith sa chairmphlé.</li>
-<li>Úsáid na n-uaslaí sa liostaí agus i bboxanna combo.</li>
+<li>Úsáid na saigheadeochracha i liostaí agus i mboscaí teaglama.</li>
 <li>Úsáid Alt chomh maith leis an eochair rochtana fógraithe chun rochtain a fháil ar rialúcháin mar an Teanga, teaghlach Mhodhanna, Cuardach, Catálóg Athnuachan, Install, Uninstall, Mionsonraí, Slánaitheoir, agus Breathnú.</li>
 <li>Cliceáil Enter ar mhodal atá ar fáil chun é a shuiteáil.</li>
 <li>Cliceáil Enter ar mhodal suiteáilte chun é a dhí-eisint.</li>
-<li>Press Escape a dhúnadh an Voice Manager.</li>
+<li>Brúigh Escape chun an bainisteoir guthanna a dhúnadh.</li>
 </ul>
 <p>Is é Install or Uninstall an cnaipe réamhshocraithe de réir an mhúnla roghnaithe.</p>
 <h2>Modhanna labhairt a dhí-eisiú</h2>
@@ -123,11 +130,19 @@ li { margin: .3rem 0; }
 <p>Ghrúpaí Sonata a bhaineann le modhanna suiteáilte ionas go mbeidh rialúanna NVDA in ann a bhainistiú.</p>
 <ul>
 <li><strong>Voice</strong> Roghnaíonn teaghlach tsamhail, mar shampla Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect, nó Supertonic.</li>
-<li><strong>Fág freagra ar 'Tigh'</strong> roghnaíonn sé teanga, leagan samhail, leibhéal cáilíochta, cineál samhail, nó rogha cáilíochta fuaime ar leith laistigh den teaghlach sin.</li>
-<li><strong>Scainteoir</strong> Roghnaíonn sé ceann de na guthanna a sholáthraíonn an leagan roghnaithe. I gcás Pocket, cuimsíonn sé seo bancí guth suiteáilte agus clónaithe.</li>
+<li><strong>Leagan (Variant)</strong> roghnaíonn sé teanga, leagan samhail, leibhéal cáilíochta, cineál samhail, nó rogha cáilíochta fuaime ar leith laistigh den teaghlach sin.</li>
+<li>Roghnaíonn Cainteoir (Speaker) ceann de na guthanna a sholáthraíonn an leagan roghnaithe. I gcás Pocket, áirítear bainc ghutha suiteáilte agus chlónaithe.</li>
 </ul>
 <p>Braitheann na iontrálacha cruinn ar an méid atá suiteáilte agat. Is féidir leis an Voice a athrú ar na Variants atá ar fáil, agus is féidir leis an Variant a athrú ar na Speakers atá ar fáil.</p>
-<p>Má fhreagraíonn dhá mhodh ar chúiseanna éagsúla, déanann a ainmneacha an difríocht a thuairiscíú. Cuimsíonn samplaí samhlacha Pocket tapa i gcoinne cáilíochta, méideanna éagsúla Kitten, nó samhlacha Standard versus Speedy. Is fearr samhlacha níos lú nó níos tapa de ghnáth le haghaidh labhairt idirghníomhach láithreach. Is féidir le variants cáilíochta a bheith níos oiriúnach le haghaidh léamh leanúnach.</p>
+<p id="pocket-english-sizes">Is suiteáil samhla amháin é Pocket English le leaganacha Big, Small (6.9M) agus Very small (1.9M), a roinneann liosta cainteoirí suiteáilte. Úsáideann clónáil ionchódóir Big uair amháin; díorthaíonn na cinn bheaga a sonraí coinníollaithe féin agus cuireann siad sa taisce iad de réir riachtanais. Teastaíonn LAP x86-64-v3 uathu. Ní mór seanbhanc staide sábháilte gan leabú in-aisghabhála a atógáil ón mbuntaifeadadh sula n-úsáideann na leaganacha beaga é; coinníonn Big tacaíocht don staid shábháilte. Is roghanna gutha ar leith iad iontrálacha eile Pocket, ní leaganacha Béarla.</p>
+<p id="pocket-variant-bank-selection">Cuimhníonn gach leagan Béarla Pocket ar a bhanc féin i bpróifíl chumraíochta NVDA. Tá sé sin d&#x27;aon ghnó: d&#x27;fhéadfadh banc a oibríonn le leagan amháin a bheith níos neamhiontaofa le ceann eile. Ar an gcéad úsáid gan rogha shábháilte faigheann sé an banc comhoiriúnach reatha le hoidhreacht; ina dhiaidh sin athbhunaíonn sé a bhanc sábháilte féin agus tú ag filleadh air. Athraigh gach rogha leis an rialtán cainteora; ní gá an guth céanna a chlónáil ar leith do gach méid samhla.</p>
+<p id="pocket-small-reliability">Braitheann iontaofacht Small agus Very small ar an mbanc gutha, ní ar mhéid samhla amháin. Oibríonn cuid acu go maith; fágann cuid eile focail ar lár, déanann siad athrá, nó cruthaíonn siad blas gan choinne nó caint éagobhsaí. Ní ráthaíonn rath le Big an toradh céanna leis na cinn bheaga; ní thuarann fad an taifeadta amháin comhoiriúnacht. Éist le léamh agus nascleanúint ionadaíoch le gach banc agus leagan. Má bhíonn fadhb ann, bain triail as banc eile nó Big. Tá na leaganacha beaga roghnach.</p>
+<p id="maintenance">Le linn suiteála nó uasghrádaithe, seiceálann Sonata samhlacha catalóige suiteáilte le haghaidh athruithe leagain, leaganacha comhpháirte riachtanacha agus comhaid éigeantacha ar iarraidh. Taispeántar na nuashonruithe sa ghnáthbhainisteoir guthanna. Fanann nuashonruithe diúltaithe nó teipthe ar feitheamh; ní dhéanann íoslódáil suiteáil neamhiomlán cothrom le dáta. Caomhnaítear bainc Pocket agus buntaifeadtaí; coinníonn athsholáthair ullmhaithe an tsamhail roimhe le haghaidh filleadh siar. Teastaíonn idirlíon agus spás saor dóthanach. Atosaigh NVDA tar éis na nuashonruithe.</p>
+<p id="retention">Ní choinníonn suiteáil na dtrí mhéid Béarla iad uile sa chuimhne. Rialaíonn an socrú coinneála reatha líon na samhlacha neamhghníomhacha a fhanann luchtaithe. Is sonraí folaithe ginte iad comhaid choimhdeacha coinníollaithe cainteora, ní cainteoirí breise; déanann athsholáthar, athainmniú nó scriosadh bainc iad a neamhbhailíochtú nó a bhaint. Ní iontrálacha cainteora iad buntaifeadtaí WAV riamh.</p>
+<p id="prepare">Le coinneáil samhlacha cumasaithe, is féidir le Sonata an chéad samhail teanga suiteáilte eile a ullmhú ón gcaint atá curtha i scuaine ag NVDA cheana. Tosaíonn sé tar éis na giniúna reatha, le linn sheinm na fuaime maolánaithe, úsáideann sé an líon cúltaca reatha, ní athraíonn sé an guth ná an cainteoir roghnaithe agus ní íoslódálann sé samhail riamh. Tá an socrú múchta de réir réamhshocraithe. D&#x27;fhéadfadh sos a bheith ann fós mura raibh an chéad teanga eile ar eolas luath go leor; caitheann cealú seanthoradh ullmhúcháin amach, cé go bhféadfadh am a bheith ag teastáil ón luchtóir dúchasach le críochnú.</p>
+<p id="lookahead">I gcás na chéad deighleoige teanga incháilithe eile, is féidir le Sonata caint a ghiniúint le linn na seinmte sin seachas fanacht leis an athrú. Ní ghintear ach deighleog amháin roimh ré; ní sheinntear ná ní fhógraítear í go luath. Tá teorainn chuimhne sheasta leis an bhfuaim amach anseo agus caitear amach í ar chealú. Úsáideann deighleoga móra nó sárú teorann maoláin gnáthghiniúint ar éileamh. D&#x27;fhéadfadh sé seo moill sintéise athraithe samhla a laghdú, ach ní bhaineann sé ciúnas sa bhfuaim ná ní ráthaíonn sé go mbeidh gach chéad deighleog eile réidh.</p>
+<p id="indexes">Tuairiscítear céad mharcóir suímh Léigh Uile ag tús a chainte sa scuaine; úsáideann marcóirí eile teorainneacha seinmte cainte/samhla atá ann seachas fanacht uile le deireadh an bhaisc ilteangaigh. Coinnítear grúpáil téacs agus réamhghiniúint d&#x27;aon ghnó. Fanann marcóirí laistigh de bhloc cainte comhcheangailte le deireadh an bhloic; ní rianú focal ar fhocal ná rianú beacht go sampla fuaime é.</p>
+<p>Má fhreagraíonn dhá mhodh ar chúiseanna éagsúla, déanann a ainmneacha an difríocht a thuairiscíú. Cuimsíonn samplaí samhlacha Pocket tapa i gcoinne cáilíochta, méideanna éagsúla Kitten, nó samhlacha Standard versus Speedy. Is fearr samhlacha níos lú nó níos tapa de ghnáth le haghaidh labhairt idirghníomhach láithreach. Is féidir le variants cáilíochta a bheith níos oiriúnach le haghaidh léamh leanúnach. D&#x27;fhéadfadh leaganacha cáilíochta a bheith níos oiriúnaí don léamh leanúnach.</p>
 <h2>Ráta, ardú ráta, píosa, agus méid</h2>
 <p>Tacaíonn Sonata le rialuithe caighdeánacha Rate, Rate boost, Pitch, agus Volume NVDA.</p>
 <p>Déanann na samhlacha labhairt ag a luas gnáth.</p>
@@ -136,7 +151,7 @@ li { margin: .3rem 0; }
 <li>Tá luachanna faoi bhun 50 a mholadh an labhairt.</li>
 <li>Tá luachanna os cionn 50 ag luasú an óráid.</li>
 <li>Tá an t-athrú ráta ag leathnú an deireadh uachtarach den raon luas.</li>
-<li>Athraíonn an t-airgead an t-airgead go neamhspleách ar ráta.</li>
+<li>Athraíonn Airde an ghutha (Pitch) airde an ghutha go neamhspleách ar luas na cainte (Rate).</li>
 <li>Déanann an méid rialú ar leibhéal aschur Sonata.</li>
 </ul>
 <p>Is féidir le rátaí an-ard a laghdú ar shoiléireacht. Má bhíonn sé deacair labhairt a thuiscint, laghdaigh an rátaí nó éalú an rátaí a mhéadú.</p>
@@ -151,6 +166,7 @@ li { margin: .3rem 0; }
 <p>Nuair a thagann an doiciméad ar ais go dtí an teanga bunaidh, filleann Sonata ar an ghuth roghnaithe go lámhaigh.</p>
 <p>Is é an t-athrú teanga a thiomáint toisc nach bhfuil measúnú déanta ag údar an breiseáin ar phlé a chur ar phlé i ngach teanga tacaithe. Ba cheart don tiománaí an bealach teanga cheart a roghnú, ach braitheann an caighdeán agus an phlé fós ar an tsamhail roghnaithe.</p>
 <p>An rogha NVDA <strong>Bí muinín ag teanga an ghuth nuair a phróiseálann tú carachtair agus comharthaí</strong> Níor cheart go gcaillfeadh Sonata labhairt a chailleadh.</p>
+<p id="latin-fallback">Ní féidir le roinnt samhlacha litreacha Laidine laistigh dá dtéacs dúchais a rá. Sna cosáin ionchuir theoranta sin, coinníonn Sonata an téacs dúchais lena shamhail agus seolann codanna Laidine chuig an mbunghuth roghnaithe más féidir leis; murach sin chuig guth Béarla suiteáilte cumasach, guth suiteáilte cumasach eile nó eSpeak NVDA. Ní athraítear guth sábháilte, ní íoslódáiltear samhail agus ní bhaintear réamhghiniúint. Braitheann foghraíocht ar an tsamhail; ní ráthaíonn glacadh Laidine foghraíocht cheart Bhéarla.</p>
 <h2>The Pocket Voice Manager</h2>
 <p>Ní thaispeántar an Pocket Voice Manager ach tar éis do múnla PocketTTS comhoiriúnach a shuiteáil agus NVDA a athghníomhú.</p>
 <p>Chun é a oscailt:</p>
@@ -174,10 +190,10 @@ li { margin: .3rem 0; }
 <li>Roghnaigh Micrófón réamhshocraithe nó micrófón eile ón liosta.</li>
 <li>Roghnaigh <strong>Tosaigh ag taifeadadh</strong> agus labhairt ar feadh suas le 30 soicind. <strong>Stop taifeadadh</strong> nuair a bheidh sé críochnaithe; stopann taifeadadh freisin go huathoibríoch ag 30 soicind.</li>
 <li>Roghnaigh <strong>Taispeántas réamhshocraithe</strong> Is é an t-ordú céanna Alt+P a thagann <strong>Stop réamhshocraithe</strong> le linn athsheoltar.</li>
-<li>Más gá, roghnaigh <strong>Tosaigh ag taifeadadh</strong> arís chun an glacadh a dhiúscailt agus tosú arís ó shaor.</li>
+<li>Más gá, roghnaigh Tosaigh taifeadadh (Start recording) arís chun an iarracht sin a chaitheamh amach agus tosú arís ón tús.</li>
 <li>Roghnaigh <strong>An chéad cheann eile</strong>. Déan an t-ainm úsáideora Windows molta a eisiúint más gá, roghnaigh an bhfuil tú ag baint úsáide as athchóiriú AI, ansin roghnaigh OK.</li>
 </ol>
-<p>Fág freagra ar 'An t-airgead is mó atá ar an gclipear agus ar an gclipear agus ar an gclipear agus ar an gclipear agus ar an gclipear agus ar an gclipear. <code>voice-name-source.wav</code>. Tá glacadh a fhágtar nó a athghníomhaítear ar ais a dhiúltú. Coinnigh WAV foinse leis an banc guth ionas gur féidir leis an guth a athbhunú tar éis athrú ar an bhformáid banc sa todhchaí.</p>
+<p>Fanann an taifeadadh agus an chlónáil ar an ríomhaire. Coigeartaíonn Sonata leibhéal na cainte gníomhaí i dtreo na cainte is airde sa taifeadadh, agus ciúnas á chaomhnú agus ró-ualú á chosc. Úsáideann an réamhéisteacht agus an chlónáil an fhuaim choigeartaithe sin, a chaomhnaítear in aice leis an mbanc ginte mar <code>voice-name-source.wav</code>. Caitear iarrachtaí tréigthe nó atosaithe amach. Déan cúltaca den WAV foinse leis an mbanc gutha chun an guth a atógáil tar éis athrú ar fhormáid an bhainc amach anseo.</p>
 <h3>Moltaí maidir le microfón agus fuaim seomra</h3>
 <ul>
 <li>Bain úsáid as headset agus tú ag taifeadadh nuair is féidir. Cuidíonn sé seo le labhairt NVDA agus fuaim ríomhaireachta eile a ghabháil le do ghuth.</li>
@@ -215,10 +231,10 @@ li { margin: .3rem 0; }
 <p>Clónaigh ach guthanna a bhfuil cead agat iad a úsáid. Déan seiceáil ar na cearta agus na ceanglais toiliú a bhaineann leis an taifeadadh agus an úsáid atá beartaithe agat.</p>
 <h3>Buntained Jim Grimsby Jr. guth</h3>
 <p>Cuimsíonn an tsamhail Pocket Béarla guth sintéiseach Jim Grimsby Jr. a cruthaíodh ó taifeadán a sholáthraíonn Jim Grimsby Jr. Léiríonn sé toradh taifeadáin ionchorpraithe Sonata agus sreabhadh oibre leibhéal na cainte.</p>
-<p>Copyright 2026 Jim Grimsby Jr. Ceadaítear cead a úsáid, a chóipeáil, a athdhíol agus a ghiniúint labhairt leis an guth sintéiseach seo le haon chuspóir dhlíthiúil. Ní fhéadfar labhairt a ghiniúint a léiriú mar thaifeadadh fírinneach de Jim Grimsby Jr., agus ní chiallaíonn úsáid an guth a thacaíocht.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Ceadaítear an guth sintéiseach seo a úsáid, a chóipeáil, a athdháileadh agus caint a ghiniúint leis chun aon chríche dleathaí. Ní ceadmhach an chaint ghinte a chur i láthair mar fhíor-thaifeadadh de Jim Grimsby Jr.; ní thugann úsáid an ghutha le fios go dtacaíonn sé léi.</p>
 <h3>Athchóiriú AI roghnach</h3>
-<p>Roghnaigh <strong>Clíonadh agus athchóirithe taifeadadh le AI</strong> nuair a bhíonn an t-aisteoir measctha le ceol, fuaim an phobail, fuaim an chomhshaoil, síos, echo, nó damáiste tromchúiseach ar thaifeadadh. Is féidir leis an gcóras athchóirithe an t-aisteoir a aislaithe agus taifeadadh a aisghabháil nach féidir le laghdú fuaim chaighdeánach a dheisiú.</p>
-<p>Is gá íoslódáil mór a dhéanamh ar an chéad úsáid a bhfuil rith-am Python ar leithligh, PyTorch CPU, An athchóiradh Comhionannas, agus comhaid samhail ann.</p>
+<p>Roghnaigh <strong>Clíonadh agus athchóirithe taifeadadh le AI</strong> nuair a bhíonn an t-aisteoir measctha le ceol, fuaim an phobail, fuaim an chomhshaoil, síos, echo, nó damáiste tromchúiseach ar thaifeadadh. Is féidir leis an gcóras athchóirithe an t-aisteoir a aislaithe agus taifeadadh a aisghabháil nach féidir le laghdú fuaim chaighdeánach a dheisiú. Is féidir leis an gcóras athchóirithe an cainteoir a leithlisiú agus taifeadtaí nach deisíonn gnáthlaghdú torainn a aisghabháil.</p>
+<p id="restoration-onnx">Teastaíonn thart ar 1.5 GB de shamhlacha ONNX agus comhpháirteanna uimhriúla seiceáilte don chéad úsáid, nó tar éis uasghrádú seansuiteála athchóirithe. Iarrann Sonata cead roimh íoslódáil agus athúsáideann sí a Python agus ONNX Runtime féin; ní shuiteáiltear PyTorch. Fágann teip íoslódála an tseansuiteáil slán. Tar éis athchóiriú rathúil leis an timpeallacht nua, baineann Sonata sean-Python, PyTorch agus samhlacha a bhí ann d&#x27;athchóiriú amháin. Caomhnaítear buntaifeadtaí agus bainc gutha. Is féidir le hathchóiriú i bhfad níos faide a thógáil ná gnáthchlónáil.</p>
 <p>Tá an taifeadadh athchóirithe á stóráil taobh thiar den bhanc guth Pocket a ghiniúint le <code>-resemble-enhanced.wav</code> ina ainm ionas gur féidir leat éisteacht é go díreach.</p>
 <p>Le linn an fhorbairt, fuair an athchóirithe guth Robert Browning as taifeadadh 1888 ar ais. Ní bheadh go leor clónanna guth PocketTTS a rinneadh le linn an fhorbairt in ann a bheith ann gan an chéim athchóirithe seo.</p>
 <p>Is rogha é athchóirithe AI, agus ba chóir go ndéanfaí foinse glan a clónáil de ghnáth gan é. Braitheann na torthaí fós ar an taifeadadh, mar sin éisteacht leis an taifeadadh athchóirithe a chaomhnaithe agus an clón críochnaithe araon. Is féidir le foinsí áirithe artefacts a bheith acu nó d'fhéadfadh nach mbeidh guth úsáideach a tháirgeadh.</p>
@@ -232,7 +248,7 @@ li { margin: .3rem 0; }
 <li>Roghnaigh <strong>Freagraigh guth</strong>, nó cliceáil Enter, chun a chruthú agus a shuiteáil a Pocket banc guth.</li>
 <li>Fan ar an teachtaireacht a dhearbhaíonn go bhfuil an guth suiteáilte agus réidh le húsáid.</li>
 </ol>
-<p>Install voice is é an botún réamhshocraithe sa chairmphlé seo. Preview a íoslódáil agus a imscríobh an sampla foinse ach nach bhfuil sé a shuiteáil.</p>
+<p>Is é Suiteáil guth (Install voice) an cnaipe réamhshocraithe sa dialóg seo. Íoslódálann agus seinneann Réamhéisteacht (Preview) an sampla foinse, ach ní shuiteálann sé an guth.</p>
 <p>Is féidir leis an ceadúnas a bheith éagsúil ó ghuth amháin a íoslódáil go ceann eile. Léigh an colún Ceadúnas sula n-úsáidfidh tú guth nó sula gcuireann tú a roinnt.</p>
 <h2>Bainistíocht Pocket Voices suiteáilte</h2>
 <p>Oscailte <strong>Sonata Pocket Voice Manager</strong>, ansin roghnaigh <strong>Bainistiú guthanna suiteáilte</strong>.</p>
@@ -241,7 +257,7 @@ li { margin: .3rem 0; }
 <li>Roghnaigh guth.</li>
 <li>Tac isteach nó roghnaigh <strong>Taispeántas réamhshocraithe</strong>.</li>
 </ol>
-<p>Is é Preview an botún réamhshocraithe toisc go bhfuil sé an bealach is tapa chun guth nua a shuiteáil nó a clónadh a sheiceáil. Tacaíonn an liosta guth suiteáilte le teipíocht il-charachtair, agus mar sin is féidir le teipíocht CR bogadh go díreach chuig ainm cosúil le Crystal. Losaíonn an chéad réamhshocraíocht agus téann Pocket don chaidreamh seo; athúsáidíonn na réamhshocraíochtaí níos déanaí é agus tosaíonn sé níos gasta. Úsáideann an réamhshocraíocht níos faide an stíl athsheolála chun cinn, i ngrian, céanna le léamh Pocket gnáth. Nuair a bhíonn sé ag imirt, bíonn Alt+P ina stop Breathnóireachta. Is féidir leat guth eile a roghnú gan an Breathnóireacht reatha a bhriseadh, ansin brúigh ar Alt+P uair amháin chun é a stopadh agus arís eile chun an roghnú nua a thosú. Déantar Pocket a uaslódáil ó NVDA nuair a dhúnann an dialóg seo.</p>
+<p>Is é Réamhéisteacht (Preview) an cnaipe réamhshocraithe, mar is é an bealach is tapúla chun guth nua-suiteáilte nó clónaithe a sheiceáil. Tacaíonn an liosta guthanna le clóscríobh ilcharachtair: is féidir le CR a chlóscríobh go tapa dul díreach chuig ainm ar nós Crystal. Luchtaíonn agus ullmhaíonn an chéad réamhéisteacht Pocket don dialóg; athúsáideann na cinn eile é agus tosaíonn siad níos tapúla. Úsáideann an sampla fada athsheinm i gcodanna i scuaine, mar a dhéanann gnáthléamh Pocket. Le linn seinm, is é Stop réamhéisteacht (Preview stop) gníomh Alt+P. Is féidir guth eile a roghnú gan an sampla reatha a bhriseadh; brúigh Alt+P uair amháin lena stopadh agus arís chun an rogha nua a thosú. Díluchtaítear Pocket ó chuimhne NVDA nuair a dhúntar an dialóg.</p>
 <h3>Ath-ainmniú guth</h3>
 <ol>
 <li>Roghnaigh an guth.</li>
@@ -257,14 +273,14 @@ li { margin: .3rem 0; }
 <li>Tabhair le fios go bhfuil an t-éileamh curtha.</li>
 </ol>
 <p>Má bhí an guth a scriosadh gníomhach, roghnaíonn Sonata guth Pocket eile atá ar fáil sula n-éireoidh sé ionas nach gcaillfear labhairt. Ní mór do Pocket guth amháin ar a laghad a choinneáil; guth eile a shuiteáil sula ndéanann tú iarracht an t-aon deiridh a scriosadh.</p>
-<p>Cuirfidh an banc guth a ghineáltar agus a chomhcheangal a bhaint <code>-source.wav</code> agus <code>-resemble-enhanced.wav</code> Ní thógann sé aon bhfreagraíocht ar leithligh a choinníonn tú áit éigin eile.</p>
+<p>Baineann scriosadh an banc gutha ginte agus na comhaid ghaolmhara <code>-source.wav</code> agus <code>-resemble-enhanced.wav</code>. Ní bhaineann sé aon chúltaca ar leith a choinníonn tú in áit eile.</p>
 <h2>Parameters Pocket</h2>
 <p>Oscailte <strong>Sonata Pocket Voice Manager</strong> agus roghnaigh <strong>Parameters</strong>.</p>
 <p>Tá an comhad ar fáil:</p>
 <ul>
-<li><strong>Teochta</strong>Is gnách go n-éireoidh luachanna níos ísle le labhairt níos comhsheasmhache agus níos roinne. Is é an réamhshocraithe 0.1.</li>
-<li><strong>Teorann deireadh na cainte</strong>, ó -10.0 go 0.0. Is é seo a rialaíonn nuair a shocraíonn Pocket go bhfuil an labhairt críochnaithe. Is é an réamhshocraithe -4.0.</li>
-<li><strong>Athchúrsáil réamhshocraithe</strong>, a athshlánóidh na réamhshocraithe reatha.</li>
+<li>Teocht (Temperature), ó 0.0 go 2.0. Tugann luachanna níos ísle caint níos comhsheasmhaí agus níos intuartha de ghnáth; díchumasaíonn 0.0 randamacht na samplála. Is é 0.1 an luach réamhshocraithe.</li>
+<li>Tairseach dheireadh na cainte (End-of-speech threshold), ó -10.0 go 0.0. Rialaíonn sí cathain a mheasann Pocket go bhfuil an chaint críochnaithe. Is é -2.0 an luach réamhshocraithe.</li>
+<li>Athchóirigh réamhshocruithe (Restore defaults) a athbhunaíonn na luachanna réamhshocraithe reatha seo.</li>
 </ul>
 <p>Úsáid Up agus Down Arrow i ngach réimse eisiúcháin chun an luach a athrú le 0.1.</p>
 <p>Tá na réamhshocraithe beartaithe chun labhairt léitheoir scáileán réamhsheasmhach a sholáthar. Is féidir le banc clónta áirithe oibriú níos fearr le luachanna éagsúla. Athraigh socraíocht amháin ag an am, réamhsheiceáil nó tástáil an guth, agus filleadh ar na réamhshocraithe má bhíonn an toradh níos lú iontaofa.</p>
@@ -329,6 +345,7 @@ li { margin: .3rem 0; }
 <p>Chun clónáil, íoslódáil, réamhsheiceáil, ainmniú, nó scriosadh Pocket voices:</p>
 <p><strong>Menu NVDA &gt; Roghnaíochtaí &gt; Suíomh &gt; Sonata Pocket Voice Manager</strong></p>
 <p>Ní thaispeántar an chatagóir Pocket ach amháin nuair a shuitear mhodal Pocket comhoiriúnach.</p>
-<section id="release-project-information"><h2>Tuairiscí ar thionscadal</h2><p><strong>Author and contact: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Ceadúnas: </strong>Is bogearraí saor in aisce é Sonata Sherpa Voices a scaoileadh faoi leagan 3 den Chláraithe Poiblí Ginearálta GNU nó aon leagan níos déanaí. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL leagan 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Credit agus ceadúnais</h2><p>Cuimsíonn Sonata Sherpa Voices nó tógann sé ar obair ó na daoine agus na tionscadail seo a leanas.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Sonata NVDA breiseán bunaidh  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa rannpháirteoirí</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Iontráil agus rannpháirteoirí</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 nó níos déanaí le eisceachtaí NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai agus rannpháirteoirí</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">Cód MIT; tá ceadúnais samhla agus guth éagsúil</a></li><li><a href="https://github.com/timonvanhasselt">Comhtháthú Pocket-TTS NVDA  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 le cead</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX onnmhairí agus eascraithe  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Cód Apache 2.0, meáchan samhail CC BY 4.0</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft agus rannpháirteoirí</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Trádálaí</h2><p>Tá aistriúcháin neamh-Béarla déanta le huirlisí aistriúcháin uathoibrithe agus soláthraítear iad mar aistriúcháin beta. Tá fáilte roimh cheartithe ó bhaill phobal a labhraíonn an teanga. Tá doiciméadaíocht Béarla údarásach má bhíonn focail difriúil.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>Nua in 2026.3</h2><p id="whats-new-models">Teaghlaigh agus guthanna nua: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS agus AuroraTTS; Kokoro 7M English, Nabra Arabic agus Noa Hebrew; guthanna breise sanoTTS agus samhlacha Pocket Hiondúise agus Indinéisise a óstáiltear go hoifigiúil. Seiceáil sonraí gach samhla maidir le hinfhaighteacht, riachtanais chrua-earraí agus srianta ceadúnais.</p><p id="whats-new-features">Gnéithe nua: cuireann Pocket English trí mhéid ar fáil le leabharlann bainc chomhroinnte agus roghanna bainc sábháilte ar leith. Laghdaíonn coinneáil roghnach samhlacha agus réamhullmhú teanga/cainte sosanna athraithe. Ní éilíonn athchóiriú AI PyTorch a thuilleadh. Feictear guthanna nua Pocket sa bhfáinne gutha gan NVDA a atosú; tosaíonn caint ghearr clóscríofa/nascleanúna níos luaithe. Míníonn na codanna thuas gnéithe agus teorainneacha iontaofachta samhlacha beaga Pocket.</p><p id="whats-new-fixes">Ceartúcháin thábhachtacha: íoslódálacha ar iarraidh agus tuairisciú suiteála/nuashonraithe; athrú cainteora Pocket agus athainmniú/baint guthanna; téacs ilteangach, formáidiú dofheicthe agus teorainneacha focal i dteangacha gan spásanna feabhsaithe. Tá athshlánú cainte agus suíomhanna Léigh Uile níos fearr agus réamhghiniúint caomhnaithe. Úsáideann íoslódálacha deimhniú teastas agus óstainmneacha Windows.</p></section>
+<section id="release-project-information"><h2>Faisnéis tionscadail</h2><p><strong>Údar agus teagmhálaí: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Ceadúnas: </strong>Is bogearraí saor in aisce é Sonata Sherpa Voices a eisítear faoin GNU General Public License leagan 3 nó aon leagan níos déanaí. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Creidmheasanna agus ceadúnais</h2><p>Ionchorpraíonn Sonata Sherpa Voices nó tógann sé ar obair ó na daoine agus na tionscadail seo a leanas. Fanann a ranníocaí faoina gceadúnais faoi seach.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Aistriúcháin</h2><p>Athbhreithniú aistriúchán: coinníonn na sean-ranníocaíochtaí Ollainnise agus Tuircise a gcreidiúintí d&#x27;athbhreithniú cainteoirí dúchais. Rinneadh breiseanna doiciméadachta 2026.3 le cúnamh uirlisí agus níl athbhreithniú dúchais déanta orthu fós. Is aistriúcháin bhéite iad na lámhleabhair eile nach bhfuil i mBéarla; is é an treoir Bhéarla an t-údarás má tá difríocht sa téacs.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
 </body>
 </html>

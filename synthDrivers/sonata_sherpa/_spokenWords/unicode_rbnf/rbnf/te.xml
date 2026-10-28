@@ -1,0 +1,241 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright © 2026-2026 Unicode, Inc.
+For terms of use, see http://www.unicode.org/copyright.html
+SPDX-License-Identifier: Unicode-DFS-2016
+CLDR data files are interpreted according to the LDML specification (http://unicode.org/reports/tr35/)
+-->
+<!-- Structural compatibility conversion; upstream lexical literals retained. -->
+<ldml>
+  <identity>
+    <version number="$Revision$" />
+    <language type="te" />
+  </identity>
+  <rbnf>
+    <rulesetGrouping type="SpelloutRules">
+      <ruleset type="spellout-numbering-year">
+        <rbnfrule value="x.x">=0.0=;</rbnfrule>
+        <rbnfrule value="0">=%spellout-numbering=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-numbering">
+        <rbnfrule value="Inf">అనంతం;</rbnfrule>
+        <rbnfrule value="0">=%spellout-cardinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-cardinal">
+        <rbnfrule value="-x">ఋణ &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">&lt;&lt; దశాంశం &gt;&gt;;</rbnfrule>
+        <rbnfrule value="Inf">అనంతం;</rbnfrule>
+        <rbnfrule value="0">సున్నా;</rbnfrule>
+        <rbnfrule value="1">ఒకటి;</rbnfrule>
+        <rbnfrule value="2">రెండు;</rbnfrule>
+        <rbnfrule value="3">మూడు;</rbnfrule>
+        <rbnfrule value="4">నాలుగు;</rbnfrule>
+        <rbnfrule value="5">ఐదు;</rbnfrule>
+        <rbnfrule value="6">ఆరు;</rbnfrule>
+        <rbnfrule value="7">ఏడు;</rbnfrule>
+        <rbnfrule value="8">ఎనిమిది;</rbnfrule>
+        <rbnfrule value="9">తొమ్మిది;</rbnfrule>
+        <rbnfrule value="10">పది;</rbnfrule>
+        <rbnfrule value="11">పదకొండు;</rbnfrule>
+        <rbnfrule value="12">పన్నెండు;</rbnfrule>
+        <rbnfrule value="13">పదమూడు;</rbnfrule>
+        <rbnfrule value="14">పద్నాలుగు;</rbnfrule>
+        <rbnfrule value="15">పదిహేను;</rbnfrule>
+        <rbnfrule value="16">పదహారు;</rbnfrule>
+        <rbnfrule value="17">పదిహేడు;</rbnfrule>
+        <rbnfrule value="18">పద్దెనిమిది;</rbnfrule>
+        <rbnfrule value="19">పంతొమ్మిది;</rbnfrule>
+        <rbnfrule value="20">ఇరవై[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="30">ముప్పై[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="40">నలభై[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="50">యాభై[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="60">అరవై[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="70">డెబ్బై[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="80">ఎనభై[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="90">తొంభై[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="100">వంద;</rbnfrule>
+        <rbnfrule value="101">నూట &gt;&gt;;</rbnfrule>
+        <rbnfrule value="200">రెండు వందలు;</rbnfrule>
+        <rbnfrule value="201">రెండు వందల &gt;&gt;;</rbnfrule>
+        <rbnfrule value="300">మూడు వందలు;</rbnfrule>
+        <rbnfrule value="301">మూడు వందల &gt;&gt;;</rbnfrule>
+        <rbnfrule value="400">నాలుగు వందలు;</rbnfrule>
+        <rbnfrule value="401">నాలుగు వందల &gt;&gt;;</rbnfrule>
+        <rbnfrule value="500">ఐదు వందలు;</rbnfrule>
+        <rbnfrule value="501">ఐదు వందల &gt;&gt;;</rbnfrule>
+        <rbnfrule value="600">ఆరు వందలు;</rbnfrule>
+        <rbnfrule value="601">ఆరు వందల &gt;&gt;;</rbnfrule>
+        <rbnfrule value="700">ఏడు వందలు;</rbnfrule>
+        <rbnfrule value="701">ఏడు వందల &gt;&gt;;</rbnfrule>
+        <rbnfrule value="800">ఎనిమిది వందలు;</rbnfrule>
+        <rbnfrule value="801">ఎనిమిది వందల &gt;&gt;;</rbnfrule>
+        <rbnfrule value="900">తొమ్మిది వందలు;</rbnfrule>
+        <rbnfrule value="901">తొమ్మిది వందల &gt;&gt;;</rbnfrule>
+        <rbnfrule value="1000">వెయ్యి[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="2000">&lt;&lt; వేల[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="100000">ఒక లక్ష[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="200000">&lt;&lt; లక్షల[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="10000000">ఒక కోటి[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="20000000">&lt;&lt; కోట్ల[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000">అరబ్[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="2000000000">&lt;&lt; అరబ్[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="100000000000">ఖరబ్[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="200000000000">&lt;&lt; ఖరబ్[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##,##0=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-ordinal-compound" access="private">
+        <rbnfrule value="1">ఒకటవ;</rbnfrule>
+        <rbnfrule value="2">=%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-ordinal">
+        <rbnfrule value="-x">ఋణ &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">=#,##,##0.#=;</rbnfrule>
+        <rbnfrule value="Inf">అనంతవ;</rbnfrule>
+        <rbnfrule value="0">సున్నావ;</rbnfrule>
+        <rbnfrule value="1">మొదటి;</rbnfrule>
+        <rbnfrule value="2">రెండవ;</rbnfrule>
+        <rbnfrule value="3">మూడవ;</rbnfrule>
+        <rbnfrule value="4">నాలుగవ;</rbnfrule>
+        <rbnfrule value="5">ఐదవ;</rbnfrule>
+        <rbnfrule value="6">ఆరవ;</rbnfrule>
+        <rbnfrule value="7">ఏడవ;</rbnfrule>
+        <rbnfrule value="8">ఎనిమిదవ;</rbnfrule>
+        <rbnfrule value="9">తొమ్మిదవ;</rbnfrule>
+        <rbnfrule value="10">పదవ;</rbnfrule>
+        <rbnfrule value="11">పదకొండవ;</rbnfrule>
+        <rbnfrule value="12">పన్నెండవ;</rbnfrule>
+        <rbnfrule value="13">పదమూడవ;</rbnfrule>
+        <rbnfrule value="14">పద్నాలుగవ;</rbnfrule>
+        <rbnfrule value="15">పదిహేనవ;</rbnfrule>
+        <rbnfrule value="16">పదహారవ;</rbnfrule>
+        <rbnfrule value="17">పదిహేడవ;</rbnfrule>
+        <rbnfrule value="18">పద్దెనిమిదవ;</rbnfrule>
+        <rbnfrule value="19">పంతొమ్మిదవ;</rbnfrule>
+        <rbnfrule value="20">ఇరవయ్యవ;</rbnfrule>
+        <rbnfrule value="21">ఇరవ&gt;%%compat-remainder-spellout-ordinal-20&gt;;</rbnfrule>
+        <rbnfrule value="30">ముప్పయ్యవ;</rbnfrule>
+        <rbnfrule value="31">ముప్ప&gt;%%compat-remainder-spellout-ordinal-30&gt;;</rbnfrule>
+        <rbnfrule value="40">నలభయ్యవ;</rbnfrule>
+        <rbnfrule value="41">నలభ&gt;%%compat-remainder-spellout-ordinal-40&gt;;</rbnfrule>
+        <rbnfrule value="50">యాభయ్యవ;</rbnfrule>
+        <rbnfrule value="51">యాభ&gt;%%compat-remainder-spellout-ordinal-50&gt;;</rbnfrule>
+        <rbnfrule value="60">అరవయ్యవ;</rbnfrule>
+        <rbnfrule value="61">అరవ&gt;%%compat-remainder-spellout-ordinal-60&gt;;</rbnfrule>
+        <rbnfrule value="70">డెబ్బయ్యవ;</rbnfrule>
+        <rbnfrule value="71">డెబ్బ&gt;%%compat-remainder-spellout-ordinal-70&gt;;</rbnfrule>
+        <rbnfrule value="80">ఎనభయ్యవ;</rbnfrule>
+        <rbnfrule value="81">ఎనభ&gt;%%compat-remainder-spellout-ordinal-80&gt;;</rbnfrule>
+        <rbnfrule value="90">తొంభయ్యవ;</rbnfrule>
+        <rbnfrule value="91">తొంభ&gt;%%compat-remainder-spellout-ordinal-90&gt;;</rbnfrule>
+        <rbnfrule value="100">వందవ;</rbnfrule>
+        <rbnfrule value="101">నూట &gt;&gt;;</rbnfrule>
+        <rbnfrule value="200">&lt;%spellout-cardinal&lt; వందలవ;</rbnfrule>
+        <rbnfrule value="201">&lt;%spellout-cardinal&lt; వందల&gt;%%compat-remainder-spellout-ordinal-200&gt;;</rbnfrule>
+        <rbnfrule value="1000">వెయ్యవ;</rbnfrule>
+        <rbnfrule value="1001">వెయ్య&gt;%%compat-remainder-spellout-ordinal-1000&gt;;</rbnfrule>
+        <rbnfrule value="2000">&lt;%spellout-cardinal&lt; వేలవ;</rbnfrule>
+        <rbnfrule value="2001">&lt;%spellout-cardinal&lt; వేల&gt;%%compat-remainder-spellout-ordinal-2000&gt;;</rbnfrule>
+        <rbnfrule value="100000">ఒక లక్షవ;</rbnfrule>
+        <rbnfrule value="100001">ఒక లక్ష&gt;%%compat-remainder-spellout-ordinal-100000&gt;;</rbnfrule>
+        <rbnfrule value="200000">&lt;%spellout-cardinal&lt; లక్షలవ;</rbnfrule>
+        <rbnfrule value="200001">&lt;%spellout-cardinal&lt; లక్షల&gt;%%compat-remainder-spellout-ordinal-200000&gt;;</rbnfrule>
+        <rbnfrule value="10000000">ఒక కోటవ;</rbnfrule>
+        <rbnfrule value="10000001">ఒక కోట&gt;%%compat-remainder-spellout-ordinal-10000000&gt;;</rbnfrule>
+        <rbnfrule value="20000000">&lt;%spellout-cardinal&lt; కోట్లవ;</rbnfrule>
+        <rbnfrule value="20000001">&lt;%spellout-cardinal&lt; కోట్ల&gt;%%compat-remainder-spellout-ordinal-20000000&gt;;</rbnfrule>
+        <rbnfrule value="1000000000">అరబ్వ;</rbnfrule>
+        <rbnfrule value="1000000001">అరబ్&gt;%%compat-remainder-spellout-ordinal-1000000000&gt;;</rbnfrule>
+        <rbnfrule value="2000000000">&lt;%spellout-cardinal&lt; అరబ్వ;</rbnfrule>
+        <rbnfrule value="2000000001">&lt;%spellout-cardinal&lt; అరబ్&gt;%%compat-remainder-spellout-ordinal-2000000000&gt;;</rbnfrule>
+        <rbnfrule value="100000000000">ఖరబ్వ;</rbnfrule>
+        <rbnfrule value="100000000001">ఖరబ్&gt;%%compat-remainder-spellout-ordinal-100000000000&gt;;</rbnfrule>
+        <rbnfrule value="200000000000">&lt;%spellout-cardinal&lt; ఖరబ్వ;</rbnfrule>
+        <rbnfrule value="200000000001">&lt;%spellout-cardinal&lt; ఖరబ్&gt;%%compat-remainder-spellout-ordinal-200000000000&gt;;</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##,##0=వ;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-20" access="private">
+        <rbnfrule value="0">య్యవ;</rbnfrule>
+        <rbnfrule value="1">ై =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-30" access="private">
+        <rbnfrule value="0">య్యవ;</rbnfrule>
+        <rbnfrule value="1">ై =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-40" access="private">
+        <rbnfrule value="0">య్యవ;</rbnfrule>
+        <rbnfrule value="1">ై =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-50" access="private">
+        <rbnfrule value="0">య్యవ;</rbnfrule>
+        <rbnfrule value="1">ై =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-60" access="private">
+        <rbnfrule value="0">య్యవ;</rbnfrule>
+        <rbnfrule value="1">ై =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-70" access="private">
+        <rbnfrule value="0">య్యవ;</rbnfrule>
+        <rbnfrule value="1">ై =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-80" access="private">
+        <rbnfrule value="0">య్యవ;</rbnfrule>
+        <rbnfrule value="1">ై =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-90" access="private">
+        <rbnfrule value="0">య్యవ;</rbnfrule>
+        <rbnfrule value="1">ై =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-200" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1">ి =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-100000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-200000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-10000000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1">ి =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-20000000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000000000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000000000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-100000000000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-200000000000" access="private">
+        <rbnfrule value="0">వ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+    </rulesetGrouping>
+    <rulesetGrouping type="OrdinalRules">
+      <ruleset type="digits-ordinal">
+        <rbnfrule value="-x">−&gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">=#,##,##0.0=;</rbnfrule>
+        <rbnfrule value="0">=#,##,##0=వ;</rbnfrule>
+      </ruleset>
+    </rulesetGrouping>
+  </rbnf>
+</ldml>

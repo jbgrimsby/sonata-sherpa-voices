@@ -1,0 +1,122 @@
+MULTILINGUAL PARTIAL CHECKPOINT: Sonata2026.2.56 / First1.00.704 Test294
+
+This is a private test checkpoint, not full multilingual completion or native pronunciation approval.
+102 catalog entries;100 bounded cardinal providers;100 complete digit tables.
+82 nonempty letter tables/policies INCLUDE30 explicitly partial policies. They are not82 completed alphabets.
+20 entries have no table:8 conventional gaps plus12 separate native-grapheme policy groups.
+
+WHAT CHANGED SINCE55/Test293
+Consolidates all tested natural-name, finite pronunciation-alias and native-vowel research.
+Includes narrow Silero recovery for supported native letters wrongly rejected as empty by the original frontend.
+Adds four isolated plain vowel readings each for lez and tab. Consonant names and complex units remain withheld.
+Both standalone processors and the First→Sonata double-expansion boundary are tested.
+First282 dot/Chat/Work rules are preserved. Earlier human runtime acceptance is not approval of these new changes.
+
+NUMERIC LIMITS AND FALLBACKS
+No cardinal provider: raj,tab. They use sourced digit words, not invented cardinal composition.
+Unverified zero: sty,tkr. Raw0 is preserved; a frontend unable to preserve it rejects explicitly.
+Exact integer API gates below; endpoints inclusive. cyrl/latn are script restrictions. Outside gates uses digit words.
+A gate is not a proof that every interior vendor/CLDR cardinal is linguistically correct. Vendor limits,
+numeric terminal rules, missing signed rules and floating-point high-scale lookup can trigger digit fallback.
+Negatives use a sourced sign name when available; otherwise preserve U+2212 minus and reject if unsupported.
+Fractions/decimals, dates and other special forms are not universally implemented across102 languages.
+ur: -999999999999999..999999999999999 [CLDR]
+ml,te: -999999999999999999..999999999999999999 [CLDR]
+bg,el,et,hi,hr,hy,ka,ky,lb,ne,sq,sw,ta,zh: -999999999999999999999..999999999999999999999 [CLDR]
+gl: -999999999999999999999..999999999999999999999 [NUMBERtext]
+raj,tab: digit fallback only [digit_fallback_only]
+gu,mr: 0..999999999 [indic_vendor]
+kn: -9999999999..9999999999 [num2words]
+tr: -999999999999999999998..999999999999999999998 [num2words]
+ar,az,be,bn,ca,ce,cs,cy,da,de,en,es,fa,fi,fr,he,hu,id,is,it,ja,kk,ko,lt,lv,nl,no,pl,pt,ro,ru,sk,sl,sr,sv,tg,uk,vi: -999999999999999999999..999999999999999999999 [num2words]
+mdf,mrj,myv: 0..999 [primary_bounded;cyrl]
+udm: 0..9999 [primary_bounded;cyrl]
+kum,kv,mhr: 0..999999 [primary_bounded;cyrl]
+an,ast,eu,fy,oc: 0..999999 [primary_bounded;latn]
+ba,cv,tt: 0..999999999999 [primary_bounded;cyrl]
+tk,uz: 0..999999999999 [primary_bounded;latn]
+lbe: 1..199 [primary_bounded;cyrl]
+tkr: 1..20 [primary_bounded;cyrl]
+mni: 1..20 [primary_bounded;mtei]
+kbd: 1..22 [primary_bounded;cyrl]
+inh: 1..39 [primary_bounded;cyrl]
+dar: 1..89 [primary_bounded;cyrl]
+abq,ady,agx,os: 1..99 [primary_bounded;cyrl]
+ku: 1..99 [primary_bounded;latn]
+av: 1..999 [primary_bounded;cyrl]
+lez: 1..9999 [primary_bounded;cyrl]
+gag,kaa,kjh,krc,nog,sah,sty,tyv,xal: 1..999999 [primary_bounded;cyrl]
+crh: 1..999999 [primary_bounded;latn]
+
+Known CLDR cardinal numeric-format terminal rules (thresholds, exact rule details in bundled JSON):
+bg: 1000000000000000000
+el: 1000000000000000000
+et: 1000000000000000000
+hi: 1000000000000000000
+hr: 1000000000000000000
+hy: 1000000000000000000
+ka: 1000000000000000000
+ky: 1000000000000000000
+lb: 1000000000000000000
+ml: 1000000000000000000
+sq: 1000000000000000000
+sw: 1000000000000000000
+ta: 1000000000000000000
+te: 1000000000000000000
+ur: 1000000000000000000
+zh: 1000000000000000000
+
+LETTER LIMITS
+No conventional table: abq,agx,dar,fy,inh,ku,lbe,tkr.
+Separate native-grapheme groups, not conventional names: gu,hi,ja,kn,ko,ml,mr,ne,raj,ta,te,zh.
+Partial policies below give mapped input counts and source exclusions. Nonpartial data tables still require native acoustic acceptance.
+ady (34 mapped inputs: а,б,в,г,д,е,ё,ж,з,и,й,к,л,м,н,о,п,р,с,т,у,ф,х,ц,ч,ш,щ,ъ,ы,ь,э,ю,я,ӏ): 34 named single codepoints;30 sourced multigraph names retained as provenance but not greedily combined in NVDA character mode. Additional published table gaps disclosed.
+av (32 mapped inputs: а,б,в,г,е,ё,ж,з,и,й,к,л,м,н,о,п,р,с,т,у,ф,х,ц,ч,ш,щ,ы,э,ю,я,ъ,ь): Scan-verified primary book table, pp10–12, PDF indices10–12. Д unresolved as probable printed error.
+bn (11 mapped inputs: অ,আ,এ,ঘ,ন,ণ,শ,ষ,স,য,জ): {"characterUnits": 11, "multigraphEntriesExcluded": 0, "nativeOrModelQualityAccepted": false}
+ce (34 mapped inputs: а,б,в,г,д,е,ё,ж,з,и,й,к,л,м,н,о,п,р,с,т,у,ф,х,ц,ч,ш,щ,ъ,ы,ь,э,ю,я,ӏ): See source-specific facts, exclusions and variants.
+crh (20 mapped inputs: b,c,ç,d,f,g,h,j,k,l,m,n,p,r,s,ş,t,v,y,z): 20Latin consonant inputs only, including ordinary Unicode case pairs. Vowels a,e,ı,i,o,ö,u,ü and special consonants ğ,q,ñ intentionally withheld; Cyrillic input-letter names and TurkishI casing not asserted.
+da (9 mapped inputs: a,e,i,o,u,y,æ,ø,å): Nine vowel letter names only;20consonants explicitly unresolved.
+fa (20 mapped inputs: ا,ج,د,ذ,س,ش,ص,ض,ط,ظ,ع,غ,ق,ک,گ,ل,م,ن,و,ء): PARTIAL 19 native alphabet letters plus hamza. Only actual multi-character Persian Name cells transcribed. Other Name cells are bare glyphs; Romanized Name is not sufficient to invent Persian expansion. Arabic kaf/ya aliases, contextual forms, hamza seats omitted. Source has general citation warnings.
+gag (21 mapped inputs: b,c,ç,d,f,g,h,j,k,l,m,n,p,r,s,ş,t,ţ,v,z,y): 21Latin consonants;10vowels ä/ê/ı/i etc and TurkishI case rules remain withheld. No invented neighboring-language names. No modern Cyrillic alphabet/name-table completeness claim.
+kaa (9 mapped inputs: a,á,o,ó,u,ú,x,q,ǵ): Nine single Latin input units only. E column has е/э ambiguity; terminal-e names withheld. i/dotless-i case conventions, unclear L row, sh/ch multigraphs and remaining names withheld. No Cyrillic input-name table or generic transliteration.
+kbd (5 mapped inputs: а,э,ы,я,и): Only five isolated inputs. о, у and е have multiple readings; ю sequence not converted speculatively. All consonant names and complex graphemes remain unresolved.
+kjh (12 mapped inputs: а,э,ы,і,и,о,ӧ,у,ӱ,i,ö,ü): Nine short native vowels/twelve input units. Е contextual alias,long vowels,loanletters,consonant names and signs withheld. No generic transliteration or inference of shared Russian names.
+krc (32 mapped inputs: а,б,г,д,е,ё,ж,з,и,й,к,л,м,н,о,п,р,с,т,у,ф,х,ц,ч,ш,щ,ъ,ы,ь,э,ю,я): 32explicitlylisted singlecodepoints+4multigraphs; partial.
+kum (32 mapped inputs: а,б,в,г,д,е,ё,ж,з,и,й,к,л,м,н,о,п,р,с,т,у,ф,х,ц,ч,ш,ы,ъ,ь,э,ю,я): See source-specific facts, exclusions and variants.
+kv (8 mapped inputs: а,и,о,ӧ,у,ы,э,і): Komi-Zyrian matching retained b_kpv;not Komi-Permyak/Yazva. Consonant names,signs and contextual е/ё/ю/я remain unresolved.
+lb (26 mapped inputs: a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z): Native A–Z teaching names; accented letters not covered. Visually verified in parent source research; no IPA-derived spellings.
+lez (4 mapped inputs: а,э,и,у): Literary Lezgin: source explicitly states vowel inventory in isolated position, strong position and anlaut. Four plain vowel readings only. е variant and уь multigraph withheld; no consonant names inferred.
+mdf (7 mapped inputs: а,э,и,о,у,ё,ю): Seven single-codepoint vowel inputs only. Е/Я multiple readings,Ы,reduced-vowel contexts,consonant names and signs withheld. No Erzya/Russian name-table reuse.
+mhr (35 mapped inputs: а,б,в,г,д,е,ж,з,и,к,л,м,н,о,п,р,с,т,у,ф,х,ц,ч,ш,щ,ы,э,ю,я,ё,ҥ,ъ,ь,ӧ,ӱ): 35 mapped inputs, including3 descriptive fallbacks; й conventional name withheld. Supported bare native glyphs use the narrowly checked frontend recovery where needed. No full conventional alphabet or native acoustic acceptance.
+mni (18 mapped inputs: ꯀ,ꯈ,ꯉ,ꯆ,ꯇ,ꯊ,ꯅ,ꯄ,ꯐ,ꯃ,ꯌ,ꯂ,ꯋ,ꯁ,ꯍ,ꯑ,ꯏ,ꯎ): 18 original main letters only; not all27 modern letters, lonsum or vowel diacritics. Meitei Mayek script only, no assumed Bengali spelling.
+myv (30 mapped inputs: б,в,г,д,ж,з,к,л,м,п,р,с,т,ф,х,ц,ч,ш,щ,а,е,и,о,у,ы,э,ю,я,ь,ё): Source-backed native Cyrillic names with unresolved/rejected units withheld; no full-alphabet or pronunciation-quality claim.
+no (24 mapped inputs: o,m,k,s,n,i,l,a,e,u,y,æ,ø,å,j,b,c,g,h,p,q,t,v,x): 24of29 units:15previous sourced names/native vowel readings and9explicit plain-text TTS pronunciation aliases verified with existing eSpeak nb. Missing d,f,r,w,z remain unresolved. No native acoustic acceptance.
+nog (6 mapped inputs: а,и,о,у,ы,э): Original rendered two-page Nogai alphabet/reading table visually inspected. Six single-codepoint vowel readings retained. И specifically described as narrow front unrounded vowel;О andУ use their native wide/narrow rounded descriptions. This is native vowel-reading evidence,not proof of conventional consonant names. Only exact single-codepoint native vowel inputs. Аь,Оь,Уь digraphs,Е/Ё contextual readings,consonants and signs remain unresolved. Reading columns have broken extracted/layout positions;raw OCR row alignment not used.
+os (8 mapped inputs: а,е,и,о,у,ы,ӕ,æ): Iron only,not Digor. Seven vowel readings/eight input units,not consonant names. Loan-only letters and complex consonant units remain withheld;editorial additions below lesson3divider not adopted.
+sah (38 mapped inputs: а,б,в,г,ҕ,д,е,ё,ж,з,и,й,к,л,м,н,ҥ,о,ө,п,р,с,һ,т,у,ү,ф,х,ц,ч,ш,щ,ъ,ы,ь,э,ю,я): 38 single characters plus2multigraphs; obsolete ҋ deliberately excluded. Vowels bare-glyph names directly published.
+sty (7 mapped inputs: а,ә,и,о,ө,ы,э): Original alphabet chapter visually inspected. Seven exact native single-codepoint vowel readings; source-specific nativeӘ/ә andӨ/ө preserved. Э explicitly has native vowel reading at absolute word beginning. No standard-Tatar substitution. У/Ү have explicit consonantal[w] contexts and are withheld here;Е,Ё,Ю,Я contextual/loanword readings,consonant names and signs remain unresolved. Phoneme descriptions are not promoted to expanded consonant names. Zero still unverified.
+tab (4 mapped inputs: а,и,э,у): Literary Tabasaran, formed mainly on southern dialect. Source explicitly identifies а и э у as close to corresponding Russian vowel sounds. Only these four native vowel readings. аь/уь multigraphs and contextual е/ю/я, consonant names and signs withheld.
+tyv (8 mapped inputs: а,ы,о,у,э,и,ө,ү): Printedp11explicitly lists8short native vowels;printedp6 gives articulatory reading instructions for ө and ү. Original rendered pages visually inspected. These are native short-vowel readings,not an assertion about conventional alphabet-name spellings. Hand-transcribed native Cyrillicө U04E9 and ү U04AF from rendered page. Extracted = and backslash are legacyfont codes,not source letter identities; ё in extracted text can stand for ң. No global replacement or ё→ң runtime rule. е,ң,long vowels and pharyngealized sequences are deliberately not added.
+udm (1 mapped inputs: ӥ): One explicit name only. Similar Russian reading rules do not prove shared names; remaining37 not inferred.
+uz (24 mapped inputs: a,b,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,x,y,z): Canonical names only; verified source forms and model-token recoverability are separate from native pronunciation acceptance. See natural-letter-research-20261018.json.
+xal (7 mapped inputs: а,ә,о,ө,у,ү,э): Seven explicitly taught short vowels only. И/Ы,contextual/loan vowels,consonant names and signs remain withheld. Nativeө/ү,not Khakasӧ/ӱ;no LatinY or phonetic-sign guesswork.
+
+ASR AND ACOUSTIC EVIDENCE
+ASR is an independent recognizer check, not native acceptance. No neighboring-language substitution.
+Historical51 disagreements:48 unresolved,3 literal/numeric-rendering agreements;6 normalizations changed.
+Audited55 fresh112 supported clips across61 languages:1 literal agreement,5 numeric-rendering agreements,106 unresolved.
+The later163-clip diagnosis separates empty/long or wrong-script recognition, numeric formatting, letter-label results and other mismatches; those categories do not prove correct pronunciation.
+Later Norwegian alias probes:27 clips,6 literal agreements,2 exact letter-label agreements,19 unresolved (including1 gate skip). eSpeak reference only, not retained Norwegian Silero evidence.
+Recent CRH/Gagauz/native-vowel/Kabardian/Karakalpak/Lezgin/Tabasaran synthesis has nonzero PCM and frontend checks; exact ASR unavailable for those languages, so zero unsupported recognition attempts.
+The included source facts and scopes identify phonetic reading policies, TTS aliases, historical/mirror qualifications and dialect limitations.
+Native speakers must judge isolated names, alias pronunciation, model dialect, vowels and mixed packets. Nonzero audio and frontend acceptance cannot provide that judgment.
+No live NVDA install, restart, focus change, playback or publication. Exact-package automated evidence accompanies delivery; installed keyboard/live-provider acceptance remains unperformed.
+
+FINITE BLOCKERS / NEXT PRIMARY SOURCES
+raj/tab: dialect-consistent primary cardinal composition; sty/tkr: verified zero.
+abq: modern source corroborating historical names; agx: original1992 Mazanaev/Gasanova primer.
+dar: full Gasanova practical course, separate from2003 phrasebook; current mirror download failed.
+inh/lbe: modern school name tables; ku: modern Kurmanji names plus exact voice dialect compatibility.
+fy: Fryske Akademy alphabet-name source/audio; public dictionary glyph entries alone do not establish expanded names.
+Lezgin/Tabasaran four-vowel policies remain partial; all consonant names and specified complex units need direct evidence.
+Stop this cycle at the delivered checkpoint; no claim that remaining public evidence is globally exhausted.

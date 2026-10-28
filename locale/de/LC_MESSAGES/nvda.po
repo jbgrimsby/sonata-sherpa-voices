@@ -1,5 +1,5 @@
 msgid ""
-msgstr "Project-Id-Version: Sonata Sherpa Voices 1.0\nLanguage: de\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: machine translation prepared for human review\n"
+msgstr "Project-Id-Version: Sonata Sherpa Voices 1.0\nLanguage: de\nMIME-Version: 1.0\nContent-Type: text/plain; charset=UTF-8\nContent-Transfer-Encoding: 8bit\nX-Generator: machine translation prepared for human review\nX-Sonata-Agent-Review: Source/meaning review with corrections; not native-language review\n"
 
 msgid "&Add cloned voice..."
 msgstr "&Geklonte Stimme hinzufügen..."
@@ -20,7 +20,7 @@ msgid "&Details"
 msgstr "&Details"
 
 msgid "&End-of-speech threshold:"
-msgstr "&Schwellenwert für das Ende der Rede:"
+msgstr "&Schwellenwert für das Sprachende:"
 
 msgid "&Get voices..."
 msgstr "&Stimmen abrufen..."
@@ -62,7 +62,7 @@ msgid "&Search:"
 msgstr "&Suche:"
 
 msgid "&Speaker"
-msgstr "&Lautsprecher"
+msgstr "&Sprecher"
 
 msgid "&Temperature:"
 msgstr "&Temperatur:"
@@ -121,8 +121,8 @@ msgstr "Katalogfehler"
 msgid "Confirm"
 msgstr "Bestätigen"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "Steuert, wann Pocket das Ende der Sprache erkennt. Standard: -4.0."
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "Steuert, wann Pocket das Ende der Sprache erkennt. Standard: -2.0."
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "{name} konnte nicht installiert werden.\n\n{error}"
@@ -152,7 +152,7 @@ msgid "Creating voice…"
 msgstr "Stimme erstellen…"
 
 msgid "Default speaker"
-msgstr "Standardlautsprecher"
+msgstr "Standardsprecher"
 
 msgid "Delete the voice '{name}'?"
 msgstr "Die Stimme „{name}“ löschen?"
@@ -209,7 +209,7 @@ msgid "Downloading {name}..."
 msgstr "{name} wird heruntergeladen..."
 
 msgid "End-of-speech threshold"
-msgstr "Schwellenwert für das Ende der Rede"
+msgstr "Schwellenwert für das Sprachende"
 
 msgid "Enter the new voice name:"
 msgstr "Geben Sie den neuen Sprachnamen ein:"
@@ -383,10 +383,10 @@ msgid "Spea&ker:"
 msgstr "&Lautsprecher:"
 
 msgid "Speaker"
-msgstr "Lautsprecher"
+msgstr "Sprecher"
 
 msgid "Speakers"
-msgstr "Lautsprecher"
+msgstr "Sprecher"
 
 msgid "Starting download..."
 msgstr "Download wird gestartet..."
@@ -497,8 +497,9 @@ msgid "Categories"
 msgstr "Kategorien"
 
 msgid "&Preview stop"
-msgstr "&Vorschau / Vorschau anhalten"
+msgstr "&Vorschau anhalten"
 
+# 2026.3 tool-assisted update; not independently native-language reviewed.
 # Newer interface strings added after the initial machine translation.
 msgid "&Add voice..."
 msgstr "&Stimme hinzufügen..."
@@ -634,3 +635,116 @@ msgstr "{count}-Stimmen erstellt."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "{count}-Stimmen fehlgeschlagen. Details wurden in das NVDA-Protokoll geschrieben."
+
+
+# Missing current interface messages; tool-assisted, not native-reviewed.
+msgid "&Inactive models to keep:"
+msgstr "Anzahl vorzuhaltender &inaktiver Modelle:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "Ungenutzte Modelle für schnellere Wechsel im Speicher &behalten"
+
+msgid "&Update"
+msgstr "&Aktualisieren"
+
+msgid "&Warm model retention..."
+msgstr "&Vorhaltung geladener Modelle..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "Die KI-Sprachwiederherstellung muss vor der Nutzung heruntergeladen oder aktualisiert werden. Dabei werden geprüfte ONNX-Modelldateien und Wiederherstellungskomponenten ohne PyTorch installiert. Der Download umfasst etwa 1,5 GB. Ihre vorhandene Wiederherstellung bleibt erhalten, bis die Aktualisierung erfolgreich ist. Jetzt installieren?"
+
+msgid "Downloading Kokoro files..."
+msgstr "Kokoro-Dateien werden heruntergeladen..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Pocket-Modelle Small und Very small werden heruntergeladen..."
+
+msgid "Downloading model files..."
+msgstr "Modelldateien werden heruntergeladen..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "sanoTTS-Stimme wird heruntergeladen..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "sanoTTS-Stimme wird installiert..."
+
+msgid "Installing verified model files..."
+msgstr "Geprüfte Modelldateien werden installiert..."
+
+msgid "Installing {name}"
+msgstr "{name} wird installiert"
+
+msgid "Installing {name} voice..."
+msgstr "Stimme {name} wird installiert..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Ito-Modell (*.bin)|*.bin|Alle Dateien (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Ito-Modellbedingungen"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Die Ito-Modellgewichte sind ein zugangsbeschränkter, nichtkommerzieller Download unter CC BY-NC-SA 4.0 mit zusätzlichen Bedingungen des Anbieters. Sonata verteilt sie nicht weiter. Öffnen Sie die offizielle Seite, akzeptieren Sie die Bedingungen und laden Sie das Modell herunter. Wählen Sie dann {filename} aus."
+
+msgid "Kokoro voice installed"
+msgstr "Kokoro-Stimme installiert"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "Mindestens eine zugehörige Aufnahme konnte nicht entfernt werden. Einzelheiten stehen im NVDA-Protokoll."
+
+msgid "STEER model terms and download"
+msgstr "STEER-Modellbedingungen und Download"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "Die STEER-Modellgewichte sind ein zugangsbeschränkter, nichtkommerzieller Download unter CC BY-NC 4.0. Sonata lädt sie weder herunter noch verteilt es sie weiter. Öffnen Sie die offizielle Seite, akzeptieren Sie selbst die Bedingungen und laden Sie diese Revision mit unveränderter Ordnerstruktur herunter. Wählen Sie dann den Ordner mit acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE und native/front aus. Sonata prüft vor der Installation alle 13 Pflichtdateien. Bei Abbruch bleiben Ihre installierten Modelle unverändert."
+
+msgid "Select the downloaded Ito model"
+msgstr "Heruntergeladenes Ito-Modell auswählen"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "Ordner des heruntergeladenen STEER-Modells auswählen"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata konnte einen Silero-Sprachabschnitt nicht abschließen. Weitere Abschnitte werden fortgesetzt; Einzelheiten stehen im NVDA-Protokoll."
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata konnte seine Ersatzsprache nicht abschließen. Weitere Abschnitte werden fortgesetzt; Einzelheiten stehen im NVDA-Protokoll."
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata hat einen nicht unterstützten Silero-Sprachabschnitt übersprungen. Weitere Abschnitte werden fortgesetzt; Einzelheiten stehen im NVDA-Protokoll."
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Sonatas Sprachhilfsprozess wurde beendet. Weitere Abschnitte stellen die ausgewählte Stimme wieder her und werden fortgesetzt."
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "Das aktive Modell ist in dieser Zahl nicht enthalten. Ältere inaktive Modelle werden zuerst entladen."
+
+msgid "The selected file is not the expected {filename}."
+msgstr "Die ausgewählte Datei ist nicht die erwartete Datei {filename}."
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "Die Stimme wurde gelöscht, aber die Bereinigung konnte nicht abgeschlossen werden.\n\n{error}"
+
+msgid "Update available"
+msgstr "Aktualisierung verfügbar"
+
+msgid "Update model"
+msgstr "Modell aktualisieren"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "{name} aktualisieren? Ihre Pocket-Stimmbanken und Quellaufnahmen bleiben erhalten."
+
+msgid "Verifying and installing STEER files..."
+msgstr "STEER-Dateien werden geprüft und installiert..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "Heruntergeladene STEER-Dateien werden geprüft..."
+
+msgid "Warm Model Retention"
+msgstr "Vorhaltung geladener Modelle"
+
+msgid "Wrong model file"
+msgstr "Falsche Modelldatei"
+
+msgid "sanoTTS voice installed"
+msgstr "sanoTTS-Stimme installiert"

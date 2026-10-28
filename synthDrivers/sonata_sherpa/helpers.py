@@ -7,13 +7,24 @@ import os
 
 
 import wx
+import globalVars
+import synthDriverHandler
 from gui.settingsDialogs import NVDASettingsDialog, SpeechSettingsPanel
 
 
 PLUGIN_DIRECTORY = os.path.abspath(os.path.dirname(__file__))
 LIB_DIRECTORY = os.path.join(PLUGIN_DIRECTORY, "lib")
 def update_displaied_params_on_voice_change(synth):
-    """Refresh every instantiated speech panel, including a hidden category."""
+    """Refresh the active ring and speech panels, including a hidden category."""
+    if synthDriverHandler.getSynth() is not synth:
+        return
+    # StringSynthSetting retains its own list after first access. Updating the
+    # driver's availableSpeakers or a settings panel does not invalidate it.
+    # Use NVDA's normal ring reconstruction API, which preserves the selected
+    # setting, even when no settings dialog is open.
+    ring = getattr(globalVars, "settingsRing", None)
+    if ring is not None:
+        ring.updateSupportedSettings(synth)
     settings_dialogs = [
         window
         for window in wx.GetTopLevelWindows()

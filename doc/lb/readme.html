@@ -1,8 +1,8 @@
 <!DOCTYPE html>
-<html lang="ltz">
+<html lang="lb">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices Benotzerhandbuch</title>
 <style>
 :root { color-scheme: light dark; }
@@ -25,7 +25,7 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
-<main>
+<p id="translation-review-status">Iwwerpréiwung vun der Iwwersetzung: Fréier hollännesch an tierkesch Bäiträg behalen d’Unerkennung fir d’Iwwerpréiwung duerch Mammesproochler. Nei Ergänzunge fir 2026.3 si mat KI-Hëllef iwwersat a goufen nach net vu Mammesproochler iwwerpréift. Aner net-englesch Handbicher bleiwen Beta-Iwwersetzungen; bei Ofwäichunge gëllt den englesche Guide.</p><p>Méisproochegen Treiberupdate: Zesummesetzungen op Tamil/Kannada, sécher Iwwergab vun Zäitausdréck an ausdrécklech englesch Aussprooch vum A. <a href="../en/multilingual-driver-update.html">Ännerungen, Ofdeckungsgrenzen a Récksetzen (englesch)</a></p><p>Silero-Ofdeckung vun Zeechen an Zuelen: E puer ongewéinlech Buschtawe kréien quellgestëtzte Beschreiwungen amplaz vun hiren originelle Sproochlauter oder übleche Buschtawennimm. Déi eege Wierder fir Null op Sibirtataresch an Tsakhur sinn nach net verifizéiert. Nëmme soulaang dës Beleeër feelen, gëtt eng Zuel mat Null vun enger installéierter englescher Stëmm oder temporärem eSpeak geschwat; den Text ronderëm an déi gewielte Stëmm bleiwen erhalen. Verifizéiert Zifferendaten an der eegener Sprooch hu Virrang. Automatesch Sprooch- an Erkennungstester si keng Geneemegung vun der Mammesproochaussprooch.</p><main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Benotzer Guide</h2>
 <p><strong>Dedikéiert dem verstinn Raquel Vega.</strong></p>
@@ -48,7 +48,7 @@ li { margin: .3rem 0; }
 <li>Restartéiert NVDA wann Dir gefrot gëtt.</li>
 </ol>
 <p>D'Sproochmodeller ginn ausserhalb vum Add-on selwer gespäichert. Dëst erlaabt installéiert Modeller fir en Add-on Update ze iwwerliewen.</p>
-<p>Op der éischter Laaf, wann kee Modell installéiert ass, froen Sonata ob Dir de Voice Manager opmaachen wëllt. Wielt Ja fir d'Installatioun vu Stëmmen ze fänken. Dir kënnt de Manager spéider aus dem NVDA Tools Menü opmaachen.</p>
+<p id="long-path-setup">Wann d'Sonata ufänkt, kontrolléiert se roueg ob Windows laange Wee Support aktivéiert ass. Wann d'Astellung behënnert ass, erkläert d'Sonata datt d'neural-Stëmm-Installatioun versoen kann a bitt et mat Administratorerlaabnis z'aktivéieren. Nodeems d'Astellung aktivéiert ass, bitt Sonata fir Windows nei ze starten, sou datt d'Ännerung kann a Kraaft trieden. Wann de laange Wee Ënnerstëtzung scho aktivéiert ass, erschéngt kee Message a keng Systemastellung gëtt geännert.</p><p>Op der éischter Laaf, wann kee Modell installéiert ass, froen Sonata ob Dir de Voice Manager opmaachen wëllt. Wielt Ja fir d'Installatioun vu Stëmmen ze fänken. Dir kënnt de Manager spéider aus dem NVDA Tools Menü opmaachen.</p>
 <h2>Installatioun vun engem Spréchmodell</h2>
 <ol>
 <li>Maacht den NVDA Menu op.</li>
@@ -60,10 +60,18 @@ li { margin: .3rem 0; }
 <li>Dréckt Enter oder wielt <strong>Installéieren</strong>.</li>
 <li>Waart bis den Download an d'Installatioun fäerdeg sinn.</li>
 <li>D'Status-Spiller vum Modell ännert vun verfügbar op installéiert.</li>
-<li>Installéiert all déi zousätzlech Modeller Dir wëllt, dann wielt <strong>Schrëtt</strong>.</li>
+<li>Installéiert déi zousätzlech Modeller, déi Dir wëllt, a wielt dann Zoumaachen (Close).</li>
 <li>Wann d'Stëmmverännerungen e Neustart erfuerderen, stellt Sonata d'Fro, ob NVDA soll nei gestart ginn. Wielt Ja fir déi nei Modeller direkt verfügbar ze maachen.</li>
 </ol>
 <p>D'Lëscht vun verfügbare Modeller bericht wéi vill Modeller aktuell ugebueden sinn an d'ganz Zuel am Katalog.</p>
+<h3>Separat gehoste Silero-, Ito-, STEER-, SupraTTS- an AuroraTTS-Modeller</h3>
+<p>Dës Modeller ginn iwwer déi normal Downloadkontrolle vum Stëmmmanager installéiert, ouni Hugging Face-Kont. De Katalog benotzt versionéiert GitHub-Modellressourcen, déi Sonata host, a kontrolléiert den Archiv an all Fichier. Modellgewiichter ginn separat erofgelueden an ni mam Add-on gebündelt.</p>
+<p>STEER huet 200 fest englesch Stëmmen, Ito separat männlech a weiblech Modeller, a SupraTTS an AuroraTTS jee eng fest englesch Stëmm. Dës Modeller bidden kee Stëmmklonen. Silero huet separat Sproochenträg mat gedeelt akustesche Fichieren, wou dat passt. Déi bestoend Inputveraarbechtung, d’Ofbriechen an d’optional Späichere vu geluedene Modeller gëllen.</p>
+<p>D’Modeller hu separat Lizenzen. Liest d’Detailer vun all Modell virum Download oder Gebrauch; säin Download enthält och déi zoutrëffend Hiweiser.</p>
+<h3>Phonon 31M English</h3>
+<p>Phonon 31M English ass an der Phonon-Famill disponibel. Den ëffentlechen  Q8-Modell a seng eenzeg Standardstëmm ginn direkt aus dem offizielle Repository gelueden, mat Gréisst- a Prüfsummekontroll, ouni Kont. Dat natierlecht Rust-Lafzäitëmfeld streamt Audio iwwer dem Sonata seng bestoend Hëllef, Textveraarbechtung, Ofbriechen an optional Modellspäicherung. Dëse Windows-Build verlaangt en x86-64-v3/AVX2-Prozessor. E füügt kee Cloudklonen oder déi separat zougangsbeschränkt 40M-Modeller derbäi an ersetzt keng Pocket-Modeller oder Backends.</p>
+<h3>Noa Hebrew</h3>
+<p>Noa Hebrew ass ënner VITS / Piper fir Hebräesch (Israel) disponibel. Den originellen Akustikmodell a passenden renikud-Aussproochfrontend ginn aus hiren offizielle Repositories gelueden, mat Gréisst- a Prüfsummekontroll, ouni Kont. Et ass eng zousätzlech hebräesch Stëmm, keen Ersatz fir SASPEECH. Béid behalen ënnerschiddlech Aussproochfrontends. Noa benotzt déi bestoend Zuelen- an Zeecheveraarbechtung, Ersatz fir gemëscht Englesch, Ofbriechen an optional Modellspäicherung. Den englesche LJSpeech-Spriecher vum Originalmodell gëtt net an dësem hebräesche Profil ugebueden. D’Mammesproochaussprooch gouf net onofhängeg iwwerpréift.</p>
 <h3>E Modell ze fannen</h3>
 <p>D'Kategorie "Downloadable Voices" bitt dräi Weeër fir de Katalog ze verkierzen:</p>
 <ul>
@@ -76,7 +84,7 @@ li { margin: .3rem 0; }
 <p>Online Previews sinn verfügbar fir ënnerstëtzt Piper Modeller.</p>
 <ol>
 <li>Wielt e Piper Modell.</li>
-<li>Wann et méi wéi ee Lautsprecher huet, wielt e Lautsprecher aus der Speaker Box.</li>
+<li>Wann et méi wéi ee Spriecher huet, wielt e Spriecher aus der Speaker Box.</li>
 <li>Wielt <strong>Virschau</strong>.</li>
 </ol>
 <p>E Preview installéiert de Modell net. Wärend e Preview gespillt gëtt, gëtt de selwechte Alt+P Kommando Preview stop. Dir kënnt en anere Modell wielen wann Dir lauschtert; dréit Alt+P eemol fir d'aktuell Preview ze stoppen an erëm fir d'nei Auswiel ze preview. De Knäppchen ass ausgeschalt wann eng kompatibel Preview net verfügbar ass.</p>
@@ -118,15 +126,23 @@ li { margin: .3rem 0; }
 <li>Auswielen <strong>Sonata Sherpa Voices</strong>.</li>
 <li>Wielt OK.</li>
 </ol>
-<p>Duerno kënnt Dir de Modell an de Lautsprecher aus den NVDA's Speech-Astellungen oder aus dem Synthesizer-Astellungsring wielen.</p>
+<p>Duerno kënnt Dir de Modell an de Spriecher aus den NVDA's Speech-Astellungen oder aus dem Synthesizer-Astellungsring wielen.</p>
 <h2>Verständnis vu Stëmm, Variant a Spriecher</h2>
 <p>Sonata Gruppen verbonne installéiert Modeller sou datt NVDA Kontrollen verwaltbar bleiwen.</p>
 <ul>
 <li><strong>Stëmm</strong> wielt eng Modellfamilie, wéi Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect oder Supertonic.</li>
 <li><strong>Variant</strong> wielt eng bestëmmte Sprooch, Modellversioun, Qualitéitsniveau, Modelltyp oder Soundqualitéitsoptioun an där Famill.</li>
-<li><strong>Speaker</strong> fir Pocket, dat enthält installéiert a klonéiert Stëmmbanken.</li>
+<li>Spriecher (Speaker) wielt eng vun de Stëmme vun der gewielter Variant. Bei Pocket enthält dat installéiert a gekloont Stëmmbanken.</li>
 </ul>
-<p>Déi exakt Entréeen hänken vun deem of, wat Dir installéiert hutt. Changing Voice kann déi verfügbare Varianten änneren, an änneren Variant kann déi verfügbare Lautsprecher änneren.</p>
+<p>Déi exakt Entréeen hänken vun deem of, wat Dir installéiert hutt. Changing Voice kann déi verfügbare Varianten änneren, an änneren Variant kann déi verfügbare Spriecher änneren.</p>
+<p>Pocket English ass eng Modellinstallatioun mat Big, Small (6.9M) a Very small (1.9M). Si deelen déi installéiert Spriecherlëscht. Klone benotzt dem Big säin Encoder eemol; Small a Very small leeden hir eege Konditionéierungsdaten of a späichere se am Cache, wann néideg. Méi kleng Variante verlaangen eng x86-64-v3-CPU. Eng al Bank vu gespäicherten Zoustänn ouni rekonstruéierbaren Embedding muss aus der Originalopnam nei gebaut ginn, éier kleng Variante se benotze kënnen; Big behält seng Ënnerstëtzung fir gespäichert Zoustänn. Aner Pocket-Katalogenträg si separat Stëmmwahlen, keng englesch Varianten.</p>
+<p id="pocket-variant-bank-selection">All Pocket English-Variant erënnert sech un hir eege Stëmmbank am NVDA-Konfiguratiounsprofil. Dat ass absichtlech: eng Bank kann mat enger Variant gutt an enger anerer manner zouverlässeg funktionéieren. Bei der éischter Notzung ierft eng Variant ouni gespäichert Wiel déi aktuell kompatibel Bank. Duerno stellt si hir eege Bank bei der Réckkéier hier. Ännert all Wiel iwwer Spriecher; déiselwecht Stëmm muss net fir all Modellgréisst separat gekloont ginn.</p>
+<p id="pocket-small-reliability">Zouverlässegkeet vu Small a Very small: Resultater hänke vun der Stëmmbank of, net nëmme vun der Modellgréisst. Verschidde Banke funktionéiere gutt, anerer kënnen ausgelossen oder widderholl Wierder, onerwaart Akzenter oder onstabilt Schwätze verursaachen. Gutt Resultater mat Big garantéieren net datselwecht mat méi klenge Varianten; d’Opnamlängt eleng seet d’Kompatibilitéit net viraus. Lauschtert typescht Liesen a Navigéiere mat all Bank a Variant. Ass eng kleng Variant onzouverlässeg, probéiert eng aner Bank oder Big. Kleng Variante bleiwen optional.</p>
+<p>Beim Installéieren oder Upgrade kontrolléiert Sonata installéiert Katalogmodeller op geännert Revisiounen, néideg Komponentversiounen a feelend obligatoresch Fichieren. Néideg Updates ginn am normale Stëmmmanager ugebueden. Refuséiert oder feelgeschloen Updates bleiwen ausstoend; en Download mécht eng onkomplett Installatioun net aktuell. Pocket-Banken a Quellopname bleiwen erhalen, a virbereet Ersatzinstallatioune behalen den ale Modell fir Récksetzen. Internet a genuch fräie Späicher si néideg. Start NVDA no den Updates nei.</p>
+<p>All dräi englesch Gréissten ze installéiere behält se net all am Späicher. Déi bestoend Astellung bestëmmt, wéi vill inaktiv Modeller geluede bleiwen. Spriecher-Konditionéierungsbegleeder si verstoppt generéiert Daten, keng extra Spriecher; Ersetzen, Ëmbenennen oder Läschen vun enger Bank mécht ofgeleet Daten ongëlteg oder läscht se. WAV-Quellopname sinn ni Spriecherenträg.</p>
+<p>Wann d’Modellspäicherung aktiv ass, kann Sonata e kommende installéierte Sproochmodell aus der Sprooch virbereeden, déi NVDA schonn an d’Schlaang gesat huet. D’Virbereedung fänkt nom aktuelle Generéieren un, wärend gepufferten Audio spillt. Si benotzt déi bestoend Reservezuel, ännert keng Stëmm oder Spriecher a luet ni Modeller erof. Standardméisseg bleift d’Astellung aus. E Wiessel ka weider pauséieren, wann déi nächst Sprooch net fréi genuch bekannt war. Ofbrieche verwierft en alen Resultat, obwuel den natierleche Loader Zäit zum Ofschléisse brauche kann.</p>
+<p>Fir e passend nächst Sproochsegment kann Sonata och wärend dësem Ofspillfënster Sprooch generéieren, amplaz bis zum Wiessel mat der Synthes ze waarden. Nëmmen ee kommende Segment gëtt am Viraus generéiert, net ze fréi gespillt oder ugekënnegt. Zukunftsaudio huet eng fest Späichergrenz a gëtt beim Ofbrieche verworf. Méi grouss Segmenter oder iwwerschratt Puffergrenze benotzen normal Sprooch op Ufro. Dat ka Syntheseverzögerung reduzéieren, awer keng Stëll am Stëmmaudio ewechhuelen oder all nächst Segment garantéiert prett maachen.</p>
+<p>Den éischte Positiounsmarker vu Liest alles gëtt beim Ufank vun der Sprooch an der Schlaang gemellt. Aner Marker benotzen déi bestoend Sprooch-/Modellofspillgrenzen, amplaz bis zum Enn vun der ganzer méisproocheger Grupp ze waarden. Dat behält absichtlech Textgruppéierung a Virgeneréierung. Marker bannent engem kombinéierte Sproochblock waarden weider op säin Enn; dat ass keng Wuert-fir-Wuert- oder samplegenee Verfollegung.</p>
 <p>Wann zwou Varianten verschidden Zwecker hunn, beschreiwen hir Nimm d'Ënnerscheed. Beispiller sinn séier versus Qualitéit Pocket Modeller, verschidde Kitten Gréissten, oder Standard versus Speedy Modeller.</p>
 <h2>Rate, Rate Boost, Pitch an Volume</h2>
 <p>Sonata ënnerstëtzt NVDA's Standard Rate, Rate Boost, Pitch, a Volume Kontrollen.</p>
@@ -149,6 +165,7 @@ li { margin: .3rem 0; }
 <li>NVDA's eSpeak Stëmm als temporär Fallback wann keng passend neuronal Stëmm installéiert ass.</li>
 </ol>
 <p>Wann d'Dokument op d'Original Sprooch zréck geet, geet d'Sonata op d'hand gewählt Stëmm zréck. Dës temporär Ännerungen ersetzen net d'Stëmm a Variant déi an der Sproochinstellunge gewisen ginn.</p>
+<p>Verschidde Modeller kënne keng laténgesch Buschtawen an hirem eegene Sproochtext schwätzen. Op dëse limitéierten Inputweeër léisst Sonata de Sproochtext bei sengem Modell a schéckt laténgesch Deeler un déi gewielte Basisstëmm, wa si dat kann; soss un eng fäeg installéiert englesch Stëmm, eng aner fäeg installéiert Stëmm oder NVDA-eSpeak. Dat ännert keng gespäichert Stëmm, luet kee Modell erof an hëlt d’Virgeneréierung net ewech. D’Aussprooch hänkt vum Modell of; laténgeschen Input garantéiert keng korrekt englesch Aussprooch.</p>
 <p>D'Sprooch änneren ass experimentell well d'Usproch an all ënnerstëtzter Sprooch net vum Auteur vum Add-on bewäert gouf. Den Driver sollt de richtege Sproochwee wielen, awer d'Qualitéit an d'Usproch hänken nach ëmmer vum gewielte Modell of.</p>
 <p>D'Optioun NVDA <strong>Vertrauen op d'Sprooch vun der Stëmm wann Dir Charaktere a Symboler verarbeitet</strong> D'Inaktivatioun soll net zu Sonata d'Sprooch verursaachen.</p>
 <h2>De Pocket Voice Manager</h2>
@@ -172,10 +189,8 @@ li { margin: .3rem 0; }
 <h3>Eng Stëmm opzehuelen</h3>
 <ol>
 <li>Aus der Lëscht wielt Default Mikrofon oder en anere Mikrofon.</li>
-<li>Wielt <strong>Fänkt un ze schreiwen</strong> an bis zu 30 Sekonnen schwätzen. <strong>Stop d'Aufnahme</strong> wann et fäerdeg ass; d'Aufnahme stoppt och automatesch bei 30 Sekonnen.</li>
-<li>Wielt <strong>Virschau</strong> D'selwecht Alt+P Kommando gëtt <strong>Virschau Stop</strong> während der Wiederholung.</li>
-<li>Wann néideg, wielt <strong>Fänkt un ze schreiwen</strong> Fir dat ze verstoen an erëm aus der Null ze starten.</li>
-<li>Wielt <strong>Déi nächst</strong>Wann néideg, de proposéierte Windows Benotzer Numm ze bewäerten, wielt ob Dir AI Restauratioun benotzt, dann wielt OK.</li>
+<li>Wielt Opnam starten (Start recording) a schwätzt bis zu 30 Sekonnen. Wielt Opnam stoppen (Stop recording), wann Dir fäerdeg sidd. D’Opnam hält och automatesch no 30 Sekonnen op.</li><li>Wielt <strong>Virschau</strong> D'selwecht Alt+P Kommando gëtt <strong>Virschau Stop</strong> während der Wiederholung.</li>
+<li>Wielt wann néideg nach eng Kéier Opnam starten (Start recording), fir déi aktuell Opnam ze verwierfen a vun Null nei unzefänken.</li><li>Wielt <strong>Déi nächst</strong>Wann néideg, de proposéierte Windows Benotzer Numm ze bewäerten, wielt ob Dir AI Restauratioun benotzt, dann wielt OK.</li>
 </ol>
 <p>D'Aufnahme an d'Klonéierung bleiwen um Computer. Sonata Niveau aktiv Sprooch op d'Aufnahme déi héchste Sprooch, während d'Stille behalen an de Clipping verhënneren. <code>voice-name-source.wav</code>. Verlooss oder nei gestart Fotoen ginn entlooss. Backup d'Quell WAV mat der Stëmmbank sou datt d'Stëmm no enger zukünfteger Bank-format Ännerung erëmgebaut ginn.</p>
 <h3>Mikrofon- a Raumlärm Empfehlungen</h3>
@@ -201,7 +216,7 @@ li { margin: .3rem 0; }
 <p>Dëse Migratiounstool erstellt vill Pocket Banken no enger Bankformatännerung. Wielt e Verzeechnes mat WAV, FLAC oder OGG Quellaufnahmen aus. Subverzeechnunge ginn net gescannt. All Dateinnumm ouni seng Erweiderung gëtt de Stëmmnamen.</p>
 <p>D'Directory Cloning benotzt keng AI Restauratioun an ännert ni d'Quellaufnahmen. D'Stimmen ginn een zu enger Zäit verarbeitet. Eng matgemaachte installéiert Bank gëtt nëmmen ersat nodeems seng nei generéiert Bank Pass validéiert. Eng gescheitert Aufnahme hält net de Rescht vun der Batch. Dir kënnt annuléieren nodeems d'aktuell Stëmm fäerdeg ass, an eng lescht Resumé Rapporten ausgefëllt, gescheitert a gescheit Stëmmen.</p>
 <h3>Eng Aufnahme wielen</h3>
-<p>De Pocket kann ganz verschidde Resultater aus verschiddene Auszéiungen vum selwechte Lautsprecher produzéieren. Et gëtt keng eenzeg Redaktiounsregel déi eng perfekt Klon garantéiert.</p>
+<p>De Pocket kann ganz verschidde Resultater aus verschiddene Auszéiungen vum selwechte Spriecher produzéieren. Et gëtt keng eenzeg Redaktiounsregel déi eng perfekt Klon garantéiert.</p>
 <p>Fir déi bescht Chance op Erfolleg:</p>
 <ul>
 <li>Benotzt ee Spriecher ouni iwwerlappend Stëmmen.</li>
@@ -212,13 +227,11 @@ li { margin: .3rem 0; }
 <li>Wann d'Resultat klëmmt, zwéngt oder net wéi de Spriecher ass, probéiert en anere Auszäit an klonéiert en neien.</li>
 </ul>
 <p>De Pocket leeft aus der generéierter Stëmmbank, sou datt et net d'Quellopnam fir alldeeglech Sprooch brauch. Dir wäert dës Opnam erëm brauchen wann Dir spéider de Clone erëm bauen wëllt.</p>
-<p>Kontrolléiert d'Rechter an d'Zouverständnisfuerderunge déi fir d'Aufnahme an Är geplangt Benotzung gëllen.</p>
-<h3>Bündeléiert Jim Grimsby Jr. Stëmm</h3>
+<p>Klount nëmme Stëmmen, déi Dir benotzen däerft. Kontrolléiert d’Rechter an d’Zoustëmmungsufuerderungen, déi fir d’Opnam an Är geplangte Benotzung gëllen.</p><h3>Bündeléiert Jim Grimsby Jr. Stëmm</h3>
 <p>De englesche Pocket Modell enthält eng synthetesch Jim Grimsby Jr. Stëmm, déi aus enger Opnahm vum Jim Grimsby Jr. erstellt gouf. Et weist d'Resultat vu Sonata's built-in Opnahm a Schreiwen-Leveling Workflow.</p>
-<p>Copyright 2026 Jim Grimsby Jr. Erlaabnes gëtt fir d'Benotzung, Kopie, Redistributioun an d'Generatioun vu Sprooch mat dëser synthetescher Stëmm fir all legal Zweck. Generéiert Sprooch muss net als authentesch Aufnahme vum Jim Grimsby Jr. representéiert ginn, an d'Benotzung vun der Stëmm implizéiert net seng Ënnerstëtzung.</p>
-<h3>Optional AI Restauratioun</h3>
-<p>Auswielen <strong>Reinigt a restauréiert d'Aufnahmen mat AI</strong> wann de Lautsprecher mat Musek, Ëmfeldlärm, Schimmer, Echo oder schwéier Aufnahmeschäden gemëscht ass.</p>
-<p>Déi éischt Notzung erfuerdert e grousse Download mat enger separater Python Runtime, CPU PyTorch, Resemble Enhance, a Modelldateien. Sonata bitt fir Erlaabnes virum Installatioun. Restauratioun kann vill méi laang daueren wéi normal Kloning.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Et ass erlaabt, dës syntheetesch Stëmm fir all gesetzlechen Zweck ze benotzen, ze kopéieren, weiderzeverdeelen a Sprooch domat ze generéieren. Generéiert Sprooch däerf net als eng authentesch Opnam vum Jim Grimsby Jr. duergestallt ginn. D’Benotzung vun der Stëmm bedeit net seng Ënnerstëtzung.</p><h3>Optional AI Restauratioun</h3>
+<p>Auswielen <strong>Reinigt a restauréiert d'Aufnahmen mat AI</strong> wann de Spriecher mat Musek, Ëmfeldlärm, Schimmer, Echo oder schwéier Aufnahmeschäden gemëscht ass.</p>
+<p id="restoration-onnx">Déi éischt Notzung, och no engem Upgrade vun enger aler Restauratioun, brauch ongeféier 1,5 GB gepréift ONNX-Modeller a numeresch Komponenten. Sonata freet virum Download no Erlaabnis. Et benotzt Sonata-Python an ONNX Runtime nees; PyTorch gëtt net installéiert. E feelgeschloenen Download léisst déi al Installatioun intakt. Eréischt no enger erfollegräicher Restauratioun duerch dat neit Ëmfeld läscht Sonata déi al Python-, PyTorch- a Modellinstallatioun just fir Restauratioun. Quellopnamen a Stëmmbanke bleiwen erhalen. Restauratioun ka vill méi laang dauere wéi normalt Klonen.</p>
 <p>Déi restauréiert Opnahm gëtt an der Generéiert Pocket Stëmmbank mat <code>-resemble-enhanced.wav</code> an hirem Numm, sou datt Dir et direkt auditiéiere kënnt.</p>
 <p>Während der Entwécklung huet d'Restauratioun d'Stëmm vum Robert Browning aus enger Aufnahme vun 1888 erëmfonnt. Et huet och eng nëtzlech Stëmm aus enger Statioun Identifikatioun isoléiert gemëscht mat Musek an engem Live Baseball Publikum. Schlussendlech huet et genuch Stëmmsinformatioun aus der lauter Apollo 11 Mondlanding Transmissioun erëmfonnt fir eng kloer, verständlech PocketTTS Stëmm ze kreéieren, obwuel d'Klon de Radio-ähnleche Sound vun der Transmissioun behalen huet. Vill PocketTTS Stëmmklonen, déi während der Entwécklung gemaach goufen, wier ouni dëse Restoratiounsschrëtt net méiglech gewiescht.</p>
 <p>D'AI Restauratioun ass optional, an eng reng Quell sollt normalerweis ouni se klonéiert ginn. D'Resultater hänken nach ëmmer vun der Opnahm of, also lauschtert souwuel op d'preservéiert restauréiert Opnahm wéi och op de fäerdege Clone.</p>
@@ -257,13 +270,12 @@ li { margin: .3rem 0; }
 <li>Bestätegt d'Sicherung.</li>
 </ol>
 <p>Wann déi geläscht Stëmm aktiv war, wielt Sonata eng aner verfügbar Pocket Stëmm virum Entfernen, sou datt d'Sprooch net verléiert gëtt. Pocket muss op d'mannst eng Stëmm behalen; installéiert eng aner Stëmm ier Dir probéiert déi lescht ze läschen.</p>
-<p>D'Scheedung entfernt de generéierte Stëmmbank a seng assoziéiert <code>-source.wav</code> an <code>-resemble-enhanced.wav</code> Et läscht keng separat Backup, déi Dir an anere Plazen hält.</p>
-<h2>Pocket Parameter</h2>
+<p>D’Läsche läscht déi generéiert Stëmmbank an hir verbonne Fichieren <code>-source.wav</code> an <code>-resemble-enhanced.wav</code>. Separat Sécherheetskopien op enger anerer Plaz ginn net geläscht.</p><h2>Pocket Parameter</h2>
 <p>Open <strong>Sonata Pocket Voice Manager</strong> a wielen <strong>Parameteren</strong>.</p>
 <p>Den Dialog enthält:</p>
 <ul>
-<li><strong>Temperatur</strong>, vun 0,1 bis 2.0. Niddreg Wäerter produzéieren normalerweis méi konsequent a virausgesot Sprooch.</li>
-<li><strong>End-of-Speech Schwellenwert</strong>, vun -10.0 bis 0.0. Dëst kontrolléiert wann Pocket decidéiert datt d'Wuert eriwwer ass. De Standard ass -4.0.</li>
+<li>Temperatur (Temperature), vun 0.0 bis 2.0. Méi kleng Wäerter ginn normalerweis méi konsequent a virausseebar Sprooch; 0.0 schalt d’Sampling-Zoufällegkeet aus. De Standard ass 0.1.</li>
+<li>Sproochennschwell (End-of-speech threshold), vun -10.0 bis 0.0. Bestëmmt, wéini Pocket d’Sprooch als fäerdeg ugesäit. De Standard ass -2.0.</li>
 <li><strong>De Standarde wiederherstellen</strong>, déi déi aktuell Defaulten restauréieren.</li>
 </ul>
 <p>Benotzt Up an Down Arrow an all Editefeld fir de Wäert ëm 0,1 ze änneren.</p>
@@ -319,8 +331,7 @@ li { margin: .3rem 0; }
 <li>Den NVDA Log spueren.</li>
 <li>D'Logging Niveau op säin normalen Accord wann d'Tester fäerdeg ass.</li>
 </ol>
-<p>Eng net eréischt debug Log kann Text enthalen, deen Dir getippt oder gelies hutt, Datei Weeër, Kontnamen an aner privat Informatiounen.</p>
-<p>Wann Dir e Problem bericht, gitt d'Add-on Versioun, NVDA Versioun, gewielt Voice, Variant, Speaker, wat Dir gemaach hutt, wat Dir erwaart hutt, an wat stattdessen geschitt ass.</p>
+<p>En net redigéierten Debug-Protokoll kann Text enthalen, deen Dir getippt oder gelies hutt, Dateipied, Kontennimm an aner privat Informatiounen. Iwwerpréift en, éier Dir en ëffentlech deelt.</p><p>Wann Dir e Problem bericht, gitt d'Add-on Versioun, NVDA Versioun, gewielt Voice, Variant, Speaker, wat Dir gemaach hutt, wat Dir erwaart hutt, an wat stattdessen geschitt ass.</p>
 <h2>Schnell Referenz</h2>
 <p>Fir Modeller ze installéieren oder ze entfernen:</p>
 <p><strong>NVDA Menü &gt; Tools &gt; Sonata Sherpa Voice Manager</strong></p>
@@ -329,6 +340,6 @@ li { margin: .3rem 0; }
 <p>Fir Pocket Voice ze klonen, erofzelueden, virze kucken, ëmzesetzen oder ze läschen:</p>
 <p><strong>NVDA Menü &gt; Präferenzen &gt; Astellungen &gt; Sonata Pocket Voice Manager</strong></p>
 <p>D'Pocket Kategorie gëtt nëmmen ugesinn wann e kompatibel Pocket Modell installéiert ass.</p>
-<section id="release-project-information"><h2>Projetinformatioun</h2><p><strong>Autor an Kontakt: </strong><a href="mailto:jbgrimsby@gmail.com">De Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Lizenz: </strong>Sonata Sherpa Voices ass gratis Software déi ënner der GNU General Public License Versioun 3 oder enger méi spéider Versioun verëffentlecht gëtt. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL Versioun 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Kreditter a Lizenzen</h2><p>Sonata Sherpa Voices integréiert oder baut op d'Aarbecht vun den folgenden Leit a Projeten op. Hiren Contributiounen bleiwen ënner hiren respektive Lizenzen.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA Add-on  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa Contribuenten</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Zougang a Bäitrag</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 oder méi spéit mat Ausnahmen vum NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai an d'Bezueler</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT-Code; Modell- a Stëmmlizenzen variéieren</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA Integratioun  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 mat Erlaabnes</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX Export a Schlussfolgerungen  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 Code; CC BY 4.0 Modell Gewiicht</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft an d'Contributoren</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Iwwersetzungen</h2><p>Eng net-englesch Iwwersetzungen goufen mat automatiséierten Iwwersetzungstools produzéiert an als Beta-Übersetzungen zur Verfügung gestallt. Korrektiounen vun natierlech schwéier Communautéit Membere sinn wëllkomm. Englesch Dokumentatioun ass autoriséiert wann d'Formatioun ënnerscheet.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>Neies an 2026.3</h2><p id="whats-new-models">Nei Modellfamillen a Stëmmen: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS, AuroraTTS; Kokoro 7M English, Nabra Arabic, Noa Hebrew; zousätzlech sanoTTS-Stëmmen an offiziell gehoste Pocket-Modeller fir Hindi an Indonesesch. Kuckt d’Detailer vun all Modell fir Disponibilitéit, Hardwareufuerderungen a Lizenzrestriktiounen.</p><p id="whats-new-features">Nei Funktiounen: Pocket English bitt dräi Modellgréisste mat enger gemeinsamer Stëmmbankbibliothéik a separat gespäicherte Bankwahlen. Optional Modellspäicherung a Virbereedung vu Sprooch/Schwätzen am Viraus reduzéiere Wiesselpausen. KI-Restauratioun brauch kee PyTorch méi. Nei Pocket-Stëmmen erschéngen am Stëmmring ouni NVDA-Neistart, a kuerz Tipp-/Navigatiounssprooch fänkt éischter un. Déi uewe genannte Sektiounen erklären d’Funktiounen an d’Zouverlässegkeetsgrenze vun de klenge Pocket-Modeller.</p><p id="whats-new-fixes">Wichteg Korrekturen: Feelend Modelldownloads an Installatiouns-/Updateberichter goufe reparéiert; Pocket-Spriecherwiessel an Ëmbenennen/Läsche vu Stëmme goufe korrigéiert; gemëschtsproochegen Text, onsichtbar Formatéierung a Wuertgrenzen a Sproochen ouni Espacë goufe verbessert. Sproocherhuelung a Positiounsberichter vu Liest alles si verbessert, ouni Virgeneréierung ewechzehuelen. Downloads benotzen d’Windows-Verifikatioun vun Zertifikat a Hostnumm.</p></section><section id="release-project-information"><h2>Projet Informatiounen</h2><p><strong>Auteur a Kontakt: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Lizenz: </strong>Sonata Sherpa Voices ass gratis Software verëffentlecht ënner der GNU General Public License Versioun 3 oder all spéider Versioun. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Credits a Lizenzen</h2><p>Sonata Sherpa Voices integréiert oder baut op Aarbecht vun de folgende Leit a Projeten. Hir Bäiträg bleiwen ënner hirer jeweileger Lizenz.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Iwwersetzungen</h2><p>Iwwerpréiwung vun der Iwwersetzung: Fréier hollännesch an tierkesch Bäiträg behalen d’Unerkennung fir d’Iwwerpréiwung duerch Mammesproochler. Nei Ergänzunge fir 2026.3 si mat KI-Hëllef iwwersat a goufen nach net vu Mammesproochler iwwerpréift. Aner net-englesch Handbicher bleiwen Beta-Iwwersetzungen; bei Ofwäichunge gëllt den englesche Guide. Korrekturen vu Mammesproochler Gemeinschaftsmemberen si wëllkomm. Englesch Dokumentatioun ass autoritär wann d'Formuléierung anescht ass.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p>Dutch translation and human review: Timon van Hasselt</p></section></main>
 </body>
 </html>

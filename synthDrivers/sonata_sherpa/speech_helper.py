@@ -4,6 +4,7 @@ This file deliberately imports no NVDA modules.  It owns every neural model
 and sends signed 16-bit mono PCM back to the NVDA-side client.
 """
 import asyncio
+from collections import OrderedDict
 import importlib.util
 import json
 import os
@@ -12,11 +13,13 @@ import sys
 import threading
 import time
 import traceback
+import unicodedata
 import wave
 from multiprocessing.connection import Listener
 from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
+POCKET_SPEAKER_CACHE_SIZE = 4
 ADDON_ROOT = BASE.parents[1]
 LIBS = ADDON_ROOT / "libs"
 for path in (os.fspath(LIBS), os.fspath(BASE)):
@@ -34,7 +37,8 @@ def _load_module(name, path):
     return module
 
 sherpa = _load_module("sonata_helper_sherpa", BASE / "helper_sherpa_backend.py")
-pocket_module = _load_module("sonata_helper_pocket", BASE / "pocket_native_engine.py")
+pocket_cpp_module = _load_module("sonata_helper_pocket_cpp", BASE / "pocket_cpp_engine.py")
+pocket_rust_module = _load_module("sonata_helper_pocket_rust", BASE / "pocket_rust_engine.py")
 pocket_legacy_module = _load_module(
     "sonata_helper_pocket_legacy",
     BASE / "pocket_native_legacy_engine.py",
@@ -64,14 +68,45 @@ nabra_module = _load_module(
     "sonata_helper_nabra",
     BASE / "nabra_onnx_engine.py",
 )
+kokoro_misaki_module = _load_module(
+    "sonata_helper_kokoro_misaki",
+    BASE / "kokoro_misaki_engine.py",
+)
 phoonnx_module = _load_module("sonata_helper_phoonnx", BASE / "phoonnx_engine.py")
 sanotts_module = _load_module("sonata_helper_sanotts", BASE / "sanotts_engine.py")
+ito_module = _load_module("sonata_helper_ito", BASE / "ito_engine.py")
+silero_module = _load_module("sonata_helper_silero", BASE / "silero_engine.py")
+spoken_words_module = _load_module("sonata_helper_spoken_words", BASE / "_spokenWords" / "__init__.py")
 espeak_module = _load_module(
     "sonata_helper_espeak",
     BASE / "espeak_fallback_engine.py",
 )
+text_sanitization_module = _load_module(
+    "sonata_helper_text_sanitization",
+    BASE / "text_sanitization.py",
+)
 
 _BOUNDARY_RE = re.compile(r"(?<=[.!?…;:,])\s+")
+from text_boundaries import safe_cut, TextBoundaryError
+
+
+def _sanitize_model_message(message):
+    """Copy/normalize a request once before any engine receives it."""
+
+    cleaned = dict(message)
+    # Older/incomplete snapshots can explicitly contain None. dict.get's
+    # default only handles a missing key; it does not replace that sentinel.
+    # Normalize at the shared boundary and preserve intentional zero values.
+    for name, default in (("rate", 50), ("volume", 100), ("pitch", 50),
+                          ("playback_speed", 1.0)):
+        if cleaned.get(name) is None:
+            cleaned[name] = default
+    cleaned["text"] = text_sanitization_module.sanitize_text(
+        cleaned.get("text", "")
+    )
+    return cleaned
+
+
 def _split_pocket_text(text, target=180, maximum=220):
     text = " ".join(str(text).split())
     if not text:
@@ -81,9 +116,7 @@ def _split_pocket_text(text, target=180, maximum=220):
     spans = []
     for span in _BOUNDARY_RE.split(text):
         while len(span) > maximum:
-            cut = span.rfind(" ", 0, maximum + 1)
-            if cut < 1:
-                cut = maximum
+            cut = safe_cut(span, maximum)
             spans.append(span[:cut].strip())
             span = span[cut:].strip()
         if span:
@@ -122,9 +155,7 @@ def _split_sherpa_text(
         for piece in boundary_re.split(line):
             piece = piece.strip()
             while len(piece) > first_maximum:
-                cut = piece.rfind(" ", 0, first_maximum + 1)
-                if cut < 1:
-                    cut = first_maximum
+                cut = safe_cut(piece, first_maximum)
                 spans.append(piece[:cut].strip())
                 piece = piece[cut:].strip()
             if piece:
@@ -153,7 +184,100 @@ def _sherpa_chunk_silence_ms(text, requested_ms):
     return requested_ms if has_sentence_ending else 0
 
 
+def _prepare_silero_request(text, language, character_mode=False):
+    """Use sourced words, without treating an alphabet as a word dictionary."""
+    if not isinstance(text, str):
+        raise silero_module.UnsupportedInputError("Silero text must be a string")
+    if character_mode:
+        packet = spoken_words_module.character_packet(text, language)
+        unknown = [unit for unit, words, kind in packet if words is None]
+        if unknown:
+            points = sorted({ord(ch) for unit in unknown for ch in unit})
+            raise silero_module.UnsupportedInputError("Character names unavailable: " + ", ".join("U+%04X" % code for code in points), points)
+        expanded = spoken_words_module.join_character_packet(packet, language)
+        if any(ch.isdecimal() for ch in expanded):
+            raise silero_module.UnsupportedInputError("Unexpanded digits in character request")
+        return expanded
+    # Prefer a bounded bundled identity for an ordinary isolated letter too.
+    # Resolve before NFC so unsupported character-mode reports retain raw units.
+    isolated_words = spoken_words_module.isolated_character_words(text, language)
+    if isolated_words is not None:
+        return isolated_words
+    # Preserve original codepoints for an unnamed isolated grapheme too.
+    from sonata_helper_spoken_words.uniseg.graphemecluster import grapheme_clusters
+    raw_units = iter(grapheme_clusters(text.strip()))
+    raw_unit = next(raw_units, None)
+    if raw_unit is not None and next(raw_units, None) is None:
+        packet = spoken_words_module.character_packet(raw_unit, language)
+        if any(words is None for _, words, _ in packet):
+            points = sorted({ord(ch) for ch in raw_unit})
+            raise silero_module.UnsupportedInputError("Character names unavailable: " + ", ".join("U+%04X" % code for code in points), points)
+    text = unicodedata.normalize("NFC", text)
+    code = spoken_words_module.locale_code(language)
+    names = spoken_words_module._LETTERS.get(code, {})
+    from sonata_helper_spoken_words.uniseg.graphemecluster import grapheme_clusters
+    probe = text if character_mode else text.strip()
+    isolated = len(list(grapheme_clusters(probe))) == 1 and not probe.isspace()
+    key = spoken_words_module._letter_key(probe, language)
+    punctuation_only = bool(probe) and not any(ch.isalnum() for ch in probe)
+    if character_mode or isolated or key in names or punctuation_only:
+        text = probe
+        symbol_names = spoken_words_module.symbols(language)
+        if key in names and len(key) > 1:
+            expanded = names[key]
+        else:
+            if code in spoken_words_module._NATIVE_GRAPHEME_LANGUAGES:
+                units = list(grapheme_clusters(text))
+            elif code == 'sr':
+                units = spoken_words_module._serbian_spelling_units(text)
+            elif code == 'sw':
+                units = spoken_words_module._swahili_spelling_units(text)
+            elif code == 'inh':
+                units = spoken_words_module._ingush_spelling_units(text)
+            elif code == 'kaa':
+                units = spoken_words_module._karakalpak_spelling_units(text)
+            else:
+                units = text
+            unnamed = [unit for unit in units
+                       if not (spoken_words_module._letter_key(unit, language) in names
+                               or unit.isdecimal()
+                               or (code in spoken_words_module._NATIVE_GRAPHEME_LANGUAGES
+                                   and any(ch.isalpha() for ch in unit))
+                               or symbol_names.get(unit))]
+            if unnamed:
+                codes = ", ".join("U+%04X" % ord(ch) for unit in unnamed for ch in unit)
+                raise silero_module.UnsupportedInputError("Character names unavailable: " + codes, sorted({ord(ch) for unit in unnamed for ch in unit}))
+            expanded = spoken_words_module.spell(text, language)
+        missing = spoken_words_module.unresolved_spelling_units(text, language)
+        if missing and key not in names:
+            codes = ", ".join("U+%04X" % ord(ch) for unit in missing for ch in unit)
+            raise silero_module.UnsupportedInputError("Character names unavailable: " + codes)
+        if (expanded == text and not any(ch.isalnum() for ch in text)
+                and text and (character_mode or not text.isspace())
+                and text not in spoken_words_module.symbols(language)):
+            codes = ", ".join("U+%04X" % ord(ch) for ch in text)
+            raise silero_module.UnsupportedInputError("Character names unavailable: " + codes)
+    else:
+        expanded = spoken_words_module.basic(text, language)
+    if any(ch.isdecimal() for ch in expanded):
+        codes = sorted({"U+%04X" % ord(ch) for ch in expanded if ch.isdecimal()})
+        # Report only decimals still present verbatim in the original source;
+        # never infer a reverse position through number-word conversion.
+        points = sorted({ord(ch) for ch in text if ch.isdecimal() and ch in expanded})
+        raise silero_module.UnsupportedInputError("Number names unavailable: " + ", ".join(codes), points)
+    return expanded
+
+
 class ModelHost:
+    _MODEL_FIELDS = (
+        "sherpa_backend",
+        "engine", "pocket", "tiny", "optispeech", "glowtts", "fastpitch",
+        "matcha_fused", "mixer_tts", "nabra", "kokoro_misaki", "phoonnx", "sanotts", "ito", "silero",
+        "sample_rate", "pocket_metrics", "pocket_switch_metrics", "pocket_banks",
+        "pocket_active_voice", "pocket_active_speaker", "pocket_voice_state_cache",
+        "options",
+    )
+
     def __init__(self, command_pipe, event_pipe, authkey):
         self.command_pipe = command_pipe
         self.event_pipe = event_pipe
@@ -162,6 +286,14 @@ class ModelHost:
         self.events = None
         self.send_lock = threading.Lock()
         self.model_lock = threading.RLock()
+        self.sherpa_backend = sherpa
+        self.prepare_lock = threading.Lock()
+        self.prepare_epoch = 0
+        self.client_prepare_epoch = 0
+        self.prepare_pending = None
+        self.prepare_worker = None
+        self.prepare_inflight = None
+        self.prepare_closed = False
         self.schedule_lock = threading.RLock()
         self.worker = None
         self.pending_speech = None
@@ -177,19 +309,275 @@ class ModelHost:
         self.matcha_fused = None
         self.mixer_tts = None
         self.nabra = None
+        self.kokoro_misaki = None
         self.phoonnx = None
         self.sanotts = None
+        self.ito = None
+        self.silero = None
         self.sample_rate = 24000
         self.pocket_metrics = None
+        self.pocket_switch_metrics = None
         self.pocket_banks = {}
         # Keep the selected Pocket bank as non-evictable model state.  The
         # ordinary voice cache may be cleared or evicted; active speech must
         # not return to disk until the speaker changes or Pocket unloads.
         self.pocket_active_voice = None
+        self.pocket_active_speaker = None
+        # Event-oriented clients can alternate among several speakers for very
+        # short utterances.  Keep a small set of prepared embeddings in memory
+        # so switching does not reopen and reshape the same .npy files.
+        self.pocket_voice_state_cache = OrderedDict()
         self.options = {
             "speaker": 0, "length_scale": 1.0,
             "noise_scale": 0.667, "noise_w": 0.8,
         }
+        self.model_retention_enabled = False
+        self.model_retention_count = 1
+        self.model_cache = OrderedDict()
+        self.current_model_key = None
+        self.current_model_result = None
+
+    def _snapshot_model(self):
+        state = {name: getattr(self, name) for name in self._MODEL_FIELDS}
+        state["options"] = dict(self.options)
+        return state
+
+    def _reset_model_fields(self):
+        self.engine = self.pocket = self.tiny = self.optispeech = None
+        self.glowtts = self.fastpitch = self.matcha_fused = None
+        self.mixer_tts = self.nabra = self.kokoro_misaki = None
+        self.phoonnx = self.sanotts = self.ito = None
+        self.silero = None
+        self.sample_rate = 24000
+        self.pocket_metrics = self.pocket_switch_metrics = None
+        self.pocket_banks = {}
+        self.pocket_active_voice = self.pocket_active_speaker = None
+        self.pocket_voice_state_cache = OrderedDict()
+        self.options = {"speaker": 0, "length_scale": 1.0, "noise_scale": 0.667, "noise_w": 0.8}
+
+    @staticmethod
+    def _close_model_state(state, model_key=None):
+        if state.get("engine") == "sherpa" and model_key and model_key.startswith("load_sherpa:"):
+            state.get("sherpa_backend", sherpa).drop_voice(model_key[len("load_sherpa:"):])
+        seen = set()
+        for name in ("pocket", "tiny", "optispeech", "glowtts", "fastpitch",
+                     "matcha_fused", "mixer_tts", "nabra", "kokoro_misaki",
+                     "phoonnx", "sanotts", "ito", "silero"):
+            item = state.get(name)
+            if item is None or id(item) in seen:
+                continue
+            seen.add(id(item))
+            close = getattr(item, "close", None)
+            if callable(close):
+                close()
+
+    def _trim_model_cache(self):
+        limit = self.model_retention_count if self.model_retention_enabled else 0
+        while len(self.model_cache) > limit:
+            key, entry = self.model_cache.popitem(last=False)
+            self._close_model_state(entry["state"], key)
+
+    def _close_all_models(self):
+        current_state = self._snapshot_model()
+        if current_state.get("engine") == "sherpa":
+            self.sherpa_backend.deactivate_voice(False)
+        self._close_model_state(current_state, self.current_model_key)
+        for key, entry in self.model_cache.items():
+            self._close_model_state(entry["state"], key)
+        self.model_cache.clear()
+        self._reset_model_fields()
+        self.current_model_key = None
+        self.current_model_result = None
+
+    def set_model_retention(self, enabled, count):
+        if not enabled:
+            self.invalidate_preparation()
+        self.model_retention_enabled = bool(enabled)
+        self.model_retention_count = max(1, min(16, int(count or 1)))
+        with self.prepare_lock:
+            self.sherpa_backend.set_retention(self.model_retention_count if self.model_retention_enabled else 0)
+            self._trim_model_cache()
+        return {"enabled": self.model_retention_enabled, "count": self.model_retention_count}
+
+    def _model_key(self, command, message):
+        if command == "load_pocket":
+            return "pocket:" + str(message["voice_id"])
+        return command + ":" + os.path.normcase(os.path.abspath(message["config_path"]))
+
+    def _switch_cached_model(self, command, message, loader):
+        if self._model_key(command, message) == self.current_model_key and self.current_model_result is not None:
+            return self.current_model_result
+        with self.prepare_lock:
+            inflight = self.prepare_inflight
+        if inflight is not None and inflight[0] == self._model_key(command, message):
+            if not inflight[1].wait(85):
+                raise RuntimeError("The requested reserve model is still loading")
+        # Preparation commits reserve state under this lock. Stop inference before
+        # acquiring it; the inference worker also owns it while generating.
+        if not self.stop_generation(wait=True):
+            raise RuntimeError("The previous Sonata utterance is still stopping")
+        with self.model_lock:
+            return self._switch_cached_model_locked(command, message, loader)
+
+    def _switch_cached_model_locked(self, command, message, loader):
+        key = self._model_key(command, message)
+        if key == self.current_model_key and self.current_model_result is not None:
+            return self.current_model_result
+        if not self.stop_generation(wait=True):
+            raise RuntimeError("The previous Sonata utterance is still stopping")
+        if self.current_model_key is not None:
+            state = self._snapshot_model()
+            if state.get("engine") == "sherpa":
+                self.sherpa_backend.deactivate_voice(self.model_retention_enabled)
+            if self.model_retention_enabled:
+                self.model_cache[self.current_model_key] = {
+                    "state": state, "result": self.current_model_result,
+                }
+                self.model_cache.move_to_end(self.current_model_key)
+            else:
+                self._close_model_state(state, self.current_model_key)
+        self._reset_model_fields()
+        # The previous engine has been detached. A failed replacement must not
+        # leave its old key/result claiming that released engine is still warm.
+        self.current_model_key = None
+        self.current_model_result = None
+        cached = self.model_cache.pop(key, None)
+        if cached is not None:
+            for name, value in cached["state"].items():
+                setattr(self, name, value)
+            self.current_model_key = key
+            self.current_model_result = cached["result"]
+            if command == "load_sherpa":
+                info = self.sherpa_backend.ensure_voice(message["config_path"]).result()
+                self.sample_rate = int(info.audio.sample_rate)
+            if command == "load_pocket" and self.pocket_banks != {int(k): v for k, v in message["banks"].items()}:
+                self.current_model_result = self.update_pocket_voices(message)
+            self._trim_model_cache()
+            return self.current_model_result
+        try:
+            result = loader(message)
+        except Exception:
+            # A reserve may have consumed the memory required by the requested
+            # model. Discard every inactive model and make one clean retry.
+            for cached_key, entry in self.model_cache.items():
+                self._close_model_state(entry["state"], cached_key)
+            self.model_cache.clear()
+            partial_state = self._snapshot_model()
+            if partial_state.get("engine") == "sherpa":
+                self.sherpa_backend.deactivate_voice(False)
+            self._close_model_state(partial_state, key)
+            self.sherpa_backend.clear_warm_models()
+            self._reset_model_fields()
+            result = loader(message)
+        self.current_model_key = key
+        self.current_model_result = result
+        self._trim_model_cache()
+        return result
+
+    def invalidate_preparation(self, closing=False):
+        """Native construction may finish, but stale work can never activate."""
+        with self.prepare_lock:
+            self.prepare_epoch += 1
+            self.prepare_pending = None
+            self.prepare_closed = self.prepare_closed or closing
+
+    def prepare_model(self, command, message):
+        allowed = {"load_sherpa", "load_pocket", "load_tiny", "load_sanotts",
+                   "load_optispeech", "load_glowtts", "load_fastpitch",
+                   "load_matcha_fused", "load_mixer_tts", "load_silero",
+                   "load_nabra", "load_kokoro_misaki", "load_phoonnx", "load_ito"}
+        if command not in allowed or not self.model_retention_enabled:
+            return {"accepted": False}
+        key = self._model_key(command, message)
+        # The request is only a hint. Do not wait for current inference, change
+        # options, start another helper, download anything or select a voice.
+        if key == self.current_model_key or key in self.model_cache:
+            return {"accepted": True, "already_warm": True}
+        with self.prepare_lock:
+            if self.prepare_closed:
+                return {"accepted": False}
+            if (self.prepare_inflight is not None and self.prepare_inflight[0] == key
+                    and self.prepare_inflight[2] == self.prepare_epoch):
+                return {"accepted": True, "loading": True}
+            self.prepare_epoch += 1
+            self.prepare_pending = (self.prepare_epoch, command, dict(message), key)
+            if self.prepare_worker is None or not self.prepare_worker.is_alive():
+                self.prepare_worker = threading.Thread(target=self._prepare_models,
+                    name="SonataReserveLoader", daemon=True)
+                self.prepare_worker.start()
+        return {"accepted": True}
+
+    def _prepare_models(self):
+        while True:
+            with self.prepare_lock:
+                job = self.prepare_pending
+                self.prepare_pending = None
+                if job is None or self.prepare_closed:
+                    self.prepare_worker = None
+                    return
+                ready = threading.Event()
+                self.prepare_inflight = (job[3], ready, job[0])
+            epoch, command, message, key = job
+            candidate = None
+            state = None
+            started = time.perf_counter()
+            status = "discarded"
+            try:
+                with self.model_lock:
+                    if not self.model_retention_enabled or key == self.current_model_key or key in self.model_cache:
+                        continue
+                    # The constructing model occupies one of the user's reserve
+                    # slots, not an uncounted additional cache allocation.
+                    while len(self.model_cache) >= self.model_retention_count:
+                        old_key, old = self.model_cache.popitem(last=False)
+                        self._close_model_state(old["state"], old_key)
+                candidate = ModelHost("reserve-only", "reserve-only", b"")
+                if command == "load_sherpa":
+                    # Sherpa's compatibility module has mutable singleton state.
+                    # A private module owns the reserve handle; never temporarily
+                    # swap the speaking backend or its language/options.
+                    spec = importlib.util.spec_from_file_location("_sonata_reserve_sherpa", BASE / "helper_sherpa_backend.py")
+                    backend = importlib.util.module_from_spec(spec)
+                    spec.loader.exec_module(backend)
+                    candidate.sherpa_backend = backend
+                result = getattr(candidate, command)(message)
+                state = candidate._snapshot_model()
+                with self.model_lock:
+                    with self.prepare_lock:
+                        valid = (epoch == self.prepare_epoch and not self.prepare_closed
+                                 and self.model_retention_enabled)
+                        if valid and key != self.current_model_key and key not in self.model_cache:
+                            self.model_cache[key] = {"state": state, "result": result}
+                            state = None
+                            status = "ready"
+                            self._trim_model_cache()
+            except Exception as error:
+                status = "failed"
+                # Speculation must not report a speech-request error or discard
+                # the active/resident models to retry an allocation failure.
+                self._report_preparation({"event":"model_prepared", "status":status,
+                                          "model_key":key, "error":str(error)})
+            finally:
+                try:
+                    if state is not None:
+                        self._close_model_state(state, key)
+                    elif candidate is not None and status == "failed":
+                        self._close_model_state(candidate._snapshot_model(), key)
+                    if status != "failed":
+                        self._report_preparation({"event":"model_prepared", "status":status,
+                                                  "model_key":key, "load_ms":int((time.perf_counter()-started)*1000)})
+                finally:
+                    with self.prepare_lock:
+                        self.prepare_inflight = None
+                        ready.set()
+
+    def _report_preparation(self, message):
+        try:
+            self.send(message)
+        except (EOFError, OSError):
+            # A helper connection can close while an uncancellable constructor
+            # finishes. Do not strand demand waiters or restart a dead connection.
+            pass
 
     def send(self, message):
         with self.send_lock:
@@ -199,6 +587,9 @@ class ModelHost:
         if not self.cancel_event.is_set():
             self.cancel_requested_at = time.perf_counter()
         self.cancel_event.set()
+        cancel = getattr(self.pocket, "cancel", None)
+        if cancel is not None:
+            cancel()
         with self.schedule_lock:
             pending = self.pending_speech
             self.pending_speech = None
@@ -250,6 +641,7 @@ class ModelHost:
                     self._start_speech_locked(next_message)
 
     def cancel_speech(self, speech_id=None):
+        self.invalidate_preparation()
         with self.schedule_lock:
             if self.pending_speech is not None and (
                 speech_id is None or self.pending_speech["request_id"] == speech_id
@@ -261,8 +653,14 @@ class ModelHost:
                 if not self.cancel_event.is_set():
                     self.cancel_requested_at = time.perf_counter()
                 self.cancel_event.set()
+                cancel = getattr(self.pocket, "cancel", None)
+                if cancel is not None:
+                    cancel()
 
     def _release_matcha_fused(self):
+        if self.silero:
+            self.silero.close()
+            self.silero = None
         if self.matcha_fused:
             self.matcha_fused.close()
             self.matcha_fused = None
@@ -272,18 +670,48 @@ class ModelHost:
         if self.nabra:
             self.nabra.close()
             self.nabra = None
+        if self.kokoro_misaki:
+            self.kokoro_misaki.close()
+            self.kokoro_misaki = None
         if self.phoonnx:
             self.phoonnx.close()
             self.phoonnx = None
         if self.sanotts:
             self.sanotts.close()
             self.sanotts = None
+        if self.ito:
+            self.ito.close()
+            self.ito = None
+
+    def load_ito(self, message):
+        if not self.stop_generation(wait=True):
+            raise RuntimeError("The previous Sonata utterance is still stopping")
+        with self.model_lock:
+            self._release_matcha_fused()
+            config_path = Path(message["config_path"])
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            self.ito = ito_module.ItoEngine(
+                config_path, message.get("espeak_data_parent")
+            )
+            self.pocket = None
+            self.pocket_active_voice = None
+            self.tiny = self.optispeech = self.glowtts = self.fastpitch = None
+            self.engine = "ito"
+            self.sample_rate = self.ito.sample_rate
+            self.options.update({"speaker": 0})
+            return {
+                "voice_id": config.get("id", config_path.parent.name),
+                "supports_streaming_output": True,
+                "sample_rate": self.sample_rate,
+                "speakers": {0: config.get("name", "Ito")},
+                "options": dict(self.options),
+            }
 
     def load_sherpa(self, message):
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
         with self.model_lock:
-            info = sherpa.ensure_voice(message["config_path"]).result()
+            info = self.sherpa_backend.ensure_voice(message["config_path"]).result()
             self.engine = "sherpa"
             self.pocket = None
             self.pocket_active_voice = None
@@ -460,6 +888,26 @@ class ModelHost:
                 "options": dict(self.options),
             }
 
+    def load_silero(self, message):
+        if not self.stop_generation(wait=True):
+            raise RuntimeError("The previous Sonata utterance is still stopping")
+        with self.model_lock:
+            self._release_matcha_fused()
+            self.silero = silero_module.SileroEngine(message["config_path"])
+            self.engine = "silero"
+            self.sample_rate = self.silero.sample_rate
+            config = self.silero.config
+            self.options.update({"speaker": int(config.get("default_speaker", min(self.silero.speakers)))})
+            if self.options["speaker"] not in self.silero.speakers:
+                raise ValueError("Silero default voice is unavailable")
+            return {
+                "voice_id": config.get("id", Path(message["config_path"]).parent.name),
+                "supports_streaming_output": False,
+                "sample_rate": self.sample_rate,
+                "speakers": self.silero.speakers,
+                "options": dict(self.options),
+            }
+
     def load_mixer_tts(self, message):
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
@@ -522,6 +970,28 @@ class ModelHost:
                 "options": dict(self.options),
             }
 
+    def load_kokoro_misaki(self, message):
+        if not self.stop_generation(wait=True):
+            raise RuntimeError("The previous Sonata utterance is still stopping")
+        with self.model_lock:
+            self._release_matcha_fused()
+            config_path = Path(message["config_path"])
+            config = json.loads(config_path.read_text(encoding="utf-8"))
+            self.kokoro_misaki = kokoro_misaki_module.KokoroMisakiEngine(config_path)
+            self.pocket = None
+            self.pocket_active_voice = None
+            self.tiny = self.optispeech = self.glowtts = self.fastpitch = None
+            self.engine = "kokoro_misaki"
+            self.sample_rate = self.kokoro_misaki.sample_rate
+            self.options.update({"speaker": 0})
+            return {
+                "voice_id": config.get("id", config_path.parent.name),
+                "supports_streaming_output": False,
+                "sample_rate": self.sample_rate,
+                "speakers": {0: config.get("speaker_name", "Default speaker")},
+                "options": dict(self.options),
+            }
+
     def load_sanotts(self, message):
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
@@ -529,7 +999,11 @@ class ModelHost:
             self._release_matcha_fused()
             config_path = Path(message["config_path"])
             config = json.loads(config_path.read_text(encoding="utf-8"))
-            self.sanotts = sanotts_module.SanoTTSEngine(config_path)
+            self.sanotts = sanotts_module.SanoTTSEngine(
+                config_path,
+                message.get("espeak_dll"),
+                message.get("espeak_data_parent"),
+            )
             self.pocket = None
             self.pocket_active_voice = None
             self.tiny = None
@@ -553,18 +1027,18 @@ class ModelHost:
             self._release_matcha_fused()
             config_path = Path(message["config_path"])
             config = json.loads(config_path.read_text(encoding="utf-8"))
-            self.phoonnx = phoonnx_module.PhoonnxEngine(config_path)
+            self.phoonnx = phoonnx_module.PhoonnxEngine(config_path, espeak_data_parent=message.get("espeak_data_parent"))
             self.pocket = None
             self.pocket_active_voice = None
             self.tiny = self.optispeech = self.glowtts = self.fastpitch = None
             self.engine = "phoonnx"
             self.sample_rate = self.phoonnx.sample_rate
-            self.options.update({"speaker": 0})
+            self.options.update({"speaker": int(config.get("default_speaker", 0))})
             return {
                 "voice_id": config.get("id", config_path.parent.name),
-                "supports_streaming_output": False,
+                "supports_streaming_output": config.get("pipeline") == "phonon_native",
                 "sample_rate": self.sample_rate,
-                "speakers": {0: "Default speaker"},
+                "speakers": {int(k):v for k,v in config.get("speakers", {"0":"Default speaker"}).items()},
                 "options": dict(self.options),
             }
 
@@ -573,18 +1047,29 @@ class ModelHost:
             raise RuntimeError("The previous Sonata utterance is still stopping")
         with self.model_lock:
             self._release_matcha_fused()
+            self.pocket_voice_state_cache.clear()
             model_dir = Path(message["model_dir"])
             parameters = message["parameters"]
-            if (model_dir / "bundle.json").is_file():
-                self.pocket = pocket_module.PocketTTSOnnx(
-                    models_dir=model_dir,
-                    language=message.get("bundle", "english_2026-04"),
-                    tokenizer_path=message.get("tokenizer_path"),
-                    precision="int8",
+            if message.get("runtime") == "rust":
+                self.pocket = pocket_rust_module.PocketTTSRust(
+                    models_dir=model_dir, language=message["bundle"],
                     temperature=float(parameters["temperature"]),
-                    lsd_steps=int(parameters["lsd_steps"]),
                     eos_threshold=float(parameters["eos_threshold"]),
                 )
+            elif (model_dir / "bundle.json").is_file():
+                pocket_arguments = {
+                    "models_dir": model_dir,
+                    "language": message.get("bundle", "english_2026-04"),
+                    "tokenizer_path": message.get("tokenizer_path"),
+                    "precision": "int8",
+                    "temperature": float(parameters["temperature"]),
+                    "lsd_steps": int(parameters["lsd_steps"]),
+                    "eos_threshold": float(parameters["eos_threshold"]),
+                }
+                # Bundle-based Pocket models use the C++ runtime exclusively.
+                # A hidden Python fallback can mask a damaged DLL and silently
+                # restore the slower, behaviorally different inference path.
+                self.pocket = pocket_cpp_module.PocketTTSCpp(**pocket_arguments)
             else:
                 # Existing test106 English installations use the original
                 # flat ONNX export. Keep them usable until the user installs
@@ -631,6 +1116,10 @@ class ModelHost:
             speaker = int(message.get("speaker", 0))
             if speaker not in banks:
                 speaker = min(banks)
+            previous_paths = {
+                os.path.normcase(os.path.abspath(os.fspath(path)))
+                for path in self.pocket_banks.values()
+            }
             self.pocket_banks = banks
             # A cloned voice may replace an existing file at the same path.
             # Discard cached embeddings so its new contents take effect now.
@@ -640,8 +1129,15 @@ class ModelHost:
             state_cache = getattr(self.pocket, "_voice_state_cache", None)
             if state_cache is not None:
                 state_cache.clear()
+            self.pocket_voice_state_cache.clear()
             self.options["speaker"] = speaker
             self._pin_pocket_speaker(speaker)
+            prepare_cache = getattr(self.pocket, "prepare_voice_cache", None)
+            if callable(prepare_cache):
+                for path in banks.values():
+                    normalized = os.path.normcase(os.path.abspath(os.fspath(path)))
+                    if normalized not in previous_paths:
+                        prepare_cache(path)
             return {
                 "voice_id": message["voice_id"],
                 "supports_streaming_output": True,
@@ -656,13 +1152,32 @@ class ModelHost:
         bank = self.pocket_banks.get(speaker)
         if not bank or not Path(bank).is_file():
             raise RuntimeError("PocketTTS voice bank is unavailable")
-        if hasattr(self.pocket, "prepare_voice_state"):
-            self.pocket_active_voice = self.pocket.prepare_voice_state(bank)
-        else:
-            embeddings = self.pocket._get_voice_embeddings(bank)
-            self.pocket_active_voice = np.array(embeddings, copy=True)
+        cache_key = os.path.normcase(os.path.abspath(os.fspath(bank)))
+        prepared = self.pocket_voice_state_cache.pop(cache_key, None)
+        cache_hit = prepared is not None
+        if prepared is None:
+            if hasattr(self.pocket, "prepare_voice_state"):
+                prepared = self.pocket.prepare_voice_state(bank)
+            else:
+                embeddings = self.pocket._get_voice_embeddings(bank)
+                prepared = np.array(embeddings, copy=True)
+        self.pocket_voice_state_cache[cache_key] = prepared
+        while len(self.pocket_voice_state_cache) > POCKET_SPEAKER_CACHE_SIZE:
+            self.pocket_voice_state_cache.popitem(last=False)
+        self.pocket_active_voice = prepared
+        self.pocket_active_speaker = speaker
+        prepare_cache = getattr(self.pocket, "prepare_voice_cache", None)
+        if callable(prepare_cache):
+            prepared = prepare_cache(prepared)
+            self.pocket_voice_state_cache[cache_key] = prepared
+            self.pocket_active_voice = prepared
+        return cache_hit
 
     def set_options(self, values):
+        if self.engine == "silero" and values.get("speaker") is not None:
+            selected = int(values["speaker"])
+            if selected not in self.silero.speakers:
+                raise ValueError("Requested Silero voice is unavailable")
         if (
             self.engine == "pocket"
             and values.get("speaker") is not None
@@ -671,7 +1186,7 @@ class ModelHost:
             self._pin_pocket_speaker(values["speaker"])
         self.options.update({k: v for k, v in values.items() if v is not None})
         if self.engine == "sherpa":
-            sherpa.set_synth_options("active", **values).result()
+            self.sherpa_backend.set_synth_options("active", **values).result()
         return dict(self.options)
 
     def synthesize(self, message):
@@ -682,6 +1197,8 @@ class ModelHost:
         lookahead_wait_ms = 0
         captured_pcm = bytearray()
         event = "error"
+        fallback_engine = None
+        input_chars = len(message.get("text", "")) if isinstance(message.get("text", ""), str) else 0
 
         def emit_audio(pcm):
             nonlocal first_audio_at
@@ -694,6 +1211,11 @@ class ModelHost:
             self.send({"event": "audio", "request_id": request_id, "pcm": pcm})
 
         try:
+            if not isinstance(message.get("text", ""), str):
+                if self.engine == "silero":
+                    raise silero_module.UnsupportedInputError("Silero text must be a string")
+                raise TypeError("Speech text must be a string")
+            message = _sanitize_model_message(message)
             fallback_engine = message.get("fallback_engine")
             if fallback_engine == "espeak":
                 chunk_count = self._synthesize_espeak(message, emit_audio)
@@ -717,24 +1239,46 @@ class ModelHost:
                 chunk_count = self._synthesize_matcha_fused(message, emit_audio)
             elif self.engine == "mixer_tts":
                 chunk_count = self._synthesize_mixer_tts(message, emit_audio)
+            elif self.engine == "silero":
+                chunk_count = self._synthesize_silero(message, emit_audio)
             elif self.engine == "nabra":
                 chunk_count = self._synthesize_nabra(message, emit_audio)
+            elif self.engine == "kokoro_misaki":
+                chunk_count = self._synthesize_kokoro_misaki(message, emit_audio)
             elif self.engine == "phoonnx":
                 chunk_count = 0
-                for pcm in self.phoonnx.stream(message["text"], self.cancel_event.is_set):
+                for pcm in self.phoonnx.stream(message["text"], self.cancel_event.is_set, speaker=self.options.get("speaker", 0)):
                     if self.cancel_event.is_set():
                         break
                     emit_audio(pcm)
                     chunk_count += 1
+            elif self.engine == "ito":
+                chunk_count = self._synthesize_ito(message, emit_audio)
             else:
                 raise RuntimeError("No Sonata model is loaded")
             event = "cancelled" if self.cancel_event.is_set() else "audio_end"
             self.send({"event": event, "request_id": request_id})
-        except Exception as error:
-            self.send({
-                "event": "error", "request_id": request_id,
-                "error": str(error), "traceback": traceback.format_exc(),
-            })
+        except (Exception, SystemExit) as error:
+            boundary_failure = isinstance(error, TextBoundaryError)
+            unsupported = self.engine == "silero" and isinstance(error, silero_module.UnsupportedInputError)
+            if (self.engine == "silero" or fallback_engine == "espeak") and self.cancel_event.is_set():
+                event = "cancelled"
+                self.send({"event": "cancelled", "request_id": request_id})
+            else:
+                silero_failure = self.engine == "silero" and not fallback_engine and not boundary_failure
+                self.send({
+                    "event": "error", "request_id": request_id,
+                    "error": ("Silero could not complete this utterance (%s)" % type(error).__name__
+                              if silero_failure and not unsupported else str(error)),
+                    "traceback": ("".join(traceback.format_tb(error.__traceback__))
+                                  if silero_failure else traceback.format_exc()),
+                    "error_code": ("text_boundary_error" if boundary_failure else
+                                   "unsupported_silero_input" if unsupported else
+                                   "silero_request_error" if silero_failure else
+                                     "espeak_request_error" if fallback_engine == "espeak" else None),
+                    "partial_audio": first_audio_at is not None,
+                    "unsupported_codepoints": list(getattr(error, "unsupported_codepoints", ())) if unsupported else [],
+                })
         finally:
             finished_at = time.perf_counter()
             queued_at = message.get("_queued_at", started_at)
@@ -753,14 +1297,23 @@ class ModelHost:
                     f" pocketMinBufferMs={int((metrics.get('minimum_buffer_sec') or 0) * 1000)}"
                     f" pocketLowBufferEvents={metrics.get('low_buffer_events', 0)}"
                     f" pocketProduction={metrics.get('production_factor', 0):.3f}"
+                    f" pocketSpeaker={self.pocket_active_speaker}"
+                    f" pocketTemperature={metrics.get('temperature', self.pocket.temperature):.3f}"
+                    f" pocketLsdSteps={metrics.get('lsd_steps', self.pocket.lsd_steps)}"
+                    f" pocketEosThreshold={metrics.get('eos_threshold', self.pocket.eos_threshold):.3f}"
                 )
+                if self.pocket_switch_metrics:
+                    pocket_details += (
+                        f" pocketSpeakerSwitchMs={self.pocket_switch_metrics['elapsed_ms']:.3f}"
+                        f" pocketSpeakerCacheHit={self.pocket_switch_metrics['cache_hit']}"
+                    )
             self.send({
                 "event": "diagnostic",
                 "request_id": request_id,
                 "message": (
                     f"engine={fallback_engine or self.engine} "
                     f"modelEngine={message.get('model_engine', 'unknown')} "
-                    f"chars={len(message.get('text', ''))} "
+                    f"chars={input_chars} "
                     f"chunks={chunk_count} queueMs={int((started_at - queued_at) * 1000)} "
                     f"firstAudioMs={first_ms} totalMs={int((finished_at - started_at) * 1000)} "
                     f"lookaheadWaitMs={lookahead_wait_ms} continuousAhead=True "
@@ -846,7 +1399,7 @@ class ModelHost:
                 text,
                 message.get("silence_ms"),
             )
-            stream = sherpa.speak(
+            stream = self.sherpa_backend.speak(
                 voice_id="active",
                 text=text,
                 rate=message.get("rate"),
@@ -886,6 +1439,21 @@ class ModelHost:
                 break
             emit_audio(pcm)
             generated += 1
+        silence_ms = int(message.get("silence_ms") or 0)
+        if silence_ms and not self.cancel_event.is_set():
+            emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
+        return generated
+
+    def _synthesize_ito(self, message, emit_audio):
+        generated = 0
+        for text in _split_sherpa_text(message["text"]):
+            if self.cancel_event.is_set():
+                break
+            for pcm in self.ito.generate(text, self.cancel_event):
+                if self.cancel_event.is_set():
+                    break
+                emit_audio(pcm)
+                generated += 1
         silence_ms = int(message.get("silence_ms") or 0)
         if silence_ms and not self.cancel_event.is_set():
             emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
@@ -981,6 +1549,33 @@ class ModelHost:
             emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
         return generated
 
+    def _synthesize_silero(self, message, emit_audio):
+        generated = 0
+        text = _prepare_silero_request(
+            message["text"], self.silero.language,
+            character_mode=bool(message.get("character_mode", False)),
+        )
+        chunks = _split_sherpa_text(text)
+        # Reject an unsupported later chunk before emitting a misleading partial
+        # request. The ordinary request-error handler keeps the helper alive.
+        for text in chunks:
+            if self.cancel_event.is_set():
+                return generated
+            self.silero.validate_text(text, speaker=self.options.get("speaker", 0))
+        for text in chunks:
+            if self.cancel_event.is_set():
+                break
+            pcm = self.silero.generate(text, speaker=self.options.get("speaker", 0))
+            if self.cancel_event.is_set():
+                break
+            if pcm:
+                emit_audio(pcm)
+                generated += 1
+        silence_ms = int(message.get("silence_ms") or 0)
+        if silence_ms and not self.cancel_event.is_set():
+            emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
+        return generated
+
     def _synthesize_mixer_tts(self, message, emit_audio):
         generated = 0
         for text in _split_sherpa_text(message["text"]):
@@ -1021,9 +1616,40 @@ class ModelHost:
             emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
         return generated
 
+    def _synthesize_kokoro_misaki(self, message, emit_audio):
+        generated = 0
+        for text in _split_sherpa_text(message["text"]):
+            if self.cancel_event.is_set():
+                break
+            rate = float(message.get("rate", 50))
+            speed = 0.5 + rate / 100.0 if rate <= 50 else 1.0 + (rate - 50.0) / 50.0
+            pcm = self.kokoro_misaki.generate(text, speed=speed)
+            if self.cancel_event.is_set():
+                break
+            emit_audio(pcm)
+            generated += 1
+        silence_ms = int(message.get("silence_ms") or 0)
+        if silence_ms and not self.cancel_event.is_set():
+            emit_audio(bytes(int(self.sample_rate * silence_ms / 1000.0) * 2))
+        return generated
+
     def _synthesize_pocket(self, message, emit_audio):
         import numpy as np
+        self.pocket_switch_metrics = None
         params = message.get("parameters") or {}
+        requested_speaker = message.get("speaker")
+        if requested_speaker is not None:
+            requested_speaker = int(requested_speaker)
+            if requested_speaker not in self.pocket_banks:
+                raise RuntimeError("PocketTTS requested speaker is unavailable")
+            if requested_speaker != self.pocket_active_speaker:
+                switch_started = time.perf_counter()
+                cache_hit = self._pin_pocket_speaker(requested_speaker)
+                self.pocket_switch_metrics = {
+                    "elapsed_ms": (time.perf_counter() - switch_started) * 1000.0,
+                    "cache_hit": cache_hit,
+                }
+            self.options["speaker"] = requested_speaker
         self.pocket.temperature = float(params.get("temperature", self.pocket.temperature))
         self.pocket.lsd_steps = int(params.get("lsd_steps", self.pocket.lsd_steps))
         configured_eos_threshold = float(
@@ -1035,8 +1661,16 @@ class ModelHost:
         gain = max(0.0, min(2.0, float(message.get("volume", 100)) / 100.0))
         playback_speed = max(0.1, float(message.get("playback_speed", 1.0)))
         target_buffer_sec = min(1.2, 0.25 + 0.25 * playback_speed)
+        max_chunk_frames = 1 if message.get("pocket_low_latency") else 4
         self.pocket_metrics = None
-        chunks = _split_pocket_text(message["text"])
+        if isinstance(self.pocket, pocket_rust_module.PocketTTSRust):
+            # Distilled small models can reach EOS early on long clauses.
+            # Keep punctuation/word order; Rust also enforces its exact token cap.
+            chunks = []
+            for clause in re.split(r"(?<=[.!?…;:,])\s+", message["text"]):
+                chunks.extend(_split_pocket_text(clause, target=90, maximum=120))
+        else:
+            chunks = _split_pocket_text(message["text"])
         for text in chunks:
             if self.cancel_event.is_set():
                 return
@@ -1054,6 +1688,7 @@ class ModelHost:
                     "target_buffer_sec": target_buffer_sec,
                     "cancel_check": self.cancel_event.is_set,
                     "playback_speed": playback_speed,
+                    "max_chunk_frames": max_chunk_frames,
                 }
                 for audio in self.pocket.stream(**stream_options):
                     if self.cancel_event.is_set():
@@ -1077,40 +1712,65 @@ class ModelHost:
         request_id = message.get("request_id")
         if command == "ping":
             self.send({"event": "response", "request_id": request_id, "result": "test80"})
+        elif command == "prepare_model":
+            hint_epoch = int(message.get("hint_epoch", 0))
+            if hint_epoch < self.client_prepare_epoch:
+                result = {"accepted":False, "stale":True}
+            else:
+                self.client_prepare_epoch = hint_epoch
+                result = self.prepare_model(message.get("load_command"), message.get("load_values", {}))
+            self.send({"event":"response", "request_id":request_id, "result":result})
+        elif command == "invalidate_preparation":
+            self.client_prepare_epoch = max(self.client_prepare_epoch, int(message.get("hint_epoch", 0)))
+            self.invalidate_preparation()
+            self.send({"event":"response", "request_id":request_id, "result":True})
         elif command == "load_sherpa":
-            result = self.load_sherpa(message)
+            result = self._switch_cached_model(command, message, self.load_sherpa)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_pocket":
-            result = self.load_pocket(message)
+            result = self._switch_cached_model(command, message, self.load_pocket)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "update_pocket_voices":
             result = self.update_pocket_voices(message)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_tiny":
-            result = self.load_tiny(message)
+            result = self._switch_cached_model(command, message, self.load_tiny)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_sanotts":
-            result = self.load_sanotts(message)
+            result = self._switch_cached_model(command, message, self.load_sanotts)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_optispeech":
-            result = self.load_optispeech(message)
+            result = self._switch_cached_model(command, message, self.load_optispeech)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_glowtts":
-            result = self.load_glowtts(message)
+            result = self._switch_cached_model(command, message, self.load_glowtts)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_fastpitch":
-            result = self.load_fastpitch(message)
+            result = self._switch_cached_model(command, message, self.load_fastpitch)
+            self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_matcha_fused":
-            result = self.load_matcha_fused(message)
+            result = self._switch_cached_model(command, message, self.load_matcha_fused)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_mixer_tts":
-            result = self.load_mixer_tts(message)
+            result = self._switch_cached_model(command, message, self.load_mixer_tts)
+            self.send({"event": "response", "request_id": request_id, "result": result})
+        elif command == "load_silero":
+            result = self._switch_cached_model(command, message, self.load_silero)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_nabra":
-            result = self.load_nabra(message)
+            result = self._switch_cached_model(command, message, self.load_nabra)
+            self.send({"event": "response", "request_id": request_id, "result": result})
+        elif command == "load_kokoro_misaki":
+            result = self._switch_cached_model(command, message, self.load_kokoro_misaki)
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "load_phoonnx":
-            result = self.load_phoonnx(message)
+            result = self._switch_cached_model(command, message, self.load_phoonnx)
+            self.send({"event": "response", "request_id": request_id, "result": result})
+        elif command == "load_ito":
+            result = self._switch_cached_model(command, message, self.load_ito)
+            self.send({"event": "response", "request_id": request_id, "result": result})
+        elif command == "set_model_retention":
+            result = self.set_model_retention(message.get("enabled"), message.get("count", 1))
             self.send({"event": "response", "request_id": request_id, "result": result})
         elif command == "set_options":
             result = self.set_options(message["values"])
@@ -1121,8 +1781,10 @@ class ModelHost:
             self.cancel_speech(message.get("speech_id"))
             self.send({"event": "response", "request_id": request_id, "result": True})
         elif command == "shutdown":
+            self.invalidate_preparation(closing=True)
             self.stop_generation(wait=True)
-            sherpa.terminate()
+            self._close_all_models()
+            self.sherpa_backend.terminate()
             self.send({"event": "response", "request_id": request_id, "result": True})
             return False
         return True
@@ -1147,8 +1809,10 @@ class ModelHost:
                         "error": str(error), "traceback": traceback.format_exc(),
                     })
         finally:
+            self.invalidate_preparation(closing=True)
             self.stop_generation(wait=True)
-            sherpa.terminate()
+            self._close_all_models()
+            self.sherpa_backend.terminate()
 
 if __name__ == "__main__":
     ModelHost(sys.argv[1], sys.argv[2], bytes.fromhex(sys.argv[3])).run()

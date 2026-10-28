@@ -1,0 +1,104 @@
+{
+  "cldr": {
+    "commit": "8ed394566f9364759a772179b76056b9f31c08ae",
+    "url": "https://github.com/unicode-org/cldr/tree/8ed394566f9364759a772179b76056b9f31c08ae/common/rbnf",
+    "languages_found": [
+      "ur",
+      "ba",
+      "cv"
+    ],
+    "license": "UNICODE-LICENSE",
+    "conversion": "test_rules.py deterministically converts upstream CDATA rule declarations to legacy XML schema without changing rule text"
+  },
+  "numbertext": {
+    "rule_commit": "da17fc8bf0c2a758eac81add678ce045140b16c5",
+    "rule_url": "https://raw.githubusercontent.com/Numbertext/libnumbertext/da17fc8bf0c2a758eac81add678ce045140b16c5/data/gl.sor",
+    "interpreter_commit": "a4b0225813b015a0f796754bc6718be20dd9943c",
+    "interpreter_url": "https://raw.githubusercontent.com/Numbertext/libnumbertext/a4b0225813b015a0f796754bc6718be20dd9943c/src/Soros.py",
+    "license": "LGPL-3+/Modified BSD dual license per README.md and COPYING",
+    "coverage": "gl cardinal/negative/decimal smoke tests pass; ordinals/currency present but not tested"
+  },
+  "limitations": [
+    "Tests establish orthographic output only, not native-speaker accuracy or Silero/NVDA acceptance.",
+    "ba decimals show unicode-rbnf fraction incompatibility; do not claim verified decimals.",
+    "cv cardinal 12 contains literal | from unsupported upstream syntax; digits only verified.",
+    "gl Soros decimal output treats 12.50 as twelve point fifty, not trailing-zero-preserving digit reading.",
+    "Other 37 originally missing codes have no current CLDR RBNF file.",
+    "Apertium Tatar orthographic numeral annotations are a promising GPL-licensed lead but not yet extracted or validated; tat.lexc was fetched from moving master for research only."
+  ],
+  "sha256": {
+    "ba-compatible.xml": "05c3df9856d56a3dcb0044f6c4d8aa0416e8112577c00891633048509efd710b",
+    "ba.xml": "e17f53e2495bab7ce2823181c0fd95b2585811db079f621494a39c1e525eacb4",
+    "cv-compatible.xml": "5d2670762da5eda4e74493e15dc00262b1eb28419a4174af650e23941736a1d5",
+    "cv.xml": "9ff2da3ecae01507e16ca5e016c929a74d2841fd51de20249db31e0ea3121a55",
+    "gl.sor": "77e80927fd3b38cebdf4bd101bdc72c54f3a38529e8867aef9b50317ecd0852b",
+    "ur-compatible.xml": "0de263401017a9369dc49c375ae5a4c7ac947b54bbb356c50d7683f25e3444fc",
+    "ur.xml": "4b1d547e83604ac5ac740729f548d22056407e5c6a215c3f9f9db3b51a4d7479"
+  },
+  "cardinal_stress": {
+    "ur": {
+      "tested": 1010,
+      "failure_count": 0,
+      "first_failures": []
+    },
+    "ba": {
+      "tested": 1010,
+      "failure_count": 0,
+      "first_failures": []
+    },
+    "cv": {
+      "tested": 1010,
+      "failure_count": 90,
+      "first_failures": [
+        {
+          "number": 11,
+          "text": "вун пӗр|нӑ"
+        },
+        {
+          "number": 12,
+          "text": "вун ик|нӑ"
+        },
+        {
+          "number": 13,
+          "text": "вун виҫӗ|нӑ"
+        },
+        {
+          "number": 14,
+          "text": "вун тӑват|нӑ"
+        },
+        {
+          "number": 15,
+          "text": "вун пилӗк|нӑ"
+        },
+        {
+          "number": 16,
+          "text": "вун улт|нӑ"
+        },
+        {
+          "number": 17,
+          "text": "вун ҫич|нӑ"
+        },
+        {
+          "number": 18,
+          "text": "вун сакӑр|нӑ"
+        },
+        {
+          "number": 19,
+          "text": "вун тӑхӑр|нӑ"
+        },
+        {
+          "number": 111,
+          "text": "ҫӗр те вун пӗр|нӑ"
+        },
+        {
+          "number": 112,
+          "text": "ҫӗр те вун ик|нӑ"
+        },
+        {
+          "number": 113,
+          "text": "ҫӗр те вун виҫӗ|нӑ"
+        }
+      ]
+    }
+  }
+}

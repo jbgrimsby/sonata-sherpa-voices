@@ -1,0 +1,421 @@
+"""ctypes adapter for the experimental PocketTTS.cpp backend."""
+
+import ctypes
+import hashlib
+import importlib.util
+import json
+import os
+import threading
+import time
+from dataclasses import dataclass
+from pathlib import Path
+
+import numpy as np
+
+try:
+    from .pocket_voice_state import (
+        convert_safetensors_voice,
+        state_identity_embedding,
+        validate_native_cache,
+    )
+except ImportError:
+    _voice_state_spec = importlib.util.spec_from_file_location(
+        "sonata_helper_pocket_voice_state",
+        Path(__file__).resolve().with_name("pocket_voice_state.py"),
+    )
+    _voice_state_module = importlib.util.module_from_spec(_voice_state_spec)
+    _voice_state_spec.loader.exec_module(_voice_state_module)
+    convert_safetensors_voice = _voice_state_module.convert_safetensors_voice
+    state_identity_embedding = _voice_state_module.state_identity_embedding
+    validate_native_cache = _voice_state_module.validate_native_cache
+
+
+_CACHE_FORMAT_VERSION = 1
+
+
+@dataclass(frozen=True)
+class PreparedPocketVoice:
+    embedding: np.ndarray
+    cache_path: Path
+    direct_state: bool = False
+
+
+class PocketTTSCpp:
+    """Expose PocketTTS.cpp through the interface used by Sonata's helper."""
+
+    def __init__(
+        self,
+        models_dir,
+        language="english_2026-04",
+        tokenizer_path=None,
+        precision="int8",
+        temperature=0.1,
+        lsd_steps=1,
+        eos_threshold=-2.0,
+    ):
+        models_root = Path(models_dir)
+        candidate = models_root / language
+        self.bundle_dir = candidate if candidate.is_dir() else models_root
+        metadata = json.loads((self.bundle_dir / "bundle.json").read_text(encoding="utf-8"))
+        self.sample_rate = int(metadata.get("sample_rate", 24000))
+        self.temperature = float(temperature)
+        self.lsd_steps = int(lsd_steps)
+        self.eos_threshold = float(eos_threshold)
+        self.append_terminal_punctuation = bool(
+            metadata.get("append_terminal_punctuation", True)
+        )
+        self.precision = str(precision)
+        self.conditioning_dim = int(metadata.get("conditioning_dim", 1024))
+        precision_suffix = "_int8" if self.precision == "int8" else ""
+        self._flow_model_path = self.bundle_dir / f"flow_lm_main{precision_suffix}.onnx"
+        self.last_stream_metrics = None
+        self._stream_lock = threading.RLock()
+        self._active_stream = None
+
+        self._bos = None
+        bos_file = metadata.get("bos_before_voice_file")
+        if metadata.get("insert_bos_before_voice") and bos_file:
+            self._bos = np.load(self.bundle_dir / bos_file).astype(np.float32)
+
+        runtime_dir = Path(__file__).resolve().parent / "pocket_cpp"
+        engine_dir = Path(__file__).resolve().parent / "engine"
+        self._dll_directory = os.add_dll_directory(str(engine_dir))
+        self._dll = ctypes.CDLL(str(runtime_dir / "pocket_tts.dll"))
+        self._bind_api()
+        tokenizer = Path(tokenizer_path) if tokenizer_path else self.bundle_dir / metadata["tokenizer_file"]
+        self._handle = self._dll.ptt_create(
+            os.fsencode(self.bundle_dir),
+            os.fsencode(self.bundle_dir),
+            os.fsencode(tokenizer),
+            precision.encode("ascii"),
+            ctypes.c_float(self.temperature),
+            self.lsd_steps,
+            2,
+        )
+        if not self._handle:
+            raise RuntimeError("PocketTTS.cpp could not initialize")
+
+    def _bind_api(self):
+        float_pointer = ctypes.POINTER(ctypes.c_float)
+        self._dll.ptt_create.argtypes = [
+            ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p, ctypes.c_char_p,
+            ctypes.c_float, ctypes.c_int, ctypes.c_int,
+        ]
+        self._dll.ptt_create.restype = ctypes.c_void_p
+        self._dll.ptt_destroy.argtypes = [ctypes.c_void_p]
+        self._dll.ptt_set_generation_options.argtypes = [
+            ctypes.c_void_p, ctypes.c_float, ctypes.c_int, ctypes.c_float,
+            ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int,
+        ]
+        self._dll.ptt_set_generation_options.restype = ctypes.c_int
+        self._dll.ptt_prepare_embedding_cache.argtypes = [
+            ctypes.c_void_p, float_pointer, ctypes.c_int, ctypes.c_int, ctypes.c_char_p,
+        ]
+        self._dll.ptt_prepare_embedding_cache.restype = ctypes.c_int
+        self._dll.ptt_stream_start_embedding.argtypes = [
+            ctypes.c_void_p, ctypes.c_char_p, float_pointer,
+            ctypes.c_int, ctypes.c_int,
+        ]
+        self._dll.ptt_stream_start_embedding.restype = ctypes.c_void_p
+        self._dll.ptt_stream_start_embedding_cached.argtypes = [
+            ctypes.c_void_p, ctypes.c_char_p, float_pointer,
+            ctypes.c_int, ctypes.c_int, ctypes.c_char_p,
+        ]
+        self._dll.ptt_stream_start_embedding_cached.restype = ctypes.c_void_p
+        self._dll.ptt_stream_start.argtypes = [
+            ctypes.c_void_p, ctypes.c_char_p, ctypes.c_char_p,
+        ]
+        self._dll.ptt_stream_start.restype = ctypes.c_void_p
+        self._dll.ptt_stream_read.argtypes = [
+            ctypes.c_void_p, ctypes.POINTER(float_pointer), ctypes.POINTER(ctypes.c_int),
+        ]
+        self._dll.ptt_stream_read.restype = ctypes.c_int
+        self._dll.ptt_stream_cancel.argtypes = [ctypes.c_void_p]
+        self._dll.ptt_stream_end.argtypes = [ctypes.c_void_p]
+        self._dll.ptt_free_audio.argtypes = [float_pointer]
+        self._dll.ptt_encode_voice_file.argtypes = [
+            ctypes.c_void_p, ctypes.c_char_p,
+            ctypes.POINTER(float_pointer), ctypes.POINTER(ctypes.c_int),
+            ctypes.POINTER(ctypes.c_int),
+        ]
+        self._dll.ptt_encode_voice_file.restype = ctypes.c_int
+
+    def encode_voice(self, audio_path):
+        """Encode a recording with the same C++ Mimi runtime used for speech."""
+        samples = ctypes.POINTER(ctypes.c_float)()
+        frames = ctypes.c_int()
+        dimensions = ctypes.c_int()
+        result = self._dll.ptt_encode_voice_file(
+            self._handle,
+            os.fsencode(os.fspath(audio_path)),
+            ctypes.byref(samples),
+            ctypes.byref(frames),
+            ctypes.byref(dimensions),
+        )
+        if result != 0 or not samples or frames.value <= 0 or dimensions.value <= 0:
+            raise RuntimeError("PocketTTS.cpp could not encode the voice recording")
+        try:
+            flat = np.ctypeslib.as_array(
+                samples,
+                shape=(frames.value * dimensions.value,),
+            ).copy()
+        finally:
+            self._dll.ptt_free_audio(samples)
+        return flat.reshape(1, frames.value, dimensions.value)
+
+    def cache_path_for_voice(self, voice):
+        """Return the persistent conditioning cache owned by a voice bank."""
+        return self.prepare_voice_state(voice).cache_path
+
+    def remove_voice_cache(self, voice):
+        """Remove the persistent conditioning cache for one voice bank."""
+        path = self.cache_path_for_voice(voice)
+        try:
+            path.unlink()
+            return True
+        except FileNotFoundError:
+            return False
+
+    def prepare_voice_state(self, voice):
+        if isinstance(voice, PreparedPocketVoice):
+            return voice
+        if isinstance(voice, np.ndarray):
+            # ModelHost pins the prepared state and passes it back to stream().
+            # Do not prepend the April BOS embedding a second time.
+            return PreparedPocketVoice(
+                np.ascontiguousarray(voice, dtype=np.float32),
+                self._cache_path_for_embedding(voice),
+            )
+        else:
+            path = Path(voice)
+            if path.suffix.lower() == ".safetensors":
+                cache_path = self._cache_path_for_state(path)
+                if not cache_path.is_file() or not validate_native_cache(
+                    cache_path, self._flow_model_path
+                ):
+                    convert_safetensors_voice(path, self._flow_model_path, cache_path)
+                if not validate_native_cache(cache_path, self._flow_model_path):
+                    raise RuntimeError("The converted Pocket voice state is invalid")
+                return PreparedPocketVoice(
+                    np.ascontiguousarray(
+                        state_identity_embedding(path, self.conditioning_dim),
+                        dtype=np.float32,
+                    ),
+                    cache_path,
+                    True,
+                )
+            if path.suffix.lower() != ".npy":
+                raise ValueError("PocketTTS.cpp requires a Sonata voice bank or saved voice state")
+            embeddings = np.load(path)
+        embeddings = np.asarray(embeddings, dtype=np.float32)
+        while embeddings.ndim > 3:
+            embeddings = embeddings.squeeze(0)
+        if embeddings.ndim < 3:
+            embeddings = embeddings.reshape(1, -1, embeddings.shape[-1])
+        if self._bos is not None:
+            embeddings = np.concatenate([self._bos, embeddings], axis=1)
+        embeddings = np.ascontiguousarray(embeddings, dtype=np.float32)
+        return PreparedPocketVoice(embeddings, self._cache_path_for_bank(path, embeddings))
+
+    @staticmethod
+    def _hash_file(path):
+        digest = hashlib.sha256()
+        with Path(path).open("rb") as stream:
+            for block in iter(lambda: stream.read(1024 * 1024), b""):
+                digest.update(block)
+        return digest.hexdigest()
+
+    def _model_fingerprint(self):
+        cached = getattr(self, "_cached_model_fingerprint", None)
+        if cached:
+            return cached
+        files = sorted(
+            path for path in self.bundle_dir.iterdir()
+            if path.is_file()
+            and path.name != ".sonata-pocket-model-fingerprint.json"
+            and path.suffix.casefold() in {".json", ".model", ".npy", ".onnx"}
+        )
+        records = [
+            {
+                "name": path.name,
+                "size": path.stat().st_size,
+                "mtime_ns": path.stat().st_mtime_ns,
+            }
+            for path in files
+        ]
+        record_bytes = json.dumps(records, sort_keys=True, separators=(",", ":")).encode("utf-8")
+        record_key = hashlib.sha256(record_bytes).hexdigest()
+        manifest_path = self.bundle_dir / ".sonata-pocket-model-fingerprint.json"
+        try:
+            saved = json.loads(manifest_path.read_text(encoding="utf-8"))
+            if saved.get("records_key") == record_key and saved.get("fingerprint"):
+                self._cached_model_fingerprint = saved["fingerprint"]
+                return self._cached_model_fingerprint
+        except (FileNotFoundError, OSError, ValueError, TypeError, json.JSONDecodeError):
+            pass
+        digest = hashlib.sha256()
+        for path in files:
+            digest.update(path.name.encode("utf-8"))
+            digest.update(bytes.fromhex(self._hash_file(path)))
+        fingerprint = digest.hexdigest()
+        temporary = manifest_path.with_suffix(manifest_path.suffix + ".tmp")
+        try:
+            temporary.write_text(
+                json.dumps(
+                    {"records_key": record_key, "fingerprint": fingerprint},
+                    sort_keys=True,
+                    indent=2,
+                ) + "\n",
+                encoding="utf-8",
+            )
+            os.replace(temporary, manifest_path)
+        except OSError:
+            try:
+                temporary.unlink()
+            except OSError:
+                pass
+        self._cached_model_fingerprint = fingerprint
+        return fingerprint
+
+    def _cache_path_for_embedding(self, embedding, cache_root=None):
+        digest = hashlib.sha256(np.ascontiguousarray(embedding, dtype=np.float32).tobytes()).hexdigest()
+        root = Path(cache_root) if cache_root is not None else self.bundle_dir / ".sonata-pocket-kv"
+        identity = hashlib.sha256(
+            f"{_CACHE_FORMAT_VERSION}|{self.precision}|{self._model_fingerprint()}|{digest}".encode("ascii")
+        ).hexdigest()
+        return root / f"{identity}.kv"
+
+    def _cache_path_for_bank(self, bank_path, embedding):
+        return self._cache_path_for_embedding(
+            embedding,
+            Path(bank_path).parent / ".sonata-pocket-kv",
+        )
+
+    def _cache_path_for_state(self, state_path):
+        digest = self._hash_file(state_path)
+        root = Path(state_path).parent / ".sonata-pocket-kv"
+        identity = hashlib.sha256(
+            f"state|{_CACHE_FORMAT_VERSION}|{self.precision}|{self._model_fingerprint()}|{digest}".encode("ascii")
+        ).hexdigest()
+        return root / f"{identity}.kv"
+
+    def prepare_voice_cache(self, voice):
+        prepared = self.prepare_voice_state(voice)
+        if prepared.direct_state:
+            return prepared
+        embeddings = prepared.embedding
+        result = self._dll.ptt_prepare_embedding_cache(
+            self._handle,
+            embeddings.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
+            embeddings.shape[1],
+            embeddings.shape[2],
+            prepared.cache_path.as_posix().encode("utf-8"),
+        )
+        if result != 0 or not prepared.cache_path.is_file():
+            raise RuntimeError("PocketTTS.cpp could not persist the conditioned voice cache")
+        return prepared
+
+    def stream(
+        self,
+        text,
+        voice,
+        target_buffer_sec=None,
+        cancel_check=None,
+        playback_speed=1.0,
+        max_chunk_frames=4,
+    ):
+        del target_buffer_sec, playback_speed
+        max_chunk_frames = max(1, min(4, int(max_chunk_frames)))
+        prepared_voice = self.prepare_voice_state(voice)
+        applied_temperature = float(self.temperature)
+        applied_lsd_steps = int(self.lsd_steps)
+        applied_eos_threshold = float(self.eos_threshold)
+        # Four-frame decoder batches retain most of the C++ pipeline's speed
+        # while bounding cancellation to one small decoder call.
+        if self._dll.ptt_set_generation_options(
+            self._handle,
+            ctypes.c_float(applied_temperature),
+            applied_lsd_steps,
+            ctypes.c_float(applied_eos_threshold),
+            -1,
+            1,
+            max_chunk_frames,
+            int(self.append_terminal_punctuation),
+        ) != 0:
+            raise RuntimeError("PocketTTS.cpp rejected generation settings")
+        if isinstance(prepared_voice, PreparedPocketVoice):
+            embeddings = prepared_voice.embedding
+            stream = self._dll.ptt_stream_start_embedding_cached(
+                self._handle,
+                str(text).encode("utf-8"),
+                embeddings.ctypes.data_as(ctypes.POINTER(ctypes.c_float)),
+                embeddings.shape[1],
+                embeddings.shape[2],
+                prepared_voice.cache_path.as_posix().encode("utf-8"),
+            )
+        else:
+            raise ValueError("PocketTTS.cpp received an invalid prepared voice")
+        if not stream:
+            raise RuntimeError("PocketTTS.cpp could not start speech")
+        started = time.perf_counter()
+        total_samples = 0
+        with self._stream_lock:
+            self._active_stream = stream
+        try:
+            while True:
+                if cancel_check and cancel_check():
+                    self._dll.ptt_stream_cancel(stream)
+                samples = ctypes.POINTER(ctypes.c_float)()
+                length = ctypes.c_int()
+                result = self._dll.ptt_stream_read(
+                    stream, ctypes.byref(samples), ctypes.byref(length)
+                )
+                if result != 1:
+                    break
+                try:
+                    chunk = np.ctypeslib.as_array(samples, shape=(length.value,)).copy()
+                finally:
+                    self._dll.ptt_free_audio(samples)
+                total_samples += len(chunk)
+                yield chunk
+        finally:
+            with self._stream_lock:
+                if self._active_stream == stream:
+                    self._active_stream = None
+            self._dll.ptt_stream_end(stream)
+            elapsed = max(time.perf_counter() - started, 1e-6)
+            duration = total_samples / float(self.sample_rate)
+            self.last_stream_metrics = {
+                "playback_speed": 1.0,
+                "target_buffer_sec": 0.0,
+                "minimum_buffer_sec": None,
+                "low_buffer_events": 0,
+                "production_factor": duration / elapsed,
+                "decoded_audio_sec": duration,
+                "generation_seconds": elapsed,
+                "temperature": applied_temperature,
+                "lsd_steps": applied_lsd_steps,
+                "eos_threshold": applied_eos_threshold,
+            }
+
+    def cancel(self):
+        with self._stream_lock:
+            stream = self._active_stream
+        if stream:
+            self._dll.ptt_stream_cancel(stream)
+
+    def close(self):
+        self.cancel()
+        with self._stream_lock:
+            if self._handle:
+                self._dll.ptt_destroy(self._handle)
+                self._handle = None
+        if self._dll_directory:
+            self._dll_directory.close()
+            self._dll_directory = None
+
+    def __del__(self):
+        try:
+            self.close()
+        except Exception:
+            pass

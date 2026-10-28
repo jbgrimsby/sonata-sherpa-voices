@@ -62,7 +62,7 @@ msgid "&Search:"
 msgstr "&Издөө:"
 
 msgid "&Speaker"
-msgstr "&Баяндамачы"
+msgstr "&Сүйлөөчү"
 
 msgid "&Temperature:"
 msgstr "&Температура:"
@@ -121,8 +121,8 @@ msgstr "Каталог катасы"
 msgid "Confirm"
 msgstr "Ырастоо"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "Pocket сөздүн соңун аныктаганда көзөмөлдөйт. Демейки: -4.0."
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "Pocket сөздүн соңун аныктаганда көзөмөлдөйт. Демейки: -2.0."
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "{name} орнотулбай койду.\n\n{error}"
@@ -152,7 +152,7 @@ msgid "Creating voice…"
 msgstr "Үн түзүлүүдө…"
 
 msgid "Default speaker"
-msgstr "Демейки динамик"
+msgstr "Демейки сүйлөөчү"
 
 msgid "Delete the voice '{name}'?"
 msgstr "\"{name}\" үнү жок кылынсынбы?"
@@ -383,10 +383,10 @@ msgid "Spea&ker:"
 msgstr "&Баяндамачы:"
 
 msgid "Speaker"
-msgstr "Баяндамачы"
+msgstr "Сүйлөөчү"
 
 msgid "Speakers"
-msgstr "Баяндамачылар"
+msgstr "Сүйлөөчүлөр"
 
 msgid "Starting download..."
 msgstr "Жүктөп алынууда..."
@@ -634,3 +634,116 @@ msgstr "{count} үндөрү түзүлдү."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "{count} үндөрү ишке ашкан жок. Чоо-жайы NVDA журналына жазылган."
+
+# 2026.3 additions: AI-assisted translation; not native-language reviewed.
+msgid "&Inactive models to keep:"
+msgstr "&Эсте сактала турган жигерсиз моделдердин саны:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "&Тез которулуу үчүн колдонулбаган моделдерди эс тутумда кармоо"
+
+msgid "&Update"
+msgstr "&Жаңыртуу"
+
+msgid "&Warm model retention..."
+msgstr "&Моделдерди эс тутумда кармоо..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "AI аркылуу кепти калыбына келтирүүнү колдонуудан мурун жүктөп же жаңыртуу керек. Текшерилген ONNX модель файлдары жана калыбына келтирүү бөлүктөрү орнотулат, PyTorch орнотулбайт. Жүктөм болжол менен 1.5 GB. Жаңыртуу ийгиликтүү бүткөнгө чейин учурдагы орнотуу сакталат. Азыр орнотулабы?"
+
+msgid "Downloading Kokoro files..."
+msgstr "Kokoro файлдары жүктөлүүдө..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Small жана Very small Pocket моделдери жүктөлүүдө..."
+
+msgid "Downloading model files..."
+msgstr "Модель файлдары жүктөлүүдө..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "sanoTTS үнү жүктөлүүдө..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "sanoTTS үнү орнотулууда..."
+
+msgid "Installing verified model files..."
+msgstr "Текшерилген модель файлдары орнотулууда..."
+
+msgid "Installing {name}"
+msgstr "{name} орнотулууда"
+
+msgid "Installing {name} voice..."
+msgstr "{name} үнү орнотулууда..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Ito модели (*.bin)|*.bin|Бардык файлдар (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Ito моделинин шарттары"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Ito моделинин салмактарын жүктөө үчүн кирүүгө уруксат керек. Алар коммерциялык эмес колдонууга арналган, CC BY-NC-SA 4.0 жана баштапкы камсыздоочунун кошумча шарттары колдонулат. Sonata аларды кайра таратпайт. Расмий баракты ачып, шарттарды кабыл алып, моделди жүктөңүз, андан соң {filename} файлын тандаңыз."
+
+msgid "Kokoro voice installed"
+msgstr "Kokoro үнү орнотулду"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "Бир же бир нече байланышкан жаздырууну өчүрүү мүмкүн болгон жок. Чоо-жайы NVDA журналына жазылды."
+
+msgid "STEER model terms and download"
+msgstr "STEER моделинин шарттары жана жүктөлүшү"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "STEER моделинин салмактарын жүктөө үчүн кирүүгө уруксат керек. Алар CC BY-NC 4.0 боюнча коммерциялык эмес колдонууга арналган. Sonata аларды жүктөбөйт жана кайра таратпайт. Расмий баракты ачып, шарттарды өзүңүз кабыл алыңыз жана папка түзүлүшүн сактап, ушул ревизияны жүктөңүз. Андан соң acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE жана native/front камтылган папканы тандаңыз. Sonata орнотуудан мурун талап кылынган 13 файлдын баарын текшерет. Жокко чыгаруу орнотулган моделдерди өзгөртпөйт."
+
+msgid "Select the downloaded Ito model"
+msgstr "Жүктөлгөн Ito моделин тандаңыз"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "Жүктөлгөн STEER моделинин папкасын тандаңыз"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata Silero кеп бөлүгүн аягына чыгара алган жок. Кийинки бөлүктөр уланат; чоо-жайы NVDA журналында."
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata кошумча үн менен сүйлөөнү аягына чыгара алган жок. Кийинки бөлүктөр уланат; чоо-жайы NVDA журналында."
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata колдоого алынбаган Silero кеп бөлүгүн өткөрүп жиберди. Кийинки бөлүктөр уланат; чоо-жайы NVDA журналында."
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Sonata кеп жардамчысы токтоду. Кийинки бөлүктөр тандалган үндү калыбына келтирип, уланат."
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "Жигердүү модель бул санга кирбейт. Эң узак жигерсиз болгон моделдер эс тутумдан биринчи чыгарылат."
+
+msgid "The selected file is not the expected {filename}."
+msgstr "Тандалган файл күтүлгөн {filename} файлы эмес."
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "Үн өчүрүлдү, бирок тазалоо аягына чыккан жок.\n\n{error}"
+
+msgid "Update available"
+msgstr "Жаңыртуу жеткиликтүү"
+
+msgid "Update model"
+msgstr "Моделди жаңыртуу"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "{name} жаңыртылабы? Pocket үн банктары жана баштапкы жаздыруулар сакталат."
+
+msgid "Verifying and installing STEER files..."
+msgstr "STEER файлдары текшерилип, орнотулууда..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "Жүктөлгөн STEER файлдары текшерилүүдө..."
+
+msgid "Warm Model Retention"
+msgstr "Моделдерди эс тутумда кармоо"
+
+msgid "Wrong model file"
+msgstr "Туура эмес модель файлы"
+
+msgid "sanoTTS voice installed"
+msgstr "sanoTTS үнү орнотулду"
+

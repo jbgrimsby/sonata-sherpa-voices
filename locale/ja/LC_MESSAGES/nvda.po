@@ -121,8 +121,8 @@ msgstr "カタログエラー"
 msgid "Confirm"
 msgstr "確認"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "Pocket が音声の終了を検出するタイミングを制御します。デフォルト: -4.0。"
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "Pocket が音声の終了を検出するタイミングを制御します。デフォルト: -2.0。"
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "{name} をインストールできませんでした。\n\n{error}"
@@ -499,6 +499,7 @@ msgstr "カテゴリー"
 msgid "&Preview stop"
 msgstr "&プレビュー / プレビューを停止"
 
+# 2026.3 tool-assisted update; not independently native-language reviewed.
 # Newer interface strings added after the initial machine translation.
 msgid "&Add voice..."
 msgstr "&音声を追加します..."
@@ -634,3 +635,116 @@ msgstr "{count} ボイスが作成されました。"
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "{count} 音声が失敗しました。詳細は NVDA ログに書き込まれました。"
+
+
+# Missing current interface messages; tool-assisted, not native-reviewed.
+msgid "&Inactive models to keep:"
+msgstr "保持する非アクティブモデル数(&I):"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "高速な切り替えのため未使用モデルをメモリに保持(&K)"
+
+msgid "&Update"
+msgstr "更新(&U)"
+
+msgid "&Warm model retention..."
+msgstr "読み込み済みモデルの保持(&W)..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "AI音声復元を使用する前にダウンロードまたは更新が必要です。検証済みONNXモデルファイルと復元コンポーネントを、PyTorchなしでインストールします。ダウンロードは約1.5 GBです。更新が成功するまで既存の復元環境を維持します。今すぐインストールしますか？"
+
+msgid "Downloading Kokoro files..."
+msgstr "Kokoroファイルをダウンロード中..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Pocket SmallとVery smallモデルをダウンロード中..."
+
+msgid "Downloading model files..."
+msgstr "モデルファイルをダウンロード中..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "sanoTTS音声をダウンロード中..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "sanoTTS音声をインストール中..."
+
+msgid "Installing verified model files..."
+msgstr "検証済みモデルファイルをインストール中..."
+
+msgid "Installing {name}"
+msgstr "{name}をインストール中"
+
+msgid "Installing {name} voice..."
+msgstr "{name}音声をインストール中..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Itoモデル (*.bin)|*.bin|すべてのファイル (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Itoモデルの利用条件"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Itoの重みはCC BY-NC-SA 4.0と提供元の追加条件による、アクセス制限付き非商用ダウンロードです。Sonataは再配布しません。公式ページを開いて条件に同意し、モデルをダウンロードしてから{filename}を選択してください。"
+
+msgid "Kokoro voice installed"
+msgstr "Kokoro音声をインストールしました"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "関連する録音を1つ以上削除できませんでした。詳細をNVDAログに記録しました。"
+
+msgid "STEER model terms and download"
+msgstr "STEERモデルの条件とダウンロード"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "STEERの重みはCC BY-NC 4.0によるアクセス制限付き非商用ダウンロードです。Sonataはダウンロードも再配布もしません。公式ページを開き、ご自身で条件に同意して、このリビジョンをフォルダー構造を維持してダウンロードしてください。次にacoustic.safetensors、vocoder.safetensors、voices.safetensors、config.json、voices.json、LICENSE.md、NOTICE、native/frontを含むフォルダーを選択してください。Sonataはインストール前に必須の13ファイルすべてを確認します。キャンセルしてもインストール済みモデルは変更しません。"
+
+msgid "Select the downloaded Ito model"
+msgstr "ダウンロードしたItoモデルを選択"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "ダウンロードしたSTEERモデルのフォルダーを選択"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "SonataはSileroの読み上げ区間を完了できませんでした。後続区間は継続します。詳細はNVDAログにあります。"
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonataは代替読み上げを完了できませんでした。後続区間は継続します。詳細はNVDAログにあります。"
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonataは未対応のSilero読み上げ区間をスキップしました。後続区間は継続します。詳細はNVDAログにあります。"
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Sonataの音声ヘルパーが停止しました。後続区間では選択音声を復元して継続します。"
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "アクティブなモデルはこの数に含みません。古い非アクティブモデルから解放します。"
+
+msgid "The selected file is not the expected {filename}."
+msgstr "選択したファイルは必要な{filename}ではありません。"
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "音声は削除しましたが、後処理を完了できませんでした。\n\n{error}"
+
+msgid "Update available"
+msgstr "更新があります"
+
+msgid "Update model"
+msgstr "モデルを更新"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "{name}を更新しますか？ Pocket音声バンクと元の録音は保持します。"
+
+msgid "Verifying and installing STEER files..."
+msgstr "STEERファイルを検証・インストール中..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "ダウンロードしたSTEERファイルを検証中..."
+
+msgid "Warm Model Retention"
+msgstr "読み込み済みモデルの保持"
+
+msgid "Wrong model file"
+msgstr "モデルファイルが違います"
+
+msgid "sanoTTS voice installed"
+msgstr "sanoTTS音声をインストールしました"

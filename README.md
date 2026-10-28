@@ -14,4 +14,9 @@ The complete user guide is available in [English](doc/en/readme.html) and is inc
 
 The repository contains the installable add-on layout. See [LICENSE.txt](LICENSE.txt) and [THIRD_PARTY_NOTICES.txt](THIRD_PARTY_NOTICES.txt) for licensing and attribution information.
 
+ItoFS inference code is provided by Lokutor AI under GNU GPL version 3. Ito
+model weights are separately licensed under CC BY-NC-SA 4.0 plus additional
+upstream terms. Sonata does not bundle those weights; users must accept the
+official gated model terms before installing an Ito voice.
+
 This project is dedicated to the late Raquel Vega. You are missed.

@@ -5,17 +5,34 @@ The manager follows Sonata Piper's model: obtain a machine-readable Piper
 catalog from Hugging Face, cache it, then merge it with sherpa-native models.
 """
 import json
+import importlib.util
 import re
 import urllib.request
 from urllib.parse import quote
 from pathlib import Path
+
+# Load the one pure download module without importing a synthesizer or UI package.
+import importlib.util as _https_importlib
+import sys as _https_sys
+_https_path = Path(__file__).resolve().parents[2] / "libs/sonata_https.py"
+network = _https_sys.modules.get("_sonata_https")
+if network is None:
+    _https_spec = _https_importlib.spec_from_file_location("_sonata_https", _https_path)
+    network = _https_importlib.module_from_spec(_https_spec)
+    _https_sys.modules[_https_spec.name] = network
+    _https_spec.loader.exec_module(network)
+elif Path(network.__file__).resolve() != _https_path.resolve():
+    raise ImportError("A different Sonata download module is loaded; restart required")
 
 PIPER_CATALOG_URL = "https://huggingface.co/rhasspy/piper-voices/resolve/main/voices.json"
 PIPER_PREFIX = "https://github.com/k2-fsa/sherpa-onnx/releases/download/tts-models"
 SHERPA_ESPEAK_DATA_URL = f"{PIPER_PREFIX}/espeak-ng-data.tar.bz2"
 TINY_TTS_RAW = "https://raw.githubusercontent.com/tronghieuit/tiny-tts/develop"
 SANOTTS_VOICE_RELEASE = "https://github.com/Ampixa/sanoTTS/releases/download/voices-v1"
+SANOTTS_NANO_RELEASE = "https://github.com/Ampixa/sanoTTS/releases/download/voices-v2"
 PIPER_SAMPLES_PREFIX = "https://rhasspy.github.io/piper-samples/samples"
+PIPER_RAW_SOURCES = json.loads((Path(__file__).resolve().parents[2] / "resources/piper-model-sources.json").read_text(encoding="utf-8"))
+PIPER_PREVIEW_AVAILABILITY = json.loads((Path(__file__).resolve().parents[2] / "resources/piper-preview-availability.json").read_text(encoding="utf-8"))
 SHERPA_TTS_RELEASE_API = "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/tts-models"
 OPENVOICEOS_PIPER_API = (
     "https://huggingface.co/api/models?author=OpenVoiceOS&search=pipertts"
@@ -52,6 +69,13 @@ KITTEN_ASSET_RE = re.compile(
     re.IGNORECASE,
 )
 POCKET_ONNX_REPO = "https://huggingface.co/KevinAHM/pocket-tts-onnx/resolve/main/onnx"
+POCKET_OPTIMIZED_REVISION = "68487948d7f0faae84ac4c11ad566239ef98e667"
+POCKET_OPTIMIZED_REPO = (
+    "https://huggingface.co/stephvax/pocket-tts-onnx/resolve/"
+    f"{POCKET_OPTIMIZED_REVISION}/onnx"
+)
+POCKET_HINDI_REPO = "https://huggingface.co/saryps-labs/pocket-tts-hindi/resolve/main/onnx"
+POCKET_INDONESIAN_REPO = "https://huggingface.co/anak10thn/pocket-tts-indonesian/resolve/main/onnx"
 
 def _pocket_models():
     """Current official PocketTTS languages in the bundle-aware ONNX runtime."""
@@ -77,13 +101,13 @@ def _pocket_models():
         "text_conditioner.onnx",
         "tokenizer.model",
     ]
-    return [{
+    models = [{
         "id": f"pocket-tts-native-{bundle}-int8",
         "name": f"PocketTTS {display}",
         "language": language,
         "engine": "PocketTTS Native",
         "quality": quality,
-        "speakers": 29 if bundle == "english_2026-04" else 26,
+        "speakers": 4,
         "voice_cloning": True,
         "url": f"{POCKET_ONNX_REPO}/{bundle}/bundle.json",
         "native_pocket": True,
@@ -100,6 +124,72 @@ def _pocket_models():
         "source": "Kyutai PocketTTS; ONNX conversion by KevinAHM",
         "license": "PocketTTS code: MIT; model weights: CC-BY-4.0; voice-bank licenses vary",
     } for bundle, language, display, lang, quality, default_voice in variants]
+    english = next(model for model in models if model["pocket_bundle"] == "english_2026-04")
+    english.update({
+        "url": f"{POCKET_OPTIMIZED_REPO}/english_2026-04/bundle.json",
+        "repo_url": f"{POCKET_OPTIMIZED_REPO}/english_2026-04",
+        "name": "Pocket English",
+        "quality": "Big INT8; Small 6.9M; Very small 1.9M",
+        "model_revision": POCKET_OPTIMIZED_REVISION + "+english-three-sizes-v1",
+        "english_sizes": True,
+        "replaces_catalog_ids": ["pocket-tts-native-int8"],
+        "required_components": {"english_sizes": 1},
+        "required_files": {**{f"onnx/{name}": 0 for name in files},
+                           "small/small/config.json": 0,
+                           "small/very-small/config.json": 0,
+                           "small/small/model.safetensors": 66482920,
+                           "small/very-small/model.safetensors": 46713080,
+                           "small/small/tokenizer.model": 59339,
+                           "small/very-small/tokenizer.model": 59339,
+                           "voice-small.json": 0, "voice-very-small.json": 0},
+        "source": "Kyutai PocketTTS; ONNX conversion by stephvax using VolgaGerm/PocketTTS.cpp",
+        "license": "Model weights and ONNX conversion: CC BY 4.0; PocketTTS.cpp and Kyutai Rust code: MIT. Starter voices: Alba and VCTK references CC BY 4.0; voice-zero/LibriVox, voice-donations and Estelle CC0; Giovanni, Lola, Juergen and Rafael CC BY 4.0 in Kyutai's repository. Cosette (Expresso) and Jean (EARS) CC BY-NC 4.0: noncommercial use only. Per-voice sources, attribution and licence links accompany the installed banks. Sonata additional banks retain their existing permissions. Small variants require an x86-64-v3 CPU.",
+    })
+    models.extend((
+        {
+            "id": "pocket-tts-native-hindi-6l-2026-09-02-int8",
+            "name": "PocketTTS Hindi 6-layer",
+            "language": "Hindi",
+            "engine": "PocketTTS Native",
+            "quality": "Selective INT8",
+            "speakers": 4,
+            "voice_cloning": True,
+            "url": f"{POCKET_HINDI_REPO}/bundle.json",
+            "native_pocket": True,
+            "repo_url": POCKET_HINDI_REPO,
+            "model_files": files,
+            "pocket_bundle": "hindi_6l_2026-09-02",
+            # The add-on's four redistributable NumPy banks are compatible
+            # speaker embeddings. Users may create native Hindi clones with
+            # Sonata's Pocket Voice Manager.
+            "default_voice": "alba",
+            "lang": "hi-IN",
+            "source": "Pocket TTS Hindi by Saryps Labs; ONNX conversion and validation by Saryps Labs, Jim Grimsby Jr., and Sonata Sherpa Voices",
+            "license": "Model weights: CC BY 4.0; Pocket TTS and PocketTTS.cpp code: MIT; voice-bank licenses vary",
+        },
+        {
+            "id": "pocket-tts-native-indonesian-6l-2026-09-10-int8",
+            "name": "PocketTTS Indonesian 6-layer",
+            "language": "Indonesian",
+            "engine": "PocketTTS Native",
+            "quality": "Distilled INT8",
+            "speakers": 4,
+            "voice_cloning": True,
+            "url": f"{POCKET_INDONESIAN_REPO}/bundle.json",
+            "native_pocket": True,
+            "repo_url": POCKET_INDONESIAN_REPO,
+            "model_files": files,
+            "pocket_bundle": "indonesian_6l_2026-09-10",
+            "default_voice": "alba",
+            "lang": "id-ID",
+            "source": "Pocket TTS Indonesian by Eka Irawan; ONNX conversion and validation by Jim Grimsby Jr. and Sonata Sherpa Voices",
+            "license": "Model weights: CC BY 4.0; Pocket TTS code: MIT; bundled upstream prompt recordings: CC0; voice-bank licenses vary",
+        },
+    ))
+    for model in models:
+        if model.get('english_sizes'):
+            model['speakers'] = 30
+    return models
 
 KOKORO_V10 = [
 'af_alloy','af_aoede','af_bella','af_heart','af_jessica','af_kore','af_nicole','af_nova','af_river','af_sarah','af_sky',
@@ -271,24 +361,154 @@ def _phoonnx_frontend_models():
         result.append({'id':'phoonnx-'+repo_slug.replace('_','-'),'name':name,'language':language,'engine':'Phoonnx','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':repo,'model_url':root+'.onnx','config_url':root+'.json','phoneme_type':phoneme_type,'alphabet':alphabet,'lang':lang,'url':base+'/'+repo,'source':'Phoonnx and TigreGotico Lda','license':license_text})
     return result
 
+def _sanotts_models():
+    # Runtime code is MIT. The distilled voice packages originate in Piper's
+    # MIT repository, whose individual model cards identify their datasets.
+    license_text = "MIT; see the upstream Piper model card for dataset terms"
+    source = "sanoTTS by Ampixa; distilled from Piper voices"
+    specs = (
+        # id suffix, display name, locale label, locale id, alias, package, quality
+        ("amy-1p1m", "Amy", "English (United States)", "en-us", "amy-1p1m", "amy-en-1p1m", "Compact 1.1M"),
+        ("amy-1p46m", "Amy", "English (United States)", "en-us", "amy", "amy-en-1p46m", "Standard 1.46M"),
+        ("amy-1p8m", "Amy", "English (United States)", "en-us", "amy-1p8m", "amy-en-1p8m", "Large 1.8M"),
+        ("hfc-1p8m", "HFC", "English (United States)", "en-us", "hfc", "hfc-en-1p8m", "Large 1.8M"),
+        ("kristin-1p4m", "Kristin", "English (United States)", "en-us", "kristin", "kristin-en-1p4m", "Standard 1.4M"),
+        ("vi-vais1000-1p46m", "Vais1000", "Vietnamese", "vi-vn", "vi", "vi-vais1000-1p46m", "Standard 1.46M"),
+        ("id-newstts-1p46m", "NewsTTS", "Indonesian", "id-id", "id", "id-newstts-1p46m", "Standard 1.46M"),
+        ("ar-kareem-1p57m", "Kareem", "Arabic (Jordan)", "ar-jo", "ar", "ar-kareem-1p57m", "Standard 1.57M"),
+        ("cs-jirka-1p57m", "Jirka", "Czech", "cs-cz", "cs", "cs-jirka-1p57m", "Standard 1.57M"),
+        ("cs-jirka-0p51m", "Jirka", "Czech", "cs-cz", "cs-tiny", "cs-jirka-0p51m", "Tiny 0.51M"),
+        ("de-thorsten-1p57m", "Thorsten", "German (Germany)", "de-de", "de", "de-thorsten-1p57m", "Standard 1.57M"),
+        ("de-thorsten-0p51m", "Thorsten", "German (Germany)", "de-de", "de-tiny", "de-thorsten-0p51m", "Tiny 0.51M"),
+        ("es-davefx-1p56m", "DaveFX", "Spanish (Spain)", "es-es", "es", "es-davefx-1p56m", "Standard 1.56M"),
+        ("es-davefx-0p51m", "DaveFX", "Spanish (Spain)", "es-es", "es-tiny", "es-davefx-0p51m", "Tiny 0.51M"),
+        ("fr-siwis-1p57m", "Siwis", "French (France)", "fr-fr", "fr", "fr-siwis-1p57m", "Standard 1.57M"),
+        ("it-serena-1p57m", "Serena", "Italian (Italy)", "it-it", "it", "it-serena-1p57m", "Standard 1.57M"),
+        ("it-serena-0p51m", "Serena", "Italian (Italy)", "it-it", "it-tiny", "it-serena-0p51m", "Tiny 0.51M"),
+        ("pt-cadu-1p57m", "Cadu", "Portuguese (Brazil)", "pt-br", "pt", "pt-cadu-1p57m", "Standard 1.57M"),
+        ("pt-cadu-0p51m", "Cadu", "Portuguese (Brazil)", "pt-br", "pt-tiny", "pt-cadu-0p51m", "Tiny 0.51M"),
+        ("ro-mihai-1p57m", "Mihai", "Romanian", "ro-ro", "ro", "ro-mihai-1p57m", "Standard 1.57M"),
+        ("ro-mihai-0p51m", "Mihai", "Romanian", "ro-ro", "ro-tiny", "ro-mihai-0p51m", "Tiny 0.51M"),
+        ("ru-irina-1p57m", "Irina", "Russian", "ru-ru", "ru", "ru-irina-1p57m", "Standard 1.57M"),
+        ("ru-irina-0p51m", "Irina", "Russian", "ru-ru", "ru-tiny", "ru-irina-0p51m", "Tiny 0.51M"),
+        ("tr-dfki-1p56m", "DFKI", "Turkish", "tr-tr", "tr", "tr-dfki-1p56m", "Standard 1.56M"),
+        ("tr-dfki-0p51m", "DFKI", "Turkish", "tr-tr", "tr-tiny", "tr-dfki-0p51m", "Tiny 0.51M"),
+        ("zh-xiaoya-1p55m", "Xiaoya", "Chinese (China)", "zh-cn", "zh", "zh-xiaoya-1p55m", "Standard 1.55M"),
+    )
+    models = []
+    for suffix, name, language, lang, alias, package, quality in specs:
+        models.append({
+            "id": "sanotts-" + suffix,
+            "name": "sanoTTS " + name,
+            "language": language,
+            "engine": "sanoTTS",
+            "quality": quality,
+            "speakers": 1,
+            "sanotts_native": True,
+            "sano_voice": alias,
+            "archive_url": SANOTTS_VOICE_RELEASE + "/" + package + ".tar.gz",
+            "url": "https://github.com/Ampixa/sanoTTS",
+            "lang": lang,
+            "source": source,
+            "license": license_text,
+        })
+        if alias not in {"amy-1p1m", "amy", "amy-1p8m", "hfc", "kristin", "vi", "id"}:
+            models[-1]["hf_package"] = package
+            models[-1]["archive_url"] = (
+                "https://huggingface.co/ampixa/sanoTTS/tree/main/" + package
+            )
+    for suffix, name, alias, archive, quality in (
+        ("heart-nano", "Heart Nano", "heart-nano", "heartnano-e13b", "Nano 0.29M"),
+        ("heart", "Heart", "heart", "heart-r227f32", "Standard 2.27M"),
+    ):
+        models.append({
+            "id": "sanotts-" + suffix,
+            "name": "sanoTTS " + name,
+            "language": "English (United States)",
+            "engine": "sanoTTS",
+            "quality": quality,
+            "speakers": 1,
+            "sanotts_native": True,
+            "sano_voice": alias,
+            "sano_runtime": "nano",
+            "archive_url": SANOTTS_NANO_RELEASE + "/" + archive + ".tar.gz",
+            "url": "https://github.com/Ampixa/sanoTTS",
+            "lang": "en-us",
+            "source": "sanoTTS Heart voice by Ampixa",
+            "license": "MIT; see the upstream sanoTTS model documentation",
+        })
+    return models
+
+
+def _steer_model():
+    # Read the pure shared contract without importing/initializing a synth.
+    path = Path(__file__).resolve().parents[2] / "synthDrivers/sonata_sherpa/steer_profile.py"
+    spec = importlib.util.spec_from_file_location("sonata_steer_catalog_profile", path)
+    profile = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _noa_model():
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/noa_profile.py'
+    spec=importlib.util.spec_from_file_location('sonata_noa_catalog_profile',path)
+    profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _phonon_model():
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/phonon_profile.py'
+    spec=importlib.util.spec_from_file_location('sonata_phonon_catalog_profile',path)
+    profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
 NATIVE_MODELS = [
- {'id':'sanotts-amy-1p1m','name':'sanoTTS Amy','language':'English (United States)','engine':'sanoTTS','quality':'Compact 1.1M','speakers':1,'sanotts_native':True,'sano_voice':'amy-1p1m','archive_url':SANOTTS_VOICE_RELEASE+'/amy-en-1p1m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
- {'id':'sanotts-amy-1p46m','name':'sanoTTS Amy','language':'English (United States)','engine':'sanoTTS','quality':'Standard 1.46M','speakers':1,'sanotts_native':True,'sano_voice':'amy','archive_url':SANOTTS_VOICE_RELEASE+'/amy-en-1p46m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
- {'id':'sanotts-amy-1p8m','name':'sanoTTS Amy','language':'English (United States)','engine':'sanoTTS','quality':'Large 1.8M','speakers':1,'sanotts_native':True,'sano_voice':'amy-1p8m','archive_url':SANOTTS_VOICE_RELEASE+'/amy-en-1p8m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
- {'id':'sanotts-hfc-1p8m','name':'sanoTTS HFC','language':'English (United States)','engine':'sanoTTS','quality':'1.8M','speakers':1,'sanotts_native':True,'sano_voice':'hfc','archive_url':SANOTTS_VOICE_RELEASE+'/hfc-en-1p8m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
- {'id':'sanotts-kristin-1p4m','name':'sanoTTS Kristin','language':'English (United States)','engine':'sanoTTS','quality':'1.4M','speakers':1,'sanotts_native':True,'sano_voice':'kristin','archive_url':SANOTTS_VOICE_RELEASE+'/kristin-en-1p4m.tar.gz','url':'https://github.com/Ampixa/sanoTTS','lang':'en-us','source':'sanoTTS by Ampixa','license':'MIT'},
+ # Pure model contract: discovery never loads a native library or model.
+ _noa_model(),
+ _phonon_model(),
+ _steer_model(),
+ {'id':'kokoro-paradis-8m-fr','name':'Paradis 8M French','language':'French (France)',
+  'engine':'Kokoro','quality':'8M fixed voice, FP32 and INT8 variants','speakers':1,
+  'speaker_names':['ff_siwis'],'paradis_native':True,'lang':'fr-fr',
+  'model_revision':'paradis-ema-3815937c-both-v1',
+  'required_components':{'paradis_variants':'fp32-int8-v1'},
+  'required_files':{'voice-fp32.json':0,'voice-int8.json':0,'fp32/text.onnx':12381548,
+   'fp32/prosody.onnx':4541948,'fp32/decoder.onnx':15895900,'fp32/manifest.json':3164,
+   'fp32/vocab.json':1375,'int8/text.onnx':3363142,'int8/prosody.onnx':1243464,
+   'int8/decoder.onnx':4580046,'int8/manifest.json':3604,'int8/vocab.json':1375},
+  'url':'https://huggingface.co/IvannP/Paradis-TTS',
+  'source':'IvannP Paradis-TTS; distilled from hexgrad Kokoro ff_siwis using Paradee',
+  'license':'Code and distilled weights: Apache-2.0. SIWIS voice provenance: CC BY4.0 (Yamagishi, Honnet, Garner, Lazaridis, 2017). eSpeak pronunciation tools: GPL-3.0-or-later. No speaker endorsement implied.'},
+ {'id':'kokoro-paradee-8m-en-int8','name':'Paradee 8M English','language':'English (United States)','engine':'Kokoro','quality':'8M INT8 fixed voice, native Misaki','speakers':1,'speaker_names':['af_heart'],'kokoro_misaki_native':True,'fixed_voice':True,
+  'model_url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.0/resolve/c7f83f86c04e84d0ae94cbe1aad7618e0544f80a/onnx/paradee_int8.onnx','model_sha256':'60e8f8a1bc7c546488154e9d99ecac6e9c50baf3f4b684c5b0de48ea03b698eb','model_min_bytes':8*1024*1024,
+  'config_url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.0/resolve/c7f83f86c04e84d0ae94cbe1aad7618e0544f80a/config.json','config_sha256':'f24046974a3a8c747affefb45c7c504263a99d5081787908b16abe8f5ac94fcd',
+  'model_revision':'paradee-c7f83f86','url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.0','lang':'en-us',
+  'source':'Paradee by Sahil Mahendrakar, distilled from Kokoro-82M; official INT8 ONNX export; native MisakiSharp frontend integrated by Sonata Sherpa Voices','license':'Apache-2.0'},
+ {'id':'kokoro-7m-distill-en-fp32','name':'Kokoro 7M Distill English','language':'English (United States)','engine':'Kokoro','quality':'7M FP32 native Misaki','speakers':1,'speaker_names':['af_msa'],'kokoro_misaki_native':True,
+  'model_url':'https://huggingface.co/oddadmix/Kokoro-7M-Distill-ONNX/resolve/d1c241e8db5095453e51c504e6eb4dd1c2217f04/onnx/model.onnx','model_sha256':'39949DA87F00C1DD00FD93D36AEFA2BC53E7D8E55D2DD782DAAA2591C897554B',
+  'voice_url':'https://huggingface.co/oddadmix/Kokoro-7M-Distill-ONNX/resolve/d1c241e8db5095453e51c504e6eb4dd1c2217f04/voices/af_msa.bin','voice_sha256':'129D447A7C9BDCE1D5B6CB5ECB789BBFD9F427B7775131A97DFA5638583B3B92',
+  'config_url':'https://huggingface.co/oddadmix/Kokoro-7M-Distill-ONNX/resolve/d1c241e8db5095453e51c504e6eb4dd1c2217f04/config.json','config_sha256':'4E203206481813C0D3CB9E1B8C308D54C10F9E416DD6931036DEB2C7E03B241E',
+  'model_revision':'oddadmix-d1c241e8','url':'https://huggingface.co/oddadmix/Kokoro-7M-Distill-ONNX','lang':'en-us',
+  'source':'Kokoro-7M-Distill and official FP32 ONNX export by oddadmix; native MisakiSharp frontend integrated by Sonata Sherpa Voices','license':'Apache-2.0'},
+ {'id':'ito-english-female-v3','name':'Ito English Female','language':'English','engine':'Ito','quality':'4.4M INT8 streaming','speakers':1,'ito_native':True,'ito_filename':'ito_female_esp32s3.bin','sha256':'C6A2CAC62F5394A9767FBCFBB727A2991D1271609729FD465B915CDAB3058C24','url':'https://huggingface.co/lokutor-ai/ito-tts-v3','source':'Lokutor AI Ito','license':'CC BY-NC-SA 4.0 plus upstream additional terms; noncommercial use only; gated download and terms acceptance required'},
+ {'id':'ito-english-male-v3','name':'Ito English Male','language':'English','engine':'Ito','quality':'4.4M INT8 streaming','speakers':1,'ito_native':True,'ito_filename':'ito_male_esp32s3.bin','sha256':'265FAE988082444A90297A13FFE523A20953A3DD9A8A60E7C3CFE62759B9B2D7','url':'https://huggingface.co/lokutor-ai/ito-tts-v3','source':'Lokutor AI Ito','license':'CC BY-NC-SA 4.0 plus upstream additional terms; noncommercial use only; gated download and terms acceptance required'},
+ *_sanotts_models(),
  {'id':'nabra-82m-ar-v0_1-fp32','name':'Nabra 82M Arabic','language':'Arabic (Modern Standard)','engine':'Kokoro','quality':'FP32','speakers':1,'nabra_native':True,
   'model_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/nabra_fp32.onnx?download=true',
   'vocab_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/vocab.json?download=true',
   'voice_url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX/resolve/main/voices_af_msa.pt?download=true',
   'url':'https://huggingface.co/marwanelamami/Nabra-82M-v0.1-ONNX','lang':'ar',
   'source':'Hugging Face: oddadmix/Nabra-82M-v0.1; ONNX export by marwanelamami','license':'Apache-2.0'},
+ {'id':'nabra-7m-distill-ar-fp32','name':'Nabra 7M Distill Arabic','language':'Arabic (Modern Standard)','engine':'Kokoro','quality':'Ultralight FP32','speakers':1,'nabra_native':True,
+  'model_url':'https://huggingface.co/oddadmix/Nabra-7M-Distill-ONNX/resolve/bbac0f1e6b001bfae89871be366a4b000180deb2/onnx/model.onnx','model_sha256':'08C1DF048F2DECBFF3F86DC8E625E10FF3C8D5F66DFC97881C6974272F41CA5E','model_filename':'model.onnx','model_min_bytes':30000000,
+  'vocab_url':'https://huggingface.co/oddadmix/Nabra-7M-Distill-ONNX/resolve/bbac0f1e6b001bfae89871be366a4b000180deb2/config.json','vocab_sha256':'4E203206481813C0D3CB9E1B8C308D54C10F9E416DD6931036DEB2C7E03B241E','vocab_filename':'config.json',
+  'voice_url':'https://huggingface.co/oddadmix/Nabra-7M-Distill-ONNX/resolve/bbac0f1e6b001bfae89871be366a4b000180deb2/voices/af_msa.bin','voice_sha256':'129D447A7C9BDCE1D5B6CB5ECB789BBFD9F427B7775131A97DFA5638583B3B92','voice_filename':'af_msa.bin',
+  'model_revision':'oddadmix-bbac0f1e','url':'https://huggingface.co/oddadmix/Nabra-7M-Distill-ONNX','lang':'ar',
+  'source':'Nabra-7M-Distill and official FP32 ONNX export by oddadmix','license':'Apache-2.0'},
  {'id':'nabra-82m-arabic-int8','name':'Nabra 82M Arabic','language':'Arabic (Modern Standard)','engine':'Kokoro','quality':'Compact INT8','speakers':1,'nabra_sherpa':True,
   'url':f'{PIPER_PREFIX}/nabra-82m-arabic-int8.tar.bz2','model':'model.int8.onnx','lang':'ar',
   'source':'Nabra-82M by oddadmix; sherpa-onnx package by marwanelamami','license':'Apache-2.0'},
- {'id':'mixer-tts-en-us-vocos-int8','name':'Mixer-TTS English','language':'English (United States)','engine':'Mixer-TTS','quality':'Vocos INT8','speakers':1,'mixer_tts_native':True,
-  'model_url':'https://huggingface.co/thewh1teagle/mixer-tts/resolve/main/synthetic_ft_80_best_vocos_int8.onnx?download=true',
-  'url':'https://huggingface.co/thewh1teagle/mixer-tts','lang':'en-us','source':'Hugging Face: thewh1teagle/mixer-tts; Mixer-TTS by NVIDIA NeMo contributors','license':'See upstream repository and model card'},
  {'id':'mixer-tts-ar-vocos','name':'Arabic Mixer-TTS','language':'Arabic','engine':'Mixer-TTS','quality':'Standard / Lightweight','speakers':4,'speaker_names':['Speaker 1','Speaker 2','Speaker 3','Speaker 4'],'mixer_tts_native':True,
   'url':'https://huggingface.co/nipponjo/tts-arabic-onnx','lang':'ar','source':'Hugging Face: nipponjo/tts-arabic-onnx; Mixer-TTS by NVIDIA NeMo contributors','license':'Model and Arabic frontend include noncommercial components; see upstream notices',
   'vocoder_url':'https://huggingface.co/nipponjo/tts-arabic-onnx/resolve/main/vocos22.onnx?download=true','vocoder_folder':'tts-arabic-vocos22',
@@ -366,6 +586,24 @@ NATIVE_MODELS = [
  {'id':'vits-melo-tts-zh_en','name':'Melo Chinese-English','language':'Chinese / English','engine':'Melo','quality':'Full precision','speakers':1,'url':f'{PIPER_PREFIX}/vits-melo-tts-zh_en.tar.bz2','model':'model.onnx','lang':'zh-cn','languages':['zh-cn','en-us'],'source':'Hugging Face: myshell-ai/MeloTTS-Chinese'},
 ]
 NATIVE_MODELS += _phoonnx_frontend_models()
+_VANIQ_REVISION = 'b44ba2107983b7bc0704ffe52f4a3c3ef2a7ca86'
+_VANIQ_SOURCE = 'https://huggingface.co/Abiray/Vaniq-Edge'
+_VANIQ_FILES = (
+    ('model.onnx','onnx/vaniq_edge_dynamic.onnx','8e476851c3fe4c211d951ece886085433742b301074a8c37ce2a9e06127f99df'),
+    ('config.json','config.json','2f6a49aa906b1336c8171cccebd77c0a66e89f6a675a458fe00c3dea67db9685'),
+    ('LICENSE','LICENSE','f6b8979ebb8e06d3d63a472fe93a5e3e4304d109de92c6e3a504d729c33e3bd6'),
+    ('THIRD_PARTY_NOTICES.md','THIRD_PARTY_NOTICES.md','52faf1daeb825954ff3c9de952db4a91acbb06a1bf663f9ca0b024337985e749'),
+)
+NATIVE_MODELS.append({
+    'id':'vaniq-edge-en-us','name':'Vaniq-Edge English','language':'English',
+    'engine':'Vaniq','quality':'FP32 24 kHz','speakers':1,'lang':'en-us',
+    'vaniq_native':True,'url':_VANIQ_SOURCE,'source':'Abiray; VITS architecture by Jaehyeon Kim et al.',
+    'license':'MIT model; GPL-compatible eSpeak and Unidecode frontend components',
+    'model_revision':_VANIQ_REVISION,'required_components':{'vaniq_vits':1},
+    'required_files':{'model.onnx':35069427,'config.json':1458,'LICENSE':1062,'THIRD_PARTY_NOTICES.md':748},
+    'files':[{'path':name,'url':f'{_VANIQ_SOURCE}/resolve/{_VANIQ_REVISION}/{remote}','sha256':digest}
+             for name,remote,digest in _VANIQ_FILES],
+})
 NATIVE_MODELS += _kokoro_language_packs('kokoro-multi-lang-v1_0','Kokoro 1.0 Full','Full precision',f'{PIPER_PREFIX}/kokoro-multi-lang-v1_0.tar.bz2','model.onnx',KOKORO_V10)
 NATIVE_MODELS += _kokoro_language_packs('kokoro-multi-lang-v1_1','Kokoro 1.1 Full','Full precision',f'{PIPER_PREFIX}/kokoro-multi-lang-v1_1.tar.bz2','model.onnx',KOKORO_V11)
 NATIVE_MODELS += _glowtts_models()
@@ -411,7 +649,8 @@ def _read_kitten_cache(cache_path):
 
 def _load_kitten_catalog(piper_cache_path, refresh=False):
     cache_path = piper_cache_path.with_name('sherpaTtsKittenAssets.json')
-    if refresh or not cache_path.exists():
+    piper_assets_path = piper_cache_path.with_name('sherpaTtsPiperAssets.json')
+    if refresh or not cache_path.exists() or not piper_assets_path.exists():
         try:
             request = urllib.request.Request(
                 SHERPA_TTS_RELEASE_API,
@@ -420,8 +659,14 @@ def _load_kitten_catalog(piper_cache_path, refresh=False):
                     'User-Agent':'NVDA Sonata Sherpa Voices',
                 },
             )
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with network.urlopen(request, timeout=30) as response:
                 release = json.loads(response.read().decode('utf-8'))
+            piper_assets = sorted(asset['name'] for asset in release.get('assets', [])
+                                  if isinstance(asset, dict) and str(asset.get('name', '')).startswith('vits-piper-')
+                                  and str(asset.get('name', '')).endswith('.tar.bz2'))
+            if piper_assets:
+                piper_assets_path.parent.mkdir(parents=True, exist_ok=True)
+                piper_assets_path.write_text(json.dumps(piper_assets), encoding='utf-8')
             assets = [
                 {
                     'name': asset.get('name'),
@@ -441,6 +686,19 @@ def _load_kitten_catalog(piper_cache_path, refresh=False):
                 return cached
     cached = _read_kitten_cache(cache_path) if cache_path.exists() else []
     return cached or list(FALLBACK_KITTEN_MODELS)
+
+
+def _piper_archive_names(cache_path):
+    """Reconcile the primary feed with real Sherpa assets, not guessed URLs."""
+    fallback = Path(__file__).resolve().parents[2]/'resources/piper-sherpa-archives.json'
+    for path in (cache_path.with_name('sherpaTtsPiperAssets.json'), fallback):
+        try:
+            names = json.loads(path.read_text(encoding='utf-8'))
+            if isinstance(names, list) and names and all(isinstance(n, str) and n.startswith('vits-piper-') and n.endswith('.tar.bz2') for n in names):
+                return set(names)
+        except (ValueError, OSError):
+            pass
+    return set()
 
 def _language_name(meta):
     lang = meta.get('language', {})
@@ -466,8 +724,8 @@ def _piper_item(key, meta):
     voice_name = meta.get('name') or key
     preview_base = None
     if language_family and language_code:
-        preview_base = f'{PIPER_SAMPLES_PREFIX}/{language_family}/{language_code}/{voice_name}/{str(quality).lower()}'
-    return {
+        preview_base = f'{PIPER_SAMPLES_PREFIX}/' + quote(f'{language_family}/{language_code}/{voice_name}/{str(quality).lower()}', safe='/')
+    item = {
         'id': model_id,
         'name': voice_name,
         'language': _language_name(meta),
@@ -482,6 +740,55 @@ def _piper_item(key, meta):
         'piper_key': key,
         'lang': language_code or language_family or 'und',
     }
+    if key == 'pt_PT-tugão-medium':
+        # The original display/catalog name is Unicode; Sherpa's asset alias
+        # is ASCII. Encoding alone cannot repair a differently named archive.
+        item['url'] = f'{PIPER_PREFIX}/vits-piper-pt_PT-tugao-medium.tar.bz2'
+        item['data_dir'] = 'espeak-ng-data'
+        item['model_revision'] = 'sherpa-tugao-shared-espeak-v1'
+    if key in PIPER_PREVIEW_AVAILABILITY:
+        item['preview_speaker_ids'] = PIPER_PREVIEW_AVAILABILITY[key]
+        if not item['preview_speaker_ids']:
+            item['preview_base'] = None
+    if key in PIPER_RAW_SOURCES:
+        source = PIPER_RAW_SOURCES[key]
+        item.update(source)
+        item.update(raw_piper=True, url=source['model_card_url'],
+                    required_components={'piper_raw': 1},
+                    source='Original Piper ONNX; rhasspy/piper-voices; see the pinned model card',
+                    license=source['license'])
+    if key == 'he_IL-saspeech-medium':
+        # This upstream voice uses Nakdimon + Hebrew IPA, not eSpeak, and has
+        # no corresponding Sherpa release archive. Preserve its catalog ID.
+        repo = 'https://huggingface.co/rhasspy/piper-voices'
+        revision = '5041a7a49ae5b3a0f30e6837769eb03fdbb231bd'
+        base = f'{repo}/resolve/{revision}/he/he_IL/saspeech/medium'
+        frontend = 'https://raw.githubusercontent.com/OHF-Voice/piper1-gpl/619f513580c04dff5ef9a680f6f3f6979ed94d2e/src/piper/hebrew/nakdimon.onnx'
+        item.update({
+            'raw_piper': True, 'hebrew_frontend': True,
+            'model_url': f'{base}/he_IL-saspeech-medium.onnx',
+            'config_url': f'{base}/he_IL-saspeech-medium.onnx.json',
+            'model_sha256': '3dc067debc9e782a8a0d095dbb58786648743d406366dcc2aa81009660873b4d',
+            'model_config_sha256': 'e9800a282a6cf2e44b3ad97f640b38e35ed246dfe070458d13bfcf206befc5bf',
+            'frontend_files': [
+                {'name': 'nakdimon.onnx', 'url': frontend, 'sha256': '9ff491dcc7d66392019d427a98b97d5de10c0d721628ae740858174ae22b190e'},
+                {'name': 'MODEL_CARD', 'url': f'{base}/MODEL_CARD', 'sha256': '78846f04e22c2912a1af332026cff9063b711dd7c9bb7c0c8c505e6c2e984ba6'},
+            ],
+            'url': repo, 'lang': 'he_IL',
+            'license': 'SASPEECH custom non-commercial terms; no commercial, broadcast or political use. See https://www.openslr.org/134 and the upstream model card. Nakdimon frontend has separate notices; not all model weights are permissively licensed.',
+            'source': 'rhasspy/piper-voices (saspeech); OHF-Voice/Piper Hebrew frontend; Nakdimon by Elazar Gershuni and Yuval Pinter',
+        })
+    return item
+
+def piper_preview_url(item, speaker_id):
+    """Do not offer a sample known absent; never filter acoustic speakers."""
+    if not item or not item.get('preview_base'):
+        return None
+    available = item.get('preview_speaker_ids')
+    if available is not None and int(speaker_id) not in available:
+        return None
+    return f"{item['preview_base']}/speaker_{int(speaker_id)}.mp3"
+
 
 def _openvoiceos_license(record):
     tags = record.get('tags') or []
@@ -560,7 +867,7 @@ def _load_openvoiceos_piper_catalog(piper_cache_path, refresh=False):
                 OPENVOICEOS_PIPER_API,
                 headers={'User-Agent':'NVDA Sonata Sherpa Voices'},
             )
-            with urllib.request.urlopen(request, timeout=30) as response:
+            with network.urlopen(request, timeout=30) as response:
                 records = json.loads(response.read().decode('utf-8'))
             relevant = [
                 record for record in records
@@ -582,7 +889,7 @@ def load_catalog(cache_path: Path, refresh=False):
     if refresh or not cache_path.exists():
         try:
             req = urllib.request.Request(PIPER_CATALOG_URL, headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-            with urllib.request.urlopen(req, timeout=30) as response:
+            with network.urlopen(req, timeout=30) as response:
                 piper = json.loads(response.read().decode('utf-8'))
             cache_path.parent.mkdir(parents=True, exist_ok=True)
             cache_path.write_text(json.dumps(piper), encoding='utf-8')
@@ -594,8 +901,35 @@ def load_catalog(cache_path: Path, refresh=False):
     elif cache_path.exists():
         piper = json.loads(cache_path.read_text(encoding='utf-8'))
     result = list(NATIVE_MODELS)
+    # This opt-in developer feed lives in user data, never in the add-on.
+    # Public model URLs are added only after a host publishes the exact assets.
+    local_silero = cache_path.with_name("silero-local-catalog.json")
+    if local_silero.is_file():
+        from .silero_catalog import read_local_catalog
+        try:
+            result.extend(read_local_catalog(local_silero))
+        except (ValueError, OSError, KeyError, TypeError):
+            # A broken optional developer feed must not hide normal models.
+            import logging
+            logging.getLogger(__name__).warning("Ignoring invalid local Silero catalog", exc_info=True)
     result.extend(_load_kitten_catalog(cache_path, refresh=refresh))
     result.extend(_load_openvoiceos_piper_catalog(cache_path, refresh=refresh))
     if isinstance(piper, dict):
-        result.extend(_piper_item(k, v) for k, v in sorted(piper.items()))
+        available = _piper_archive_names(cache_path)
+        for key, value in sorted(piper.items()):
+            item = _piper_item(key, value)
+            if item.get('raw_piper') or item['url'].rsplit('/', 1)[-1] in available:
+                result.append(item)
+            else:
+                import logging
+                logging.getLogger(__name__).warning('Withholding Piper offer without a verified compatible download: %s', key)
     return result
+
+
+# Also expose these offers to startup reconciliation, not just the manager list.
+_hosted_spec = importlib.util.spec_from_file_location('sonata_hosted_catalog', Path(__file__).with_name('hosted_archive.py'))
+_hosted_module = importlib.util.module_from_spec(_hosted_spec)
+_hosted_spec.loader.exec_module(_hosted_module)
+_hosted_items = _hosted_module.read_catalog()
+_hosted_ids = {item['id'] for item in _hosted_items}
+NATIVE_MODELS = [item for item in NATIVE_MODELS if item['id'] not in _hosted_ids] + _hosted_items

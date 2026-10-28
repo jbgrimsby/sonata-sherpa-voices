@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="fin">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices Käyttäjäohje</title>
 <style>
 :root { color-scheme: light dark; }
@@ -25,10 +25,14 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
+<p id="translation-review-status">Käännösten tarkistus: aiempien hollannin- ja turkinkielisten osuuksien äidinkielisten tarkistajien tekijätiedot säilyvät. Vuoden 2026.3 dokumentaatiolisäykset on tehty työkalujen avulla eikä äidinkielinen tarkistaja ole vielä tarkistanut niitä. Muut ei-englanninkieliset oppaat ovat edelleen beetakäännöksiä; ristiriitatilanteessa englanninkielinen opas on määräävä.</p>
+<p id="multilingual-update">Monikielisen ohjaimen päivitys: tamilin/kannadan yhdyssanat, turvallinen ajallinen siirto ja englannin A:n nimenomainen ääntäminen. <a href="../en/multilingual-driver-update.html">Monikielisen ohjaimen muutokset, kattavuusrajat ja palautus aiempaan (englanniksi)</a></p>
+<p id="silero-character-number-coverage">Sileron merkki- ja numerokattavuus: eräät epätavalliset kirjaimet saavat lähteisiin perustuvan kuvauksen alkuperäisen vieraskielisen äänteen tai tavallisen kirjaimennimen sijaan. Nollan omakielisiä sanoja ei ole vielä vahvistettu siperiantataarille ja tsahurille. Vain tietojen puuttuessa nollan sisältävä luku luetaan asennetulla englannin äänellä tai tilapäisesti eSpeakilla; ympäröivä omakielinen teksti ja valittu ääni säilyvät. Vahvistetut omakieliset numerotiedot ovat etusijalla. Automaattiset puhe- ja tunnistustestit eivät ole äidinkielisen ääntämisen hyväksyntä.</p>
+
 <main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Käyttäjäohje</h2>
-<p><strong>Olen pahoillani, että kaipaan sinua.</strong></p>
+<p><strong>Omistettu edesmenneelle Raquel Vega. Kaipaamme sinua syvästi.</strong></p>
 <p>Tervetuloa Sonata Sherpa Voices:hen. Tämä lisäkokonaisuus tarjoaa NVDA-käyttäjille laajan valikoiman ääniä, jotka toimivat omilla tietokoneillaan, nopeista ääniä, jotka sopivat jokapäiväiselle näytön lukijan käyttöön, korkealaatuisempiin ääniin jatkuvaa lukemista varten.</p>
 <p>Sonatassa on saatavilla oleva mallihallinta, Pocket-äänenhallinta, riippumattomat nopeus- ja äänivalvontatoimet, automaattinen kieleenvaihto ja erillinen puheluapuaja, joka on suunniteltu NVDA:n vastavuoroiseksi.</p>
 <p>Kun malli on ladattu, kaikki puhelu syntyy paikallisesti eikä se vaadi internetyhteyttä.</p>
@@ -48,7 +52,7 @@ li { margin: .3rem 0; }
 <li>Aloita NVDA uudelleen, kun pyydetään.</li>
 </ol>
 <p>Äänestysmallit tallennetaan lisäkokonaisuuden ulkopuolella. Tämä mahdollistaa asennettujen mallien selviytymisen lisäkokonaisuuden päivityksestä. Lisäkokonaisuuden asentaminen ei asenna automaattisesti puhemuodellista.</p>
-<p>Ensimmäisellä käynnistyksellä, jos ei ole asennettu mallia, Sonata kysyy, haluatko avata Äänestä hallinnoijaa. Valitse Kyllä, jotta voit aloittaa äänien asennuksen. Voit myös avata hallinnoijaa myöhemmin NVDA:n työkalujen menusta.</p>
+<p id="long-path-setup">Aina kun Sonata käynnistyy, se tarkistaa äänettömästi, onko Windowsin pitkän polun tuki käytössä. Jos asetus on poistettu käytöstä, Sonata selittää, että hermoäänen asennus saattaa epäonnistua, ja tarjoutuu ottamaan sen käyttöön järjestelmänvalvojan luvalla. Kun asetus on otettu käyttöön, Sonata tarjoaa Windowsin käynnistämistä uudelleen, jotta muutos tulee voimaan. Jos pitkän polun tuki on jo käytössä, viestiä ei tule näkyviin eikä järjestelmäasetuksia muuteta.</p><p>Ensimmäisellä käynnistyksellä, jos ei ole asennettu mallia, Sonata kysyy, haluatko avata Äänestä hallinnoijaa. Valitse Kyllä, jotta voit aloittaa äänien asennuksen. Voit myös avata hallinnoijaa myöhemmin NVDA:n työkalujen menusta.</p>
 <h2>Puhemallin asennus</h2>
 <ol>
 <li>Avaa NVDA-luettelo.</li>
@@ -60,10 +64,13 @@ li { margin: .3rem 0; }
 <li>Paina Enter tai valitse <strong>Asennus</strong>.</li>
 <li>Odottakaa, että lataus ja asennus päättyvät.</li>
 <li>Modellin Status- sarakkeessa vaihtuu käytettävissä oleva asennettu.</li>
-<li>Aseta haluamasi lisämallit ja valitse sitten <strong>Lähes</strong>.</li>
+<li>Asenna haluamasi lisämallit ja valitse sitten Sulje (Close).</li>
 <li>Jos äänenmuutokset vaativat uudelleen käynnistämistä, Sonata kysyy, pitäisikö NVDA käynnistää uudelleen. Valitse Kyllä, jotta uudet mallit saataisiin välittömästi.</li>
 </ol>
 <p>Käytettävissä olevien mallien luettelo ilmoittaa, kuinka monta mallia on tällä hetkellä nähtävissä ja katalogiin sisältyvä kokonaismäärä. Jokaisessa rivussa on mallien nimi, kieli, mallien perhe, laatu, äänien määrä ja asennusstatus.</p>
+<section id="hosted-models"><h3>Erikseen ylläpidetyt Silero-, Ito-, STEER-, SupraTTS- ja AuroraTTS-mallit</h3><p>Nämä mallit asennetaan ääntenhallinnan tavallisilla lataustoiminnoilla ilman Hugging Face -tiliä. Luettelo käyttää Sonatan GitHubissa ylläpitämiä versioituja mallitiedostoja ja tarkistaa paketin sekä jokaisen tiedoston. Mallien painot ladataan erikseen, eikä niitä koskaan sisällytetä lisäosaan.</p><p>STEER tarjoaa 200 kiinteää englannin ääntä, Ito erilliset mies- ja naismallit ja SupraTTS sekä AuroraTTS kumpikin yhden kiinteän englannin äänen. Nämä mallit eivät tarjoa äänen kloonausta. Silerolla on erilliset kielimerkinnät, jotka jakavat tarvittaessa akustisia tiedostoja. Käytössä ovat ohjaimen nykyinen syötteenkäsittely, peruutus ja ladattujen mallien valinnainen säilyttäminen muistissa.</p><p>Malleilla on erilliset lisenssit. Tarkista kunkin mallin Tiedot (Details) ennen lataamista tai käyttöä; lataus sisältää myös sovellettavat huomautukset.</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Phonon 31M English löytyy Phonon-perheestä. Julkinen Q8 -malli ja sen ainoa oletusääni ladataan suoraan virallisesta tietovarastosta ilman tiliä, koko ja tarkistussumma tarkistaen. Natiivi Rust-ajoympäristö suoratoistaa äänen Sonatan nykyisen apuprosessin, tekstinkäsittelyn, peruutuksen ja valinnaisen mallien muistisäilytyksen kautta. Tämä Windows-versio vaatii x86-64-v3/AVX2-luokan suorittimen. Se ei lisää pilvikloonausta tai erillisiä käyttörajoitettuja 40M-malleja eikä korvaa Pocketin malleja tai taustajärjestelmiä.</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Noa Hebrew löytyy VITS / Piper -ryhmästä heprealle (Israel). Alkuperäinen -akustinen malli ja vastaava renikud-ääntämisetuosa ladataan virallisista tietovarastoista ilman tiliä, koko ja tarkistussumma tarkistaen. Tämä on lisä-ääni heprealle eikä korvaa SASPEECHiä; molemmat säilyttävät erilaiset ääntämisetuosansa. Noa käyttää nykyistä numero- ja merkkikäsittelyä, sekoitetun englannin varaääntä, peruutusta ja valinnaista mallien muistisäilytystä. Heprean profiili ei tarjoa alkuperäisen mallin englanninkielistä LJSpeech-puhujaa. Äidinkielisen ääntämisen laatua ei ole arvioitu riippumattomasti.</p></section>
 <h3>Modellin löytäminen</h3>
 <p>Käännyttävät äänet -luokassa on kolme tapaa supistaa luettelon:</p>
 <ul>
@@ -84,12 +91,12 @@ li { margin: .3rem 0; }
 <p>Valitse malli ja valitse <strong>Yksityiskohdat</strong> Se voi sisältää kieleen, perheen, laadun, puhujien lukumäärän, lähteen, lisenssin ja muiden teknisten yksityiskohtien.</p>
 <h3>Avainkäyttö äänenhallinnassa</h3>
 <ul>
-<li>Käytä panee- ja Shift+Tab-laite ohjauslaitteiden välillä. Käytä ohjaus+laite- tai ohjaus+Shift+Tab-laite ohjauslaitteiden ja lataamattomien äänen välillä missä tahansa vuoropuhelussa.</li>
-<li>Käytä nuolien avaimia luetteloissa ja yhdistelmälaatikossa.</li>
+<li>Käytä Tab- ja Shift+Tab-näppäimiä siirtyäksesi säädinten välillä. Käytä Control+Tab- tai Control+Shift+Tab-näppäinyhdistelmää vaihtaaksesi asennettujen ja ladattavien äänten luokkien välillä mistä tahansa valintaikkunassa.</li>
+<li>Käytä luetteloissa ja yhdistelmäruuduissa nuolinäppäimiä.</li>
 <li>Käytä Alt ja ilmoitettua pääsy avainta, jotta pääset ohjauksiin, kuten kieli, malliperhe, hakemus, uusiminen kataloogi, asennus, poistaminen, yksityiskohdat, puhuja ja ennakointi.</li>
 <li>Paina Enter käytettävissä olevaan malliin asennettavaksi.</li>
 <li>Paina Enter asennettuun malliin poistettaaksesi sen.</li>
-<li>Paina Escape-painiketta, jotta pääset äänimiehen päälle.</li>
+<li>Sulje ääntenhallinta painamalla Escape.</li>
 </ul>
 <p>Install tai Uninstall tulee oletuspainikaksi valitun mallin mukaan.</p>
 <h2>Puhemien mallien poistaminen</h2>
@@ -124,10 +131,18 @@ li { margin: .3rem 0; }
 <ul>
 <li><strong>Ääni</strong> valitsee malliperhe, kuten Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect tai Supertonic.</li>
 <li><strong>Variaatio</strong> valitsee kyseisessä perheessä tietty kieli, malliversiota, laaduntason, mallityypin tai äänenlaadun vaihtoehto.</li>
-<li><strong>Puhemies</strong> Pocket:n osalta tämä sisältää asennettuja ja klonoituja äänipankeja.</li>
+<li>Puhuja (Speaker) valitsee yhden valitun muunnelman tarjoamista äänistä. Pocketissa tähän kuuluvat asennetut ja kloonatut äänipankit.</li>
 </ul>
 <p>Tarkka merkit riippuvat siitä, mitä olet asentanut. Äänen muuttaminen voi muuttaa käytettävissä olevia Varianteja ja Variantin muuttaminen voi muuttaa käytettävissä olevia puhujia.</p>
-<p>Jos kaksi variaatiota palvelee eri tarkoituksia, niiden nimet kuvaavat erottelua. Esimerkkejä ovat nopeat verrattuna laadukkaan taskumallien, erilaiset Kitten-kokojen tai standardiverrattuna nopeat mallit. Pienet tai nopeat variaatiot ovat yleensä paremmat välittömällä vuorovaikutuksellisella puheella. Laadun variaatiot voivat olla soveltuvammat jatkuvalle lukemiseen.</p>
+<p id="pocket-english-sizes">Pocket English on yksi malliasennus, jossa ovat Big-, Small- (6.9M) ja Very small (1.9M) -muunnelmat. Niillä on yhteinen asennettujen puhujien luettelo. Kloonaus käyttää Bigin enkooderia kerran; Small ja Very small muodostavat ja tallentavat välimuistiin oman ehdollistuksensa tarvittaessa. Pienemmät muunnelmat vaativat x86-64-v3-suorittimen. Vanha tallennetun tilan pankki ilman palautettavaa upotetta on rakennettava alkuperäisestä tallenteesta uudelleen ennen pienempien muunnelmien käyttöä; Big tukee edelleen tallennettuja tiloja. Muut luettelon Pocket-merkinnät ovat erillisiä äänivalintoja eivätkä englannin muunnelmia.</p>
+<p id="pocket-variant-bank-selection">Jokainen englannin Pocket-muunnelma muistaa oman äänipankkinsa NVDA-asetusprofiilissa. Tämä on tarkoituksellista: samalla pankilla voi olla eri luotettavuus eri muunnelmissa. Ensikäytössä ilman tallennettua valintaa muunnelma perii nykyisen yhteensopivan pankin. Sen jälkeen paluu palauttaa sen oman tallennetun pankin. Vaihda kunkin muunnelman valintaa Puhuja-säätimellä; samaa ääntä ei tarvitse kloonata jokaista mallikokoa varten.</p>
+<p id="pocket-small-reliability">Small- ja Very small -muunnelmien luotettavuus riippuu äänipankista, ei vain mallikoosta. Osa pankeista toimii hyvin; osa voi jättää sanoja pois, toistaa niitä, tuottaa odottamattomia aksentteja tai epävakaata puhetta. Bigin toimivuus ei takaa samaa pienemmillä muunnelmilla, eikä tallenteen pituus yksin ennusta yhteensopivuutta. Kuuntele edustavaa lukemista ja navigointia jokaisella pankilla ja muunnelmalla. Kokeile tarvittaessa toista pankkia tai Bigiä. Pienemmät muunnelmat ovat valinnaisia.</p>
+<p id="maintenance">Lisäosan asennuksessa tai päivityksessä Sonata tarkistaa asennettujen luettelomallien muuttuneet versiot, vaaditut komponenttiversiot ja puuttuvat pakolliset tiedostot. Tarvittavat päivitykset näkyvät tavallisessa ääntenhallinnassa. Hylätyt tai epäonnistuneet päivitykset jäävät odottamaan; lataaminen ei merkitse puutteellista asennusta ajantasaiseksi. Pocket-pankit ja lähdetallenteet säilyvät; valmisteltu korvaus säilyttää aiemman mallin palautusta varten. Internet-yhteys ja riittävästi vapaata tilaa tarvitaan. Käynnistä NVDA uudelleen päivitysten jälkeen.</p>
+<p id="retention">Kaikkien kolmen englannin koon asennus ei säilytä niitä kaikkia muistissa. Nykyinen mallien säilytysasetus määrää muistissa pidettävien epäaktiivisten mallien määrän. Puhujan ehdollistuksen oheistiedostot ovat piilotettua tuotettua dataa, eivät lisäpuhujia; pankin korvaus, nimeäminen tai poisto mitätöi tai poistaa sen johdetut oheistiedot. Lähde-WAV-tallenteet eivät koskaan ole puhujamerkintöjä.</p>
+<p id="prepare">Kun mallien muistisäilytys on käytössä, Sonata voi valmistella seuraavan asennetun kielimallin NVDA:n jo jonottamasta puheesta. Se aloittaa nykyisen puheentuoton päätyttyä puskuroidun äänen soidessa, käyttää nykyistä varamallien määrää, ei muuta valittua ääntä tai puhujaa eikä lataa mallia verkosta. Asetus on oletusarvoisesti pois käytöstä. Vaihto voi silti viipyä, jos seuraavaa kieltä ei tiedetty ajoissa. Peruutus hylkää vanhentuneen valmistelutuloksen, vaikka natiivi lataaja voi tarvita aikaa loppuun.</p>
+<p id="lookahead">Sopivan seuraavan kielijakson puhe voidaan myös tuottaa tämän toiston aikana odottamatta vaihtoa. Vain yksi tuleva jakso tuotetaan etukäteen, eikä sitä toisteta tai ilmoiteta liian aikaisin. Tulevalla äänellä on kiinteä muistiraja ja se hylätään peruutuksessa. Suuremmat jaksot tai puskurirajan ylitys käyttävät tavallista tarvittaessa tapahtuvaa tuotantoa. Tämä voi lyhentää mallinvaihdon synteesiviivettä, mutta ei poista äänessä jo olevaa hiljaisuutta eikä takaa jokaisen seuraavan jakson valmiutta.</p>
+<p id="indexes">Jatkuvan luvun ensimmäinen sijaintimerkki ilmoitetaan jonotetun puheen alussa, muut nykyisillä puheen/mallin toistorajoilla sen sijaan, että kaikki odottaisivat koko monikielisen erän loppua. Näin säilytetään tarkoituksellisesti tekstin ryhmittely ja ennakkotuotanto. Yhdistetyn puhelohkon sisäiset merkit odottavat yhä lohkon loppua; seuranta ei ole sana- eikä näytetarkkaa.</p>
+<p>Jos kaksi variaatiota palvelee eri tarkoituksia, niiden nimet kuvaavat erottelua. Esimerkkejä ovat nopeat verrattuna laadukkaan taskumallien, erilaiset Kitten-kokojen tai standardiverrattuna nopeat mallit. Pienet tai nopeat variaatiot ovat yleensä paremmat välittömällä vuorovaikutuksellisella puheella. Laadun variaatiot voivat olla soveltuvammat jatkuvalle lukemiseen. Laatumuunnelmat voivat sopia paremmin jatkuvaan lukemiseen.</p>
 <h2>Nopeus, nopeusvoima, ääni ja tilavuus</h2>
 <p>Sonata tukee NVDA:n standardoitujen raton, raton lisäämisen, pitch- ja volyymiohjaus.</p>
 <p>Sonata soveltaa oman lopullisen nopeutensa ja pitch-käsittelynsä, jotta ohjauskäytöt käyttäytyvät johdonmukaisesti eri malliperheissä.</p>
@@ -151,6 +166,7 @@ li { margin: .3rem 0; }
 <p>Kun asiakirja palaa alkuperäiseen kielelle, Sonata palaa manuaalisesti valituun äänelle. Nämä väliaikaiset muutokset eivät korvaa puheasetuksissa näkyvää ääntä ja variaatiota.</p>
 <p>Kielenvaihto on kokeellista, koska äänenlausetta jokaisessa tuketussa kieleessä ei ole arvioinut lisälaitteen tekijä.</p>
 <p>NVDA-vaihtoehto <strong>Luota äänen kielen käsittelyyn merkkien ja symbolien käsittelyssä</strong> Se ei saa aiheuttaa Sonatan puhumisen menetystä.</p>
+<p id="latin-fallback">Osa malleista ei osaa lausua omaan kieleensä upotettuja latinalaisia kirjaimia. Rajoitetuilla syötepoluilla Sonata pitää alkuperäiskielisen tekstin mallillaan ja lähettää latinalaiset osuudet valitulle perusäänelle, jos se osaa; muuten sopivalle asennetulle englannin äänelle, muulle sopivalle asennetulle äänelle tai NVDA:n eSpeakille. Tallennettu ääni ei muutu, mallia ei ladata eikä ennakkotuotanto poistu. Ääntäminen riippuu yhä mallista; latinalaisen syötteen hyväksyminen ei takaa oikeaa englannin ääntämistä.</p>
 <h2>Tasku-äänen johtaja</h2>
 <p>Pocket Voice Manager ilmestyy vasta, kun yhteensopiva PocketTTS-malli on asennettu ja NVDA on käynnistetty uudelleen.</p>
 <p>Avaamaan se:</p>
@@ -174,10 +190,10 @@ li { margin: .3rem 0; }
 <li>Valitse luettelosta Väärinmuodostettu mikrofoni tai toinen mikrofoni.</li>
 <li>Valitse <strong>Aloita tallentaminen</strong> ja puhu enintään 30 sekuntia. <strong>Lopeta tallentaminen</strong> kun se on valmis; tallentaminen pysähtyy myös automaattisesti 30 sekunnin kuluttua.</li>
 <li>Valitse <strong>Ennakkoratkaisu</strong> Se sama Alt+P-kommentti tulee <strong>Ennakkoratkaisu</strong> kun se pelastetaan.</li>
-<li>Jos se on tarpeen, valitse <strong>Aloita tallentaminen</strong> Sitten heitetään se pois ja aloitetaan uudestaan.</li>
+<li>Valitse tarvittaessa Aloita tallennus (Start recording) uudelleen, jolloin aiempi otto hylätään ja tallennus alkaa alusta.</li>
 <li>Valitse <strong>Seuraava</strong>. Muokkaa ehdotettu Windows-käyttäjänimi, jos se on tarpeen, valitse, käytätkö AI-palauttamista, ja sitten valitse OK.</li>
 </ol>
-<p>Sonata tasoittaa aktiivisen puhelun tallennuksen ääneen säilyttäen hiljaisuuden ja estäen klippimisen. <code>voice-name-source.wav</code>Jättäneet tai uudelleen käynnistetyt kuvaukset hylätään. Varmistakaa alkuperäinen WAV äänenbankilla, jotta ääntä voidaan rakentaa uudelleen tulevien pankki-muutosten jälkeen.</p>
+<p>Tallennus ja kloonaus pysyvät tietokoneessa. Sonata tasaa aktiivisen puheen tasoa kohti tallenteen voimakkainta puhetta säilyttäen hiljaisuuden ja estäen yliohjauksen. Esikuuntelu ja kloonaus käyttävät tätä tasattua ääntä, joka säilytetään muodostetun pankin vieressä nimellä <code>voice-name-source.wav</code>. Hylätyt tai uudelleen aloitetut otot poistetaan. Varmuuskopioi lähde-WAV yhdessä äänipankin kanssa, jotta ääni voidaan rakentaa uudelleen pankkimuodon muuttuessa myöhemmin.</p>
 <h3>Mikrofonin ja huoneen melun suositukset</h3>
 <ul>
 <li>Käytä kuulilaitteita nauhoittaessa aina kun mahdollista. Tämä estää NVDA-puheen ja muun tietokoneen äänen tallentamista äänelläsi.</li>
@@ -215,10 +231,10 @@ li { margin: .3rem 0; }
 <p>Kloonaa vain äänet, joita sinulla on lupa käyttää. Tarkista oikeudet ja suostumuksen vaatimukset, jotka koskevat tallentamista ja suunniteltua käyttöä.</p>
 <h3>Jim Grimsby Jr:n ääntä .</h3>
 <p>English Pocket -malli sisältää synteettisen Jim Grimsby Jr:n äänen, joka on luotu Jim Grimsby Jr:n toimittamasta nauhoituksesta.</p>
-<p>Copyright 2026 Jim Grimsby Jr. Lupa annetaan käyttää, kopioida, jakaa uudelleen ja tuottaa puhetta tämän synteettisen äänen kanssa millään laillisella tarkoituksella.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Tätä synteettistä ääntä saa käyttää, kopioida, jakaa edelleen ja käyttää puheen tuottamiseen kaikkiin laillisiin tarkoituksiin. Tuotettua puhetta ei saa esittää Jim Grimsby Jr.:n aitona tallenteena, eikä äänen käyttö tarkoita hänen hyväksyntäänsä.</p>
 <h3>Valinnainen tekoälyjen palauttaminen</h3>
-<p>Valitse <strong>Puhdista ja palauta tallentaminen tekoälyllä</strong> kun ääni on sekoitettu musiikkiin, väkijoukkoon, ympäristön meluun, siistelyyn, ääneen tai vakavaan nauhoitusvahinkoon.</p>
-<p>Ensimmäinen käyttö vaatii suuren ladatuksen, jossa on erillinen Python-lähtöaika, CPU PyTorch, Resemble Enhance ja malli tiedostot. Sonata pyytää lupaa ennen asennusta.</p>
+<p>Valitse <strong>Puhdista ja palauta tallentaminen tekoälyllä</strong> kun ääni on sekoitettu musiikkiin, väkijoukkoon, ympäristön meluun, siistelyyn, ääneen tai vakavaan nauhoitusvahinkoon. Palautusjärjestelmä voi eristää puhujan ja palauttaa tallenteita, joita tavallinen kohinanvaimennus ei korjaa.</p>
+<p id="restoration-onnx">Ensikäyttö, myös vanhan palautusasennuksen päivityksen jälkeen, vaatii noin 1,5 Gt tarkistettuja ONNX-malleja ja numeerisia komponentteja. Sonata kysyy luvan ennen latausta ja käyttää Sonatan Pythonia ja ONNX Runtimea; PyTorchia ei asenneta. Epäonnistunut lataus jättää vanhan asennuksen ehjäksi. Kun uusi ympäristö on palauttanut tallenteen onnistuneesti, Sonata poistaa vanhan vain palautukseen käytetyn Pythonin, PyTorchin ja malliasennuksen. Lähdetallenteet ja äänipankit säilyvät. Palautus voi kestää paljon tavallista kloonausta kauemmin.</p>
 <p>Palautettu nauhoitus tallennetaan luotujen Pocket - äänibankkien vieressä <code>-resemble-enhanced.wav</code> Sen nimessä, jotta voitte kuunnella sen suoraan.</p>
 <p>Rakentamisen aikana palautettiin Robert Browningin ääni 1888 nauhoituksesta. Se erotti myös käyttökelpoisen äänen aseman tunnistusesta, joka sekoitettiin musiikkiin ja live-baseballin väkijoukkoon. Lopulta se palautti riittävästi ääniä Apollo 11 Maan laskeutumisen äänekkäästä lähetyksestä luomaan selkeän, ymmärrettävän PocketTTS-äänen, vaikka klooni säilytti lähetyksen radionkaltaisen äänen. Monet PocketTTS:n äänekloonit, jotka on tehty kehityksen aikana, eivät olisi olleet mahdollisia ilman tätä palautusvaihetta.</p>
 <p>AI-palautus on valinnaista, ja puhdas lähde on tavallisesti klonata ilman sitä. Tulokset riippuvat yhä nauhoituksesta, joten kuuntele sekä säilytettyä palautettua nauhoitusta että valmiita kloneita. Jotkut lähteet voivat sisältää esineitä tai eivät ehkä tuottaa käytettävää ääntä.</p>
@@ -232,7 +248,7 @@ li { margin: .3rem 0; }
 <li>Valitse <strong>Asennetaan ääni</strong>, tai paina Enter -painiketta, jotta voit luoda ja asentaa Pocket - äänipankin.</li>
 <li>Odottakaa viestiä, jossa vahvistetaan, että ääni on asennettu ja käytettävissä.</li>
 </ol>
-<p>Install voice on oletusarvoinen nappia tässä vuoropuhelussa. Ennakkoratkaisua lataa ja pelaa lähtömallia, mutta ei asentaa sitä.</p>
+<p>Asenna ääni (Install voice) on tämän valintaikkunan oletuspainike. Esikuuntelu (Preview) lataa ja toistaa lähdenäytteen, mutta ei asenna ääntä.</p>
 <p>Lisenssi voi vaihdella äänestä toiseen. Tarkista lisenssin sarakke, ennen kuin käytät tai jakaat äänen.</p>
 <h2>Asennettujen Pocket- äänien hallinta</h2>
 <p>Avaa <strong>Sonata Pocket Voice Manager</strong>, sitten valita <strong>Käsittele asennettuja ääniä</strong>.</p>
@@ -241,7 +257,7 @@ li { margin: .3rem 0; }
 <li>Valitse ääni.</li>
 <li>Paina Enter tai valitse <strong>Ennakkoratkaisu</strong>.</li>
 </ol>
-<p>Ennakkoratkaisu on oletusarvoinen nappia, koska se on nopein tapa tarkistaa uuteen asennettuun tai klonoituneen äänen. Asennettu äänilisti tukee moniosaisen kirjoittamista, joten CR-kirjoittaminen voi nopeasti siirtyä suoraan nimelle, kuten Crystal. Ensimmäinen ennakkoratkaisu lataa ja lämmittää Pocket tätä vuoropuhelua varten; myöhemmin esiarvioidot käyttävät sitä uudelleen ja alkavat nopeammin. Pitempi esiarvio käyttää samaa kaksoista, jonossa olevaa pelastustilaa kuin tavallinen Pocket-leikkaus. Kun se pelaa, Alt+P Voit valita toisen äänen keskeyttämättä nykyisen esiarvon, ja painata Alt+P Yksi pysäyttää sen ja toinen aloittaa uuden valinnan. NVDA kun tämä vuoropuhelu suljetaan.</p>
+<p>Esikuuntelu (Preview) on oletuspainike, sillä se tarkistaa uuden asennetun tai kloonatun äänen nopeimmin. Ääniluettelo tukee usean merkin kirjoittamista: nopea CR voi siirtyä suoraan esimerkiksi nimeen Crystal. Ensimmäinen esikuuntelu lataa ja valmistelee Pocketin tätä ikkunaa varten; myöhemmät käyttävät sitä uudelleen ja alkavat nopeammin. Pitkä näyte toistetaan osissa jonossa kuten tavallinen Pocket-luku. Toiston aikana Alt+P tarkoittaa Lopeta esikuuntelu (Preview stop). Voit valita toisen äänen keskeyttämättä nykyistä näytettä; paina Alt+P kerran pysäyttääksesi sen ja uudelleen aloittaaksesi uuden valinnan. Pocket vapautetaan NVDA:n muistista, kun ikkuna suljetaan.</p>
 <h3>Muuttaudu ääni.</h3>
 <ol>
 <li>Valitse ääni.</li>
@@ -262,9 +278,9 @@ li { margin: .3rem 0; }
 <p>Avaa <strong>Sonata Pocket Voice Manager</strong> ja valita <strong>Parametrit</strong>.</p>
 <p>Dialogi sisältää:</p>
 <ul>
-<li><strong>lämpötila</strong>Alhaisemmat arvot tuottavat tavallisesti johdonmukaisemman ja ennakoitavan puhelun.</li>
-<li><strong>Puhelun päättymisen kynnys</strong>Tämä ohjaa, kun Pocket päättää, että puhelu on päättynyt.</li>
-<li><strong>Palautetaan ennalta määrätty</strong>, joka palauttaa nykyiset oletukset.</li>
+<li>Lämpötila (Temperature), 0.0–2.0. Pienemmät arvot tuottavat yleensä johdonmukaisempaa ja ennustettavampaa puhetta; 0.0 poistaa näytteenoton satunnaisuuden käytöstä. Oletusarvo on 0.1.</li>
+<li>Puheen päättymiskynnys (End-of-speech threshold), -10.0–0.0. Määrittää, milloin Pocket katsoo puheen päättyneen. Oletusarvo on -2.0.</li>
+<li>Palauta oletukset (Restore defaults) palauttaa nämä nykyiset oletusarvot.</li>
 </ul>
 <p>Käytä ylöspäin ja alapuolella olevaa nuolta molemmissa muokkauskenttissä, jotta voit muuttaa arvoa 0,1:llä.</p>
 <p>Säännökset ovat tarkoitettu tarjoamaan ennustettavissa olevan näytön lukijan puhelun. Tietty kloonoitu pankki voi toimia paremmin eri arvojen kanssa. Vaihda yksi asetus kerrallaan, katsokaa tai testaa ääni, ja palaat oletuksiin, jos tulos on vähemmän luotettava.</p>
@@ -319,7 +335,7 @@ li { margin: .3rem 0; }
 <li>Säilytä NVDA-päiväkirja.</li>
 <li>Palautetaan kaivostusaste normaaliin asetuksiin, kun testaus on päättynyt.</li>
 </ol>
-<p>Laitteiden muuntamaton tarkistuspäiväkirja voi sisältää kirjoittamasi tai lukemasi tekstiä, tiedostojen reittejä, tilinimiä ja muita yksityisiä tietoja. Tarkista se ennen kuin jakat sen julkisesti.</p>
+<p>Käsittelemätön virheenjäljitysloki voi sisältää kirjoitettua tai luettua tekstiä, tiedostopolkuja, tilinimiä ja muita yksityisiä tietoja. Tarkista se ennen julkista jakamista.</p>
 <p>Kun raportoit ongelmasta, sisälly lisäversio, NVDA-versio, valitset äänen, variantin, puhujan, mitä teit, mitä odotit ja mitä sen sijaan tapahtui.</p>
 <h2>Nopean viittauksen</h2>
 <p>Muodelmien asennukseen tai poistamiseen:</p>
@@ -329,6 +345,7 @@ li { margin: .3rem 0; }
 <p>Kloonaaminen, lataaminen, ennakointi, nimittäminen tai pocket- äänen poistaminen:</p>
 <p><strong>NVDA menuu &gt; Asetukset &gt; Asetukset &gt; Sonata Pocket Voice Manager</strong></p>
 <p>Pocket-luokka näkyy vain, kun on asennettu yhteensopiva Pocket-malli.</p>
-<section id="release-project-information"><h2>Hankkeen tiedot</h2><p><strong>Kirjailija ja yhteys: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>Lisenssi: </strong>Sonata Sherpa Voices on vapaata ohjelmistoa, joka julkaistaan GNU General Public License -version 3 tai minkä tahansa myöhemmän version mukaisesti. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL versio 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Luotot ja lisenssit</h2><p>Sonata Sherpa Voices sisällyttää tai rakentaa seuraavien henkilöiden ja hankkeiden työtä.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Alkuperäinen Sonata NVDA lisäkirja Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa-edustajat</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Access ja osallistujat</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 tai uudempi NVDA:n poikkeuksilla</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai ja osallistujat</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT:n koodi; malli- ja äänioikeudet vaihtelevat</a></li><li><a href="https://github.com/timonvanhasselt">Tasku-TTS NVDA-integraatio  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 luvalla</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX vienti ja johtopäätös  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 koodi; CC BY 4.0 -mallien painoja</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft ja osallistujat</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Käännöt</h2><p>Englanninkieliset käännökset tuotettiin automaattisten käännöstoiminnan työkalujen avulla ja tarjotaan beta- käännöksinä.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>Uutta versiossa 2026.3</h2><p id="whats-new-models">Uudet malliperheet ja äänet: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS ja AuroraTTS; Kokoro 7M English, Nabra Arabic ja Noa Hebrew; lisää sanoTTS-ääniä sekä virallisesti ylläpidetyt hindin ja indonesian Pocket-mallit. Tarkista saatavuus, laitevaatimukset ja lisenssirajoitukset kunkin mallin tiedoista.</p><p id="whats-new-features">Uudet ominaisuudet: Pocket English tarjoaa kolme kokoa, yhteisen äänipankkikirjaston ja erikseen tallennetut pankkivalinnat. Valinnainen mallien muistisäilytys ja kielen/puheen ennakkovalmistelu vähentävät vaihtotaukoja. Tekoälypalautus ei enää tarvitse PyTorchia. Uudet Pocket-äänet tulevat äänirenkaaseen ilman NVDA:n uudelleenkäynnistystä; lyhyt kirjoitus-/navigointipuhe alkaa aiemmin. Edellä olevat osiot selittävät ominaisuudet ja pienempien Pocket-mallien luotettavuusrajat.</p><p id="whats-new-fixes">Tärkeät korjaukset: puuttuvat mallilataukset ja asennus-/päivitysraportointi; Pocket-puhujan vaihto sekä äänen nimeäminen/poisto; parannettu monikielinen teksti, näkymätön muotoilu ja sanarajat kielissä ilman välilyöntejä. Puheen palautuminen ja Jatkuvan luvun sijaintiraportointi paranevat ennakkotuotanto säilyttäen. Lataukset käyttävät Windowsin varmenne- ja palvelinnimitarkistusta.</p></section>
+<section id="release-project-information"><h2>Hankkeen tiedot</h2><p><strong>Tekijä ja yhteyshenkilö: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Lisenssi: </strong>Sonata Sherpa Voices on ilmainen ohjelmisto, joka on julkaistu GNU General Public License -lisenssin versiolla 3 tai millä tahansa uudemmalla versiolla. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Krediitit ja lisenssit</h2><p>Sonata Sherpa Voices sisältää tai perustuu seuraavien ihmisten ja projektien työhön. Heidän panoksensa pysyvät omien lisenssiensä alaisina.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Käännökset</h2><p>Käännösten tarkistus: aiempien hollannin- ja turkinkielisten osuuksien äidinkielisten tarkistajien tekijätiedot säilyvät. Vuoden 2026.3 dokumentaatiolisäykset on tehty työkalujen avulla eikä äidinkielinen tarkistaja ole vielä tarkistanut niitä. Muut ei-englanninkieliset oppaat ovat edelleen beetakäännöksiä; ristiriitatilanteessa englanninkielinen opas on määräävä.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
 </body>
 </html>

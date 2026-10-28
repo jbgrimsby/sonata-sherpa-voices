@@ -1,6 +1,7 @@
 # coding: utf-8
 # This module is loaded only by the external Sonata speech helper.
 import asyncio, ctypes, json, os, threading, wave
+from collections import OrderedDict
 from concurrent.futures import Future
 from types import SimpleNamespace
 from pathlib import Path
@@ -9,6 +10,42 @@ SONATA_GRPC_SERVER_PORT = 0
 SHERPA_API_VERSION='1.13.4'
 _lock=threading.RLock(); _dll=None; _dll_dir_handle=None; _tts=None; _voice_id=None; _active_config_path=None; _voice_info=None; _active_engine='vits'; _generation_steps=0; _pocket_refs={}
 _opts=SimpleNamespace(speaker=0,length_scale=1.0,noise_scale=.667,noise_w=.8)
+_retention_count=0; _warm_models=OrderedDict()
+
+def _capture_active():
+ return (_tts,_voice_id,_active_config_path,_voice_info,_active_engine,_generation_steps,_pocket_refs,SimpleNamespace(**vars(_opts)))
+def _restore_active(state):
+ global _tts,_voice_id,_active_config_path,_voice_info,_active_engine,_generation_steps,_pocket_refs,_opts
+ (_tts,_voice_id,_active_config_path,_voice_info,_active_engine,_generation_steps,_pocket_refs,_opts)=state
+def set_retention(count):
+ global _retention_count
+ _retention_count=max(0,int(count))
+ while len(_warm_models)>_retention_count:
+  _key,state=_warm_models.popitem(last=False)
+  if state[0] and _dll:_dll.SherpaOnnxDestroyOfflineTts(state[0])
+def clear_warm_models():
+ while _warm_models:
+  _key,state=_warm_models.popitem(last=False)
+  if state[0] and _dll:_dll.SherpaOnnxDestroyOfflineTts(state[0])
+def deactivate_voice(retain):
+ global _tts,_voice_id,_active_config_path,_voice_info,_active_engine,_generation_steps,_pocket_refs,_opts
+ if not _tts:return
+ state=_capture_active(); key=_active_config_path
+ if retain and key:
+  old=_warm_models.pop(key,None)
+  if old and old[0] and _dll:_dll.SherpaOnnxDestroyOfflineTts(old[0])
+  _warm_models[key]=state
+ else:
+  _dll.SherpaOnnxDestroyOfflineTts(_tts)
+ _tts=None; _voice_id=None; _active_config_path=None; _voice_info=None; _active_engine='vits'; _generation_steps=0; _pocket_refs={}; _opts=SimpleNamespace(speaker=0,length_scale=1.0,noise_scale=.667,noise_w=.8)
+ set_retention(_retention_count)
+def drop_voice(config_path):
+ global _tts
+ key=os.path.normcase(os.path.abspath(os.fspath(config_path)))
+ if _active_config_path==key:
+  deactivate_voice(False)
+ state=_warm_models.pop(key,None)
+ if state and state[0] and _dll:_dll.SherpaOnnxDestroyOfflineTts(state[0])
 class Vits(ctypes.Structure):
  _fields_=[('model',ctypes.c_char_p),('lexicon',ctypes.c_char_p),('tokens',ctypes.c_char_p),('data_dir',ctypes.c_char_p),('noise_scale',ctypes.c_float),('noise_scale_w',ctypes.c_float),('length_scale',ctypes.c_float),('dict_dir',ctypes.c_char_p)]
 class Matcha(ctypes.Structure):
@@ -45,7 +82,8 @@ def check_grpc_server(timeout=15):
  except Exception as e:return _future(exc=e)
 def terminate():
  global _tts
- if _tts and _dll: _dll.SherpaOnnxDestroyOfflineTts(_tts); _tts=None
+ if _tts and _dll: deactivate_voice(False)
+ clear_warm_models()
 def _ensure_loaded():
  global _dll,_dll_dir_handle
  if _dll:return
@@ -94,7 +132,18 @@ def load_voice(config_path):
  global _tts,_voice_id,_active_config_path,_voice_info,_active_engine,_generation_steps,_pocket_refs
  try:
   _ensure_loaded(); cfgdata=json.loads(Path(config_path).read_text(encoding='utf-8')); root=Path(config_path).parent
-  if _tts: _dll.SherpaOnnxDestroyOfflineTts(_tts); _tts=None
+  normalized=os.path.normcase(os.path.abspath(os.fspath(config_path)))
+  cached=_warm_models.pop(normalized,None)
+  if cached is not None:
+   if _tts and _active_config_path:
+    if _retention_count:_warm_models[_active_config_path]=_capture_active()
+    else:_dll.SherpaOnnxDestroyOfflineTts(_tts)
+   _restore_active(cached); set_retention(_retention_count)
+   return _future(_voice_info)
+  if _tts:
+   if _retention_count and _active_config_path:
+    _warm_models[_active_config_path]=_capture_active(); _tts=None
+   else:_dll.SherpaOnnxDestroyOfflineTts(_tts); _tts=None
   # Keep inference from starving NVDA and audio playback on older CPUs.  This
   # is the established screen-reader policy for every Sherpa model; model
   # families must not silently scale the native worker count with CPU cores.
@@ -176,7 +225,7 @@ def load_voice(config_path):
   fars=[str(root/x) for x in cfgdata.get('rule_fars',[]) if (root/x).exists()]; c.rule_fars=_b(','.join(fars)) if fars else None
   _tts=_dll.SherpaOnnxCreateOfflineTts(ctypes.byref(c))
   if not _tts: raise RuntimeError('sherpa-onnx could not load '+cfgdata.get('name',root.name))
-  _voice_id=cfgdata.get('id',root.name); _active_config_path=os.path.normcase(os.path.abspath(os.fspath(config_path))); _active_engine=engine; _generation_steps=5 if engine=='supertonic' else int(cfgdata.get('num_steps',0)); smap={int(k):v for k,v in cfgdata.get('speakers',{}).items()}; _opts.speaker=int(cfgdata.get('default_speaker',0))
+  _voice_id=cfgdata.get('id',root.name); _active_config_path=normalized; _active_engine=engine; _generation_steps=5 if engine=='supertonic' else int(cfgdata.get('num_steps',0)); smap={int(k):v for k,v in cfgdata.get('speakers',{}).items()}; _opts.speaker=int(cfgdata.get('default_speaker',0)); set_retention(_retention_count)
   _voice_info=SimpleNamespace(voice_id=_voice_id,supports_streaming_output=False,synth_options=SimpleNamespace(length_scale=1.0,noise_scale=.667,noise_w=.8,speaker=_opts.speaker),audio=SimpleNamespace(sample_rate=_dll.SherpaOnnxOfflineTtsSampleRate(_tts)),speakers=smap)
   return _future(_voice_info)
  except Exception as e:return _future(exc=e)

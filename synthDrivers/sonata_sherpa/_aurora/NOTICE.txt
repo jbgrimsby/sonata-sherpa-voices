@@ -1,0 +1,16 @@
+AuroraTTS 100K - Sonata adaptation, October 2026
+
+AuroraAI Research: https://huggingface.co/AuroraAI-Research/AuroraTTS-100K
+Original revision ac60c05487c9853c1c8ffb7254aac2e12f4690c0; Apache License 2.0.
+ONNX conversion, bounded NumPy harmonic/noise DSP, compact frontend adapter:
+Jim Grimsby Jr., with ChatGPT assistance. Sonata adaptations GPL-3.0-or-later;
+this does not relicense the original Apache model or MIT frontend source.
+
+Native frontend source: WhissleAI SteerTTS, MIT, revision
+a3e2950d2098acd4d909eb4c35700a65702a7f96, with Windows portability changes.
+Source: thirdParty/SteerTTS/src/front, src/st_base.c and st_base.h;
+bridge: tools/aurora_frontend_bridge.c, build: tools/build_aurora_frontend.ps1.
+Retain ../_steer/LICENSE and FRONTEND-NOTICE.txt for this compiled frontend.
+The downloadable frontend data is CC BY-NC4.0 with its additional permissive
+component notices, NOT relicensed as Apache. No model data is bundled here.
+This is not an official upstream Aurora runtime or endorsement.

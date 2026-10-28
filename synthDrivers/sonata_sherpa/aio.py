@@ -17,15 +17,16 @@ ASYNCIO_LOOP_THREAD = None
 def initialize():
     global THREADED_EXECUTOR, ASYNCIO_EVENT_LOOP, ASYNCIO_LOOP_THREAD
 
-    THREADED_EXECUTOR = ThreadPoolExecutor(
-        max_workers=os.cpu_count() // 2, thread_name_prefix="piper4nvda_executor"
-    )
-
     if ASYNCIO_LOOP_THREAD:
         log.warning(
             "Attempted to start the asyncio eventloop while it is already running"
         )
         return
+
+    THREADED_EXECUTOR = ThreadPoolExecutor(
+        max_workers=max(1, (os.cpu_count() or 1) // 2),
+        thread_name_prefix="piper4nvda_executor",
+    )
 
     def _thread_target():
         log.info("Starting asyncio event loop")
@@ -41,8 +42,9 @@ def initialize():
 def terminate():
     global THREADED_EXECUTOR, ASYNCIO_LOOP_THREAD, ASYNCIO_EVENT_LOOP
     log.info("Shutting down the thread pool executor")
-    THREADED_EXECUTOR.shutdown()
-    THREADED_EXECUTOR = None
+    if THREADED_EXECUTOR is not None:
+        THREADED_EXECUTOR.shutdown()
+        THREADED_EXECUTOR = None
     if ASYNCIO_LOOP_THREAD:
         log.info("Shutting down asyncio event loop")
         ASYNCIO_EVENT_LOOP.call_soon_threadsafe(ASYNCIO_EVENT_LOOP.stop)
@@ -50,6 +52,10 @@ def terminate():
 
 
 def asyncio_cancel_task(task):
+    # The driver retains its last task after successful completion. Ordinary
+    # speech must not keep waking Windows' proactor just to cancel a done task.
+    if task.done():
+        return
     ASYNCIO_EVENT_LOOP.call_soon_threadsafe(task.cancel)
 
 

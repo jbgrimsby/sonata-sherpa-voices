@@ -19,7 +19,7 @@ from nvwave import WavePlayer
 from logHandler import log
 from gui.settingsDialogs import SettingsPanel
 from . import restorationHelper
-from .pocketVoiceCatalog import load_english_voices
+from .pocketVoiceCatalog import load_english_voices, network
 
 # Locate Sonata's bundled dependencies relative to this file.  Keep this
 # module lightweight: NVDA must be able to import and register the settings
@@ -31,22 +31,27 @@ LIBS_DIR = os.path.join(ADDON_DIR, "libs")
 AUDIO_LIB_DIR = os.path.join(SYNTH_DIR, "sonata_sherpa", "lib")
 
 np = None
-PocketTTSOnnx = None
+PocketTTSCpp = None
+removePocketSizeCompanions = None
+pocketFilesystemPath = None
 miniaudio = None
 
 def _loadPocketEngine():
-    global np, PocketTTSOnnx
-    if np is not None and PocketTTSOnnx is not None:
+    global np, PocketTTSCpp, removePocketSizeCompanions, pocketFilesystemPath
+    if np is not None and PocketTTSCpp is not None:
         return True
     for _dir in (SYNTH_DIR, LIBS_DIR):
         if _dir not in sys.path:
             sys.path.insert(0, _dir)
     try:
         import numpy as _np
-        from sonata_sherpa.pocket_native_engine import PocketTTSOnnx as _PocketTTSOnnx
+        from sonata_sherpa.pocket_cpp_engine import PocketTTSCpp as _PocketTTSCpp
+        from sonata_sherpa.pocket_variants import remove_companions, filesystem_path
         np = _np
-        PocketTTSOnnx = _PocketTTSOnnx
-        log.info("Sonata Pocket Voice Manager: engine loaded on demand.")
+        PocketTTSCpp = _PocketTTSCpp
+        removePocketSizeCompanions = remove_companions
+        pocketFilesystemPath = filesystem_path
+        log.info("Sonata Pocket Voice Manager: C++ engine loaded on demand.")
         return True
     except Exception:
         log.exception("Sonata Pocket Voice Manager: could not load cloning engine.")
@@ -72,7 +77,7 @@ addonHandler.initTranslation()
 _POCKET_PARAMETER_DEFAULTS = {
     "temperature": 0.1,
     "lsd_steps": 1,
-    "eos_threshold": -4.0,
+    "eos_threshold": -2.0,
 }
 _POCKET_PARAMETER_DIR = os.path.join(globalVars.appArgs.configPath, "sonataSherpaVoices")
 _POCKET_PARAMETER_FILE = os.path.join(_POCKET_PARAMETER_DIR, "pocketParameters.json")
@@ -82,7 +87,7 @@ def _loadPocketParameters():
     try:
         with open(_POCKET_PARAMETER_FILE, "r", encoding="utf-8") as stream:
             saved = json.load(stream)
-        values["temperature"] = max(0.1, min(2.0, float(saved.get("temperature", values["temperature"]))))
+        values["temperature"] = max(0.0, min(2.0, float(saved.get("temperature", values["temperature"]))))
         values["lsd_steps"] = max(1, min(20, int(saved.get("lsd_steps", values["lsd_steps"]))))
         values["eos_threshold"] = max(-10.0, min(0.0, float(saved.get("eos_threshold", values["eos_threshold"]))))
     except (FileNotFoundError, TypeError, ValueError, OSError, json.JSONDecodeError):
@@ -198,7 +203,7 @@ class PocketParametersDialog(wx.Dialog):
         grid.AddGrowableCol(1, 1)
 
         temperatureLabel = wx.StaticText(self, label=_("&Temperature:"))
-        self.temperature = _NumericEdit(self, values["temperature"], 0.1, 2.0, increment=0.1, digits=1)
+        self.temperature = _NumericEdit(self, values["temperature"], 0.0, 2.0, increment=0.1, digits=1)
         self.temperature.SetName(_("Temperature"))
         self.temperature.SetToolTip(_("Lower values are more deterministic. Default: 0.1."))
         grid.Add(temperatureLabel, 0, wx.ALIGN_CENTER_VERTICAL)
@@ -207,7 +212,7 @@ class PocketParametersDialog(wx.Dialog):
         eosLabel = wx.StaticText(self, label=_("&End-of-speech threshold:"))
         self.eosThreshold = _NumericEdit(self, values["eos_threshold"], -10.0, 0.0, increment=0.1, digits=1)
         self.eosThreshold.SetName(_("End-of-speech threshold"))
-        self.eosThreshold.SetToolTip(_("Controls when Pocket detects the end of speech. Default: -4.0."))
+        self.eosThreshold.SetToolTip(_("Controls when Pocket detects the end of speech. Default: -2.0."))
         grid.Add(eosLabel, 0, wx.ALIGN_CENTER_VERTICAL)
         grid.Add(self.eosThreshold, 1, wx.EXPAND)
 
@@ -595,11 +600,14 @@ class PocketVoiceManagerPanel(SettingsPanel):
     # ------------------------------------------------------------------
 
     def _get_installed_voices(self):
-        """Return list of .npy filenames in the voices directory."""
+        """Return supported embedding and saved-state voice filenames."""
         if not os.path.exists(self.voices_dir):
             return []
         try:
-            return [f for f in os.listdir(self.voices_dir) if f.lower().endswith(".npy")]
+            return [
+                f for f in os.listdir(self.voices_dir)
+                if os.path.splitext(f)[1].casefold() in {".npy", ".safetensors"}
+            ]
         except Exception:
             return []
 
@@ -698,9 +706,9 @@ class PocketVoiceManagerPanel(SettingsPanel):
 
         if restore_requested and not restorationHelper.isInstalled():
             result = gui.messageBox(
-                _("AI speech restoration must be downloaded and installed before first use. "
-                  "This includes embedded Python, CPU PyTorch, Resemble Enhance, and model files. "
-                  "The download is large. Install it now?"),
+                _("AI speech restoration must be downloaded or upgraded before use. "
+                  "This installs checked ONNX model files and restoration components, without PyTorch. "
+                  "The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"),
                 _("Install AI speech restoration"),
                 wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
             )
@@ -811,14 +819,20 @@ class PocketVoiceManagerPanel(SettingsPanel):
             else:
                 log.info("Pocket TTS restoration handoff: AI restoration not requested; encode_voice source=%r", clone_source)
 
-            tts = PocketTTSOnnx(
+            tts = PocketTTSCpp(
                 models_dir=self.onnx_dir,
                 tokenizer_path=self.tokenizer_path,
                 precision="int8",
                 lsd_steps=1,
             )
             log.info("Pocket TTS: calling encode_voice with source=%r", clone_source)
-            embedding = tts.encode_voice(clone_source)
+            previousCache = None
+            if os.path.isfile(dest_path):
+                previousCache = tts.cache_path_for_voice(dest_path)
+            try:
+                embedding = tts.encode_voice(clone_source)
+            finally:
+                tts.close()
             if not isinstance(embedding, np.ndarray):
                 raise ValueError("The voice encoder did not return a NumPy array.")
             if embedding.size == 0 or not np.isfinite(embedding).all():
@@ -839,6 +853,12 @@ class PocketVoiceManagerPanel(SettingsPanel):
                 os.replace(source_temp_path, source_path)
                 source_temp_path = None
             os.replace(temp_path, dest_path)
+            removePocketSizeCompanions(dest_path)
+            if previousCache:
+                try:
+                    previousCache.unlink()
+                except FileNotFoundError:
+                    pass
             wx.CallAfter(self._voiceCreationFinished, True, voice_name, None)
         except Exception as e:
             log.exception(f"Pocket TTS: Voice creation failed: {e}")
@@ -937,7 +957,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
         completed = []
         failed = []
         try:
-            tts = PocketTTSOnnx(
+            tts = PocketTTSCpp(
                 models_dir=self.onnx_dir,
                 tokenizer_path=self.tokenizer_path,
                 precision="int8",
@@ -959,6 +979,11 @@ class PocketVoiceManagerPanel(SettingsPanel):
                     break
                 temp_path = dest_path + ".tmp.npy"
                 try:
+                    previousCache = (
+                        tts.cache_path_for_voice(dest_path)
+                        if os.path.isfile(dest_path)
+                        else None
+                    )
                     embedding = tts.encode_voice(audio_src)
                     if not isinstance(embedding, np.ndarray):
                         raise ValueError("The voice encoder did not return a NumPy array.")
@@ -969,6 +994,12 @@ class PocketVoiceManagerPanel(SettingsPanel):
                     if loaded.shape != embedding.shape or loaded.dtype != embedding.dtype:
                         raise ValueError("The saved voice embedding failed validation.")
                     os.replace(temp_path, dest_path)
+                    removePocketSizeCompanions(dest_path)
+                    if previousCache:
+                        try:
+                            previousCache.unlink()
+                        except FileNotFoundError:
+                            pass
                     completed.append(voice_name)
                 except Exception as error:
                     log.exception("Pocket TTS: directory cloning failed for %r", audio_src)
@@ -981,6 +1012,11 @@ class PocketVoiceManagerPanel(SettingsPanel):
         except Exception as error:
             log.exception("Pocket TTS: directory cloning engine failed")
             failed.append((_("Directory cloning"), str(error)))
+        finally:
+            try:
+                tts.close()
+            except Exception:
+                pass
         wx.CallAfter(self._directoryCreationFinished, completed, failed, duplicates, cancel.is_set())
 
     def _updateBatchProgress(self, completed, total, voice_name, acknowledged=None):
@@ -1175,6 +1211,7 @@ class ManagePocketVoicesDialog(wx.Dialog):
         self._previewEngineError = None
         self._previewEngineReady = threading.Event()
         self._previewEngineLock = threading.Lock()
+        self._previewThread = None
         main = wx.BoxSizer(wx.VERTICAL)
         main.Add(wx.StaticText(self, label=_("&Installed voices:")), 0, wx.ALL, 8)
         self.voiceList = wx.ListCtrl(
@@ -1246,18 +1283,19 @@ class ManagePocketVoicesDialog(wx.Dialog):
         self._previewCancel = cancel
         self._previewActive = True
         self.updateButtons()
-        threading.Thread(
+        self._previewThread = threading.Thread(
             target=self._previewWorker,
             args=(filename, token, cancel),
             daemon=True,
             name="PocketInstalledVoicePreview",
-        ).start()
+        )
+        self._previewThread.start()
 
     def _warmPreviewEngine(self):
         try:
             if not _loadPocketEngine():
                 raise RuntimeError("The Pocket preview engine could not be loaded.")
-            engine = PocketTTSOnnx(
+            engine = PocketTTSCpp(
                 models_dir=self.panel.onnx_dir,
                 tokenizer_path=self.panel.tokenizer_path,
                 precision="int8",
@@ -1265,6 +1303,8 @@ class ManagePocketVoicesDialog(wx.Dialog):
             )
             if not self._closing:
                 self._previewEngine = engine
+            else:
+                engine.close()
         except Exception as error:
             self._previewEngineError = error
             log.exception("Pocket TTS: preview engine warmup failed")
@@ -1343,6 +1383,7 @@ class ManagePocketVoicesDialog(wx.Dialog):
                 log.exception("Pocket TTS: installed voice preview failed")
         finally:
             self._previewPlayer = None
+            self._previewThread = None
             if not self._closing:
                 wx.CallAfter(self._previewFinished, token, error, cancel.is_set())
 
@@ -1375,7 +1416,28 @@ class ManagePocketVoicesDialog(wx.Dialog):
             return
         self._closing = True
         self._stopPreview()
+        previewThread = self._previewThread
+        if previewThread and previewThread is not threading.current_thread():
+            previewThread.join(5.0)
+        engine = self._previewEngine
         self._previewEngine = None
+        if engine is not None and previewThread and previewThread.is_alive():
+            def closeAfterPreview():
+                previewThread.join()
+                try:
+                    engine.close()
+                except Exception:
+                    log.debugWarning("Pocket TTS: could not close delayed preview engine", exc_info=True)
+            threading.Thread(
+                target=closeAfterPreview,
+                daemon=True,
+                name="PocketPreviewEngineCleanup",
+            ).start()
+        elif engine is not None:
+            try:
+                engine.close()
+            except Exception:
+                log.debugWarning("Pocket TTS: could not close preview engine", exc_info=True)
         gc.collect()
         if self.IsModal():
             self.EndModal(wx.ID_CLOSE)
@@ -1397,14 +1459,17 @@ class ManagePocketVoicesDialog(wx.Dialog):
         return failures
 
     def _removeCompanionFiles(self, name):
+        failures = []
         for suffix in ("-source.wav", "-resemble-enhanced.wav"):
             path = os.path.join(self.panel.voices_dir, name + suffix)
             if not os.path.exists(path):
                 continue
             try:
                 os.remove(path)
-            except OSError:
+            except OSError as error:
                 log.exception("Pocket TTS: could not remove companion recording %r", path)
+                failures.append((path, error))
+        return failures
 
     def onRename(self, evt):
         oldFile = self.selected()
@@ -1420,7 +1485,7 @@ class ManagePocketVoicesDialog(wx.Dialog):
         if not newName:
             gui.messageBox(_("Please enter a valid voice name."), _("Error"))
             return
-        newFile = newName + ".npy"
+        newFile = newName + os.path.splitext(oldFile)[1]
         oldPath = os.path.join(self.panel.voices_dir, oldFile)
         newPath = os.path.join(self.panel.voices_dir, newFile)
         if os.path.exists(newPath) and os.path.normcase(oldPath) != os.path.normcase(newPath):
@@ -1460,6 +1525,7 @@ class ManagePocketVoicesDialog(wx.Dialog):
                     os.remove(newPath)
                     raise
                 os.remove(oldPath)
+            removePocketSizeCompanions(oldPath)
             companionFailures = self._renameCompanionFiles(oldName, newName)
             self.refresh(newFile)
             import ui
@@ -1478,6 +1544,9 @@ class ManagePocketVoicesDialog(wx.Dialog):
         if not filename:
             return
         voices = self.panel._get_installed_voices()
+        if filename not in voices:
+            self.refresh()
+            return
         if len(voices) <= 1:
             gui.messageBox(
                 _("PocketTTS must retain at least one voice. Install another voice before deleting this one."),
@@ -1487,19 +1556,52 @@ class ManagePocketVoicesDialog(wx.Dialog):
         name = os.path.splitext(filename)[0]
         if gui.messageBox(_("Delete the voice '{name}'?").format(name=name), _("Delete voice"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_WARNING) != wx.YES:
             return
+        bankPath = os.path.join(self.panel.voices_dir, filename)
+        bankDeleted = False
         try:
+            self._previewEngineReady.wait()
+            engine = self._previewEngine
+            if self._previewEngineError:
+                raise self._previewEngineError
+            if engine is None:
+                raise RuntimeError("The Pocket preview engine is unavailable.")
+            cachePath = engine.cache_path_for_voice(bankPath)
+            # The production helper stops generation and adopts a bank map
+            # without this voice before acknowledging this refresh. Also wait
+            # for a cancelled preview to leave its engine lock before cleanup.
             _refreshActivePocketDriver(
                 self.panel.voices_dir,
                 excludedFilenames=(filename,),
             )
-            os.remove(os.path.join(self.panel.voices_dir, filename))
-            self._removeCompanionFiles(name)
+            with self._previewEngineLock:
+                removePocketSizeCompanions(bankPath)
+                try:
+                    os.remove(pocketFilesystemPath(cachePath))
+                except FileNotFoundError:
+                    pass
+                # Cache failures must leave the source bank available. Missing
+                # generated data is safely rebuilt on its next use.
+                os.remove(pocketFilesystemPath(bankPath))
+                bankDeleted = True
+            if self._removeCompanionFiles(name):
+                raise OSError(_("One or more associated recordings could not be removed. Details were written to the NVDA log."))
             self.refresh()
             import ui
             ui.message(_("Voice '{name}' was deleted.").format(name=name))
         except Exception as error:
             log.exception("Pocket TTS: could not remove voice")
-            gui.messageBox(_("The voice could not be deleted.\n\n{error}").format(error=error), _("Error"))
+            try:
+                # Restore availability if removal failed before bank deletion;
+                # after deletion rediscovery must not advertise a missing bank.
+                _refreshActivePocketDriver(self.panel.voices_dir)
+            except Exception:
+                log.exception("Pocket TTS: could not refresh voices after removal failure")
+            self.refresh()
+            if bankDeleted:
+                message = _("The voice was deleted, but cleanup could not be completed.\n\n{error}")
+            else:
+                message = _("The voice could not be deleted.\n\n{error}")
+            gui.messageBox(message.format(error=error), _("Error"))
 
 
 class GetPocketVoicesDialog(wx.Dialog):
@@ -1551,6 +1653,8 @@ class GetPocketVoicesDialog(wx.Dialog):
             wx.CallAfter(self._catalogLoaded, [], error)
 
     def _catalogLoaded(self, catalog, error):
+        if not self:
+            return
         self.catalog = catalog
         self.voiceList.DeleteAllItems()
         for item in catalog:
@@ -1566,7 +1670,7 @@ class GetPocketVoicesDialog(wx.Dialog):
 
     def _download(self, item, path):
         req = urllib.request.Request(item["url"], headers={"User-Agent": "NVDA Sonata Sherpa Voices"})
-        with urllib.request.urlopen(req, timeout=60) as response, open(path, "wb") as target:
+        with network.urlopen(req, timeout=60) as response, open(path, "wb") as target:
             shutil.copyfileobj(response, target)
 
     def onPreview(self, evt):
@@ -1582,6 +1686,9 @@ class GetPocketVoicesDialog(wx.Dialog):
         self._start(item, install=True)
 
     def _start(self, item, install):
+        # List activation can still arrive while the buttons are disabled.
+        if self.busy:
+            return
         self.busy = True
         self.updateButtons()
         self.status.SetLabel(_("Installing voice...") if install else _("Downloading preview..."))
@@ -1603,8 +1710,11 @@ class GetPocketVoicesDialog(wx.Dialog):
                 destPath = os.path.join(self.panel.voices_dir, voiceName + ".npy")
                 if os.path.exists(destPath):
                     raise FileExistsError("A voice with this name is already installed.")
-                tts = PocketTTSOnnx(models_dir=self.panel.onnx_dir, tokenizer_path=self.panel.tokenizer_path, precision="int8", **_loadPocketParameters())
-                embedding = tts.encode_voice(wavPath)
+                tts = PocketTTSCpp(models_dir=self.panel.onnx_dir, tokenizer_path=self.panel.tokenizer_path, precision="int8", **_loadPocketParameters())
+                try:
+                    embedding = tts.encode_voice(wavPath)
+                finally:
+                    tts.close()
                 if not isinstance(embedding, np.ndarray) or embedding.size == 0 or not np.isfinite(embedding).all():
                     raise ValueError("The generated voice bank is invalid.")
                 tempBank = destPath + ".tmp.npy"
@@ -1617,24 +1727,31 @@ class GetPocketVoicesDialog(wx.Dialog):
 
     def _finished(self, error, installed, name):
         self.busy = False
-        self.updateButtons()
+        # Workers may complete after the user closes/destroys this dialog.
+        # Refresh the installed bank independently of any now-deleted controls.
+        alive = bool(self)
+        if alive:
+            self.updateButtons()
         if error:
-            self.status.SetLabel(_("Operation failed."))
-            gui.messageBox(_("The voice operation failed.\n\n{error}").format(error=error), _("Error"))
+            if alive:
+                self.status.SetLabel(_("Operation failed."))
+                gui.messageBox(_("The voice operation failed.\n\n{error}").format(error=error), _("Error"))
         elif installed:
-            self.status.SetLabel(_("Voice installed."))
+            if alive:
+                self.status.SetLabel(_("Voice installed."))
             try:
                 _refreshActivePocketDriver(
                     self.panel.voices_dir,
                 )
             except Exception:
                 log.exception("Pocket TTS: could not refresh voices after installation")
-                gui.messageBox(
-                    _("The voice was installed, but the active speech voice list could not be refreshed."),
-                    _("Voice installed"),
-                )
+                if alive:
+                    gui.messageBox(
+                        _("The voice was installed, but the active speech voice list could not be refreshed."),
+                        _("Voice installed"),
+                    )
                 return
             import ui
             ui.message(_("Voice '{name}' was installed and is ready to use.").format(name=name))
-        else:
+        elif alive:
             self.status.SetLabel(_("Preview finished."))

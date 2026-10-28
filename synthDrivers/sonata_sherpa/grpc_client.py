@@ -1,4 +1,5 @@
 """NVDA-side client for the persistent Sonata model host."""
+import atexit
 import asyncio
 import importlib
 import os
@@ -69,6 +70,7 @@ _events = None
 _reader = None
 _pending = {}
 _streams = {}
+_stream_budgets = {}
 _inflight_speech = set()
 _counter = 0
 _active_config_path = None
@@ -78,6 +80,65 @@ _helper_generation = 0
 _model_generation = -1
 _current_speech_id = None
 _opts = SimpleNamespace(speaker=0, length_scale=1.0, noise_scale=0.667, noise_w=0.8)
+
+
+class SpeechRequestError(RuntimeError):
+    """A terminal per-request failure; subsequent queued tasks may continue."""
+
+
+class EspeakRequestError(SpeechRequestError):
+    """The independent fallback ended with an error."""
+
+
+class TextBoundaryRequestError(SpeechRequestError):
+    """No complete lexical unit fits this model's bounded input window."""
+
+
+class SileroRequestError(SpeechRequestError):
+    """The helper ended this Silero request; subsequent requests may continue."""
+
+
+class HelperDisconnectedError(RuntimeError):
+    """A transport failure; the next utterance restores its selected model."""
+
+
+class UnsupportedSileroInputError(SileroRequestError):
+    """The request could not be represented with sourced, supported words."""
+
+
+def _model_retention_values():
+    try:
+        import json
+        import globalVars
+        path = Path(globalVars.appArgs.configPath) / "sonataSherpaVoices" / "model-retention.json"
+        values = json.loads(path.read_text(encoding="utf-8")) if path.is_file() else {}
+        return bool(values.get("enabled", False)), max(1, min(16, int(values.get("count", 1))))
+    except Exception:
+        return False, 1
+
+
+def configure_model_retention(enabled=None, count=None):
+    if enabled is None or count is None:
+        enabled, count = _model_retention_values()
+    return _request("set_model_retention", enabled=bool(enabled), count=int(count))
+_preparation_epoch = 0
+
+
+def preparation_epoch():
+    return _preparation_epoch
+
+
+def invalidate_preparation():
+    """Drop stale hints without starting a helper or blocking NVDA's cancel."""
+    global _preparation_epoch
+    _preparation_epoch += 1
+    if _command is not None:
+        try:
+            _send({"command":"invalidate_preparation", "request_id":_next_id(), "hint_epoch":_preparation_epoch})
+        except (EOFError, OSError, RuntimeError):
+            pass
+
+
 _shutdown = False
 
 def _future(value=None, error=None):
@@ -129,27 +190,52 @@ def _reader_main(generation):
             elif event == "error":
                 with _lock:
                     _inflight_speech.discard(request_id)
+                error_type = (UnsupportedSileroInputError
+                              if message.get("error_code") == "unsupported_silero_input"
+                              else SileroRequestError if message.get("error_code") == "silero_request_error"
+                              else EspeakRequestError if message.get("error_code") == "espeak_request_error"
+                              else TextBoundaryRequestError if message.get("error_code") == "text_boundary_error"
+                              else RuntimeError)
+                error = error_type(message.get("error", "Sonata helper error"))
+                if isinstance(error, SpeechRequestError):
+                    error.partial_audio = bool(message.get("partial_audio"))
+                    error.unsupported_codepoints = tuple(code for code in message.get("unsupported_codepoints", ()) if isinstance(code, int) and 0 <= code <= 0x10FFFF)
                 stream = _streams.get(request_id)
                 if stream:
-                    _put_stream(stream, (False, RuntimeError(message.get("error", "Sonata helper error"))))
+                    _put_stream(stream, (False, error))
                 else:
                     target = _pending.get(request_id)
                     if target:
-                        target.put((False, RuntimeError(message.get("error", "Sonata helper error"))))
+                        target.put((False, error))
             elif event in ("audio", "audio_end", "cancelled"):
+                budget = _stream_budgets.get(request_id)
+                if event == "audio" and budget is not None:
+                    exceeded = budget.exceeded
+                    if not budget.accept(len(message.get("pcm", b""))):
+                        if not exceeded:
+                            _put_stream(_streams.get(request_id), (False, RuntimeError("Future speech PCM budget exceeded")))
+                            try:
+                                _send({"command": "cancel", "request_id": _next_id(), "speech_id": request_id})
+                            except (EOFError, OSError, RuntimeError):
+                                # The stream already has its terminal budget
+                                # error. Let normal disconnect handling recover.
+                                pass
+                        continue
                 if event in ("audio_end", "cancelled"):
                     with _lock:
                         _inflight_speech.discard(request_id)
                 _put_stream(_streams.get(request_id), (True, message))
             elif event == "diagnostic" and log is not None:
                 log.debug("Sonata helper timing: " + message.get("message", ""))
+            elif event == "model_prepared" and log is not None:
+                log.debug("Sonata model preparation: %s", message)
     except (EOFError, OSError):
         if generation != _helper_generation:
             return
         # The replacement process starts with no model.  Invalidate the cache
         # before making the new connection visible to synthesis callers.
         _model_generation = -1
-        error = RuntimeError("Sonata speech helper stopped unexpectedly")
+        error = HelperDisconnectedError("Sonata speech helper stopped unexpectedly")
         for target in list(_pending.values()):
             target.put((False, error))
         for stream in list(_streams.values()):
@@ -274,8 +360,11 @@ def _voice_info(result):
         speakers={int(k): v for k, v in result["speakers"].items()},
     )
 
-def ensure_voice(config_path):
+def ensure_voice(config_path, _prepare=False, _hint_epoch=None):
     global _active_config_path, _active_load, _active_voice_info, _model_generation
+    hint_epoch = _preparation_epoch if _hint_epoch is None else _hint_epoch
+    if _prepare and (_command is None or hint_epoch != _preparation_epoch or not _model_retention_values()[0]):
+        return _future(False)
     normalized = os.path.normcase(os.path.abspath(os.fspath(config_path)))
     if (
         normalized == _active_config_path
@@ -285,15 +374,16 @@ def ensure_voice(config_path):
         and _command is not None
         and _model_generation == _helper_generation
     ):
-        return _future(_active_voice_info)
+        return _future(False if _prepare else _active_voice_info)
     try:
         with _load_lock:
+            configure_model_retention()
             if (
                 normalized == _active_config_path
                 and _active_voice_info is not None
                 and _model_generation == _helper_generation
             ):
-                return _future(_active_voice_info)
+                return _future(False if _prepare else _active_voice_info)
             values = {"config_path": os.fspath(config_path)}
             try:
                 import json
@@ -305,9 +395,19 @@ def ensure_voice(config_path):
             if engine == "tinytts":
                 command = "load_tiny"
             elif engine == "sanotts":
+                import globalVars
+                nvda_synth_dir = Path(globalVars.appDir) / "synthDrivers"
+                values.update({
+                    "espeak_dll": os.fspath(nvda_synth_dir / "espeak.dll"),
+                    "espeak_data_parent": os.fspath(nvda_synth_dir),
+                })
                 command = "load_sanotts"
             elif engine == "fastpitch":
                 command = "load_fastpitch"
+            elif engine == "kokoro_misaki":
+                command = "load_kokoro_misaki"
+            elif engine == "silero":
+                command = "load_silero"
             elif engine in ("optispeech", "glowtts", "matcha_fused", "mixer_tts", "nabra"):
                 import globalVars
                 config = json.loads(open(config_path, "r", encoding="utf-8").read())
@@ -347,12 +447,31 @@ def ensure_voice(config_path):
                     })
                 command = "load_" + engine
             elif engine == "phoonnx":
+                import globalVars
+                values["espeak_data_parent"] = os.fspath(Path(globalVars.appDir) / "synthDrivers")
                 command = "load_phoonnx"
+            elif engine == "ito":
+                import globalVars
+                nvda_synth_dir = Path(globalVars.appDir) / "synthDrivers"
+                values.update({
+                    "espeak_data_parent": os.fspath(nvda_synth_dir),
+                })
+                command = "load_ito"
             else:
                 command = "load_sherpa"
+            if _prepare:
+                if hint_epoch != _preparation_epoch:return _future(False)
+                return _future(_request("prepare_model", load_command=command, load_values=values, hint_epoch=hint_epoch))
+            # The helper may detach the previous engine before a replacement
+            # fails or times out. Invalidate before sending, for every failure
+            # type, while retaining the old descriptor for explicit recovery.
+            _model_generation = -1
             try:
                 result = _request(command, timeout=90, **values)
             except RuntimeError as error:
+                # A failed helper load may already have released its previous
+                # engine. Keep the old descriptor, but force a real restoration.
+                _model_generation = -1
                 if "stopped unexpectedly" not in str(error):
                     raise
                 result = _request(command, timeout=90, **values)
@@ -364,8 +483,11 @@ def ensure_voice(config_path):
     except Exception as error:
         return _future(error=error)
 
-def load_pocket_voice(voice_id, model_dir, tokenizer_path, banks, speakers, parameters, sample_rate=24000, speaker=0, bundle=None):
+def load_pocket_voice(voice_id, model_dir, tokenizer_path, banks, speakers, parameters, sample_rate=24000, speaker=0, bundle=None, runtime="cpp", _prepare=False, _hint_epoch=None):
     global _active_config_path, _active_load, _active_voice_info, _model_generation
+    hint_epoch = _preparation_epoch if _hint_epoch is None else _hint_epoch
+    if _prepare and (_command is None or hint_epoch != _preparation_epoch or not _model_retention_values()[0]):
+        return _future(False)
     active_key = "pocket:" + voice_id
     if (
         active_key == _active_config_path
@@ -375,22 +497,28 @@ def load_pocket_voice(voice_id, model_dir, tokenizer_path, banks, speakers, para
         and _command is not None
         and _model_generation == _helper_generation
     ):
-        return _future(_active_voice_info)
+        return _future(False if _prepare else _active_voice_info)
     try:
         with _load_lock:
+            configure_model_retention()
             if (
                 active_key == _active_config_path
                 and _active_voice_info is not None
                 and _model_generation == _helper_generation
             ):
-                return _future(_active_voice_info)
+                return _future(False if _prepare else _active_voice_info)
             values = {
                 "voice_id": voice_id, "model_dir": os.fspath(model_dir),
                 "tokenizer_path": os.fspath(tokenizer_path),
                 "banks": {int(k): os.fspath(v) for k, v in banks.items()},
                 "speakers": speakers, "parameters": parameters,
                 "sample_rate": sample_rate, "speaker": speaker, "bundle": bundle,
+                "runtime": runtime,
             }
+            if _prepare:
+                if hint_epoch != _preparation_epoch:return _future(False)
+                return _future(_request("prepare_model", load_command="load_pocket", load_values=values, hint_epoch=hint_epoch))
+            _model_generation = -1
             try:
                 result = _request("load_pocket", timeout=120, **values)
             except RuntimeError as error:
@@ -468,6 +596,9 @@ async def speak(
     parameters=None,
     playback_speed=1.0,
     model_engine=None,
+    speaker=None,
+    pocket_low_latency=False,
+    character_mode=False,
 ):
     global _current_speech_id
     # A helper may have been replaced after the voice object's load call.
@@ -477,6 +608,13 @@ async def speak(
     loop = asyncio.get_running_loop()
     events = asyncio.Queue()
     _streams[request_id] = (loop, events)
+    try:
+        from .speech_ahead import current_budget
+        budget = current_budget()
+    except ImportError:
+        budget = None
+    if budget is not None:
+        _stream_budgets[request_id] = budget
     _current_speech_id = request_id
     with _lock:
         _inflight_speech.add(request_id)
@@ -486,16 +624,28 @@ async def speak(
             "rate": rate, "volume": volume, "pitch": pitch,
             "silence_ms": appended_silence_ms, "parameters": parameters,
             "playback_speed": playback_speed, "model_engine": model_engine,
+            # Carry the Pocket speaker with the utterance. Relying only on the
+            # helper's mutable global option allowed the UI selection and the
+            # bank used for speech to drift apart during rapid setting changes.
+            "speaker": speaker,
+            "pocket_low_latency": bool(pocket_low_latency),
+            "character_mode": bool(character_mode),
         })
     except Exception:
         with _lock:
             _inflight_speech.discard(request_id)
+        _streams.pop(request_id, None)
+        _stream_budgets.pop(request_id, None)
         raise
     completed = False
     try:
         while True:
             ok, message = await events.get()
             if not ok:
+                if isinstance(message, (SpeechRequestError, HelperDisconnectedError)):
+                    # The helper has already ended this request. Do not send
+                    # cancellation or arm a timeout while the next segment starts.
+                    completed = True
                 raise message
             event = message["event"]
             if event == "audio":
@@ -518,6 +668,7 @@ async def speak(
             except (EOFError, OSError, RuntimeError):
                 pass
         _streams.pop(request_id, None)
+        _stream_budgets.pop(request_id, None)
         if _current_speech_id == request_id:
             _current_speech_id = None
 
@@ -561,6 +712,8 @@ async def speak_espeak(
         while True:
             ok, message = await events.get()
             if not ok:
+                if isinstance(message, (SpeechRequestError, HelperDisconnectedError)):
+                    completed = True
                 raise message
             event = message["event"]
             if event == "audio":
@@ -601,13 +754,19 @@ def terminate():
     global _helper_generation, _model_generation, _active_config_path
     global _active_load, _active_voice_info, _current_speech_id
     _shutdown = True
-    if _process is not None and _process.poll() is None and _command is not None:
+    process = _process
+    if process is not None and process.poll() is None and _command is not None:
         try:
             _request("shutdown", timeout=2)
         except Exception:
             pass
-    if _process and _process.poll() is None:
-        _process.kill()
+    if process is not None and process.poll() is None:
+        process.kill()
+    if process is not None:
+        try:
+            process.wait(timeout=2)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
     with _lock:
         _inflight_speech.clear()
     _helper_generation += 1
@@ -621,3 +780,11 @@ def terminate():
     _current_speech_id = None
     _pending.clear()
     _streams.clear()
+    _stream_budgets.clear()
+
+
+# Synth driver instances are routinely destroyed during profile and synthesizer
+# switches, so their terminate method deliberately keeps this helper warm.
+# NVDA process exit is different: the helper must be fully reaped before NVDA
+# can replace or remove the installed add-on directory during an update.
+atexit.register(terminate)

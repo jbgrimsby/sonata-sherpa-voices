@@ -3,6 +3,20 @@
 import json
 import urllib.parse
 import urllib.request
+from pathlib import Path
+
+# Load the one pure download module without importing a synthesizer or UI package.
+import importlib.util as _https_importlib
+import sys as _https_sys
+_https_path = Path(__file__).resolve().parents[2] / "libs/sonata_https.py"
+network = _https_sys.modules.get("_sonata_https")
+if network is None:
+    _https_spec = _https_importlib.spec_from_file_location("_sonata_https", _https_path)
+    network = _https_importlib.module_from_spec(_https_spec)
+    _https_sys.modules[_https_spec.name] = network
+    _https_spec.loader.exec_module(network)
+elif Path(network.__file__).resolve() != _https_path.resolve():
+    raise ImportError("A different Sonata download module is loaded; restart required")
 
 API_URL = "https://huggingface.co/api/models/kyutai/tts-voices/tree/main"
 RESOLVE_PREFIX = "https://huggingface.co/kyutai/tts-voices/resolve/main/"
@@ -14,7 +28,7 @@ ALLOWED_ROOTS = ("vctk/", "alba-mackenna/", "voice-zero/")
 
 def _read_page(url):
     req = urllib.request.Request(url, headers={"User-Agent": "NVDA Sonata Sherpa Voices"})
-    with urllib.request.urlopen(req, timeout=30) as response:
+    with network.urlopen(req, timeout=30) as response:
         return json.loads(response.read().decode("utf-8")), response.headers.get("Link")
 
 

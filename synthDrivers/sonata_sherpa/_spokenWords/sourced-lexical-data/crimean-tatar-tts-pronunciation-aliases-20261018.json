@@ -1,0 +1,72 @@
+{
+  "language": "crh",
+  "kind": "Bounded model-compatible TTS pronunciation aliases; not conventional Cyrillic letter-name spellings",
+  "mapping": {
+    "b": "бэ",
+    "c": "джэ",
+    "ç": "чэ",
+    "d": "дэ",
+    "f": "фэ",
+    "g": "гэ",
+    "h": "хэ",
+    "j": "жэ",
+    "k": "кэ",
+    "l": "лэ",
+    "m": "мэ",
+    "n": "нэ",
+    "p": "пэ",
+    "r": "рэ",
+    "s": "сэ",
+    "ş": "шэ",
+    "t": "тэ",
+    "v": "вэ",
+    "y": "йэ",
+    "z": "зэ"
+  },
+  "sources": {
+    "names": {
+      "url": "https://folio.com.ua/system/books/samples/000/002/218/original/Кримськотатарська_мова.pdf",
+      "printedPage": 5,
+      "pdfPage": 4,
+      "sourceFactFile": "primary-crh-latin-candidate.json",
+      "facts": "Explicit adı column:20selected consonant names ending in e."
+    },
+    "pronunciationRepresentation": {
+      "url": "https://ana-yurt.com/kutuphane/kitap/useinov-sm-mireev-va-sakhadzhiev-vyu-izuchayte-krymskotatarskiy-yazyk",
+      "authors": "S.M.Useinov,V.A.Mireev,V.Yu.Sakhadzhiev",
+      "title": "Изучайте крымскотатарский язык,2005",
+      "printedPage": 196,
+      "pdfPage": 197,
+      "section": "Приложение1,Новый крымскотатарский алфавит,Буква/Чтение",
+      "sha256": "c1c0a1ad232f4a5282b3ce7dd22b3bcef6529cb7f1da70239452609ba688138c",
+      "sourcePairs": {
+        "b": "б",
+        "c": "дж",
+        "ç": "ч",
+        "d": "д",
+        "f": "ф",
+        "g": "г",
+        "h": "х",
+        "j": "ж",
+        "k": "к",
+        "l": "л",
+        "m": "м",
+        "n": "н",
+        "p": "п",
+        "r": "р",
+        "s": "с",
+        "ş": "ш",
+        "t": "т",
+        "v": "в",
+        "y": "й",
+        "z": "з"
+      },
+      "endOfWordE": "Table E explicitly gives Ээ for e in middle and end of word. All selected names end in e.",
+      "inspection": "Original rendered scan visually inspected, not inferred from OCR or English approximations. Small factual reading pairs only."
+    }
+  },
+  "engineeringDerivation": "For each verified Latin name, render the first consonant with the explicit2005 Cyrillic reading and terminal e with source-explicit э. This finite composition is an engineering pronunciation alias, not a newly claimed conventional Cyrillic letter name. No generic transliteration, phoneme runtime, source dictionary/parser or model changes.",
+  "scope": "20Latin consonant inputs only, including ordinary Unicode case pairs. Vowels a,e,ı,i,o,ö,u,ü and special consonants ğ,q,ñ intentionally withheld; Cyrillic input-letter names and TurkishI casing not asserted.",
+  "nativePronunciationAccepted": false,
+  "ASRPolicy": "Retained Whisper-small has no crh language; no Turkish/Tatar substitute decoding is attempted. Model acceptance/nonzero audio alone is not pronunciation acceptance."
+}

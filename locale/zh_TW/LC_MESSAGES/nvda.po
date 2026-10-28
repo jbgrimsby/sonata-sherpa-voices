@@ -62,7 +62,7 @@ msgid "&Search:"
 msgstr "&搜尋:"
 
 msgid "&Speaker"
-msgstr "&揚聲器"
+msgstr "&說話者"
 
 msgid "&Temperature:"
 msgstr "&溫度："
@@ -121,8 +121,8 @@ msgstr "目錄錯誤"
 msgid "Confirm"
 msgstr "確認"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "控制 Pocket 何時偵測到語音結束。預設值：-4.0。"
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "控制 Pocket 何時偵測到語音結束。預設值：-2.0。"
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "無法安裝 {name}。\n\n{error}"
@@ -152,7 +152,7 @@ msgid "Creating voice…"
 msgstr "建立語音..."
 
 msgid "Default speaker"
-msgstr "預設發言人"
+msgstr "預設說話者"
 
 msgid "Delete the voice '{name}'?"
 msgstr "刪除語音“{name}”？"
@@ -380,13 +380,13 @@ msgid "Source"
 msgstr "來源"
 
 msgid "Spea&ker:"
-msgstr "&揚聲器："
+msgstr "&說話者:"
 
 msgid "Speaker"
-msgstr "揚聲器"
+msgstr "說話者"
 
 msgid "Speakers"
-msgstr "揚聲器"
+msgstr "說話者"
 
 msgid "Starting download..."
 msgstr "開始下載..."
@@ -634,3 +634,118 @@ msgstr "{count} voices created."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "{count} voices failed. Details were written to the NVDA log."
+
+# 2026.3 additions: AI-assisted translation; not native-language reviewed.
+msgid "&Inactive models to keep:"
+msgstr "&保留的非活動模型數："
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "&將暫未使用的模型保留在內存中以加快切換"
+
+msgid "&Update"
+msgstr "&更新"
+
+msgid "&Warm model retention..."
+msgstr "&模型保溫設置..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "使用 AI 語音修復前必須下載或升級組件。這會安裝經過校驗的 ONNX 模型文件和修復組件，不會安裝 PyTorch。下載大小約為 1.5 GB。現有修復組件會保留到升級成功為止。現在安裝嗎？"
+
+msgid "Downloading Kokoro files..."
+msgstr "正在下載 Kokoro 文件..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "正在下載 Small 和 Very small Pocket 模型..."
+
+msgid "Downloading model files..."
+msgstr "正在下載模型文件..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "正在下載 sanoTTS 語音..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "正在安裝 sanoTTS 語音..."
+
+msgid "Installing verified model files..."
+msgstr "正在安裝已驗證的模型文件..."
+
+msgid "Installing {name}"
+msgstr "正在安裝 {name}"
+
+msgid "Installing {name} voice..."
+msgstr "正在安裝 {name} 語音..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Ito 模型 (*.bin)|*.bin|所有文件 (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Ito 模型條款"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Ito 模型權重需要取得訪問許可才能下載，僅限非商業用途，采用 CC BY-NC-SA 4.0 及上游附加條款。Sonata 不重新分發這些權重。請打開官方頁面，接受條款并下載模型，然后選擇 {filename}。"
+
+msgid "Kokoro voice installed"
+msgstr "Kokoro 語音已安裝"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "無法刪除一個或多個關聯錄音。詳細信息已寫入 NVDA 日志。"
+
+msgid "STEER model terms and download"
+msgstr "STEER 模型條款與下載"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "STEER 模型權重需要取得訪問許可才能下載，僅限非商業用途，采用 CC BY-NC 4.0。Sonata 不下載或重新分發這些權重。請打開官方頁面，自行接受條款，并保留文件夾結構完整下載此修訂版。然后選擇包含 acoustic.safetensors、vocoder.safetensors、voices.safetensors、config.json、voices.json、LICENSE.md、NOTICE 和 native/front 的文件夾。Sonata 會在安裝前檢查全部 13 個必需文件。取消操作不會更改已安裝的模型。"
+
+msgid "Select the downloaded Ito model"
+msgstr "選擇已下載的 Ito 模型"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "選擇已下載的 STEER 模型文件夾"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata 無法完成一個 Silero 語音片段。后續片段將繼續；詳細信息見 NVDA 日志。"
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata 無法完成備用語音。后續片段將繼續；詳細信息見 NVDA 日志。"
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata 跳過了一個不受支持的 Silero 語音片段。后續片段將繼續；詳細信息見 NVDA 日志。"
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Sonata 的語音輔助進程已停止。后續片段將恢復所選語音并繼續。"
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "此數值不包含活動模型。較早閑置的模型會先卸載。"
+
+msgid "The selected file is not the expected {filename}."
+msgstr "所選文件不是預期的 {filename}。"
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "語音已刪除，但無法完成清理。\n\n{error}"
+
+msgid "Update available"
+msgstr "有可用更新"
+
+msgid "Update model"
+msgstr "更新模型"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "更新 {name} 嗎？您的 Pocket 聲庫和原始錄音會保留。"
+
+msgid "Verifying and installing STEER files..."
+msgstr "正在驗證并安裝 STEER 文件..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "正在驗證已下載的 STEER 文件..."
+
+msgid "Warm Model Retention"
+msgstr "模型保溫"
+
+msgid "Wrong model file"
+msgstr "模型文件錯誤"
+
+msgid "sanoTTS voice installed"
+msgstr "sanoTTS 語音已安裝"
+
+
+# AI-assisted correction of the Speaker selection label; not a physical audio device.

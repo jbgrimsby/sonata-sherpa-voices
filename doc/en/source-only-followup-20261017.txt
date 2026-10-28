@@ -1,0 +1,44 @@
+Source-only follow-up after Sonata48 / First Test286, 2026-10-17
+
+Not packaged yet. Existing48/Test286 installers remain immutable candidates.
+Kannada21–29: shared low-number lexical entries now use the complete published
+scholarly transliterations, mechanically rendered ISO→Kannada with retained
+Aksharamukha.25 has independent Bharatavani native-script corroboration.
+No claim of native-page visual verification: PDF extraction is corrupted and
+the native screenshot/download is access-gated. Source/method bundled in
+sourced-lexical-data/native-number-composition-repairs.json.
+
+Armenian: use handbookp56 ten/ninety/million/billion lexical forms. Separate
+11 rule preserves compound տասն stem;100/1000 prior composition fixes retained.
+The handbook is a native-speaker teaching source, not an Academy ruling.
+
+Sonata Silero: validate all chunks before inference/emission. After applying
+the exact original frontend extension-map condition, reject any alphanumeric
+glyph its symbol filter would drop. Preserve original no-supported-text guard
+as an explicit typed input error. No guessed word or successful silent reply.
+The existing request error handler preserves the helper; later requests remain
+usable. Punctuation-only remains empty/no inference. Other engine policies and
+model runtime files unchanged; First preserves unresolved input for its backend.
+
+Validation: Sonata128passed,1gatedskip,6067subtests; First221passed,2009subtests
+on undisplayed test desktop. Changed source tests include Kannada containing
+groups and second-pass stability, Armenian compound boundary, unsupported0/
+letters/mixed input with zero inference, atomic later-chunk rejection and next
+request recovery. Original unrelated runtime errors remain visible.
+Real retained frontend:54Kannada checks across2voices,3SiberianTatar digit
+checks,3explicit unsupported-input rejections. Real model:Kannada22/29 and
+SiberianTatar1 nonzero clips; same loaded model survives rejected raw0 request.
+Tests/model/ASR serial. Model/ASR jobs BelowNormal; original ORT intra-op2,
+inter-op1;WhisperCPU1. No audio playback or liveNVDA change.
+
+Coverage unchanged:68 bounded cardinal capabilities,100 complete digit
+tables,2partial(sty/tkr zero unknown),66letter tables(20partial);34 cardinal
+gaps,24conventional-letter source gaps plus12native-reading policy groups.
+See source-research-inventory-checkpoint.json for exact codes. ba/cv have
+complete pinned CLDR grammars: structural adapter remains to be implemented,
+so they are still unadvertised here. No claim of research exhaustion.
+
+Second-pass boundary validation:816numeric cases plus all current letter
+mappings passed for standalone Sonata and First/integration. New Kannada22/29
+Whisper transcripts remain disagreements;SiberianTatar ASR unsupported. These
+are not pronunciation acceptance or a reduction of the historical51cases.

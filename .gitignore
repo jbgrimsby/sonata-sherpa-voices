@@ -2,6 +2,8 @@ __pycache__/
 *.py[cod]
 *.nvda-addon
 *.zip
+thirdParty/PocketTTS.cpp/.build*/
+thirdParty/PocketTTS.cpp/Release/
 
 # The add-on ships native dependencies and an embedded Python runtime. Binary
 # extension modules anywhere in the add-on are release payload, not build
@@ -14,3 +16,6 @@ __pycache__/
 # of the add-on and must remain in source releases.
 !libs/multiprocessing/
 !libs/multiprocessing/**/*.pyc
+thirdParty/PocketTTS-rust/rust/target/
+synthDrivers/sonata_sherpa/_steer/*.lib
+synthDrivers/sonata_sherpa/_aurora/*.lib

@@ -121,8 +121,8 @@ msgstr "კატალოგის შეცდომა"
 msgid "Confirm"
 msgstr "დაადასტურეთ"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "აკონტროლებს, როდის ამოიცნობს Pocket მეტყველების დასასრულს. ნაგულისხმევი: -4.0."
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "აკონტროლებს, როდის ამოიცნობს Pocket მეტყველების დასასრულს. ნაგულისხმევი: -2.0."
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "{name}-ის დაყენება ვერ მოხერხდა.\n\n{error}"
@@ -499,6 +499,7 @@ msgstr "კატეგორიები"
 msgid "&Preview stop"
 msgstr "&გადახედვა / გადახედვის შეჩერება"
 
+# 2026.3 tool-assisted update; not independently native-language reviewed.
 # Newer interface strings added after the initial machine translation.
 msgid "&Add voice..."
 msgstr "&დაამატეთ ხმა..."
@@ -634,3 +635,116 @@ msgstr "შეიქმნა {count} ხმები."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "{count} ხმები ვერ მოხერხდა. დეტალები ჩაიწერა NVDA ჟურნალში."
+
+
+# Missing current interface messages; tool-assisted, not native-reviewed.
+msgid "&Inactive models to keep:"
+msgstr "შესანარჩუნებელი &არააქტიური მოდელები:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "&გამოუყენებელი მოდელების მეხსიერებაში დატოვება სწრაფი გადართვისთვის"
+
+msgid "&Update"
+msgstr "&განახლება"
+
+msgid "&Warm model retention..."
+msgstr "&ჩატვირთული მოდელების შენარჩუნება..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "AI მეტყველების აღდგენა გამოყენებამდე უნდა ჩამოიტვირთოს ან განახლდეს. დამოწმებული ONNX ფაილები და აღდგენის კომპონენტები PyTorch-ის გარეშე ყენდება. ჩამოტვირთვა დაახლოებით 1.5 GB-ია. არსებული აღდგენა წარმატებულ განახლებამდე ინახება. დაყენდეს ახლა?"
+
+msgid "Downloading Kokoro files..."
+msgstr "Kokoro ფაილების ჩამოტვირთვა..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Pocket Small და Very small მოდელების ჩამოტვირთვა..."
+
+msgid "Downloading model files..."
+msgstr "მოდელის ფაილების ჩამოტვირთვა..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "sanoTTS ხმის ჩამოტვირთვა..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "sanoTTS ხმის დაყენება..."
+
+msgid "Installing verified model files..."
+msgstr "დამოწმებული მოდელის ფაილების დაყენება..."
+
+msgid "Installing {name}"
+msgstr "{name}-ის დაყენება"
+
+msgid "Installing {name} voice..."
+msgstr "{name} ხმის დაყენება..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Ito მოდელი (*.bin)|*.bin|ყველა ფაილი (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Ito მოდელის პირობები"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Ito წონები შეზღუდული წვდომის არაკომერციული ჩამოტვირთვაა CC BY-NC-SA 4.0-ითა და მომწოდებლის დამატებითი პირობებით. Sonata მათ არ ავრცელებს. გახსენით ოფიციალური გვერდი, მიიღეთ პირობები და ჩამოტვირთეთ მოდელი, შემდეგ აირჩიეთ {filename}."
+
+msgid "Kokoro voice installed"
+msgstr "Kokoro ხმა დაყენებულია"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "ერთი ან მეტი დაკავშირებული ჩანაწერი ვერ წაიშალა. დეტალები ჩაიწერა NVDA-ს ჟურნალში."
+
+msgid "STEER model terms and download"
+msgstr "STEER მოდელის პირობები და ჩამოტვირთვა"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "STEER წონები შეზღუდული წვდომის არაკომერციული ჩამოტვირთვაა CC BY-NC 4.0-ით. Sonata მათ არც ჩამოტვირთავს და არც ავრცელებს. გახსენით ოფიციალური გვერდი, თავად მიიღეთ პირობები და ჩამოტვირთეთ ეს რევიზია საქაღალდეების უცვლელი სტრუქტურით. აირჩიეთ საქაღალდე, რომელშიც არის acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE და native/front. Sonata დაყენებამდე ყველა 13 სავალდებულო ფაილს ამოწმებს. გაუქმება დაყენებულ მოდელებს არ ცვლის."
+
+msgid "Select the downloaded Ito model"
+msgstr "აირჩიეთ ჩამოტვირთული Ito მოდელი"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "აირჩიეთ ჩამოტვირთული STEER მოდელის საქაღალდე"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata-მ Silero მეტყველების მონაკვეთი ვერ დაასრულა. შემდგომი მონაკვეთები გრძელდება; დეტალები NVDA-ს ჟურნალშია."
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata-მ სათადარიგო მეტყველება ვერ დაასრულა. შემდგომი მონაკვეთები გრძელდება; დეტალები NVDA-ს ჟურნალშია."
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata-მ გამოტოვა მხარდაუჭერელი Silero მონაკვეთი. შემდგომი მონაკვეთები გრძელდება; დეტალები NVDA-ს ჟურნალშია."
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Sonata-ს მეტყველების დამხმარე შეჩერდა. შემდეგი მონაკვეთები არჩეულ ხმას აღადგენს და გაგრძელდება."
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "აქტიური მოდელი ამ რაოდენობაში არ შედის. ძველი არააქტიური მოდელები პირველად თავისუფლდება."
+
+msgid "The selected file is not the expected {filename}."
+msgstr "არჩეული ფაილი მოსალოდნელი {filename} არ არის."
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "ხმა წაიშალა, მაგრამ გასუფთავება ვერ დასრულდა.\n\n{error}"
+
+msgid "Update available"
+msgstr "განახლება ხელმისაწვდომია"
+
+msgid "Update model"
+msgstr "მოდელის განახლება"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "განახლდეს {name}? Pocket ხმის ბანკები და წყაროს ჩანაწერები შენარჩუნდება."
+
+msgid "Verifying and installing STEER files..."
+msgstr "STEER ფაილების შემოწმება და დაყენება..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "ჩამოტვირთული STEER ფაილების შემოწმება..."
+
+msgid "Warm Model Retention"
+msgstr "ჩატვირთული მოდელების შენარჩუნება"
+
+msgid "Wrong model file"
+msgstr "მოდელის არასწორი ფაილი"
+
+msgid "sanoTTS voice installed"
+msgstr "sanoTTS ხმა დაყენებულია"

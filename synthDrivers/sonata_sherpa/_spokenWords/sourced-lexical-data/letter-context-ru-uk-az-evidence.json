@@ -1,0 +1,65 @@
+{
+  "status": "Research evidence only; no project edits or runtime tests.",
+  "contexts": {
+    "ru": {
+      "noun": "буква",
+      "proposed": {
+        "ё": "буква ё"
+      },
+      "inference": "Engineering wrapper prefixing sourced native noun to independently sourced existing self-name. Not a new canonical name.",
+      "sources": [
+        {
+          "url": "https://gramota.ru/meta/bukva",
+          "evidence": "Search-indexed dictionary snippet defines буква as alphabet graphic sign; direct fetch403."
+        },
+        {
+          "url": "https://gramota.ru/biblioteka/spravochniki/russkij-yazyk-kratkij-teoreticheskij-kurs-dlya-shkolnikov/zvuk-i-bukva",
+          "evidence": "Search-indexed Gramota reference defines Буква as written graphic sign; direct fetch403."
+        }
+      ],
+      "confidence": "Native noun supported in first-party search index; full page retrieval blocked."
+    },
+    "uk": {
+      "noun": "літера",
+      "proposed": {
+        "є": "літера є",
+        "і": "літера і",
+        "ї": "літера ї"
+      },
+      "inference": "Engineering wrapper prefixing sourced native noun to existing self-name, not new canonical name.",
+      "sources": [
+        {
+          "url": "https://ulif.mon.gov.ua/bookline/slovnik-ukrayins-koyi-movi-tom-piershii-b?page=1",
+          "evidence": "Official NAS Ukraine dictionary publisher page directly retrieved. Lists first-volume counts using літера А and літера Б. Confirms ordinary prefix construction. Also identifies sum20ua.com as official electronic dictionary."
+        },
+        {
+          "url": "https://sum20ua.com/?page=2506&searchWord=подводчик&wordid=81100",
+          "evidence": "Search-indexed official dictionary quote contains подвоєна літера Д and подвоєна літера Ш; direct URL inaccessible."
+        }
+      ],
+      "confidence": "Direct primary publisher text supports noun and prefix order; exact target strings inferred."
+    },
+    "az": {
+      "noun": "hərf",
+      "proposed_suffix": {
+        "ə": "ə hərfi",
+        "ö": "ö hərfi",
+        "ü": "ü hərfi"
+      },
+      "alternative_prefix": {
+        "ə": "hərf ə",
+        "ö": "hərf ö",
+        "ü": "hərf ü"
+      },
+      "sources": [
+        {
+          "url": "https://azleks.az/dictionary/herf",
+          "evidence": "Directly retrieved Azərbaycan dilinin izahlı lüğəti headword hərf, isim. Alphabet written-sign definition; exact example “B” hərfi."
+        }
+      ],
+      "inference": "Suffix construction follows attested dictionary example; exact target strings engineering inference. Prefix alternative is not directly attested by this source. No runtime/native acceptance tested.",
+      "license": "Dictionary reuse license not established; only noun fact and very short example recorded, no copied database."
+    }
+  },
+  "turkmen_gap": "Existing tk30 is modern Latin orthographic-name source evidence only. Parent reports available model uses Cyrillic and Latin does not reach it. No targeted native Cyrillic name spellings independently verified. Do not derive generic Cyrillic aliases or claim model support. Need native historical Cyrillic letter-name source and audio/model validation."
+}

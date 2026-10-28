@@ -18,6 +18,7 @@ from typing import Mapping, Optional, Sequence
 import globalVars
 from languageHandler import normalizeLanguage
 
+from . import _spokenWords
 from . import grpc_client
 from . import rate_processing
 from .const import *
@@ -27,6 +28,8 @@ _LIBS_DIR = _ADDON_ROOT / "libs"
 if os.fspath(_LIBS_DIR) not in sys.path:
     sys.path.insert(0, os.fspath(_LIBS_DIR))
 
+from .text_boundaries import safe_cut
+
 _POCKET_CHUNK_TARGET = 180
 _POCKET_CHUNK_MAX = 220
 _POCKET_BOUNDARY_RE = re.compile(r"(?<=[.!?…;:,])\s+")
@@ -34,7 +37,7 @@ _POCKET_BOUNDARY_RE = re.compile(r"(?<=[.!?…;:,])\s+")
 _POCKET_PARAMETER_DEFAULTS = {
     "temperature": 0.1,
     "lsd_steps": 1,
-    "eos_threshold": -4.0,
+    "eos_threshold": -2.0,
 }
 _POCKET_LEGACY_PARAMETER_DEFAULTS = {
     "temperature": 0.7,
@@ -58,10 +61,12 @@ def _load_pocket_parameters(bundle=None):
     if not bundle:
         return dict(_POCKET_LEGACY_PARAMETER_DEFAULTS)
     values = dict(_POCKET_PARAMETER_DEFAULTS)
+    if bundle in {"english_7m_2026-10", "english_2m_2026-10"}:
+        values.update(temperature=0.3, eos_threshold=-1.0)
     try:
         with _POCKET_PARAMETER_FILE.open("r", encoding="utf-8") as stream:
             saved = json.load(stream)
-        values["temperature"] = max(0.1, min(2.0, float(saved.get("temperature", values["temperature"]))))
+        values["temperature"] = max(0.0, min(2.0, float(saved.get("temperature", values["temperature"]))))
         values["lsd_steps"] = max(1, min(20, int(saved.get("lsd_steps", values["lsd_steps"]))))
         values["eos_threshold"] = max(-10.0, min(0.0, float(saved.get("eos_threshold", values["eos_threshold"]))))
     except (FileNotFoundError, TypeError, ValueError, OSError, json.JSONDecodeError):
@@ -86,17 +91,7 @@ def _split_pocket_text(text, target_chars=_POCKET_CHUNK_TARGET, max_chars=_POCKE
         parts = []
         remaining = span.strip()
         while len(remaining) > max_chars:
-            window = remaining[:max_chars + 1]
-            # Search backward for the best available natural boundary.
-            cut = -1
-            for marks in (".!?…", ";:", ",", " "):
-                cut = max(window.rfind(mark) for mark in marks)
-                if cut >= target_chars:
-                    break
-            if cut < 1:
-                cut = max_chars
-            elif remaining[cut] != " ":
-                cut += 1  # Keep punctuation with the phrase it terminates.
+            cut = safe_cut(remaining, max_chars)
             parts.append(remaining[:cut].strip())
             remaining = remaining[cut:].strip()
         if remaining:
@@ -143,6 +138,22 @@ def _voice_family_metadata(metadata, key, name, language):
     catalog_id = str(metadata.get("catalog_id", key))
     display_language = str(metadata.get("display_language", language))
     quality = str(metadata.get("quality", "Default"))
+    if metadata.get("pipeline") == "paradis_onnx":
+        precision = str(metadata["model_variant_id"])
+        return catalog_id, name, precision, precision.upper()
+
+    if metadata.get("engine") == "pocket_native":
+        bundle = str(metadata.get("pocket_bundle") or "")
+        if bundle == "english_2026-04" or metadata.get("pocket_size"):
+            size = metadata.get("pocket_size", "big")
+            label = {"big": "Big", "small": "Small", "very-small": "Very small"}[size]
+            return "pocket-tts-native", "Pocket English", size, label
+        # Each other catalog entry is its own model, not an English variant.
+        return catalog_id, name, "default", "Default"
+
+    if metadata.get("engine") == "silero":
+        model = str(metadata.get("shared_model_id") or catalog_id)
+        return model, "Silero " + model.removeprefix("silero-").replace("_", " "), language, display_language
 
     if metadata.get("engine") == "supertonic" and metadata.get("language_variant_id"):
         return (
@@ -240,11 +251,31 @@ def _voice_family_metadata(metadata, key, name, language):
         }
         return "sanotts-amy", "sanoTTS Amy", size, variant_names[size]
 
+    sanotts_pair = re.match(
+        r"^sanotts-(cs-jirka|de-thorsten|es-davefx|it-serena|pt-cadu|"
+        r"ro-mihai|ru-irina|tr-dfki)-(0p51m|1p56m|1p57m)$",
+        catalog_id,
+    )
+    if sanotts_pair:
+        speaker, size = sanotts_pair.groups()
+        speaker_name = speaker.split("-", 1)[1]
+        return (
+            "sanotts-" + speaker,
+            "sanoTTS " + speaker_name.title(),
+            size,
+            "Tiny 0.51M" if size == "0p51m" else quality,
+        )
+
+    if catalog_id in ("sanotts-heart", "sanotts-heart-nano"):
+        variant = "nano" if catalog_id.endswith("-nano") else "standard"
+        return "sanotts-heart-family", "sanoTTS Heart", variant, quality
+
     pocket = re.match(r"^pocket-tts-native-(.+)-int8$", catalog_id)
     if pocket:
         bundle = pocket.group(1)
         variant_name = {
-            "english-2026-04": "English Latest 2026-04",
+            "english_2026-04": "English Latest 2026-04",
+            "english_2026-09": "English Latest 2026-09",
             "french-24l": "French Quality 24-layer",
             "german": "German Fast",
             "german-24l": "German Quality 24-layer",
@@ -292,14 +323,18 @@ class SilenceProvider(AudioProvider):
 class SpeechProvider(AudioProvider):
     """A pending request to speak some text."""
 
-    __slots__ = ["text", "speech_options"]
+    __slots__ = ["text", "speech_options", "pocket_low_latency"]
 
-    def __init__(self, text, speech_options):
+    def __init__(self, text, speech_options, pocket_low_latency=False):
         self.text = text
         self.speech_options = speech_options
+        self.pocket_low_latency = bool(pocket_low_latency)
 
     async def generate_audio(self):
-        return await self.speech_options.speak_text(self.text)
+        return await self.speech_options.speak_text(
+            self.text,
+            pocket_low_latency=self.pocket_low_latency,
+        )
 
 
 class EspeakFallbackVoice:
@@ -415,6 +450,12 @@ class SonataVoice:
             properties={"quality": metadata.get("quality", "standard"), "engine": metadata.get("engine", "vits")},
         )
         voice.metadata = metadata
+        # Model alphabets, not language labels, determine literal Latin input.
+        # Read declarations once; never load a model while planning speech.
+        from .script_routing import inspect_latin_support, inspect_native_latin, inspect_native_words
+        voice.latin_input_supported = inspect_latin_support(metadata, path)
+        voice.native_latin_letters = inspect_native_latin(metadata, path)
+        voice.native_input_words = inspect_native_words(metadata, path)
         voice.config_name = config_name
         return voice
 
@@ -458,6 +499,7 @@ class SonataVoice:
                 sample_rate=self.sample_rate,
                 speaker=self._selected_speaker,
                 bundle=metadata.get("pocket_bundle"),
+                runtime=metadata.get("pocket_runtime", "cpp"),
             ).result()
             self.supports_streaming_output = voice_info.supports_streaming_output
             self.remote_id = voice_info.voice_id
@@ -491,17 +533,45 @@ class SonataVoice:
             self.default_speaker = None
             self._selected_speaker = None
 
+    def prepare(self, hint_epoch=None):
+        """Hint only: prepare installed weights without selecting this voice."""
+        if self.properties.get("engine") != "pocket_native":
+            path = self.location / getattr(self, "config_name", "voice.json")
+            return grpc_client.ensure_voice(path, _prepare=True, _hint_epoch=hint_epoch).result()
+        metadata = getattr(self, "metadata", {})
+        banks = {i:p for i,p in enumerate(sorted(self._discover_pocket_banks().values(), key=lambda p:p.stem.casefold()))}
+        if not banks:
+            return False
+        speakers = {i:p.stem.replace("_", " ").title() for i,p in banks.items()}
+        return grpc_client.load_pocket_voice(
+            voice_id=self.key, model_dir=self.location/metadata.get("model_dir", "onnx"),
+            tokenizer_path=self.location/metadata.get("tokenizer", "tokenizer.model"),
+            banks=banks, speakers=speakers, parameters=_load_pocket_parameters(metadata.get("pocket_bundle")),
+            sample_rate=int(metadata.get("sample_rate", 24000)),
+            speaker=getattr(self, "_selected_speaker", 0), bundle=metadata.get("pocket_bundle"),
+            runtime=metadata.get("pocket_runtime", "cpp"), _prepare=True, _hint_epoch=hint_epoch,
+        ).result()
+
     def _discover_pocket_banks(self, excluded_paths=()):
         excluded = {
             os.path.normcase(os.path.abspath(os.fspath(path)))
             for path in excluded_paths
         }
+        metadata = getattr(self, "metadata", {})
         package_voices_dir = self.location / "voices"
+        bundle_voices_dir = self.location / metadata.get("model_dir", "onnx") / "voices"
         legacy_user_voices_dir = Path(globalVars.appArgs.configPath) / "pocket_tts" / "voices"
         discovered = {}
-        metadata = getattr(self, "metadata", {})
-        voices_dirs = [package_voices_dir]
+        voices_dirs = [package_voices_dir, bundle_voices_dir]
         if str(metadata.get("pocket_bundle") or "").startswith("english") or not metadata.get("pocket_bundle"):
+            # English model revisions are interchangeable with the user's
+            # existing English Pocket banks. Share banks installed with any
+            # sibling English variant instead of requiring duplicate copies.
+            voices_dirs.extend(
+                path / "voices"
+                for path in sorted(self.location.parent.glob("catalog-pocket-tts-native-english*-int8"))
+                if path != self.location
+            )
             voices_dirs.append(legacy_user_voices_dir)
         for voices_dir in voices_dirs:
             if not voices_dir.is_dir():
@@ -550,6 +620,11 @@ class SonataVoice:
             (speaker_id for speaker_id, name in speakers.items() if name == selected_name),
             min(speakers),
         )
+        # Automatic language speech/lookahead may leave another model active
+        # while NVDA still selects Pocket. Reactivate through the normal load
+        # path before the Pocket-only bank update. Resolve the old name above,
+        # before load() can rediscover/reindex renamed or removed banks.
+        self.load()
         voice_info = grpc_client.update_pocket_voices(
             self.remote_id,
             banks=banks,
@@ -585,7 +660,10 @@ class SonataVoice:
                     raise SpeakerNotFoundError(f"Speaker `{value}` was not found")
                 value = matches[0]
             self._selected_speaker = int(value)
-            if self.properties.get("engine") == "pocket_native" or grpc_client.is_active(self.config_path):
+            # Pocket carries the requested speaker with each utterance.  Do not
+            # block NVDA on a separate helper round trip before short event
+            # speech; the helper switches atomically when it receives speech.
+            if self.properties.get("engine") != "pocket_native" and grpc_client.is_active(self.config_path):
                 grpc_client.set_synth_options(self.remote_id, speaker=self._selected_speaker).result()
 
     @property
@@ -612,14 +690,29 @@ class SonataVoice:
     def noise_w(self, value):
         grpc_client.set_synth_options(self.remote_id, noise_w=value).result()
 
-    async def synthesize(self, text, rate, volume, pitch, sentence_silence_ms):
+    async def synthesize(
+        self,
+        text,
+        rate,
+        volume,
+        pitch,
+        sentence_silence_ms,
+        speaker=None,
+        pocket_low_latency=False,
+    ):
         if (len(text) < 10) and (set(text.strip()).issubset(IGNORED_PUNCS)):
             return
         self.load()
         # Reactivate this model after switching among installed model families,
         # then apply the speaker belonging to this voice before generation.
-        if self.is_multi_speaker:
-            grpc_client.set_synth_options(self.remote_id, speaker=self._selected_speaker).result()
+        selected_speaker = self._selected_speaker
+        if self.is_multi_speaker and speaker is not None:
+            selected_speaker = next(
+                (speaker_id for speaker_id, name in self.speakers.items() if name == speaker),
+                selected_speaker,
+            )
+        if self.is_multi_speaker and self.properties.get("engine") != "pocket_native":
+            grpc_client.set_synth_options(self.remote_id, speaker=selected_speaker).result()
         plan = rate_processing.create_plan(
             rate,
             pitch,
@@ -641,45 +734,64 @@ class SonataVoice:
             parameters=parameters,
             playback_speed=plan.sonic_speed,
             model_engine=self.properties.get("engine", "vits"),
+            speaker=(
+                selected_speaker
+                if self.properties.get("engine") == "pocket_native"
+                else None
+            ),
+            pocket_low_latency=pocket_low_latency,
         )
         async for ret in stream:
             yield ret.wav_samples
 
 
 class SpeechOptions:
-    __slots__ = ["voice", "rate", "volume", "pitch", "sentence_silence_ms"]
+    __slots__ = ["voice", "_speaker", "rate", "volume", "pitch", "sentence_silence_ms"]
 
     def __init__(self, voice, speaker=None, rate=None, volume=None, pitch=None, sentence_silence_ms=None):
         self.voice = None
         self.set_voice(voice)
-        self.rate = rate
-        self.volume = volume
-        self.pitch = pitch
+        self._speaker = speaker if speaker is not None else getattr(voice, "speaker", None)
+        # NVDA may read/save the default properties without calling their
+        # setters on a first activation. Queued snapshots must contain those
+        # defaults too, not the original None sentinels hidden by the getters.
+        self.rate = DEFAULT_RATE if rate is None else rate
+        self.volume = DEFAULT_VOLUME if volume is None else volume
+        self.pitch = DEFAULT_PITCH if pitch is None else pitch
         self.sentence_silence_ms = sentence_silence_ms
 
     def set_voice(self, voice: SonataVoice):
         voice.load()
         self.voice = voice
+        self._speaker = getattr(voice, "speaker", None)
 
     @property
     def speaker(self):
-        return self.voice.speaker
+        return self._speaker
 
     @speaker.setter
     def speaker(self, value):
         self.voice.speaker = value
+        self._speaker = self.voice.speaker
 
     def copy(self):
         return copy.copy(self)
 
-    async def speak_text(self, text):
-        return self.voice.synthesize(
+    async def speak_text(self, text, pocket_low_latency=False):
+        arguments = (
             text,
             self.rate,
             self.volume,
             self.pitch,
-            self.sentence_silence_ms
+            self.sentence_silence_ms,
         )
+        if isinstance(self.voice, SonataVoice):
+            return self.voice.synthesize(
+                *arguments,
+                speaker=self._speaker,
+                pocket_low_latency=pocket_low_latency,
+            )
+        return self.voice.synthesize(*arguments)
 
 
 class SonataTextToSpeechSystem:
@@ -701,8 +813,10 @@ class SonataTextToSpeechSystem:
     def create_synthesis_context(self):
         """Reset speech params after each utterance."""
         old_speech_options = self.speech_options.copy()
-        yield
-        self.speech_options = old_speech_options
+        try:
+            yield
+        finally:
+            self.speech_options = old_speech_options
 
     def shutdown(self):
         # NVDA calls this whenever a profile switches to another synthesizer.
@@ -800,14 +914,22 @@ class SonataTextToSpeechSystem:
                 FALLBACK_SPEAKER_NAME,
             ]
 
-    def create_speech_provider(self, text, voice=None):
+    def create_speech_provider(self, text, voice=None, pocket_low_latency=False):
         options = self.speech_options.copy()
         if voice is not None:
             # Do not load or persist a temporary automatic-language voice here.
             # SonataVoice.synthesize loads the correct helper model when this
             # queued request actually runs.
             options.voice = voice
-        return SpeechProvider(text, options)
+        # NVDA/First already decide which punctuation names to speak. Native
+        # frontends may retain a dash for prosody even at symbol level NONE;
+        # naming it here would override that choice in Pocket and other engines.
+        # The strict Silero boundary retains its separately validated protection.
+        text = _spokenWords.basic(
+            text, options.voice.language,
+            name_symbols=getattr(options.voice, "properties", {}).get("engine") == "silero",
+        )
+        return SpeechProvider(text, options, pocket_low_latency=pocket_low_latency)
 
     def create_break_provider(self, time_ms, voice=None):
         voice = voice or self.speech_options.voice
@@ -826,7 +948,9 @@ class SonataTextToSpeechSystem:
         cls, voices_directory, *, directory_name_prefix="voice-"
     ):
         rv = []
-        for directory in (d for d in Path(voices_directory).iterdir() if d.is_dir()):
+        for directory in (d for d in Path(voices_directory).iterdir()
+                          if d.is_dir() and not d.name.endswith(("-installing", ".staging"))
+                          and not d.name.startswith(".")):
             try:
                 config_path = directory / "voice.json"
                 if not config_path.is_file():
@@ -866,7 +990,7 @@ class SonataTextToSpeechSystem:
                             directory,
                             config_name=config_name,
                             voice_key=(
-                                f"{directory.name}--variant-{variant_id}"
+                                directory.name if metadata.get("english_sizes") and variant_id == "big" else f"{directory.name}--variant-{variant_id}"
                                 if model_variants
                                 else f"{directory.name}--vocoder-{variant_id}"
                             ),

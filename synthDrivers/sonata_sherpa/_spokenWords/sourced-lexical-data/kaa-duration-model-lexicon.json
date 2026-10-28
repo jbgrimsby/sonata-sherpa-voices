@@ -1,0 +1,79 @@
+{
+  "scope": "Ten finite Silero input aliases for the exact modern Latin duration vocabulary; unknown prose unchanged. Not a general transliterator, not a native Cyrillic locale spelling claim.",
+  "pairs": {
+    "qırq": "қырық",
+    "alpıs": "алпыс",
+    "jetpis": "жетпис",
+    "seksen": "сексен",
+    "toqsan": "тоқсан",
+    "júz": "жүз",
+    "mıń": "мың",
+    "kún": "күн",
+    "sekund": "секунд",
+    "millisekund": "миллисекунд"
+  },
+  "numeralPairs": "Map exact modern Latin source numeral words to corresponding independently sourced retained basic Cyrillic numeral words. Preserve basic output and model vocabulary. Bare hundred/thousand scale words selected from retained sourced numeral phrase.",
+  "fortyRegister": "Modern teaching qirq with dotless i uses the retained Cyrillic forty word with its established spelling register; no global correction or replacement of earlier qiriq clock mapping.",
+  "unitPairs": "kun with acute-u, sekund and millisekund pair with independently corroborated Cyrillic lexemes from primary Karakalpak publications. Numeral-register pair evidence remains separately scoped; no general transliteration or new Cyrillic locale.",
+  "nativePronunciationAccepted": false,
+  "sourceProfile": "advanced-locale-data/after712-karakalpak-duration-provenance.json",
+  "cyrillicUnitCorroboration": {
+    "pairs": {
+      "kún": "күн",
+      "sekund": "секунд",
+      "millisekund": "миллисекунд"
+    },
+    "sources": [
+      {
+        "url": "https://api.ziyonet.uz/uploads/books/634149/5a8aaf004919c.pdf?Pz3-6cHh_iSu7IoTTMTsR=",
+        "author": "Abatbay Dawletov",
+        "title": "Hazirgi qaraqalpaq tili. Fonetika",
+        "publisher": "Qaraqalpaqstan, Nokis",
+        "year": 2005,
+        "authority": "Revised fourth edition; ministry-approved philology-faculty textbook.",
+        "facts": [
+          {
+            "lexeme": "секунд",
+            "printedPage": 10,
+            "scope": "Explicit time-unit term"
+          },
+          {
+            "lexeme": "миллисекунд",
+            "printedPage": 36,
+            "scope": "Measurement of sound duration; ordinary line-end milli-/sekund hyphen removed, no lexical hyphen"
+          },
+          {
+            "lexeme": "күн",
+            "printedPage": 143,
+            "scope": "Native-word spelling example; visual glyphs used because text extraction corrupts special letters"
+          }
+        ],
+        "verification": "Parent primary-source research downloaded/rendered/visually checked title and all cited pages; not claimed as a new local inspection."
+      },
+      {
+        "url": "https://n.ziyouz.com/kutubxona/category/178-ilimiy-kitaplar?download=12687:qaraqalpaq-tilindegi-feyil-soz-dizbeklerinin-turleri-ham-duziliw-jollari-e-dawenov-1986",
+        "author": "Ernazar Dawenov",
+        "title": "Qaraqalpaq tilindegi feyil soz dizbeklerinin turleri ham duziliw jollari",
+        "year": 1986,
+        "printedPages": [
+          58,
+          59
+        ],
+        "facts": "Temporal measure nouns with numerals; directly printed3/4days and50seconds with bare Cyrillic units.",
+        "verification": "Parent research visually checked scan/title/imprint; OCR not used as spelling authority."
+      },
+      {
+        "url": "https://abdikamalov.com/files/gravitation.pdf",
+        "printedPages": [
+          8,
+          9
+        ],
+        "facts": "Counted seconds/milliseconds; supplementary scientific usage.",
+        "verification": "Parent public text inspection only; no visual check claimed. Not required for the primary lexical result."
+      }
+    ],
+    "fullCyrillicCardinalProviderValidatedByThisPacket": false,
+    "zeroAndWholePhraseAttestationClaimed": false,
+    "RussianGenitiveOrKazakhLocaleBorrowed": false
+  }
+}

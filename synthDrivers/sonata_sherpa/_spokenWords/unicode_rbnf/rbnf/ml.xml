@@ -1,0 +1,419 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright © 2026-2026 Unicode, Inc.
+For terms of use, see http://www.unicode.org/copyright.html
+SPDX-License-Identifier: Unicode-DFS-2016
+CLDR data files are interpreted according to the LDML specification (http://unicode.org/reports/tr35/)
+-->
+<!-- Structural compatibility conversion; upstream lexical literals retained. -->
+<ldml>
+  <identity>
+    <version number="$Revision$" />
+    <language type="ml" />
+  </identity>
+  <rbnf>
+    <rulesetGrouping type="SpelloutRules">
+      <ruleset type="spellout-numbering-year">
+        <rbnfrule value="x.x">=0.0=;</rbnfrule>
+        <rbnfrule value="0">=%spellout-numbering=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-numbering">
+        <rbnfrule value="-x">മൈനസ് &gt;&gt;;</rbnfrule>
+        <rbnfrule value="Inf">അനന്തം;</rbnfrule>
+        <rbnfrule value="x.x">&lt;&lt; ദശാംശം &gt;&gt;;</rbnfrule>
+        <rbnfrule value="0">=%spellout-cardinal=;</rbnfrule>
+        <rbnfrule value="1">ഒന്ന്;</rbnfrule>
+        <rbnfrule value="2">=%spellout-cardinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-cardinal-compound" access="private">
+        <rbnfrule value="0">;</rbnfrule>
+        <rbnfrule value="1">=%%spellout-prefix-compound=്;</rbnfrule>
+        <rbnfrule value="10">=%spellout-cardinal=;</rbnfrule>
+        <rbnfrule value="500">യഞ്ഞൂറ്;</rbnfrule>
+        <rbnfrule value="501">യഞ്ഞൂറ&gt;%%compat-remainder-spellout-cardinal-compound-500&gt;;</rbnfrule>
+        <rbnfrule value="600">യറുനൂറ്;</rbnfrule>
+        <rbnfrule value="601">യറുനൂറ&gt;%%compat-remainder-spellout-cardinal-compound-600&gt;;</rbnfrule>
+        <rbnfrule value="700">യെഴുനൂറ്;</rbnfrule>
+        <rbnfrule value="701">യെഴുനൂറ&gt;%%compat-remainder-spellout-cardinal-compound-700&gt;;</rbnfrule>
+        <rbnfrule value="800">യെണ്ണൂറ്;</rbnfrule>
+        <rbnfrule value="801">യെണ്ണൂറ&gt;%%compat-remainder-spellout-cardinal-compound-800&gt;;</rbnfrule>
+        <rbnfrule value="900">=%spellout-cardinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-prefix-compound" access="private">
+        <rbnfrule value="1">യൊന്ന;</rbnfrule>
+        <rbnfrule value="2">രണ്ട;</rbnfrule>
+        <rbnfrule value="3">മൂന്ന;</rbnfrule>
+        <rbnfrule value="4">നാല;</rbnfrule>
+        <rbnfrule value="5">യഞ്ച;</rbnfrule>
+        <rbnfrule value="6">യാറ;</rbnfrule>
+        <rbnfrule value="7">യേഴ;</rbnfrule>
+        <rbnfrule value="8">യെട്ട;</rbnfrule>
+        <rbnfrule value="9">യൊൻപത;</rbnfrule>
+        <rbnfrule value="10">=%%spellout-prefix=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-prefix" access="private">
+        <rbnfrule value="1">ഒന്ന;</rbnfrule>
+        <rbnfrule value="2">രണ്ട;</rbnfrule>
+        <rbnfrule value="3">മൂന്ന;</rbnfrule>
+        <rbnfrule value="4">നാല;</rbnfrule>
+        <rbnfrule value="5">അഞ്ച;</rbnfrule>
+        <rbnfrule value="6">ആറ;</rbnfrule>
+        <rbnfrule value="7">ഏഴ;</rbnfrule>
+        <rbnfrule value="8">എട്ട;</rbnfrule>
+        <rbnfrule value="9">ഒൻപതിന;</rbnfrule>
+        <rbnfrule value="10">പതിന;</rbnfrule>
+        <rbnfrule value="11">പതിനൊന്ന;</rbnfrule>
+        <rbnfrule value="12">പന്ത്രണ്ട;</rbnfrule>
+        <rbnfrule value="13">പതിമൂന്ന;</rbnfrule>
+        <rbnfrule value="14">പതിനാല;</rbnfrule>
+        <rbnfrule value="15">പതിനഞ്ച;</rbnfrule>
+        <rbnfrule value="16">പതിനാറ;</rbnfrule>
+        <rbnfrule value="17">പതിനേഴ;</rbnfrule>
+        <rbnfrule value="18">പതിനെട്ട;</rbnfrule>
+        <rbnfrule value="19">പത്തൊൻപത;</rbnfrule>
+        <rbnfrule value="20">ഇരുപത[്തി&gt;%%spellout-prefix-compound&gt;];</rbnfrule>
+        <rbnfrule value="30">മുപ്പത[്തി&gt;%%spellout-prefix-compound&gt;];</rbnfrule>
+        <rbnfrule value="40">നാൽപ്പത[്തി&gt;%%spellout-prefix-compound&gt;];</rbnfrule>
+        <rbnfrule value="50">അൻപത[്തി&gt;%%spellout-prefix-compound&gt;];</rbnfrule>
+        <rbnfrule value="60">അറുപത[്തി&gt;%%spellout-prefix-compound&gt;];</rbnfrule>
+        <rbnfrule value="70">എഴുപത[്തി&gt;%%spellout-prefix-compound&gt;];</rbnfrule>
+        <rbnfrule value="80">എൺപത[്തി&gt;%%spellout-prefix-compound&gt;];</rbnfrule>
+        <rbnfrule value="90">തൊണ്ണൂറ[്റി&gt;%%spellout-prefix-compound&gt;];</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-cardinal">
+        <rbnfrule value="-x">മൈനസ് &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">&lt;&lt; ദശാംശം &gt;&gt;;</rbnfrule>
+        <rbnfrule value="Inf">അനന്തം;</rbnfrule>
+        <rbnfrule value="0">പൂജ്യം;</rbnfrule>
+        <rbnfrule value="1">ഒരു;</rbnfrule>
+        <rbnfrule value="2">രണ്ട്;</rbnfrule>
+        <rbnfrule value="3">മൂന്ന്;</rbnfrule>
+        <rbnfrule value="4">നാല്;</rbnfrule>
+        <rbnfrule value="5">അഞ്ച്;</rbnfrule>
+        <rbnfrule value="6">ആറ്;</rbnfrule>
+        <rbnfrule value="7">ഏഴ്;</rbnfrule>
+        <rbnfrule value="8">എട്ട്;</rbnfrule>
+        <rbnfrule value="9">ഒൻപത്;</rbnfrule>
+        <rbnfrule value="10">പത്ത്;</rbnfrule>
+        <rbnfrule value="11">=%%spellout-prefix=്;</rbnfrule>
+        <rbnfrule value="20">ഇരുപത്;</rbnfrule>
+        <rbnfrule value="21">ഇരുപത&gt;%%compat-remainder-spellout-cardinal-20&gt;;</rbnfrule>
+        <rbnfrule value="30">മുപ്പത്;</rbnfrule>
+        <rbnfrule value="31">മുപ്പത&gt;%%compat-remainder-spellout-cardinal-30&gt;;</rbnfrule>
+        <rbnfrule value="40">നാൽപ്പത്;</rbnfrule>
+        <rbnfrule value="41">നാൽപ്പത&gt;%%compat-remainder-spellout-cardinal-40&gt;;</rbnfrule>
+        <rbnfrule value="50">അൻപത്;</rbnfrule>
+        <rbnfrule value="51">അൻപത&gt;%%compat-remainder-spellout-cardinal-50&gt;;</rbnfrule>
+        <rbnfrule value="60">അറുപത്;</rbnfrule>
+        <rbnfrule value="61">അറുപത&gt;%%compat-remainder-spellout-cardinal-60&gt;;</rbnfrule>
+        <rbnfrule value="70">എഴുപത്;</rbnfrule>
+        <rbnfrule value="71">എഴുപത&gt;%%compat-remainder-spellout-cardinal-70&gt;;</rbnfrule>
+        <rbnfrule value="80">എൺപത്;</rbnfrule>
+        <rbnfrule value="81">എൺപത&gt;%%compat-remainder-spellout-cardinal-80&gt;;</rbnfrule>
+        <rbnfrule value="90">തൊണ്ണൂറ്;</rbnfrule>
+        <rbnfrule value="91">തൊണ്ണൂറ&gt;%%compat-remainder-spellout-cardinal-90&gt;;</rbnfrule>
+        <rbnfrule value="100">നൂറ്;</rbnfrule>
+        <rbnfrule value="101">നൂറ&gt;%%compat-remainder-spellout-cardinal-100&gt;;</rbnfrule>
+        <rbnfrule value="200">ഇരുനൂറ്;</rbnfrule>
+        <rbnfrule value="201">ഇരുനൂറ&gt;%%compat-remainder-spellout-cardinal-200&gt;;</rbnfrule>
+        <rbnfrule value="300">മുന്നൂറ്;</rbnfrule>
+        <rbnfrule value="301">മുന്നൂറ&gt;%%compat-remainder-spellout-cardinal-300&gt;;</rbnfrule>
+        <rbnfrule value="400">നാന്നൂറ്;</rbnfrule>
+        <rbnfrule value="401">നാന്നൂറ&gt;%%compat-remainder-spellout-cardinal-400&gt;;</rbnfrule>
+        <rbnfrule value="500">അഞ്ഞൂറ്;</rbnfrule>
+        <rbnfrule value="501">അഞ്ഞൂറ&gt;%%compat-remainder-spellout-cardinal-500&gt;;</rbnfrule>
+        <rbnfrule value="600">അറുന്നൂറ്;</rbnfrule>
+        <rbnfrule value="601">അറുന്നൂറ&gt;%%compat-remainder-spellout-cardinal-600&gt;;</rbnfrule>
+        <rbnfrule value="700">എഴുന്നൂറ്;</rbnfrule>
+        <rbnfrule value="701">എഴുന്നൂറ&gt;%%compat-remainder-spellout-cardinal-700&gt;;</rbnfrule>
+        <rbnfrule value="800">എണ്ണൂറ്;</rbnfrule>
+        <rbnfrule value="801">എണ്ണൂറ&gt;%%compat-remainder-spellout-cardinal-800&gt;;</rbnfrule>
+        <rbnfrule value="900">തൊള്ളായിരം;</rbnfrule>
+        <rbnfrule value="901">തൊള്ളായിര&gt;%%compat-remainder-spellout-cardinal-900&gt;;</rbnfrule>
+        <rbnfrule value="1000">ആയിരം;</rbnfrule>
+        <rbnfrule value="1001">ആയിര&gt;%%compat-remainder-spellout-cardinal-1000&gt;;</rbnfrule>
+        <rbnfrule value="2000">&lt;%%spellout-prefix&lt;ായിരം;</rbnfrule>
+        <rbnfrule value="2001">&lt;%%spellout-prefix&lt;ായിര&gt;%%compat-remainder-spellout-cardinal-2000&gt;;</rbnfrule>
+        <rbnfrule value="100000">ഒരു ലക്ഷം;</rbnfrule>
+        <rbnfrule value="100001">ഒരു ലക്ഷ&gt;%%compat-remainder-spellout-cardinal-100000&gt;;</rbnfrule>
+        <rbnfrule value="200000">&lt;%spellout-cardinal&lt; ലക്ഷം;</rbnfrule>
+        <rbnfrule value="200001">&lt;%spellout-cardinal&lt; ലക്ഷ&gt;%%compat-remainder-spellout-cardinal-200000&gt;;</rbnfrule>
+        <rbnfrule value="10000000">ഒരു കോടി[&gt;%%spellout-cardinal-compound&gt;];</rbnfrule>
+        <rbnfrule value="20000000">&lt;%spellout-cardinal&lt; കോടി[&gt;%%spellout-cardinal-compound&gt;];</rbnfrule>
+        <rbnfrule value="1000000000">ഒരു അറബ്[ &gt;%%spellout-cardinal-compound&gt;];</rbnfrule>
+        <rbnfrule value="2000000000">&lt;&lt; അറബ്[ &gt;%%spellout-cardinal-compound&gt;];</rbnfrule>
+        <rbnfrule value="100000000000">ഒരു ഖറബ്[ &gt;%%spellout-cardinal-compound&gt;];</rbnfrule>
+        <rbnfrule value="200000000000">&lt;&lt; ഖറബ്[ &gt;%%spellout-cardinal-compound&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##,##0=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-ordinal-compound" access="private">
+        <rbnfrule value="0">;</rbnfrule>
+        <rbnfrule value="1">=%%spellout-prefix-compound=ാം;</rbnfrule>
+        <rbnfrule value="10">=%spellout-ordinal=;</rbnfrule>
+        <rbnfrule value="500">യഞ്ഞൂറാം;</rbnfrule>
+        <rbnfrule value="501">യഞ്ഞൂറ&gt;%%compat-remainder-spellout-ordinal-compound-500&gt;;</rbnfrule>
+        <rbnfrule value="600">യറുന്നൂറാം;</rbnfrule>
+        <rbnfrule value="601">യറുന്നൂറ&gt;%%compat-remainder-spellout-ordinal-compound-600&gt;;</rbnfrule>
+        <rbnfrule value="700">യെഴുന്നൂറാം;</rbnfrule>
+        <rbnfrule value="701">യെഴുന്നൂറ&gt;%%compat-remainder-spellout-ordinal-compound-700&gt;;</rbnfrule>
+        <rbnfrule value="800">യെണ്ണൂറാം;</rbnfrule>
+        <rbnfrule value="801">യെണ്ണൂറ&gt;%%compat-remainder-spellout-ordinal-compound-800&gt;;</rbnfrule>
+        <rbnfrule value="900">=%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-ordinal">
+        <rbnfrule value="-x">മൈനസ് &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">=0.#=;</rbnfrule>
+        <rbnfrule value="Inf">അനന്താം;</rbnfrule>
+        <rbnfrule value="0">പൂജ്യം;</rbnfrule>
+        <rbnfrule value="1">ഒന്നാം;</rbnfrule>
+        <rbnfrule value="2">രണ്ടാം;</rbnfrule>
+        <rbnfrule value="3">മൂന്നാം;</rbnfrule>
+        <rbnfrule value="4">നാലാം;</rbnfrule>
+        <rbnfrule value="5">അഞ്ചാം;</rbnfrule>
+        <rbnfrule value="6">ആറാം;</rbnfrule>
+        <rbnfrule value="7">ഏഴാം;</rbnfrule>
+        <rbnfrule value="8">എട്ടാം;</rbnfrule>
+        <rbnfrule value="9">ഒൻപതാം;</rbnfrule>
+        <rbnfrule value="10">പത്താം;</rbnfrule>
+        <rbnfrule value="11">=%%spellout-prefix=ാം;</rbnfrule>
+        <rbnfrule value="100">നൂറാം;</rbnfrule>
+        <rbnfrule value="101">നൂറ&gt;%%compat-remainder-spellout-ordinal-100&gt;;</rbnfrule>
+        <rbnfrule value="200">ഇരുന്നൂറാം;</rbnfrule>
+        <rbnfrule value="201">ഇരുന്നൂറ&gt;%%compat-remainder-spellout-ordinal-200&gt;;</rbnfrule>
+        <rbnfrule value="300">മുന്നൂറാം;</rbnfrule>
+        <rbnfrule value="301">മുന്നൂറ&gt;%%compat-remainder-spellout-ordinal-300&gt;;</rbnfrule>
+        <rbnfrule value="400">നാന്നൂറാം;</rbnfrule>
+        <rbnfrule value="401">നാന്നൂറ&gt;%%compat-remainder-spellout-ordinal-400&gt;;</rbnfrule>
+        <rbnfrule value="500">അഞ്ഞൂറാം;</rbnfrule>
+        <rbnfrule value="501">അഞ്ഞൂറ&gt;%%compat-remainder-spellout-ordinal-500&gt;;</rbnfrule>
+        <rbnfrule value="600">അറുന്നൂറാം;</rbnfrule>
+        <rbnfrule value="601">അറുന്നൂറ&gt;%%compat-remainder-spellout-ordinal-600&gt;;</rbnfrule>
+        <rbnfrule value="700">എഴുന്നൂറാം;</rbnfrule>
+        <rbnfrule value="701">എഴുന്നൂറ&gt;%%compat-remainder-spellout-ordinal-700&gt;;</rbnfrule>
+        <rbnfrule value="800">എണ്ണൂറാം;</rbnfrule>
+        <rbnfrule value="801">എണ്ണൂറ&gt;%%compat-remainder-spellout-ordinal-800&gt;;</rbnfrule>
+        <rbnfrule value="900">തൊള്ളായിരത്താം;</rbnfrule>
+        <rbnfrule value="901">തൊള്ളായിരത്ത&gt;%%compat-remainder-spellout-ordinal-900&gt;;</rbnfrule>
+        <rbnfrule value="1000">ആയിരത്താം;</rbnfrule>
+        <rbnfrule value="1001">ആയിരത്ത&gt;%%compat-remainder-spellout-ordinal-1000&gt;;</rbnfrule>
+        <rbnfrule value="2000">&lt;%%spellout-prefix&lt;ായിരത്താം;</rbnfrule>
+        <rbnfrule value="2001">&lt;%%spellout-prefix&lt;ായിരത്ത&gt;%%compat-remainder-spellout-ordinal-2000&gt;;</rbnfrule>
+        <rbnfrule value="100000">ഒരു ലക്ഷത്താം;</rbnfrule>
+        <rbnfrule value="100001">ഒരു ലക്ഷത്ത&gt;%%compat-remainder-spellout-ordinal-100000&gt;;</rbnfrule>
+        <rbnfrule value="200000">&lt;%spellout-cardinal&lt; ലക്ഷത്താം;</rbnfrule>
+        <rbnfrule value="200001">&lt;%spellout-cardinal&lt; ലക്ഷത്ത&gt;%%compat-remainder-spellout-ordinal-200000&gt;;</rbnfrule>
+        <rbnfrule value="10000000">ഒരു കോടിയാം;</rbnfrule>
+        <rbnfrule value="10000001">ഒരു കോടി&gt;%%compat-remainder-spellout-ordinal-10000000&gt;;</rbnfrule>
+        <rbnfrule value="20000000">&lt;%spellout-cardinal&lt; കോടിയാം;</rbnfrule>
+        <rbnfrule value="20000001">&lt;%spellout-cardinal&lt; കോടി&gt;%%compat-remainder-spellout-ordinal-20000000&gt;;</rbnfrule>
+        <rbnfrule value="1000000000">ഒരു അറബാം;</rbnfrule>
+        <rbnfrule value="1000000001">ഒരു അറബ&gt;%%compat-remainder-spellout-ordinal-1000000000&gt;;</rbnfrule>
+        <rbnfrule value="2000000000">&lt;%spellout-cardinal&lt; അറബാം;</rbnfrule>
+        <rbnfrule value="2000000001">&lt;%spellout-cardinal&lt; അറബ&gt;%%compat-remainder-spellout-ordinal-2000000000&gt;;</rbnfrule>
+        <rbnfrule value="100000000000">ഒരു ഖറബാം;</rbnfrule>
+        <rbnfrule value="100000000001">ഒരു ഖറബ&gt;%%compat-remainder-spellout-ordinal-100000000000&gt;;</rbnfrule>
+        <rbnfrule value="200000000000">&lt;%spellout-cardinal&lt; ഖറബാം;</rbnfrule>
+        <rbnfrule value="200000000001">&lt;%spellout-cardinal&lt; ഖറബ&gt;%%compat-remainder-spellout-ordinal-200000000000&gt;;</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##,##0=ാം;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-compound-500" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-compound-600" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-compound-700" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-compound-800" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-20" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-30" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-40" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-50" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-60" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-70" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-80" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-90" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-100" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-200" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-300" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-400" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-500" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-600" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-700" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-800" access="private">
+        <rbnfrule value="0">്;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-900" access="private">
+        <rbnfrule value="0">ം;</rbnfrule>
+        <rbnfrule value="1">ത്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-1000" access="private">
+        <rbnfrule value="0">ം;</rbnfrule>
+        <rbnfrule value="1">ത്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-2000" access="private">
+        <rbnfrule value="0">ം;</rbnfrule>
+        <rbnfrule value="1">ത്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-100000" access="private">
+        <rbnfrule value="0">ം;</rbnfrule>
+        <rbnfrule value="1">ത്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-200000" access="private">
+        <rbnfrule value="0">ം;</rbnfrule>
+        <rbnfrule value="1">ത്തി=%%spellout-cardinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-compound-500" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-compound-600" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-compound-700" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-compound-800" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-100" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-200" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-300" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-400" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-500" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-600" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-700" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-800" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">്റി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-900" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">ി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">ി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">ി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-100000" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">ി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-200000" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">ി=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-10000000" access="private">
+        <rbnfrule value="0">യാം;</rbnfrule>
+        <rbnfrule value="1">=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-20000000" access="private">
+        <rbnfrule value="0">യാം;</rbnfrule>
+        <rbnfrule value="1">=%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000000000" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">് =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000000000" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">് =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-100000000000" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">് =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-200000000000" access="private">
+        <rbnfrule value="0">ാം;</rbnfrule>
+        <rbnfrule value="1">് =%%spellout-ordinal-compound=;</rbnfrule>
+      </ruleset>
+    </rulesetGrouping>
+    <rulesetGrouping type="OrdinalRules">
+      <ruleset type="digits-ordinal">
+        <rbnfrule value="-x">−&gt;&gt;;</rbnfrule>
+        <rbnfrule value="0">=#,##,##0=-ആം;</rbnfrule>
+      </ruleset>
+    </rulesetGrouping>
+  </rbnf>
+</ldml>

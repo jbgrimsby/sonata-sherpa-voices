@@ -121,8 +121,8 @@ msgstr "Greška u katalogu"
 msgid "Confirm"
 msgstr "Potvrdite"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "Kontrolira kada Pocket detektira kraj govora. Zadano: -4.0."
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "Kontrolira kada Pocket detektira kraj govora. Zadano: -2.0."
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "Nije moguće instalirati {name}.\n\n{error}"
@@ -499,6 +499,7 @@ msgstr "Kategorije"
 msgid "&Preview stop"
 msgstr "&Pregled / Zaustavi isječak"
 
+# 2026.3 tool-assisted update; not independently native-language reviewed.
 # Newer interface strings added after the initial machine translation.
 msgid "&Add voice..."
 msgstr "&Dodaj glas..."
@@ -634,3 +635,116 @@ msgstr "Stvoreni glasovi {count}."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "{count} glasovi nisu uspjeli. Detalji su upisani u zapisnik NVDA."
+
+
+# Missing current interface messages; tool-assisted, not native-reviewed.
+msgid "&Inactive models to keep:"
+msgstr "Broj &neaktivnih modela za zadržavanje:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "&Zadrži nekorištene modele u memoriji za bržu promjenu"
+
+msgid "&Update"
+msgstr "&Ažuriraj"
+
+msgid "&Warm model retention..."
+msgstr "&Zadržavanje učitanih modela..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "AI obnova govora mora se preuzeti ili nadograditi prije uporabe. Instaliraju se provjerene ONNX datoteke modela i komponente obnove, bez PyTorcha. Preuzimanje iznosi oko 1,5 GB. Postojeća se obnova čuva dok nadogradnja ne uspije. Instalirati sada?"
+
+msgid "Downloading Kokoro files..."
+msgstr "Preuzimanje Kokoro datoteka..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Preuzimanje Pocket modela Small i Very small..."
+
+msgid "Downloading model files..."
+msgstr "Preuzimanje datoteka modela..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "Preuzimanje sanoTTS glasa..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "Instaliranje sanoTTS glasa..."
+
+msgid "Installing verified model files..."
+msgstr "Instaliranje provjerenih datoteka modela..."
+
+msgid "Installing {name}"
+msgstr "Instaliranje {name}"
+
+msgid "Installing {name} voice..."
+msgstr "Instaliranje glasa {name}..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Ito model (*.bin)|*.bin|Sve datoteke (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Uvjeti modela Ito"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Težine modela Ito preuzimaju se uz ograničeni pristup za nekomercijalnu uporabu, pod CC BY-NC-SA 4.0 i dodatnim izvornim uvjetima. Sonata ih ne redistribuira. Otvorite službenu stranicu, prihvatite uvjete i preuzmite model, zatim odaberite {filename}."
+
+msgid "Kokoro voice installed"
+msgstr "Kokoro glas instaliran"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "Jednu ili više povezanih snimki nije bilo moguće ukloniti. Pojedinosti su zapisane u zapisniku NVDA."
+
+msgid "STEER model terms and download"
+msgstr "Uvjeti i preuzimanje modela STEER"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "Težine modela STEER preuzimaju se uz ograničeni pristup za nekomercijalnu uporabu pod CC BY-NC 4.0. Sonata ih ne preuzima niti redistribuira. Otvorite službenu stranicu, osobno prihvatite uvjete i preuzmite ovu reviziju uz netaknutu strukturu mapa. Zatim odaberite mapu s acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE i native/front. Sonata prije instalacije provjerava svih 13 obveznih datoteka. Otkazivanje ne mijenja instalirane modele."
+
+msgid "Select the downloaded Ito model"
+msgstr "Odaberite preuzeti model Ito"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "Odaberite mapu preuzetog modela STEER"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata nije mogla dovršiti Silero govorni segment. Kasniji segmenti nastavljaju se; pojedinosti su u zapisniku NVDA."
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata nije mogla dovršiti zamjenski govor. Kasniji segmenti nastavljaju se; pojedinosti su u zapisniku NVDA."
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata je preskočila nepodržani Silero govorni segment. Kasniji segmenti nastavljaju se; pojedinosti su u zapisniku NVDA."
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Pomoćni govorni proces Sonate zaustavio se. Kasniji segmenti vratit će odabrani glas i nastaviti."
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "Aktivni model nije uključen u ovaj broj. Stariji neaktivni modeli prvi se uklanjaju iz memorije."
+
+msgid "The selected file is not the expected {filename}."
+msgstr "Odabrana datoteka nije očekivana {filename}."
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "Glas je izbrisan, ali čišćenje nije dovršeno.\n\n{error}"
+
+msgid "Update available"
+msgstr "Dostupno ažuriranje"
+
+msgid "Update model"
+msgstr "Ažuriraj model"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "Ažurirati {name}? Vaše Pocket banke glasa i izvorne snimke bit će sačuvane."
+
+msgid "Verifying and installing STEER files..."
+msgstr "Provjera i instaliranje STEER datoteka..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "Provjera preuzetih STEER datoteka..."
+
+msgid "Warm Model Retention"
+msgstr "Zadržavanje učitanih modela"
+
+msgid "Wrong model file"
+msgstr "Pogrešna datoteka modela"
+
+msgid "sanoTTS voice installed"
+msgstr "sanoTTS glas instaliran"

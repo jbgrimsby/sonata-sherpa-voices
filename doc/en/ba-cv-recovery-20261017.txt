@@ -1,0 +1,52 @@
+Bashkir/Chuvash bounded cardinals and Silero segment recovery
+
+Bashkir and Chuvash now use pinned Unicode CLDR cardinal rules, structurally
+adapted to the retained XML interpreter. Unsigned integers0..999999999999;
+explicit Cyrillic script only. Original lexical literals, counting/compound
+distinctions, copyright and UnicodeV3 license retained. Reproducible adapter
+and original data are bundled. Existing digit choices remain independent.
+No new decimal, negative, ordinal, other-script or larger-scale claims.
+
+Kannada21–29 are repaired from the published scholarly transliterations,
+mechanically rendered into Kannada. Armenian isolated10/90/million/billion
+use the native-speaker handbook;11–19 keep the compound stem. Previous
+apostrophe, letter-name and100/1000 composition fixes remain preserved.
+
+Unsupported Silero letters/digits: each original NVDA string is its own speech
+segment. Preflight every internal chunk before emitting audio. If a segment
+contains an unsupported glyph (including mixed valid words plus a raw digit
+or letter), skip that entire segment rather than speaking a misleading subset.
+A typed request error produces a440Hz80ms warning tone, braille notification
+and visible NVDA warning-log entry with codepoints, without copying user text,
+opening a dialog, changing focus or recursively speaking the warning. Later
+valid segments, existing index callbacks and done tasks continue. Cancellation
+still stops the sequence; other engine batching and genuine error policy remain
+unchanged. Helper stays alive. Terminal rejection does not arm hard cancellation
+against the next request. This is failure containment, not pronunciation support.
+
+Coverage:102catalog codes;70bounded cardinal capabilities,32cardinal gaps;
+100complete digit capabilities,2partial(sty/tkr unverified0);66letter tables,
+20explicitly partial.36codes without a table=24conventional-name source gaps
+plus12native-reading policy groups. Native-unit preservation is not proof of
+complete character-name or pronunciation coverage.
+
+Pinned CLDR directory audited at8ed394566f9364759a772179b76056b9f31c08ae:
+ba/cv have full rule files;the other32exact catalog codes do not. This does not
+establish absence under aliases/dialects or in outside primary sources.
+
+Frontend validation:11176number inputs across11retained Bashkir/Chuvash voice
+profiles,0rejections or dropped alphanumeric glyphs.4nonzero audio clips.
+New Kannada frontend/audio evidence and raw-zero rejection/recovery are retained.
+Model/ASR jobs serial BelowNormal,retained ORT intra-op2/inter-op1,WhisperCPU1.
+No audio playback or liveNVDA install/restart/focus change. No pushes/publication.
+Accepted44/Test282 and every previous installer retained. Partial test candidate;
+all-language completion and native pronunciation acceptance remain outstanding.
+
+Final source regressions:Sonata139passed,1gatedskip,6189subtests;First224passed,
+2131subtests. New ASR:2Bashkir disagreements,2Chuvash language-unsupported.
+No native pronunciation acceptance. Diagnostics/index/cancellation verified
+with isolated tests and mocked notification surfaces;no live keyboard acceptance.
+
+Packaging correction:canonicalLF XML and scoped Git attributes preserve source/
+adapter hashes across Windows and Git archives. Intermediate49archive retained
+in workspace,not delivered. Current candidate50/Test288;language words unchanged.

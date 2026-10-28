@@ -1,0 +1,76 @@
+{
+  "language": "gag",
+  "kind": "Bounded source-backed TTS pronunciation aliases, not claimed conventional Cyrillic names",
+  "mapping": {
+    "b": "бе",
+    "c": "ӂе",
+    "ç": "че",
+    "d": "де",
+    "f": "фе",
+    "g": "ге",
+    "h": "хе",
+    "j": "же",
+    "k": "ке",
+    "l": "ле",
+    "m": "ме",
+    "n": "не",
+    "p": "пе",
+    "r": "ре",
+    "s": "се",
+    "ş": "ше",
+    "t": "те",
+    "ţ": "це",
+    "v": "ве",
+    "z": "зе",
+    "y": "йот"
+  },
+  "sources": {
+    "names": {
+      "url": "https://www.educatieonline.md/Files/Manuals/2/II_Limba%20gagauza.pdf",
+      "printedAndPDFPage": 8,
+      "sourceFactFile": "primary-gag-latin-candidate.json",
+      "facts": "21selected native consonant names,20endinge and yot."
+    },
+    "reading": {
+      "url": "https://glk.md/upload/iblock/459/h6t8n4b93wuxpv4klcju1srih2ejg50e.pdf",
+      "publisher": "Gagauzia Marunevich Scientific Research Centre",
+      "year": 2016,
+      "printedAndPDFPage": 4,
+      "sha256": "36f39738559a332a8d5bd71c75d11813da077211b7b6a5efeed4cb6c81c43ee4",
+      "inspection": "Original rendered primary table visually inspected. Source E e reads е,not э; Ê ê reads э. C reads native ӂ U04C2,not inferred дж replacement. Y reads й,O reads о,T reads т.",
+      "consonantReadings": {
+        "b": "б",
+        "c": "ӂ",
+        "ç": "ч",
+        "d": "д",
+        "f": "ф",
+        "g": "г",
+        "h": "х",
+        "j": "ж",
+        "k": "к",
+        "l": "л",
+        "m": "м",
+        "n": "н",
+        "p": "п",
+        "r": "р",
+        "s": "с",
+        "ş": "ш",
+        "t": "т",
+        "ţ": "ц",
+        "v": "в",
+        "z": "з"
+      },
+      "eReading": "е",
+      "yotReadings": {
+        "y": "й",
+        "o": "о",
+        "t": "т"
+      }
+    }
+  },
+  "derivation": "Finite selected grade2letter names composed with the literal2016Cyrillic readings. These are engineering TTS aliases; no generic transliteration and no claim of conventional Cyrillic written names. CrimeanTatar terminale→э rule deliberately not reused.",
+  "scope": "21Latin consonants;10vowels ä/ê/ı/i etc and TurkishI case rules remain withheld. No invented neighboring-language names. No modern Cyrillic alphabet/name-table completeness claim.",
+  "validation": "All21isolated aliases pass existing frontend on gag_0,gag_1,gag_2. Audio/model acceptance is separate from native pronunciation acceptance.",
+  "ASRPolicy": "No gag in retained Whisper language inventory; no neighboring-language decoding.",
+  "nativePronunciationAccepted": false
+}

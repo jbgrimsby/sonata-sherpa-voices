@@ -7,6 +7,11 @@ from synthDrivers import _sonic
 
 
 MODE_HYBRID_20 = "hybrid20"
+POCKET_MINIMUM_STARTUP_BUFFER_MS = 120
+POCKET_SHORT_UTTERANCE_MAX_CHARS = 96
+POCKET_ADAPTIVE_MINIMUM_BUFFER_MS = 80.0
+POCKET_ADAPTIVE_GAP_MULTIPLIER = 1.35
+POCKET_ADAPTIVE_SCHEDULING_MARGIN_MS = 20.0
 
 NATIVE_SPEED_ENGINES = set()
 # Every model deliberately generates at native 1x for this measurement build.
@@ -71,10 +76,57 @@ def native_rate_value(plan):
 
 
 def pocket_startup_buffer_ms(plan, engine):
-    """Return processed audio to accumulate before accelerated Pocket playback."""
-    if engine not in {"pocket", "pocket_native"} or plan.desired_speed <= 1.0:
+    """Return processed Pocket audio to accumulate before playback begins."""
+    if engine not in {"pocket", "pocket_native"}:
         return 0
+    if plan.desired_speed <= 1.0:
+        return POCKET_MINIMUM_STARTUP_BUFFER_MS
     return int(min(900.0, 250.0 + (plan.desired_speed - 1.0) * 350.0))
+
+
+def pocket_uses_adaptive_startup(text, engine, is_say_all=False):
+    """Use measured startup for short interactive Pocket speech only."""
+    if engine not in {"pocket", "pocket_native"} or is_say_all:
+        return False
+    return len(str(text).strip()) <= POCKET_SHORT_UTTERANCE_MAX_CHARS
+
+
+class PocketStartupBuffer:
+    """Decide when accumulated Pocket audio is safe to begin playing."""
+
+    def __init__(self, sample_rate, fixed_target_ms, adaptive=False):
+        self.sample_rate = int(sample_rate)
+        self.fixed_target_ms = float(fixed_target_ms)
+        self.adaptive = bool(adaptive)
+        self.chunk_count = 0
+        self.last_chunk_at_ms = None
+        self.maximum_gap_ms = 0.0
+        self.effective_target_ms = self.fixed_target_ms
+
+    def should_start(self, buffered_bytes, now_ms):
+        self.chunk_count += 1
+        now_ms = float(now_ms)
+        if self.last_chunk_at_ms is not None:
+            self.maximum_gap_ms = max(
+                self.maximum_gap_ms,
+                now_ms - self.last_chunk_at_ms,
+            )
+        self.last_chunk_at_ms = now_ms
+        buffered_ms = int(buffered_bytes) * 1000.0 / (self.sample_rate * 2)
+        if not self.adaptive:
+            self.effective_target_ms = self.fixed_target_ms
+            return buffered_ms >= self.effective_target_ms
+        # One returned decoder chunk was not enough to bridge the arrival of
+        # the next chunk on the low-end reference system. After two chunks we
+        # have a real delivery interval and enough audio to size the reserve.
+        if self.chunk_count < 2:
+            return False
+        self.effective_target_ms = max(
+            POCKET_ADAPTIVE_MINIMUM_BUFFER_MS,
+            self.maximum_gap_ms * POCKET_ADAPTIVE_GAP_MULTIPLIER
+            + POCKET_ADAPTIVE_SCHEDULING_MARGIN_MS,
+        )
+        return buffered_ms >= self.effective_target_ms
 
 
 class StreamingSonicProcessor:

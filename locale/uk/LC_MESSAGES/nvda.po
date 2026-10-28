@@ -62,7 +62,7 @@ msgid "&Search:"
 msgstr "&Пошук:"
 
 msgid "&Speaker"
-msgstr "&динамік"
+msgstr "&Мовець"
 
 msgid "&Temperature:"
 msgstr "&Температура:"
@@ -121,8 +121,8 @@ msgstr "Помилка каталогу"
 msgid "Confirm"
 msgstr "Підтвердити"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "контролює, коли Pocket виявляє кінець мови. Типове значення: -4.0."
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "контролює, коли Pocket виявляє кінець мови. Типове значення: -2.0."
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "Не вдалося встановити {name}.\n\n{error}"
@@ -152,7 +152,7 @@ msgid "Creating voice…"
 msgstr "Створення голосу…"
 
 msgid "Default speaker"
-msgstr "динамік за замовчуванням"
+msgstr "Типовий мовець"
 
 msgid "Delete the voice '{name}'?"
 msgstr "Видалити голос \"{name}\"?"
@@ -380,13 +380,13 @@ msgid "Source"
 msgstr "Джерело"
 
 msgid "Spea&ker:"
-msgstr "&Динамік:"
+msgstr "&Мовець:"
 
 msgid "Speaker"
-msgstr "динамік"
+msgstr "Мовець"
 
 msgid "Speakers"
-msgstr "динаміки"
+msgstr "Мовці"
 
 msgid "Starting download..."
 msgstr "Початок завантаження..."
@@ -634,3 +634,118 @@ msgstr "створено голоси {count}."
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "Збій голосів {count}. Деталі були записані в журнал NVDA."
+
+# 2026.3 additions: AI-assisted translation; not native-language reviewed.
+msgid "&Inactive models to keep:"
+msgstr "&Кількість неактивних моделей для збереження:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "&Зберігати невикористовувані моделі в пам’яті для швидшого перемикання"
+
+msgid "&Update"
+msgstr "&Оновити"
+
+msgid "&Warm model retention..."
+msgstr "&Збереження моделей в пам’яті..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "Перед використанням потрібно завантажити або оновити відновлення мовлення за допомогою ШІ. Будуть установлені перевірені файли моделей ONNX і компоненти відновлення без PyTorch. Обсяг завантаження — приблизно 1,5 ГБ. Наявне встановлення зберігатиметься до успішного оновлення. Установити зараз?"
+
+msgid "Downloading Kokoro files..."
+msgstr "Завантаження файлів Kokoro..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Завантаження моделей Pocket Small і Very small..."
+
+msgid "Downloading model files..."
+msgstr "Завантаження файлів моделі..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "Завантаження голосу sanoTTS..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "Установлення голосу sanoTTS..."
+
+msgid "Installing verified model files..."
+msgstr "Установлення перевірених файлів моделі..."
+
+msgid "Installing {name}"
+msgstr "Установлення {name}"
+
+msgid "Installing {name} voice..."
+msgstr "Установлення голосу {name}..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Модель Ito (*.bin)|*.bin|Усі файли (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Умови моделі Ito"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Ваги моделі Ito доступні для некомерційного завантаження з обмеженням доступу за ліцензією CC BY-NC-SA 4.0 та додатковими умовами розробника. Sonata їх не розповсюджує. Відкрийте офіційну сторінку, прийміть умови й завантажте модель, а потім виберіть {filename}."
+
+msgid "Kokoro voice installed"
+msgstr "Голос Kokoro встановлено"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "Не вдалося видалити один або кілька пов’язаних записів. Подробиці записано до журналу NVDA."
+
+msgid "STEER model terms and download"
+msgstr "Умови та завантаження моделі STEER"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "Ваги моделі STEER доступні для некомерційного завантаження з обмеженням доступу за ліцензією CC BY-NC 4.0. Sonata їх не завантажує й не розповсюджує. Відкрийте офіційну сторінку, самостійно прийміть умови та завантажте цю ревізію зі збереженням структури тек. Потім виберіть теку з acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE і native/front. Перед установленням Sonata перевіряє всі 13 обов’язкових файлів. Скасування не змінює встановлених моделей."
+
+msgid "Select the downloaded Ito model"
+msgstr "Виберіть завантажену модель Ito"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "Виберіть теку завантаженої моделі STEER"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata не вдалося завершити сегмент мовлення Silero. Наступні сегменти продовжуються; подробиці в журналі NVDA."
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata не вдалося завершити резервне мовлення. Наступні сегменти продовжуються; подробиці в журналі NVDA."
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata пропустила непідтримуваний сегмент мовлення Silero. Наступні сегменти продовжуються; подробиці в журналі NVDA."
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Допоміжний процес мовлення Sonata зупинився. Наступні сегменти відновлять вибраний голос і продовжаться."
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "Активну модель не включено до цього числа. Найдовше неактивні моделі вивантажуються першими."
+
+msgid "The selected file is not the expected {filename}."
+msgstr "Вибраний файл не відповідає очікуваному {filename}."
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "Голос видалено, але очищення не вдалося завершити.\n\n{error}"
+
+msgid "Update available"
+msgstr "Доступне оновлення"
+
+msgid "Update model"
+msgstr "Оновити модель"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "Оновити {name}? Банки голосів Pocket та вихідні записи буде збережено."
+
+msgid "Verifying and installing STEER files..."
+msgstr "Перевірка та встановлення файлів STEER..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "Перевірка завантажених файлів STEER..."
+
+msgid "Warm Model Retention"
+msgstr "Збереження моделей в пам’яті"
+
+msgid "Wrong model file"
+msgstr "Неправильний файл моделі"
+
+msgid "sanoTTS voice installed"
+msgstr "Голос sanoTTS встановлено"
+
+
+# AI-assisted correction of the Speaker selection label; not a physical audio device.

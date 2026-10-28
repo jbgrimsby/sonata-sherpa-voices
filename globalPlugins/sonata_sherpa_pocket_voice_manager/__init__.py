@@ -25,6 +25,8 @@ def findInstalledPocketModel():
             if not root.is_dir():
                 continue
             for configPath in root.rglob("voice.json"):
+                if ".sonata-model-update-backups" in configPath.parts or any(part.endswith(("-installing", ".staging")) for part in configPath.parts):
+                    continue
                 try:
                     metadata = json.loads(configPath.read_text(encoding="utf-8"))
                 except Exception:

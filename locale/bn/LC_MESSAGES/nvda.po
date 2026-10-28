@@ -11,7 +11,7 @@ msgid "&Clean and restore recording with AI"
 msgstr "&AI দিয়ে রেকর্ডিং পরিষ্কার এবং পুনরুদ্ধার করুন"
 
 msgid "&Close"
-msgstr "&বন্ধ"
+msgstr "&বন্ধ করুন"
 
 msgid "&Delete"
 msgstr "&মুছুন"
@@ -47,7 +47,7 @@ msgid "&Parameters..."
 msgstr "&পরামিতি..."
 
 msgid "&Preview"
-msgstr "&পূর্বরূপ"
+msgstr "&পূর্বশ্রবণ"
 
 msgid "&Refresh catalog"
 msgstr "&ক্যাটালগ রিফ্রেশ করুন"
@@ -56,13 +56,13 @@ msgid "&Rename..."
 msgstr "&নাম পরিবর্তন করুন..."
 
 msgid "&Restore defaults"
-msgstr "&ডিফল্ট পুনরুদ্ধার করুন"
+msgstr "&ডিফল্ট মান পুনরুদ্ধার করুন"
 
 msgid "&Search:"
 msgstr "&অনুসন্ধান:"
 
 msgid "&Speaker"
-msgstr "&স্পিকার"
+msgstr "&বক্তা"
 
 msgid "&Temperature:"
 msgstr "&তাপমাত্রা:"
@@ -121,8 +121,8 @@ msgstr "ক্যাটালগ ত্রুটি"
 msgid "Confirm"
 msgstr "নিশ্চিত করুন"
 
-msgid "Controls when Pocket detects the end of speech. Default: -4.0."
-msgstr "কখন Pocket বক্তৃতার শেষ শনাক্ত করে তা নিয়ন্ত্রণ করে। ডিফল্ট: -4.0।"
+msgid "Controls when Pocket detects the end of speech. Default: -2.0."
+msgstr "কখন Pocket বক্তৃতার শেষ শনাক্ত করে তা নিয়ন্ত্রণ করে। ডিফল্ট: -2.0।"
 
 msgid "Could not install {name}.\n\n{error}"
 msgstr "{name} ইনস্টল করা যায়নি।\n\n{error}"
@@ -152,7 +152,7 @@ msgid "Creating voice…"
 msgstr "ভয়েস তৈরি করা হচ্ছে..."
 
 msgid "Default speaker"
-msgstr "ডিফল্ট স্পিকার"
+msgstr "ডিফল্ট বক্তা"
 
 msgid "Delete the voice '{name}'?"
 msgstr "ভয়েস '{name}' মুছবেন?"
@@ -323,7 +323,7 @@ msgid "Preparing shared eSpeak data..."
 msgstr "শেয়ার করা eSpeak ডেটা প্রস্তুত করা হচ্ছে..."
 
 msgid "Preview"
-msgstr "পূর্বরূপ"
+msgstr "পূর্বশ্রবণ"
 
 msgid "Preview failed"
 msgstr "পূর্বরূপ ব্যর্থ হয়েছে"
@@ -374,19 +374,19 @@ msgid "Sonata Sherpa Voices has no speech models installed. Open the Voice Manag
 msgstr "Sonata Sherpa Voices-এ কোনো স্পিচ মডেল ইনস্টল করা নেই। ভয়েস চয়ন এবং ইনস্টল করতে এখন ভয়েস ম্যানেজার খুলবেন?"
 
 msgid "Sonata-based NVDA synthesizer using sherpa-onnx models with an accessible voice manager."
-msgstr "সোনাটা-ভিত্তিক NVDA সিনথেসাইজার একটি অ্যাক্সেসযোগ্য ভয়েস ম্যানেজার সহ sherpa-onnx মডেল ব্যবহার করে।"
+msgstr "Sonata-ভিত্তিক NVDA সিনথেসাইজার একটি অ্যাক্সেসযোগ্য ভয়েস ম্যানেজার সহ sherpa-onnx মডেল ব্যবহার করে।"
 
 msgid "Source"
 msgstr "উৎস"
 
 msgid "Spea&ker:"
-msgstr "&স্পিকার:"
+msgstr "&বক্তা:"
 
 msgid "Speaker"
-msgstr "স্পিকার"
+msgstr "বক্তা"
 
 msgid "Speakers"
-msgstr "স্পিকার"
+msgstr "বক্তারা"
 
 msgid "Starting download..."
 msgstr "ডাউনলোড শুরু হচ্ছে..."
@@ -497,8 +497,9 @@ msgid "Categories"
 msgstr "প্রকারভেদ"
 
 msgid "&Preview stop"
-msgstr "&পূর্বরূপ / প্রিভিউ বন্ধ করুন"
+msgstr "&পূর্বশ্রবণ বন্ধ করুন"
 
+# 2026.3 tool-assisted update; not independently native-language reviewed.
 # Newer interface strings added after the initial machine translation.
 msgid "&Add voice..."
 msgstr "&ভয়েস যোগ করুন..."
@@ -634,3 +635,119 @@ msgstr "{count} ভয়েস তৈরি করা হয়েছে।"
 
 msgid "{count} voices failed. Details were written to the NVDA log."
 msgstr "{count} ভয়েস ব্যর্থ হয়েছে৷ NVDA লগে বিস্তারিত লেখা হয়েছে।"
+
+
+# Missing current interface messages; tool-assisted, not native-reviewed.
+msgid "&Inactive models to keep:"
+msgstr "রাখার জন্য &নিষ্ক্রিয় মডেল:"
+
+msgid "&Keep unused models in memory for faster switching"
+msgstr "দ্রুত বদলের জন্য অব্যবহৃত মডেল মেমরিতে &রাখুন"
+
+msgid "&Update"
+msgstr "&আপডেট"
+
+msgid "&Warm model retention..."
+msgstr "&লোড করা মডেল ধরে রাখা..."
+
+msgid "AI speech restoration must be downloaded or upgraded before use. This installs checked ONNX model files and restoration components, without PyTorch. The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"
+msgstr "ব্যবহারের আগে AI পাঠ পুনরুদ্ধার ডাউনলোড বা উন্নীত করতে হবে। এতে যাচাইকৃত ONNX মডেল ফাইল ও পুনরুদ্ধার উপাদান PyTorch ছাড়াই ইনস্টল হয়। ডাউনলোড প্রায় 1.5 GB। সফল উন্নয়ন পর্যন্ত পুরোনো পুনরুদ্ধার থাকবে। এখন ইনস্টল করবেন?"
+
+msgid "Downloading Kokoro files..."
+msgstr "Kokoro ফাইল ডাউনলোড হচ্ছে..."
+
+msgid "Downloading Small and Very small Pocket models..."
+msgstr "Pocket Small ও Very small মডেল ডাউনলোড হচ্ছে..."
+
+msgid "Downloading model files..."
+msgstr "মডেল ফাইল ডাউনলোড হচ্ছে..."
+
+msgid "Downloading sanoTTS voice..."
+msgstr "sanoTTS কণ্ঠ ডাউনলোড হচ্ছে..."
+
+msgid "Installing sanoTTS voice..."
+msgstr "sanoTTS কণ্ঠ ইনস্টল হচ্ছে..."
+
+msgid "Installing verified model files..."
+msgstr "যাচাইকৃত মডেল ফাইল ইনস্টল হচ্ছে..."
+
+msgid "Installing {name}"
+msgstr "{name} ইনস্টল হচ্ছে"
+
+msgid "Installing {name} voice..."
+msgstr "{name} কণ্ঠ ইনস্টল হচ্ছে..."
+
+msgid "Ito model (*.bin)|*.bin|All files (*.*)|*.*"
+msgstr "Ito মডেল (*.bin)|*.bin|সব ফাইল (*.*)|*.*"
+
+msgid "Ito model terms"
+msgstr "Ito মডেলের শর্ত"
+
+msgid "Ito model weights are a gated, noncommercial download licensed under CC BY-NC-SA 4.0 plus additional upstream terms. Sonata does not redistribute them. Open the official page, accept and download the model, then select {filename}."
+msgstr "Ito ওজনগুলি CC BY-NC-SA 4.0 এবং মূল সরবরাহকারীর অতিরিক্ত শর্তাধীন সীমিত-প্রবেশাধিকার অবাণিজ্যিক ডাউনলোড। Sonata পুনর্বিতরণ করে না। সরকারি পৃষ্ঠা খুলুন, শর্ত মেনে মডেল ডাউনলোড করুন, তারপর {filename} বাছুন।"
+
+msgid "Kokoro voice installed"
+msgstr "Kokoro কণ্ঠ ইনস্টল হয়েছে"
+
+msgid "One or more associated recordings could not be removed. Details were written to the NVDA log."
+msgstr "এক বা একাধিক সংশ্লিষ্ট রেকর্ডিং সরানো যায়নি। বিস্তারিত NVDA লগে লেখা হয়েছে।"
+
+msgid "STEER model terms and download"
+msgstr "STEER মডেলের শর্ত ও ডাউনলোড"
+
+msgid "STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged."
+msgstr "STEER ওজনগুলি CC BY-NC 4.0 অনুযায়ী সীমিত-প্রবেশাধিকার অবাণিজ্যিক ডাউনলোড। Sonata ডাউনলোড বা পুনর্বিতরণ করে না। সরকারি পৃষ্ঠা খুলুন, নিজে শর্ত গ্রহণ করুন এবং ফোল্ডার কাঠামো অক্ষত রেখে এই সংশোধন ডাউনলোড করুন। তারপর acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE ও native/front-সহ ফোল্ডার বাছুন। Sonata ইনস্টলের আগে সব 13টি বাধ্যতামূলক ফাইল যাচাই করে। বাতিল ইনস্টল করা মডেল বদলায় না।"
+
+msgid "Select the downloaded Ito model"
+msgstr "ডাউনলোড করা Ito মডেল বাছুন"
+
+msgid "Select the downloaded STEER model folder"
+msgstr "ডাউনলোড করা STEER মডেলের ফোল্ডার বাছুন"
+
+msgid "Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata একটি Silero পাঠ অংশ শেষ করতে পারেনি। পরের অংশ চলতে থাকে; বিস্তারিত NVDA লগে।"
+
+msgid "Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log."
+msgstr "Sonata বিকল্প পাঠ শেষ করতে পারেনি। পরের অংশ চলতে থাকে; বিস্তারিত NVDA লগে।"
+
+msgid "Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log."
+msgstr "Sonata অসমর্থিত Silero পাঠ অংশ বাদ দিয়েছে। পরের অংশ চলতে থাকে; বিস্তারিত NVDA লগে।"
+
+msgid "Sonata's speech helper stopped. Later segments will restore the selected voice and continue."
+msgstr "Sonata-র পাঠ সহায়ক থেমেছে। পরের অংশ নির্বাচিত কণ্ঠ ফিরিয়ে চলবে।"
+
+msgid "The active model is not included in this number. Older inactive models are unloaded first."
+msgstr "সক্রিয় মডেল এই সংখ্যায় নেই। পুরোনো নিষ্ক্রিয় মডেল আগে মেমরি থেকে সরবে।"
+
+msgid "The selected file is not the expected {filename}."
+msgstr "নির্বাচিত ফাইল প্রত্যাশিত {filename} নয়।"
+
+msgid "The voice was deleted, but cleanup could not be completed.\n\n{error}"
+msgstr "কণ্ঠ মুছেছে, কিন্তু পরিষ্কার সম্পূর্ণ হয়নি।\n\n{error}"
+
+msgid "Update available"
+msgstr "আপডেট আছে"
+
+msgid "Update model"
+msgstr "মডেল আপডেট করুন"
+
+msgid "Update {name}? Your Pocket voice banks and source recordings will be preserved."
+msgstr "{name} আপডেট করবেন? Pocket কণ্ঠ ব্যাংক ও মূল রেকর্ডিং থাকবে।"
+
+msgid "Verifying and installing STEER files..."
+msgstr "STEER ফাইল যাচাই ও ইনস্টল হচ্ছে..."
+
+msgid "Verifying downloaded STEER files..."
+msgstr "ডাউনলোড করা STEER ফাইল যাচাই হচ্ছে..."
+
+msgid "Warm Model Retention"
+msgstr "লোড করা মডেল ধরে রাখা"
+
+msgid "Wrong model file"
+msgstr "ভুল মডেল ফাইল"
+
+msgid "sanoTTS voice installed"
+msgstr "sanoTTS কণ্ঠ ইনস্টল হয়েছে"
+
+
+# AI-assisted correction: control terminology reviewed against English; no native review claimed.

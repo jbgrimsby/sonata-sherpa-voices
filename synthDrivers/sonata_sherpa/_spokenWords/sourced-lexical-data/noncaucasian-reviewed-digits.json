@@ -1,0 +1,115 @@
+{
+  "mdf": {
+    "digits": [
+      "ноль",
+      "фкя",
+      "кафта",
+      "колма",
+      "ниле",
+      "вете",
+      "кота",
+      "сисем",
+      "кафкса",
+      "вейхкса"
+    ],
+    "sources": [
+      {
+        "url": "https://www.mordovians.ru/mokshanskiy_yazyk",
+        "sense": "Native Mordovian Diaspora Russian–Moksha dictionary, entry ноль - ноль. Page directly inspected 2026-10-17; not immutable.",
+        "applies_to": [
+          0
+        ]
+      },
+      {
+        "sha256": "9690071927a97afb3409a18d9ecce6344c82b29f0d3f91c14dcdf904bb855987",
+        "sense": "Exact Finnish dictionary senses yksi through yhdeksän",
+        "applies_to": [
+          1,
+          2,
+          3,
+          4,
+          5,
+          6,
+          7,
+          8,
+          9
+        ],
+        "local_source": "mdf-numerals.xml",
+        "url": "https://raw.githubusercontent.com/giellalt/lang-mdf/0a37b68df2f0a5668a8d2f55792fbc24b2851d0c/src/fst/morphology/stems/Num_mdf2x.xml",
+        "immutable_git_tree": "0a37b68df2f0a5668a8d2f55792fbc24b2851d0c"
+      }
+    ],
+    "capability": "digit-by-digit only",
+    "quality": "Source extraction checks; no native pronunciation/model validation. Native community dictionary zero independently corroborated by Polyakov Russian–Moksha dictionary excerpt at paevo.ru; primary academic PDF inaccessible.",
+    "license": "Retain Giellalt source notice; lexical facts transcribed from cited native dictionary; original website does not display an explicit reuse license."
+  },
+  "kaa": {
+    "digits": [
+      "nol",
+      "bir",
+      "eki",
+      "úsh",
+      "tórt",
+      "bes",
+      "altı",
+      "jeti",
+      "segiz",
+      "toǵız"
+    ],
+    "sources": [
+      {
+        "url": "https://studfile.net/preview/21632496/page:9/",
+        "sense": "Qaraqalpaq tili 6-kl textbook, printed p86: consecutive unit numerals explicitly listed nol through toǵız. Primary textbook mirrored; page directly inspected 2026-10-17, no immutable revision."
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apertium/apertium-kaa/f74a3e1afe8abe2490f3c50af9daf442717bf5a7/apertium-kaa.kaa.lexc",
+        "sha256": "87aed9dc1da637c29f7e0722019a551998462c4afc475232c250800470707e03",
+        "sense": "Actual NUM lexical entries match all ten textbook forms. Rejected LASTDIGIT Kazakh comments not used."
+      }
+    ],
+    "capability": "digit-by-digit only",
+    "quality": "All ten words independently aligned by textbook ordered list and pinned lexical inventory; no model/native audio validation.",
+    "license": "Lexical facts transcribed from textbook; Apertium GPL source corroboration. No runtime FST copied."
+  },
+  "kjh": {
+    "digits": [
+      "ноль",
+      "пір",
+      "ікі",
+      "ӱс",
+      "тӧрт",
+      "піс",
+      "алды",
+      "читі",
+      "сигіс",
+      "тоғыс"
+    ],
+    "sources": [
+      {
+        "url": "https://dict.khakbooks.ru/entries/search",
+        "method": "Read-only dictionary lookup POST strsf=ноль",
+        "local_file": "khakas-search-zero.html",
+        "sha256": "40e7dd9e78f359072103322dedd5a6d10f3f99bee7cd0a5f062560d85b083796",
+        "sense": "ноль -> ноль",
+        "date": "2026-10-17"
+      },
+      {
+        "url": "https://dict.khakbooks.ru/entries/search",
+        "method": "Read-only dictionary lookup POST strsf=семь",
+        "local_file": "khakas-search-seven.html",
+        "sha256": "3db69b47c296955d5733dc327b3bbfe20fe7c9a6cafbc44191f4d0e86b0dff5b",
+        "sense": "семь -> читi",
+        "date": "2026-10-17"
+      },
+      {
+        "url": "https://raw.githubusercontent.com/apertium/apertium-kjh/bb94393f89a123ed53d17f3621b35efc3ec197e7/apertium-kjh.kjh.lexc",
+        "sha256": "48548fa4ddb4ed565bcd4f5ec7fc8d23f407e625bb33e228c9584344e966924f",
+        "sense": "Exact NUM entries annotated Russian digit senses1..6,8,9"
+      }
+    ],
+    "capability": "digit-by-digit only",
+    "changes": "Source seven читi uses ASCII Latin i in a Khakas Cyrillic word. Explicit orthographic encoding normalization i->Cyrillic і gives читі. No other text inference. Four retains ApertiumCyrillic ӧ, matching official dictionary Latinö visually.",
+    "quality": "Official native scholarly publisher dictionary zero andseven; pinned lexicalRussian senses remainingdigits. Six=алды is pinned actual Khakas sense, do not use Folkwaysалты approximation. No native/TTS validation.",
+    "license": "Lexical facts transcribed; retain source attribution. ApertiumGPL lexicalsource corroboration; no FST copied."
+  }
+}

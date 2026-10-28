@@ -1,0 +1,17 @@
+Piper Hebrew frontend subset
+Upstream: https://github.com/OHF-Voice/piper1-gpl
+Revision: 619f513580c04dff5ef9a680f6f3f6979ed94d2e
+Piper is GPL-3.0-or-later; the full text is in COPYING.
+
+phonemize_hebrew.py, phoneme_ids.py and hebrew/hebrew_ipa.py originate
+from that revision. const.py contains the three upstream boundary symbols.
+The inference-only Nakdimon port is in hebrew/__init__.py. Preserve the
+vendored MIT notice and origin in hebrew/LICENSE and hebrew/SOURCE.
+
+Sonata changes: optional explicit CPU SessionOptions passed to the diacritizer;
+lazy diacritizer construction so already-pointed input need not load its graph.
+No phoneme/G2P/character-map/merge rules or ID boundary semantics changed.
+
+No acoustic or frontend model weights are bundled here. Voice Manager obtains
+the pinned external files. The SASPEECH voice has custom non-commercial dataset
+terms, not a permissive model license. See the catalog details and upstream card.

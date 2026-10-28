@@ -1,5 +1,5 @@
-Sonata Sherpa Voices 2026.1 - Credits and Third-Party Notices
-==========================================================
+Sonata Sherpa Voices - Credits and Third-Party Notices
+=====================================================
 
 Release author and contact
 --------------------------
@@ -13,6 +13,25 @@ https://www.gnu.org/licenses/gpl-3.0.html
 Major upstream work
 -------------------
 
+Phonon native runtime
+Gradium xn-ptts, revision a390028fdf8c97954d2f10ec10adf08abfeecd14
+https://github.com/gradium-ai/xn-ptts
+Unmodified native Rust C API, MIT OR Apache-2.0. Original licence texts and
+resolved dependency notices/source URLs are in synthDrivers/sonata_sherpa/_phonon.
+Build provenance and corresponding source are in thirdParty/Phonon in Git;
+tools/build_phonon_native.ps1 builds that pinned checkout. Sonata's adapter is
+GPL-3.0-or-later. Public gradium/phonon-31m-en weights/default voice are Apache-2.0,
+downloaded separately at pinned revision92741c5b07d085ff840e26fea8ce43110b87852f.
+Phonon builds on Kyutai's Pocket TTS and Mimi. No upstream endorsement implied.
+
+truststore 0.10.5
+Seth Michael Larson and contributors
+https://github.com/sethmlarson/truststore
+MIT License; original license is included at libs/_sonata_truststore/LICENSE.
+Unmodified Python package files are privately namespaced. Sonata uses a direct
+Windows-verifying SSLContext for its own downloads, not global SSL injection.
+Exact wheel provenance and SHA256: libs/_sonata_truststore/SONATA-PROVENANCE.json.
+
 Original Sonata NVDA add-on
 Musharraf Omer and contributors
 https://github.com/mush42/sonata-nvda
@@ -24,6 +43,14 @@ k2-fsa and contributors
 https://github.com/k2-fsa/sherpa-onnx
 Apache License 2.0:
 https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE
+
+ItoFS inference engine
+Lokutor AI contributors
+https://github.com/lokutor-ai/ito
+GNU General Public License version 3.
+Sonata includes a Windows DLL adapter, not Ito weights in the add-on. Separately
+hosted model downloads preserve CC BY-NC-SA 4.0, Lokutor TERMS.md, attribution
+and third-party notices; they do not grant commercial/internal business use.
 
 NVDA
 NV Access and contributors
@@ -54,11 +81,53 @@ Code: Apache License 2.0. Model weights: Creative Commons Attribution 4.0.
 https://www.apache.org/licenses/LICENSE-2.0
 https://creativecommons.org/licenses/by/4.0/
 
+PocketTTS.cpp native C++ backend
+VolgaGerm and contributors
+https://github.com/VolgaGerm/PocketTTS.cpp
+The native backend is derived from upstream revision
+e801e7d6c2692121a39e80ae525cb5265174a495 under the MIT License. Sonata's
+modified source and the complete upstream license are retained in
+thirdParty/PocketTTS.cpp.
+https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE
+
+Pocket TTS small Rust backend
+Kyutai and contributors; xn-ptts contributors
+https://github.com/kyutai-labs/pocket-tts
+https://github.com/gabrieldemarmiesse/xn-ptts
+MIT-licensed Pocket Rust code with Sonata's streaming, cancellation, speaker
+fingerprinting, four-speaker cache and authenticated local adapter changes by
+Jim Grimsby Jr. The exact modified source and Cargo.lock are retained in
+thirdParty/PocketTTS-rust; xn-ptts is pinned to
+7efa26973f81bba42cf2ace8da2c1eb9b605d54d. Runtime and resolved dependency
+licenses/source locations accompany the executable under
+synthDrivers/sonata_sherpa/pocket_rust. Symphonia's unmodified covered files
+remain MPL-2.0. Downloaded weights and recordings have separate catalog terms;
+they are not bundled in the add-on.
+
+PocketTTS-RAVEN graph compatibility
+Pantelis Kalogiros and contributors
+https://github.com/pkalogiros/pocket-tts-raven
+Sonata's native backend supports the portable delta-KV, merged-flow, and
+delta-decoder graph layouts and includes the optional custom attention kernel
+from PocketTTS-RAVEN revision
+983c9095b5ef6dbcb7cd5c57301ffee78633c4df. PocketTTS-RAVEN is available under
+the MIT License.
+https://github.com/pkalogiros/pocket-tts-raven/blob/main/LICENSE
+
 ONNX Runtime
 Microsoft and contributors
 https://github.com/microsoft/onnxruntime
 MIT License:
 https://github.com/microsoft/onnxruntime/blob/main/LICENSE
+
+Native Misaki frontend for Kokoro 7M Distill
+Lyrcaxis and contributors
+https://github.com/Lyrcaxis/MisakiSharp
+The MisakiSharp frontend is licensed under the Apache License 2.0. Sonata's
+Windows NativeAOT wrapper is retained in thirdParty/MisakiSharpNative, and the
+upstream MisakiSharp license and notice are retained in resources/licenses.
+The separately downloaded Kokoro model is credited with its source and license
+in the Voice Manager catalog details rather than as bundled add-on material.
 
 stressonnx and Silero stress models
 TigreGotico Lda and Silero contributors
@@ -68,8 +137,45 @@ Apache License 2.0. The downloadable Silero stress model data is licensed
 under the MIT License. The adapter was modified to use only locally installed
 model files and never download data while speech is running.
 
+Piper Hebrew frontend and Nakdimon
+---------------------------------
+OHF-Voice/Piper contributors; Nakdimon by Elazar Gershuni and Yuval Pinter
+https://github.com/OHF-Voice/piper1-gpl
+https://github.com/elazarg/nakdimon
+The Hebrew frontend subset is adapted from Piper revision
+619f513580c04dff5ef9a680f6f3f6979ed94d2e under GPL-3.0-or-later. Its full GPL
+text, source provenance and Sonata modifications are retained in
+synthDrivers/sonata_sherpa/_piper_hebrew. The vendored Nakdimon code retains
+its separate MIT notice and SOURCE pointer. No frontend or acoustic weights
+are bundled. The separately downloaded SASPEECH voice has custom
+non-commercial terms; its license must not be confused with the code license.
+
+Noa Hebrew and renikud
+---------------------
+Noa Piper voice by thewh1teagle; renikud by Maxim Melichov, Yakov Kolani and
+Morris Alper. Original source URLs/revisions, CC BY 4.0 attribution, full licence
+and Sonata modifications are retained in synthDrivers/sonata_sherpa/_piper_renikud.
+The renikud inference-only port is derived from Piper PR344 revision14a2d8ca.
+Acoustic/frontend weights are separate verified downloads, never bundled.
+Original model cards and the licence accompany the installed model. The Noa
+Hebrew route does not replace the separate SASPEECH/Nakdimon implementation.
+
 Other bundled components
 ------------------------
+The additional Piper Japanese, Thai and Lithuanian frontend code is derived
+from OHF-Voice/Piper revision 619f513580c04dff5ef9a680f6f3f6979ed94d2e
+(GPL-3.0-or-later). TLTK 1.10's isolated transcription core is BSD-3-Clause,
+copyright Department of Linguistics, Chulalongkorn University; Wirote
+Aroonmanakun. Its complete notice, license and adaptation inventory are in
+synthDrivers/sonata_sherpa/_piper_frontends. NVDATH's issue #3 contributed the
+Thai diagnosis, native-use observations and bounded-work/regex-cache approach.
+OpenJTalk, Sudachi and Lithuanian language assets are separately downloaded
+with their licenses; the voice weights are not bundled. Model terms vary.
+The NumPy 2.4.1 public typing aliases and typing_extensions 4.16.0 module were
+restored for these imports without upgrading their numerical/runtime versions.
+NumPy remains BSD-3-Clause and typing_extensions retains its PSF-2.0 license
+under libs/phoonnx_runtime/typing_extensions-4.16.0.dist-info/licenses.
+
 The package contains additional libraries and language-processing resources.
 Their license and notice files are retained alongside the corresponding
 components, including ONNX Runtime third-party notices, SoundFile/libsndfile,
@@ -87,7 +193,43 @@ licensed under the Apache License 2.0. The corresponding license and notice
 files are retained with the bundled package.
 
 Downloadable models and voices
+-----------------------------
+Pocket starter-bank exception: the explicitly approved four Sonata banks and
+26 original upstream Pocket English voices are included as separate voice data.
+Per-voice attribution, source revisions/hashes, adaptation and applicable
+CC BY / CC BY-NC / CC0 terms are retained in resources/pocket_starters/NOTICES.txt
+and manifest.json, and copied with installed English models. The model manager's
+Details also identifies the restricted voices. These data are not relicensed
+under the GPL code licence. Rafael retains genuine upstream precomputed states;
+the other25 upstream voices are audio-derived NumPy embeddings. No original
+upstream source recordings are bundled. Jim's separately credited source
+recording below remains included as before intended.
+
 ------------------------------
+Silero local-test support uses separately installed model bundles. The Silero
+Team provides the original models (https://github.com/snakers4/silero-models).
+Vladimir Govorov's torch-free Russian implementation and export modules
+(https://github.com/some1-in-here/silero-tts-onnx) supplied the starting point
+for the additional Sonata conversions. Adapted model-side runtime material
+retains its CC BY-NC-SA 4.0 notice; Silero model-weight terms vary by checkpoint.
+The optional Aksharamukha 2.3 native-script romanizer is AGPL-3.0 and its
+dependencies retain their individual notices. These model-side components,
+their weights and dependencies are not bundled in this add-on. Refer to the
+installed model bundle's notices; no blanket redistribution clearance is made.
+
+Torch-free Resemble Enhance restoration
+-------------------------------------
+Resemble AI's MIT-licensed architecture and inference DSP are adapted to the
+five fixed/dynamic ONNX graphs exported and hosted by YourDevice. The graphs
+are downloaded separately, not bundled. Exact URLs, sizes and SHA-256 values
+are pinned in restorationRuntime/assets.json. Original MIT notice and the
+Torchaudio BSD-2-Clause resampler notice are retained beside the runtime.
+Model/export provenance: https://yourdevice.app/licences/ and
+https://github.com/resemble-ai/resemble-enhance . No browser implementation
+code is bundled. NumPy and SciPy are separately downloaded official PyPI
+wheels, including their original licenses. Existing Sonata Python, ONNX
+Runtime, SoundFile and other bundled dependency notices remain applicable.
+
 Downloadable models and voice banks are not all licensed under the add-on's
 GPL license. Their authors and licenses vary. Review the Source and License
 information in the Voice Manager before redistributing a model or voice.
@@ -109,3 +251,54 @@ Non-English translations were produced with automated translation tools and
 are released as beta translations. Corrections from native-speaking community
 members are welcome. The English documentation is authoritative if wording
 differs.
+
+SupraTTS 1.0 Preview integration
+-----------------------------------------------------------
+MIT runtime/frontend by SupraLabs, adapted to FP32 ONNX/NumPy inference,
+bounded input and cancellation. Full license, source revision and adaptation
+notice: synthDrivers/sonata_sherpa/_supra/LICENSE and NOTICE.txt.
+Reuses checksum-identical Apache-2.0 dictionaries/OOV data already shipped in
+libs/sanotts/g2p_data, with their existing full license and attribution.
+Acoustic weights are not bundled in the add-on. A separately hosted MIT model
+download includes its original licence and conversion provenance.
+
+Vaniq-Edge frontend integration
+-----------------------------
+The model catalog credits Abiray's official MIT-licensed Vaniq-Edge model.
+Its weights/configuration are downloaded separately, not bundled. The helper
+adapter preserves the published VITS symbol/English-cleaner contract and uses
+Sonata's existing isolated NVDA eSpeak interface. See
+synthDrivers/sonata_sherpa/_vaniq/NOTICE.txt and LICENSE.vaniq.
+Unidecode 1.4.0 (Tomaz Solc, GPL-2.0-or-later) is included under libs/unidecode;
+its full license is retained there. Phonemizer-derived punctuation/IPA handling
+is GPL-3.0-or-later, copyright 2015-2021 Mathieu Bernard. The add-on's GPL-3
+distribution does not change individual model terms displayed in the catalog.
+
+SteerTTS native C runtime adaptation
+--------------------------------------------------
+Copyright (c) 2026 The SteerTTS authors, MIT License. Native C runtime and ctypes
+binding adapted for Windows and Sonata's existing helper. Full license and
+source/adaptation notices: synthDrivers/sonata_sherpa/_steer/LICENSE and NOTICE.txt.
+No STEER model/voice/frontend weights are bundled; separately installed assets
+retain their CC BY-NC4.0 and third-party notices in the separate hosted download.
+
+AuroraTTS 100K inference adaptation
+---------------------------------
+AuroraAI Research acoustic model and reference implementation, Apache-2.0,
+revision ac60c05487c9853c1c8ffb7254aac2e12f4690c0. Adapted by Jim Grimsby Jr.
+with ChatGPT assistance to FP32 ONNX and bounded NumPy DSP; no Torch inference.
+The small native pronunciation bridge uses the existing WhissleAI MIT C frontend
+source and separately downloaded CC BY-NC4.0 frontend data with original CMU/
+Apache notices. The combined model download is noncommercial, NOT Apache-only.
+See synthDrivers/sonata_sherpa/_aurora/LICENSE and NOTICE.txt, plus the existing
+_steer/LICENSE and FRONTEND-NOTICE.txt. Model weights/data are not in the add-on.
+
+Paradis French inference adaptation
+----------------------------------
+Apache-2.0 NumPy DSP by IvannP39/IvannP, adapted to Sonata's existing helper,
+bounded synthesis and cancellation. Full license and source/provenance notices:
+synthDrivers/sonata_sherpa/_paradis/LICENSE and NOTICE.txt.
+The French IPA mapping follows Apache-2.0 Misaki; phonemizer-derived punctuation
+handling retains the GPL-3.0-or-later obligations credited above. Matching eSpeak
+is supplied by NVDA, not duplicated in this add-on. Acoustic model weights are
+downloaded separately; their licenses and voice provenance appear in the catalog.

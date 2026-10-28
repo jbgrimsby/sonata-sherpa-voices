@@ -1,0 +1,58 @@
+{
+  "purpose": "Native primary usage and source-rule evidence for replacing old ML/TE hundred generation, independent of ASR transcripts.",
+  "rule_source": {
+    "revision": "b5a68e61ac365706856ea8796585783579c9a3ff",
+    "files": {
+      "ml": {
+        "url": "https://raw.githubusercontent.com/unicode-org/cldr/b5a68e61ac365706856ea8796585783579c9a3ff/common/rbnf/ml.xml",
+        "sha256": "6febe6528076a7c57ea7882e88665ae6b244684a92f5b42f8a10a40e89be2a79",
+        "bytes": 7165
+      },
+      "te": {
+        "url": "https://raw.githubusercontent.com/unicode-org/cldr/b5a68e61ac365706856ea8796585783579c9a3ff/common/rbnf/te.xml",
+        "sha256": "0f7c31e18950db4a83f42175eb8022ac0a1e8e91f3df9f8f7229157128607743",
+        "bytes": 4416
+      }
+    },
+    "license": "Unicode-DFS-2016; retainexistingUnicodefulllicense andupstreamheaders",
+    "adaptation": "CDATA rules converted structurally to XML rule nodes; lexicalrules unchanged"
+  },
+  "native_primary_usage": {
+    "ml": {
+      "publisher": "Prime Minister of India / content sourced from Press Information Bureau",
+      "publication_date": "2016-07-31",
+      "url": "https://www.pmindia.gov.in/ml/news_updates/%E0%B4%AA%E0%B5%8D%E0%B4%B0%E0%B4%A7%E0%B4%BE%E0%B4%A8%E0%B4%AE%E0%B4%A8%E0%B5%8D%E0%B4%A4%E0%B5%8D%E0%B4%B0%E0%B4%BF-%E0%B4%B6%E0%B5%8D%E0%B4%B0%E0%B5%80-%E0%B4%A8%E0%B4%B0%E0%B5%87%E0%B4%A8-11/",
+      "native_number_phrase": "നൂറ്റി ഇരുപത്തിയഞ്ച്",
+      "context": "125 crore people; page also uses numeric125 for the same national population reference. Native number phrase is in paragraph beginning ചുവപ്പുകോട്ടയില്‍ നിന്നും.",
+      "relationship_to_CLDR": "Exact same native letter sequence after removing spaces; upstream CLDR joins the hundred+remainder boundary. Upstream spacing is preserved."
+    },
+    "te": {
+      "publisher": "Prime Minister of India / Press Information Bureau",
+      "publication_date": "2026-01-03",
+      "url": "https://www.pmindia.gov.in/te/news_updates/%E0%B0%AD%E0%B0%97%E0%B0%B5%E0%B0%BE%E0%B0%A8%E0%B1%8D-%E0%B0%AC%E0%B1%81%E0%B0%A6%E0%B1%8D%E0%B0%A7%E0%B1%81%E0%B0%A8%E0%B0%BF-%E0%B0%AA%E0%B0%B5%E0%B0%BF%E0%B0%A4%E0%B1%8D%E0%B0%B0-%E0%B0%AA/",
+      "native_number_phrase": "నూట ఇరవై ఐదు",
+      "context": "125 years before the return of the Piprahwa Buddhist relics; opening sentence and later paragraph use the same native phrase.",
+      "relationship_to_CLDR": "Exact phrase, including spaces.",
+      "corroborating_primary_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2211498"
+    }
+  },
+  "old_125_outputs": {
+    "ml": "ഒന്ന് നുറ്  ഇരുപത്തിഅഞ്ചു",
+    "te": "ఒకటి వందల ఇరవై అయిదు"
+  },
+  "new_CLDR_125_outputs": {
+    "ml": "നൂറ്റിഇരുപത്തിയഞ്ച്",
+    "te": "నూట ఇరవై ఐదు"
+  },
+  "adaptation": "CDATA rule nodes converted structurally. Numeric [nonzero|zero] alternatives have explicit n/n+1 nodes plus private remainder helpers; helpers preserve the zero branch for later exact multiples such as3000 and300000. Private access retained; upstream lexical literals/spacing unchanged.",
+  "bound": "ML/TE cardinal and decimal values at or beyond absolute10^18 raise ValueError before CLDR decimal-format fallback, so existing driver basic safely digit-spells instead.",
+  "preserved_old_libraries": [
+    "num2words/lang_TE.py",
+    "num_to_words/__init__.py",
+    "num_to_words/utils/constants.py"
+  ],
+  "validation": "Five focused unittest methods in each independent package; 0..2001 cardinal outputs checked for native words without markup/raw digits; primary125,20/21,100/101,200/201,1000/1001,2000/2001,3000/3001,300000 and decimals/bounds checked.",
+  "preliminary_adapter_source_sha256": "a427057831f85f8cdd2ea5efed775cb48ba75d77099c73f131b6f6c6482d61f2",
+  "final_adapter_source_sha256": "bfc89e9f038f7dd3450d41e4721c15f5f5de6529f9d95c0f685b3c46341da04d",
+  "hash_note": "Preliminary hash preceded final decimal-priority update. Final hash identifies actual tested module; archive builders may normalize line endings, so final package receipt also records exact archive identity."
+}

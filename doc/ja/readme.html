@@ -1,8 +1,8 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="jpn">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voicesユーザーガイド</title>
 <style>
 :root { color-scheme: light dark; }
@@ -25,10 +25,14 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
+<p id="translation-review-status">翻訳の確認状況：以前のオランダ語・トルコ語の貢献については、母語話者による確認のクレジットを維持しています。2026.3の新しい説明はツールの支援で作成しており、母語話者による確認はまだ受けていません。その他の英語以外のマニュアルは引き続きベータ翻訳です。表現が異なる場合は英語版を参照してください。</p>
+<p id="multilingual-update">多言語ドライバー更新：タミル語・カンナダ語の複合語、安全な時間情報の引き渡し、英語Aの明示的発音。 <a href="../en/multilingual-driver-update.html">多言語ドライバーの変更、対応範囲の制限、ロールバック（英語）</a></p>
+<p id="silero-character-number-coverage">Sileroの文字・数値対応：一部の珍しい文字は元言語の音や一般的な文字名ではなく、出典に基づく説明で識別します。シベリア・タタール語とツァフル語の母語でのゼロの語は未確認です。その証拠が不足する間に限り、ゼロを含む数値はインストール済み英語音声か一時的なeSpeakで読み上げ、周囲の元言語のテキストと選択音声は維持します。確認済みの母語の数字データを優先します。自動合成・認識試験は母語発音の承認ではありません。</p>
+
 <main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>ユーザーガイド</h2>
-<p><strong>ラケル・ベガに捧げる</strong></p>
+<p><strong>故Raquel Vegaに捧げます。あなたを深く偲んでいます。</strong></p>
 <p>Sonata Sherpa Voices にようこそ.このアドオンにより,NVDA ユーザーは,日常のスクリーンリーダー使用に適した高速音声から,継続的な読み込みのための高品質の音声まで,独自のコンピュータで実行できる幅広い音声を提供しています.また,選択した録音からポケット音声を作成できます.</p>
 <p>ソナタにはアクセシブルなモデルマネージャー,ポケットボイスマネージャー,独立したレートとピッチ制御,自動言語切り替え,NVDAに対応するように設計された別々のスピーチヘルパーが含まれています.</p>
 <p>モデルがダウンロードされた後,すべてのスピーチは現地で生成され,インターネット接続は必要ありません.インターネット接続はモデルカタログを閲覧,モデルとプレビューをダウンロード,Pocketボイスを取得,またはオプション AI復元コンポーネントをインストールするためにのみ必要です.</p>
@@ -48,7 +52,7 @@ li { margin: .3rem 0; }
 <li>NVDAをリセットする</li>
 </ol>
 <p>音声モデルはアドオン自体の外に保存されます. これにより,インストールされたモデルはアドオン更新を生き残ることができます.アドオンをインストールすると自動的に音声モデルはインストールされません.</p>
-<p>最初の実行で,モデルがインストールされていない場合は,ソナタはボイスマネージャーを開くかどうかを尋ねます.ボイスをインストール開始するにはYesを選択します. NVDAのツールメニューからマネージャーを後に開くこともできます.</p>
+<p id="long-path-setup">Sonata は起動するたびに、Windows のロングパス サポートが有効になっているかどうかをサイレントにチェックします。この設定が無効になっている場合、Sonata はニューラル音声のインストールが失敗する可能性があることを説明し、管理者の許可を得て有効にするよう提案します。設定を有効にすると、Sonata は変更を有効にするために Windows を再起動するよう提案します。ロングパスのサポートがすでに有効になっている場合、メッセージは表示されず、システム設定は変更されません。</p><p>最初の実行で,モデルがインストールされていない場合は,ソナタはボイスマネージャーを開くかどうかを尋ねます.ボイスをインストール開始するにはYesを選択します. NVDAのツールメニューからマネージャーを後に開くこともできます.</p>
 <h2>スピーチモデルをインストールする</h2>
 <ol>
 <li>NVDA メニューを開け</li>
@@ -60,10 +64,13 @@ li { margin: .3rem 0; }
 <li>入力または選択を押す <strong>インストール</strong>.</li>
 <li>ダウンロードとインストールが終わるまで待つ.</li>
 <li>モデルのステータス列は,利用可能からインストール可能に変更されます.</li>
-<li>追加モデルをインストールし,選択します <strong>近く</strong>.</li>
+<li>必要な追加モデルをインストールしたら、閉じる（Close）を選択します。</li>
 <li>音声変更が再起動を必要とする場合,ソナタはNVDAを再起動すべきかどうか尋ねます.新しいモデルを直ちに利用できるように,Yesを選択します.</li>
 </ol>
 <p>入手可能なモデルのリストでは,現在どれだけのモデルが表示されているか,カタログの総数が報告されている.各行にはモデル名,言語,モデルファミリー,品質,スピーカー数,およびインストール状態が含まれています.</p>
+<section id="hosted-models"><h3>別途ホストされるSilero、Ito、STEER、SupraTTS、AuroraTTSモデル</h3><p>これらのモデルは、Hugging Faceアカウントなしで、音声マネージャーの通常のダウンロード操作からインストールできます。カタログはSonataがGitHubでホストするバージョン付きモデル資産を使用し、アーカイブと各ファイルを検証します。モデルの重みは別途ダウンロードされ、アドオンには同梱されません。</p><p>STEERには200種類の固定英語音声、Itoには男性・女性の別々のモデル、SupraTTSとAuroraTTSにはそれぞれ1種類の固定英語音声があります。これらのモデルは音声クローンを提供しません。Sileroは言語別の項目を提供し、適切な場合に音響ファイルを共有します。既存の入力処理、キャンセル、任意の読み込み済みモデル保持が適用されます。</p><p>モデルにはそれぞれ別のライセンスがあります。ダウンロードや使用前に各モデルの詳細（Details）を確認してください。ダウンロードには適用される通知も含まれます。</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Phonon 31M EnglishはPhononファミリーで利用できます。公開されたQ8モデルと唯一の既定音声を、サイズとチェックサムの検証付きで公式リポジトリから直接ダウンロードし、アカウントは不要です。ネイティブRustランタイムは、Sonataの既存のヘルパー、テキスト処理、キャンセル、任意のモデル保持を通じて音声をストリーミングします。このWindows版にはx86-64-v3/AVX2クラスのCPUが必要です。クラウドクローンや別のアクセス制限付き40Mモデルを追加するものではなく、Pocketのモデルやバックエンドも置き換えません。</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Noa Hebrewはヘブライ語（イスラエル）向けにVITS / Piperで利用できます。元の音響モデルと対応するrenikud発音フロントエンドを、サイズとチェックサムの検証付きで公式リポジトリからダウンロードし、アカウントは不要です。SASPEECHを置き換えるものではなく、追加のヘブライ語音声です。両者は異なる発音フロントエンドを維持します。Noaは既存の数値・文字処理、混在英語の代替読み上げ、キャンセル、任意のモデル保持を使用します。このヘブライ語プロファイルでは元のモデルの英語LJSpeech話者は提供されません。母語としての発音品質は独立した確認を受けていません。</p></section>
 <h3>モデルを見つけること</h3>
 <p>ダウンロード可能な声のカテゴリーは,カタログを絞る3つの方法を提供します:</p>
 <ul>
@@ -85,11 +92,11 @@ li { margin: .3rem 0; }
 <h3>声管理器でキーボードを使用する</h3>
 <ul>
 <li>タブとShift+Tab を使用してコントロールの間を移動します.ダイアログのどこにでもインストールされた声とダウンロード可能な声のカテゴリー間の切り替えをコントロール+タブまたはコントロール+Shift+Tab を使用します.</li>
-<li>リストやコンボのキーを使ってください.</li>
+<li>リストやコンボボックスでは矢印キーを使います。</li>
 <li>言語,モデルファミリー,検索,リフレッシュ カタログ,インストール,アンインストール,詳細,スピーカー,プレビューなどのコントロールにアクセスするには,Altと発表されたアクセスキーを使用します.</li>
 <li>インストールするには,利用可能なモデルに Enter を押します.</li>
-<li>インストールされたモデルに入力を押してアンインストールします.</li>
-<li>音声管理器を閉じるために エスケープを押してください.</li>
+<li>インストール済みモデルでEnterキーを押すと、そのモデルをアンインストールします。</li>
+<li>音声マネージャーを閉じるにはEscapeキーを押します。</li>
 </ul>
 <p>インストールまたはアンインストールが選択されたモデルに応じてデフォルトボタンが表示されます.</p>
 <h2>スピーチモデルをアンインストールする</h2>
@@ -97,13 +104,13 @@ li { margin: .3rem 0; }
 <p>インストールされた音声から,Alt+Vを押して,インストールされた音声リストに戻ります.</p>
 <ol>
 <li>モデルを選択します.</li>
-<li>選択する <strong>解除する</strong>,または Enter を押してください.</li>
+<li>アンインストール（Uninstall）を選ぶか、Enterキーを押します。</li>
 <li>削除を確認する</li>
 </ol>
 <p>ダウンロード可能な声から:</p>
 <ol>
 <li>ステータスがインストールされているモデルを選択します.</li>
-<li>選択する <strong>解除する</strong>,または Enter を押してください.</li>
+<li>アンインストール（Uninstall）を選ぶか、Enterキーを押します。</li>
 <li>削除を確認する</li>
 </ol>
 <p>リストは削除後更新されます.マネージャーを閉じると,変更が有効になるために必要な場合は NVDA が再起動することを提案します.</p>
@@ -127,7 +134,15 @@ li { margin: .3rem 0; }
 <li><strong>スピーカー</strong> 選択したバージョンで提供される声のうちの1つを選択します. Pocket では,インストールされたおよびクローンされた声バンクが含まれます.</li>
 </ul>
 <p>正確なエントリは,インストールしたものに依存します. 音声を変更することで,利用可能なバリエーションを変更し,バリエーションを変更することで,利用可能なスピーカーを変更できます.</p>
-<p>2つのバリエーションが異なる目的を果たしている場合,その名称は区別を説明します.例には,素早く対質なポケットモデル,異なるKittenサイズ,または標準対高速モデルが含まれます.より小さいまたは速いバリエーションは通常,直接的なインタラクティブスピーチのためによりよい.品質バリエーションは継続的な読み方に適している可能性があります.</p>
+<p id="pocket-english-sizes">Pocket Englishは1つのモデルインストールにBig、Small（6.9M）、Very small（1.9M）のバリアントがあり、同じインストール済み話者リストを共有します。クローン作成はBigのエンコーダーを1回使い、SmallとVery smallは必要時に専用の条件付けデータを導出・キャッシュします。小型バリアントにはx86-64-v3 CPUが必要です。復元可能な埋め込みのない旧形式の保存状態バンクは、小型バリアントで使う前に元の録音から再作成する必要があります。Bigは従来の保存状態に引き続き対応します。カタログの他のPocket項目は英語のバリアントではなく、別の音声選択肢です。</p>
+<p id="pocket-variant-bank-selection">Pocket Englishの各バリアントは、NVDA設定プロファイルに自分専用の音声バンク選択を記憶します。これは意図的な仕様で、あるバリアントで良好なバンクが別のバリアントでは不安定な場合があるためです。保存済み選択のない初回使用時は、現在選択されている互換バンクを継承します。その後は戻るたびに専用の保存済みバンクを復元します。各選択は話者コントロールで変更でき、モデルサイズごとに同じ声をクローンし直す必要はありません。</p>
+<p id="pocket-small-reliability">SmallとVery smallの信頼性はモデルサイズだけでなく音声バンクに依存します。良好なバンクもあれば、単語の欠落・反復、予想外のアクセント、不安定な発声を生じるバンクもあります。Bigでの良好な結果は小型バリアントでの結果を保証せず、録音時間だけでは互換性を予測できません。各バンクとバリアントで代表的な読み上げとナビゲーションを聴いてください。不安定な場合は別のバンクかBigを試してください。小型バリアントの使用は任意です。</p>
+<p id="maintenance">アドオンのインストール・更新時、Sonataはインストール済みカタログモデルのリビジョン変更、必須コンポーネントのバージョン、必須ファイルの欠落を確認します。必要な更新は通常の音声マネージャーで提示されます。拒否・失敗した更新は保留のままで、ダウンロードだけでは不完全なインストールを最新扱いしません。Pocketバンクと元の録音は保持され、段階的な置き換えではロールバック用に以前のモデルを保持します。インターネットと十分な空き容量が必要です。更新後はNVDAを再起動してください。</p>
+<p id="retention">英語の3サイズすべてをインストールしても、すべてをメモリに保持するわけではありません。既存のモデル保持設定が、非アクティブなモデルをいくつ読み込み状態にするかを制御します。話者条件付けの付随ファイルは非表示の生成データであり、追加の話者ではありません。バンクの置換・名前変更・削除により、その派生ファイルは無効化または削除されます。元のWAV録音は話者項目にはなりません。</p>
+<p id="prepare">モデル保持を有効にすると、SonataはNVDAがすでにキューに入れた読み上げから、次に使うインストール済み言語モデルを準備できます。現在の音声生成が終わり、バッファー音声の再生中に準備を始めます。既存の予備モデル数を使い、選択中の音声や話者を変えず、モデルをダウンロードしません。既定では無効です。次の言語が早く判明しなければ切り替え時に停止する場合があります。キャンセルすると古い準備結果を破棄しますが、ネイティブローダー自体は終了まで時間がかかる場合があります。</p>
+<p id="lookahead">適切な次の言語区間については、切り替えを待たず、この再生時間中に音声も生成できます。先行生成するのは次の1区間だけで、早く再生・通知されることはありません。将来の音声には固定メモリ上限があり、キャンセル時に破棄します。大きな区間やバッファー上限超過時は通常の要求時生成に戻ります。モデル切り替えの合成遅延を減らせますが、音声自体に含まれる無音は除去せず、次の区間が必ず間に合う保証もありません。</p>
+<p id="indexes">すべて読み上げの先頭位置マーカーは、対応するキュー内音声の開始時に報告されます。他のマーカーは既存の音声・モデル再生境界を使い、多言語バッチ全体の終了を一律に待ちません。これはテキストのまとめ処理と先行生成を意図的に維持するためです。1つの結合音声ブロック内部のマーカーはそのブロックの終了を待ちます。単語単位や音声サンプル単位の正確な追跡ではありません。</p>
+<p>2つのバリエーションが異なる目的を果たしている場合,その名称は区別を説明します.例には,素早く対質なポケットモデル,異なるKittenサイズ,または標準対高速モデルが含まれます.より小さいまたは速いバリエーションは通常,直接的なインタラクティブスピーチのためによりよい.品質バリエーションは継続的な読み方に適している可能性があります. 高品質バリアントは連続した読み上げに適する場合があります。</p>
 <h2>速さ,速度の上昇,ピッチ,および容量</h2>
 <p>Sonata は NVDA の標準の Rate, Rate boost, Pitch, and Volume コントロールをサポートしています.</p>
 <p>ソナタは独自の最終速率とピッチ処理を適用し,コントロールが異なるモデルファミリーで一貫して振る舞うようにします.</p>
@@ -136,7 +151,7 @@ li { margin: .3rem 0; }
 <li>50未満の値がスピーチを遅らせる.</li>
 <li>50以上の値がスピーチをスピードアップします</li>
 <li>速度の増幅は速度範囲の上端を拡張します</li>
-<li>速さによって無関係にピッチが変化します</li>
+<li>音高（Pitch）は、読み上げ速度（Rate）とは独立して声の高さを変更します。</li>
 <li>音量がソナタの出力レベルを制御する</li>
 </ul>
 <p>音速が非常に高い場合 清晰度が低下します. 音速が理解しにくい場合,音速を低くするか,音速の増強をオフにします.</p>
@@ -151,12 +166,13 @@ li { margin: .3rem 0; }
 <p>ドキュメントが元の言語に戻ると,ソナタは手動で選択された声に戻ります.これらの一時的な変更はスピーチ設定で表示された声と変数を置き換えることはありません.</p>
 <p>言語の切り替えは,サポートされているすべての言語の発音がアドオンの著者によって評価されていないため,実験的です.ドライバーは正しい言語経路を選択する必要があります.しかし,品質と発音は選択されたモデルに依存します.</p>
 <p>NVDAオプション <strong>文字やシンボルを処理する際に声の言語を信頼する</strong> ソナタが話すことを失うべきではありません.</p>
+<p id="latin-fallback">一部のモデルは自言語のテキストに混在するラテン文字を発音できません。こうした制限付き入力では、Sonataは元言語のテキストをそのモデルに残し、ラテン文字区間を、対応可能なら選択中の基本音声、そうでなければ対応するインストール済み英語音声、他の対応するインストール済み音声、またはNVDAのeSpeakに渡します。保存済み音声を変更せず、モデルをダウンロードせず、先行生成も維持します。発音はモデルに依存し、ラテン文字を受け付けても正しい英語発音を保証しません。</p>
 <h2>ポケットボイスマネージャー</h2>
 <p>Pocket Voice Managerは,互換性のある PocketTTS モデルがインストールされ, NVDA が再起動された後のみ表示されます.</p>
 <p>開くには</p>
 <ol>
 <li>NVDA メニューを開け</li>
-<li>設定を開く.</li>
+<li>Preferencesメニューを開き、Settingsを選択します。</li>
 <li>選択する <strong>Sonata Pocket Voice Manager</strong> カテゴリーリストから</li>
 </ol>
 <p>カテゴリーは4つのボタンを含む:</p>
@@ -182,7 +198,7 @@ li { margin: .3rem 0; }
 <ul>
 <li>可能な限りヘッドセットを使用して NVDA 音声や他のコンピュータオーディオを声で録音するのを防ぐ.</li>
 <li>サポートされている Windows 11 システムでは,選択されたマイクの音源属性を開きます.声隔離または音声フォーカスが利用可能であれば,自動に設定します.利用可能性と語文はコンピュータ,マイク,オーディオドライバに依存します.</li>
-<li>クローンする前にプレビューを聴く.Windowsの音声隔離が部屋のノイズをきれいに除去する場合は,AI復元を未確認にしてください.音楽,群衆ノイズ,エコー,損傷,または他の不要な音が残っているときに復元を使用します.</li>
+<li>クローン作成前にプレビュー（Preview）を聴いてください。Windowsの音声分離で室内の雑音をきれいに除去できる場合は、AI復元のチェックボックスをオフのままにします。音楽、群衆の騒音、反響、録音の損傷、その他の不要な音が残る場合に復元を使用してください。</li>
 </ul>
 <p>ジム・グリムズビー・ジュニアのソース録音は,Windowsの音声隔離装置を自動に設定した騒音な部屋で作られました.保存されたWAVには,周囲の部屋の騒音のない音が含まれているため,AI復元は必要ありませんでした.</p>
 <h3>オーディオファイルから追加</h3>
@@ -212,13 +228,13 @@ li { margin: .3rem 0; }
 <li>音が聞こえないか 躊躇するか 音がスピーカーに似ていないか で,別の抜粋を試して再複製してください.</li>
 </ul>
 <p>本来のソース録音を安全な場所に保管してください.ポケットは生成された音声バンクから実行されます. そのため日常的な会話のためにソース録音は必要ありません. 後にクローンを再構築したい場合は,その録音を再利用する必要があります.</p>
-<p>録音と意図された使用に適用される権利と同意の要件を確認します.</p>
+<p>使用する許可のある声だけをクローンしてください。録音と予定する用途に適用される権利および同意の要件を確認してください。</p>
 <h3>ジム・グリムズビー・ジュニアの声</h3>
 <p>英語ポケットモデルには,ジム・グリムズビー・ジュニアが提供した録音から作られた合成ジム・グリムズビー・ジュニアの声が含まれています. ソナタの内蔵の録音とスピーチレベルアップワークフローの結果を示しています.</p>
 <p>著作権:2026 ジム・グリムズビー・ジュニア この合成音声を使用して合法的な目的のために使用,コピー,再配布,およびスピーチ生成の許可が与えられています.生成されたスピーチはジム・グリムズビー・ジュニアの本物の録音として表現されてはならない.声の使用は彼の承認を意味するものではありません.</p>
 <h3>オプション AI 復元</h3>
-<p>選択する <strong>AIで録音を清掃し復元する</strong> スピーカー が 音楽,群衆 の 騒音,環境 の 騒音,ささやき,エコー,または 重大な 録音 損傷 に 混ざり て いる 場合.復元 システム は,スピーカー を 隔離し,通常の 騒音 削減 が 修復 でき ない 録音 を 回復 する こと が でき ます.</p>
-<p>最初の使用には,Python実行時間,CPU PyTorch,Resemble Enhance,モデルファイルを含む大規模なダウンロードが必要です.ソナタはインストールする前に許可を求めます.復元は通常のクローンよりもはるかに時間がかかります.</p>
+<p>選択する <strong>AIで録音を清掃し復元する</strong> スピーカー が 音楽,群衆 の 騒音,環境 の 騒音,ささやき,エコー,または 重大な 録音 損傷 に 混ざり て いる 場合.復元 システム は,スピーカー を 隔離し,通常の 騒音 削減 が 修復 でき ない 録音 を 回復 する こと が でき ます. 復元システムは話者を分離し、通常のノイズ低減では修復できない録音を復元できます。</p>
+<p id="restoration-onnx">初回使用時、または旧復元環境のアップグレード後の初回使用時には、約1.5 GBの検証済みONNXモデルと数値処理コンポーネントが必要です。Sonataはダウンロード前に許可を求め、自身のPythonとONNX Runtimeを再利用します。PyTorchはインストールしません。ダウンロードに失敗しても旧環境は維持されます。新環境で録音を正常に復元した後、復元専用だった旧Python、PyTorch、モデルを削除します。元の録音と音声バンクは保持します。復元は通常のクローン作成より大幅に時間がかかる場合があります。</p>
 <p>復元された録音は Pocket Voice Bank の隣に保存されます. <code>-resemble-enhanced.wav</code> 直接オーディションを受けられるように</p>
 <p>開発中に,復元は1888年の録音からロバート・ブラウニングの声を復元した.また,音楽とライブ野球の群衆を混ぜたステーション識別から使用可能な声を隔離した.最後に,騒音なアポロ11月着陸伝送から十分な声の情報を復元し,明確な,理解可能な PocketTTS音声を作成した. 開発中に作られた多くの PocketTTS 音声クローンがこの復元ステップがなければ可能ではなかったでしょう.</p>
 <p>AI 復元はオプションであり,クリーンソースは通常,それなしでクローンされるべきである.結果はまだ録音に依存しているので,保存された復元された録音と完成したクローンの両方を聴く.一部のソースにはアーテファクトが含まれているか,または使用可能な声を生じない可能性があります.</p>
@@ -241,7 +257,7 @@ li { margin: .3rem 0; }
 <li>声を選択する</li>
 <li>入力または選択を押す <strong>プレビュー</strong>.</li>
 </ol>
-<p>プレビューはデフォルトのボタンのため,新しくインストールされた声またはクローンされた声をチェックする最も速い方法です.インストールされた声リストは多文字のタイピングをサポートし,CRを入力することでCRをすぐにクリスタルのような名前に直接移動できます.最初のプレビューは,このダイアログのためにポケットをロードして温める.後でプレビューはそれを再利用し,より速く開始します.長いプレビューは,通常のポケット読書と同じ分断,並列再生スタイルを使用します. Alt+P が再生している間に,Preview stop になります.現在のプレビューを断つなく,別の音声を選択し, Alt+P を押して,新しい選択を開始します.このダイアログが終了すると,Pocket が NVDA から卸されます.</p>
+<p>プレビュー（Preview）は、新しくインストールまたはクローンした音声を最も速く確認できるため、既定のボタンです。インストール済み音声リストは複数文字の入力に対応しており、CRを素早く入力するとCrystalなどの名前に直接移動できます。最初のプレビューはこのダイアログ用にPocketを読み込んで準備します。次回以降はそれを再利用するため、より早く開始します。長いプレビューも通常のPocket読み上げと同様に、音声を分割してキューに入れ、順番に再生します。再生中のAlt+Pはプレビュー停止（Preview stop）になります。現在のプレビューを中断せずに別の音声を選べます。Alt+Pを1回押して現在の再生を止め、もう1回押すと新しい選択を再生します。このダイアログを閉じると、PocketはNVDAのメモリから解放されます。</p>
 <h3>声を改名する</h3>
 <ol>
 <li>声を選択してください.</li>
@@ -262,11 +278,11 @@ li { margin: .3rem 0; }
 <p>オープン <strong>Sonata Pocket Voice Manager</strong> 選択する <strong>パラメータ</strong>.</p>
 <p>ダイアログは以下のとおりです</p>
 <ul>
-<li><strong>温度</strong>0.1 から 2.0 まで.より低い値は通常,より一貫して予測可能なスピーチを生成します.デフォルトは 0.1.</li>
-<li><strong>スピーチ終了の限界</strong>-10.0 から0.0 までです. これは Pocket がスピーチが終了したと判断するときに制御します. デフォルトは -4.0 です.</li>
-<li><strong>デフォルトを復元する</strong>既存のデフォルトを回復する</li>
+<li>温度（Temperature）は0.0から2.0です。低い値ほど通常は安定した予測しやすい読み上げになり、0.0ではサンプリングのランダム性を無効にします。既定値は0.1です。</li>
+<li>発話終了しきい値（End-of-speech threshold）は-10.0から0.0です。Pocketが発話の終了を判断するタイミングを制御します。既定値は-2.0です。</li>
+<li>既定値に戻す（Restore defaults）は、これらの現在の既定値を復元します。</li>
 </ul>
-<p>編集フィールドのいずれでも Up and Down Arrow を使用して値を 0.1 で変更します.</p>
+<p>どちらの編集欄でも、上矢印キー（Up Arrow）と下矢印キー（Down Arrow）で値を0.1ずつ変更できます。</p>
 <p>デフォルトは,予測可能なスクリーンリーダースピーチを提供することを目的としています.特定のクローンされた銀行は異なる値でよりうまく動作する可能性があります.一度に設定を変更し,音声をプリビューまたはテストし,結果が信頼性が低下した場合,デフォルトに戻ります.</p>
 <h2>モデルファイルと共有されたデータ</h2>
 <p>Sonata は NVDA のユーザー設定フォルダでダウンロードされた声とサポートデータを保存します <code>sonataSherpaVoices</code>.</p>
@@ -329,6 +345,7 @@ li { margin: .3rem 0; }
 <p>Pocket ボイスをクローン,ダウンロード,プレビュー,改名,または削除するには:</p>
 <p><strong>NVDA メニュー &gt; 設定 &gt; 設定 &gt; Sonata Pocket Voice Manager</strong></p>
 <p>Pocket のカテゴリーは,互換性のある Pocket モデルがインストールされた場合にのみ表示されます.</p>
-<section id="release-project-information"><h2>プロジェクト情報</h2><p><strong>作者及び連絡先: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>ライセンス: </strong>Sonata Sherpa Voicesは,GNU 一般公開ライセンスバージョン3またはそれ以降のバージョンの下でリリースされたフリーソフトウェアです. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL バージョン 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>クレジットとライセンス</h2><p>Sonata Sherpa Voicesは以下の人々やプロジェクトの作品を組み込み,または構築しています. 彼らの貢献はそれぞれのライセンスの下で残ります.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">オリジナルソナタ NVDA アドオン  ムシャラフ・オマー</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa貢献者</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">アパッチ2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV アクセスと貢献者</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2またはそれ以降,NVDAを除く</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  キュータイと貢献者</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MITコード;モデルと音声ライセンスは異なります</a></li><li><a href="https://github.com/timonvanhasselt">ポケット-TTS NVDA統合  ティモン・バン・ハッセルト</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 は許可で</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX輸出と推論  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0コード; CC BY 4.0 モデル重量</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  マイクロソフトと貢献者</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">3rd_PARTY_NOTICES.txt</a></p><h2>翻訳</h2><p>英語以外の翻訳は自動翻訳ツールで作成され,ベータ翻訳として提供されています.ネイティブスピーカーコミュニティのメンバーからの訂正は歓迎されます.英語文書は格式が異なる場合,権威があります.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>2026.3の新機能</h2><p id="whats-new-models">新しいモデルファミリー・音声：Silero、Phonon、Vaniq-Edge、Paradis French、STEER、Ito、SupraTTS、AuroraTTS；Kokoro 7M English、Nabra Arabic、Noa Hebrew；追加のsanoTTS音声と、公式にホストされたヒンディー語・インドネシア語Pocketモデル。利用可否、必要なハードウェア、ライセンス制限は各モデルの詳細を確認してください。</p><p id="whats-new-features">新機能：Pocket Englishは共通の音声バンクライブラリを使う3サイズを提供し、それぞれ別のバンク選択を保存できます。任意のモデル保持と事前の言語・音声準備で切り替え時の停止を減らします。AI復元はPyTorch不要になりました。新しいPocket音声はNVDAの再起動なしで音声リングに現れ、短い入力・ナビゲーション読み上げが早く始まります。機能と小型Pocketモデルの信頼性の制限は上の該当節を参照してください。</p><p id="whats-new-fixes">重要な修正：欠落したモデルダウンロードとインストール・更新報告、Pocket話者切り替えと音声の名前変更・削除を修正。混在言語テキスト、不可視の書式、空白のない言語の単語境界を改善。先行生成を維持しながら音声復旧とすべて読み上げの位置報告を改善しました。ダウンロードはWindowsの証明書・ホスト名検証を使用します。</p></section>
+<section id="release-project-information"><h2>プロジェクト情報</h2><p><strong>著者と連絡先: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>ライセンス: </strong>Sonata Sherpa Voices は、GNU General Public License バージョン 3 以降のバージョンに基づいてリリースされたフリー ソフトウェアです。 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>クレジットとライセンス</h2><p>Sonata Sherpa Voices は、次の人々やプロジェクトの成果を組み込むか、その上に構築されています。彼らの貢献はそれぞれのライセンスに基づいて維持されます。</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>翻訳</h2><p>翻訳の確認状況：以前のオランダ語・トルコ語の貢献については、母語話者による確認のクレジットを維持しています。2026.3の新しい説明はツールの支援で作成しており、母語話者による確認はまだ受けていません。その他の英語以外のマニュアルは引き続きベータ翻訳です。表現が異なる場合は英語版を参照してください。</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
 </body>
 </html>

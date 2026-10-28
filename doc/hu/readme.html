@@ -1,7 +1,8 @@
+<!doctype html>
 <html lang="hun">
 <head>
-<meta charset="utf-8"/>
-<meta content="width=device-width, initial-scale=1" name="viewport"/>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
 <title>Sonata Sherpa Voices Felhasználói útmutató</title>
 <style>
 :root { color-scheme: light dark; }
@@ -24,10 +25,14 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
+<p id="translation-review-status">Fordításellenőrzés: a korábbi holland és török hozzájárulások megőrzik az anyanyelvi ellenőrzésért járó elismerést. A 2026.3 dokumentáció új részei eszközös segítséggel készültek, anyanyelvi ellenőrzésük még nem történt meg. Más nem angol kézikönyvek továbbra is bétaverziós fordítások; eltéréskor az angol útmutató az irányadó.</p>
+<p id="multilingual-update">Többnyelvű frissítés: tamil/kannada összetételek, biztonságos időbeli átadás és kifejezett angol A-kiejtés. <a href="../en/multilingual-driver-update.html">Többnyelvű változások, lefedettségi korlátok és visszaállítás (angolul)</a></p>
+<p id="silero-character-number-coverage">A Silero karakter- és számlefedettsége: szokatlan betűknél forrásokkal alátámasztott leírások helyettesíthetik az eredeti idegen hangokat vagy szokásos betűneveket. A szibériai tatár és cahur anyanyelvi nulla szavai még nem ellenőrzöttek. Csak ezen adatok hiányában olvassa a nullát tartalmazó számot telepített angol hang vagy átmenetileg eSpeak; a környező anyanyelvi szöveg és kiválasztott hang megmarad. Az ellenőrzött anyanyelvi számjegyadatok elsőbbséget élveznek. Automatizált beszéd- és felismeréstesztek nem jelentenek anyanyelvi kiejtésjóváhagyást.</p>
+
 <main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Felhasználói útmutató</h2>
-<p><strong>Az elhunyt Raquel Vegának szentelt.</strong></p>
+<p><strong>Az elhunyt Raquel Vega emlékére. Nagyon hiányzol.</strong></p>
 <p>Üdvözöljük a Sonata Sherpa Voices-be. Ez a kiegészítő a NVDA felhasználóknak széles körű hangokat kínál, amelyek a saját számítógépükön futnak, a mindennapi képernyőolvasó használatához alkalmas gyors hangoktól a folyamatos olvasáshoz való magasabb minőségű hangokig.</p>
 <p>A Sonata tartalmaz egy hozzáférhető modellmenedzseret, egy Pocket hangmenedzseret, független sebesség- és hanghangellenőrzést, automatikus nyelvváltást és egy külön beszédsegítőt, amelyet a NVDA reakcióhoz képest terveztek.</p>
 <p>Miután egy modellt letöltöttek, minden beszédet helyileg generálnak, és nem igényel internetkapcsolatot.</p>
@@ -47,7 +52,7 @@ li { margin: .3rem 0; }
 <li>Újraindítsa a NVDA- t, ha felkért.</li>
 </ol>
 <p>A beszédmodelleket a kiegészítő kívül tárolják. Ez lehetővé teszi a telepített modellek számára, hogy túléljék a kiegészítő frissítéseket.</p>
-<p>Az első futáson, ha nincs telepített modell, a Sonata megkérdezi, hogy szeretné-e megnyitni a Hangkezelőt. Válassza a Igenet, hogy elkezdje a hangok telepítését. Később megnyithatja a kezelőt a NVDA eszköz menüjéből.</p>
+<p id="long-path-setup">Amikor a Sonata elindul, csendben ellenőrzi, hogy engedélyezve van-e a Windows hosszú elérési út támogatása. Ha a beállítás le van tiltva, a Sonata elmagyarázza, hogy a neurális hangos telepítés sikertelen lehet, és felajánlja, hogy rendszergazdai engedéllyel engedélyezi. A beállítás engedélyezése után a Sonata felajánlja a Windows újraindítását, hogy a módosítás érvénybe lépjen. Ha a hosszú útvonal támogatása már engedélyezve van, nem jelenik meg üzenet, és a rendszerbeállítások sem módosulnak.</p><p>Az első futáson, ha nincs telepített modell, a Sonata megkérdezi, hogy szeretné-e megnyitni a Hangkezelőt. Válassza a Igenet, hogy elkezdje a hangok telepítését. Később megnyithatja a kezelőt a NVDA eszköz menüjéből.</p>
 <h2>A beszédmodell telepítése</h2>
 <ol>
 <li>Nyissa ki a NVDA menüt.</li>
@@ -59,10 +64,13 @@ li { margin: .3rem 0; }
 <li>Nyomja be vagy válassza ki <strong>Feltöltés</strong>.</li>
 <li>Várj, amíg befejeződik a letöltés és a telepítés.</li>
 <li>A modell Status oszlopja változik a rendelkezésre állóről a telepítettre.</li>
-<li>telepítsen bármilyen további modellt, amit szeretne, majd válasszon <strong>Közel</strong>.</li>
+<li>Telepítse a kívánt további modelleket, majd válassza a Bezárás (Close) gombot.</li>
 <li>Ha a hangváltozások újraindításra szükségesek, a Sonata megkérdezi, hogy a NVDA-t újraindítanod kell-e. Válassza a Igenet, hogy az új modelleket azonnal elérhetővé tegye.</li>
 </ol>
 <p>A rendelkezésre álló modellek listája arról szól, hogy hány modell jelenik meg, és a katalógusban a teljes szám. Minden sor tartalmazza a modell nevét, a nyelvet, a modellcsaládot, a minőséget, a hangszórók számát és a telepítési állapotot.</p>
+<section id="hosted-models"><h3>Külön szolgáltatott Silero, Ito, STEER, SupraTTS és AuroraTTS modellek</h3><p>E modellek a hangkezelő szokásos letöltési funkcióival, Hugging Face-fiók nélkül telepíthetők. A katalógus a Sonata által GitHubon szolgáltatott verziózott modellfájlokat használja, és ellenőrzi az archívumot, valamint minden fájlt. A modellsúlyok külön töltődnek le, és soha nem részei a kiegészítőnek.</p><p>A STEER 200 rögzített angol hangot, az Ito külön férfi és női modelleket, a SupraTTS és az AuroraTTS egy-egy rögzített angol hangot kínál. Ezek nem biztosítanak hangklónozást. A Silero külön nyelvi bejegyzései szükség szerint közös akusztikai fájlokat használnak. A meglévő bemenetfeldolgozás, megszakítás és betöltött modellek választható memóriában tartása érvényes.</p><p>A modelleknek külön licenceik vannak. Letöltés vagy használat előtt ellenőrizze az egyes modellek Részleteit (Details); a letöltés a vonatkozó közleményeket is tartalmazza.</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>A Phonon 31M English a Phonon családban érhető el. A nyilvános Q8 modell és egyetlen alapértelmezett hangja közvetlenül a hivatalos tárból töltődik le, fiók nélkül, méret- és ellenőrzőösszeg-vizsgálattal. A natív Rust-környezet a Sonata meglévő segédfolyamatán, szövegfeldolgozásán, megszakításán és választható modellmegtartásán keresztül továbbít hangot. Ez a Windows-változat x86-64-v3/AVX2 osztályú processzort igényel. Nem ad felhős klónozást vagy külön hozzáférés-korlátozott 40M modelleket, és nem helyettesíti a Pocket modelljeit vagy háttérrendszereit.</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>A Noa Hebrew a VITS / Piper alatt érhető el héberhez (Izrael). Az eredeti akusztikai modell és hozzá tartozó renikud kiejtési előfeldolgozó hivatalos tárakból töltődik le, fiók nélkül, méret- és ellenőrzőösszeg-vizsgálattal. Ez további héber hang, nem a SASPEECH helyettesítője; mindkettő megtartja eltérő kiejtési előfeldolgozóját. A Noa a meglévő szám- és karakterfeldolgozást, közbeékelt angol tartalékhangját, megszakítást és választható modellmegtartást használja. Az eredeti modell angol LJSpeech beszélője nem érhető el ebben a héber profilban. Az anyanyelvi kiejtés minőségét függetlenül még nem ellenőrizték.</p></section>
 <h3>A modell megtalálása</h3>
 <p>A letölthető hangok kategóriája három módja annak, hogy szűkítsük a katalógust:</p>
 <ul>
@@ -88,7 +96,7 @@ li { margin: .3rem 0; }
 <li>Használja az Alt plusz a bejelentett hozzáférési kulcsot, hogy elérje az olyan vezérlőprogramokat, mint a nyelv, a modellcsalád, a keresés, a frissítési katalógus, a telepítés, a le telepítés, a részletek, a hangszóró és a előnézet.</li>
 <li>Nyomja be a rendelkezésre álló modellre, hogy telepítse.</li>
 <li>Nyomja be a beépített modellre, hogy eltávolítsa.</li>
-<li>Nyomja meg a megszökést, hogy bezárja a hangkezelőt.</li>
+<li>Az Escape billentyűvel zárja be a hangkezelőt.</li>
 </ul>
 <p>A telepítés vagy eltávolítás az alapértelmezett gomb a kiválasztott modell szerint.</p>
 <h2>A beszédmodell eltávolítása</h2>
@@ -123,10 +131,18 @@ li { margin: .3rem 0; }
 <ul>
 <li><strong>Hang</strong> kiválasztja egy modellcsaládot, mint például a Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect vagy Supertonic.</li>
 <li><strong>Változat</strong> kiválaszt egy adott nyelvet, modellverziót, minőségszintet, modelltípust vagy hangminőséget az adott családon belül.</li>
-<li><strong>A szóvivő</strong> a kiválasztott változat által biztosított hangok közül egy-egyét választja ki. a Pocket esetében ez magában foglalja a beépített és klonolt hangbankokat.</li>
+<li>A Beszélő (Speaker) a kiválasztott változat egyik hangját választja ki. Pocket esetén ez a telepített és klónozott hangbankokat is tartalmazza.</li>
 </ul>
 <p>A pontos bejegyzések attól függnek, hogy mit telepítettek. A hangváltozás megváltoztathatja a rendelkezésre álló változatokat, a változatváltozás pedig megváltoztathatja a rendelkezésre álló hangszórókat.</p>
-<p>Ha két változat különböző célokat szolgál, a nevük megmagyarázza a különbséget. Példák közé tartoznak a gyors versus minőségi zsebmodellek, a különböző Kitten méretek, vagy a Standard versus Speedy modellek. A kisebb vagy gyors változatok általában jobb azonnali interaktív beszédhez. A minőségi változatok alkalmasabbak a folyamatos olvasásra.</p>
+<p id="pocket-english-sizes">A Pocket English egy modelltelepítés Big, Small (6.9M) és Very small (1.9M) változattal, közös telepített beszélőlistával. A klónozás egyszer használja a Big kódolóját; a Small és Very small szükség szerint előállítja és gyorsítótárazza saját kondicionáló adatait. A kisebb változatok x86-64-v3 processzort igényelnek. Visszaállítható beágyazás nélküli régi mentettállapot-bankot az eredeti felvételből újra kell építeni a kisebb változatokhoz; a Big továbbra is támogatja a mentett állapotot. Más Pocket katalógusbejegyzések külön hangválasztások, nem angol változatok.</p>
+<p id="pocket-variant-bank-selection">Minden angol Pocket-változat saját hangbankját jegyzi meg az NVDA konfigurációs profiljában. Ez szándékos: ugyanaz a bank eltérően megbízható különböző változatokkal. Első használatkor mentett választás nélkül az aktuális kompatibilis bankot örökli; később visszatéréskor saját mentett bankját állítja vissza. A Beszélő vezérlővel módosítsa a választást; ugyanazt a hangot nem kell minden modellmérethez külön klónozni.</p>
+<p id="pocket-small-reliability">A Small és Very small megbízhatósága a hangbanktól függ, nem csak a modellmérettől. Egyes bankok jól működnek, mások szavakat hagyhatnak ki vagy ismételhetnek, váratlan akcentust vagy instabil beszédet okozhatnak. A Biggel működés nem garantálja a kisebb változatok eredményét; a felvételhossz önmagában nem jelzi a kompatibilitást. Hallgasson meg jellemző olvasást és navigációt minden bankkal és változattal. Megbízhatatlanság esetén próbáljon másik bankot vagy Biget. A kisebb változatok választhatók.</p>
+<p id="maintenance">Telepítéskor vagy frissítéskor a Sonata ellenőrzi a telepített katalógusmodellek módosult revízióit, szükséges összetevőverzióit és hiányzó kötelező fájljait. A szükséges frissítések a szokásos hangkezelőben jelennek meg. Az elutasított vagy sikertelen frissítések függőben maradnak; a letöltés nem tesz naprakésszé hiányos telepítést. A Pocket-bankok és forrásfelvételek megmaradnak; az előkészített cserék visszaállításhoz megtartják az előző modellt. Internet és elegendő szabad tárhely kell. A frissítések után indítsa újra az NVDA-t.</p>
+<p id="retention">Mindhárom angol méret telepítése nem tartja mindhármat memóriában. A meglévő modellmegtartási beállítás szabályozza a betöltve maradó inaktív modellek számát. A beszélőkondicionálás kísérőfájljai rejtett generált adatok, nem további beszélők; bank cseréje, átnevezése vagy törlése érvényteleníti vagy eltávolítja származtatott fájljait. A forrás-WAV-felvételek soha nem beszélőbejegyzések.</p>
+<p id="prepare">Bekapcsolt modellmegtartásnál a Sonata az NVDA által már sorba állított beszédből előkészítheti a következő telepített nyelvi modellt. Ez a jelenlegi beszédgenerálás után, a pufferelt hang lejátszása közben indul, a meglévő tartalékszámot használja, nem változtatja a kiválasztott hangot vagy beszélőt, és soha nem tölt le modellt. A beállítás alapértelmezetten kikapcsolt. A váltás még késhet, ha a következő nyelv nem volt időben ismert; a megszakítás eldobja az elavult előkészítési eredményt, de a natív betöltőnek még időre lehet szüksége a befejezéshez.</p>
+<p id="lookahead">Alkalmas következő nyelvi szakasz beszédét a Sonata e lejátszás alatt is generálhatja a váltás megvárása helyett. Csak egy következő szakaszt generál előre; nem játssza le vagy jelenti be idő előtt. A jövőbeli hangnak rögzített memóriakorlátja van, megszakításkor eldobódik. Nagyobb szakaszok vagy túllépett pufferkorlát esetén szokásos igény szerinti generálás történik. Ez csökkentheti a váltás szintéziskésését, de nem távolítja el a hang meglévő csendjét és nem garantálja minden következő szakasz készenlétét.</p>
+<p id="indexes">A Folyamatos felolvasás kezdő pozíciójelzése a sorba állított beszéd kezdetén érkezik; más jelölők a meglévő beszéd-/modell-lejátszási határokat használják a teljes többnyelvű köteg végének megvárása helyett. Ez szándékosan megtartja a szövegcsoportosítást és előregenerálást. Egy összefűzött beszédblokkon belüli jelölők továbbra is a blokk végét várják; ez nem szavankénti vagy mintapontos követés.</p>
+<p>Ha két változat különböző célokat szolgál, a nevük megmagyarázza a különbséget. Példák közé tartoznak a gyors versus minőségi zsebmodellek, a különböző Kitten méretek, vagy a Standard versus Speedy modellek. A kisebb vagy gyors változatok általában jobb azonnali interaktív beszédhez. A minőségi változatok alkalmasabbak a folyamatos olvasásra. A minőségi változatok alkalmasabbak lehetnek folyamatos olvasásra.</p>
 <h2>Az árfolyam, az árfolyam, az árfolyam és a mennyiség</h2>
 <p>A Sonata támogatja a NVDA szabványos Rate, Rate boost, Pitch és Volume vezérlését.</p>
 <p>A modellek a normális sebességükön generálják a beszédet. A Sonata saját végleges sebesség- és csapadékfeldolgozását alkalmazza, így a vezérlések következetesen viselkednek a különböző modellcsaládokon keresztül.</p>
@@ -135,7 +151,7 @@ li { margin: .3rem 0; }
 <li>A 50 alatt lévő értékek lelassítják a beszédet.</li>
 <li>A 50 fölötti értékek gyorsítják a beszédet.</li>
 <li>A sebességnövelés a sebességtartomány felső végét kiterjeszti.</li>
-<li>A pitch a pitch függetlenséggel változik.</li>
+<li>A Hangmagasság (Pitch) a beszédsebességtől (Rate) függetlenül változtatja a hangmagasságot.</li>
 <li>A hangsúly szabályozza a Sonata kimeneti szintjét.</li>
 </ul>
 <p>Ha a beszéd nehezen érthető, csökkentse az arányt, vagy kikapcsolja az arányt.</p>
@@ -150,6 +166,7 @@ li { margin: .3rem 0; }
 <p>Amikor a dokumentum visszatér az eredeti nyelvre, a Sonata visszatér a kézzel kiválasztott hanghoz. Ezek a ideiglenes módosítások nem helyettesítik a beszéd beállításokban megjelenített hangot és változatot.</p>
 <p>A nyelvváltás kísérleti, mivel a támogatott nyelvek előfordítását nem értékelte meg a kiegészítő szerzője. A sofőrnek a helyes nyelvi útvonalat kell kiválasztania, de a minőség és a kifordítás továbbra is a kiválasztott modelltől függ.</p>
 <p>A NVDA opció <strong>Bízz a hang nyelvén a karakterek és szimbólumok feldolgozásakor</strong> A Sonata-nak nem szabad a beszéd elvesztését okoznia.</p>
+<p id="latin-fallback">Egyes modellek nem tudják kimondani a saját nyelvi szövegükbe ágyazott latin betűket. E korlátozott bemeneteknél a Sonata az eredeti szöveget modelljénél hagyja, a latin szakaszokat a kiválasztott alaphangnak küldi, ha képes rá; különben alkalmas telepített angol hangnak, más alkalmas telepített hangnak vagy az NVDA eSpeakjének. Nem változtatja a mentett hangot, nem tölt le modellt és nem távolítja el az előregenerálást. A kiejtés modellfüggő; latin bemenet elfogadása nem garantál helyes angol kiejtést.</p>
 <h2>A zsebhallgató</h2>
 <p>A Pocket Voice Manager csak akkor jelenik meg, ha egy kompatibilis PocketTTS modellt telepítettek, és a NVDA újraindult.</p>
 <p>Hogy kinyissuk:</p>
@@ -176,7 +193,7 @@ li { margin: .3rem 0; }
 <li>Ha szükséges, válasszon <strong>Kezdjük a felvételt</strong> Megint ki kell dobnunk azt a felvételt, és újra kezdeni a nulláról.</li>
 <li>Válassza ki <strong>Következő</strong>Ha szükséges, szerkesztse meg a javasolt Windows felhasználói nevét, válassza ki, hogy AI helyreállítást szeretne-e használni, majd válassza ki OK-t.</li>
 </ol>
-<p>A felvétel és a klonálás a számítógépen marad. A Sonata az aktív beszéd szintjét a felvétel leghangosabb beszédéhez irányítja, miközben megőrzi a csendet és megakadályozza a klippelést. <code>voice-name-source.wav</code>. A hagyott vagy újraindított felvételeket eldobják. A forrás WAV-t a hangbankmal fedezze fel, hogy a hang újraépülhessen egy jövőbeni bankformátumváltozás után.</p>
+<p>A felvétel és a klónozás a számítógépen marad. A Sonata az aktív beszéd szintjét a felvétel leghangosabb beszédéhez igazítja, megőrizve a csendet és megelőzve a túlvezérlést. Az előnézet és a klónozás ezt a szintbe állított hangot használja, amely a létrehozott bank mellett <code>voice-name-source.wav</code> néven megmarad. A feladott vagy újraindított felvételi próbák törlődnek. Mentse a forrás-WAV-ot a hangbankkal együtt, hogy egy későbbi bankformátum-váltás után újra létrehozhassa a hangot.</p>
 <h3>Mikrofon és szobás zaj ajánlásai</h3>
 <ul>
 <li>Ha lehetséges, használjon fülhallgatót a felvétel közben. Ez megakadályozza, hogy a NVDA beszéd és más számítógépes hangot rögzítsék a hangjával.</li>
@@ -214,10 +231,10 @@ li { margin: .3rem 0; }
 <p>Csak klonolj a hangokat, amiket használhatsz, ellenőrizze a felvételre és a tervezett használatra vonatkozó jog- és beleegyezéskövetelményeket.</p>
 <h3>Jim Grimsby Jr. hangja.</h3>
 <p>Az English Pocket modell tartalmaz egy szintetikus Jim Grimsby Jr. hangot, amelyet Jim Grimsby Jr. által szolgáltatott felvételből készítettek. Ez a Sonata beépített felvételének és a beszédszintű munkafolyamának eredményeit mutatja.</p>
-<p>Copyright 2026 Jim Grimsby Jr. Az engedélyt adják arra, hogy a szintetikus hang használatával bármilyen törvényes célra használhassák, másozzák, továbbosztják és generálhassák a beszédet.</p>
+<p>Copyright 2026 Jim Grimsby Jr. E szintetikus hang bármely jogszerű célra használható, másolható, újraterjeszthető és beszéd készíthető vele. A létrehozott beszéd nem tüntethető fel Jim Grimsby Jr. hiteles felvételeként, és a hang használata nem jelenti az ő támogatását.</p>
 <h3>Nem kötelező felújítani az AI</h3>
-<p>Válassza ki <strong>A felvételeket mesterséges intelligencia segítségével tisztítani és helyreállítani</strong> ha a hangszóró a zenével, a tömeg zajával, a környezeti zajral, a sziklázással, az echo-val vagy a felvétel súlyos sérüléseivel keveredett.</p>
-<p>Az első felhasználás egy nagy letöltést igényel, amely tartalmaz egy külön Python futási időt, CPU PyTorch, Resemble Enhance és modellfájlokat. A Sonata engedélyt kér a telepítés előtt.</p>
+<p>Válassza ki <strong>A felvételeket mesterséges intelligencia segítségével tisztítani és helyreállítani</strong> ha a hangszóró a zenével, a tömeg zajával, a környezeti zajral, a sziklázással, az echo-val vagy a felvétel súlyos sérüléseivel keveredett. A helyreállítórendszer elkülönítheti a beszélőt és helyreállíthat szokásos zajcsökkentéssel nem javítható felvételeket.</p>
+<p id="restoration-onnx">Az első használat, régi helyreállítás frissítése után is, körülbelül 1,5 GB ellenőrzött ONNX-modellt és numerikus összetevőt igényel. A Sonata letöltés előtt engedélyt kér, saját Pythonját és ONNX Runtime-ját használja újra; PyTorch nem települ. Sikertelen letöltés érintetlenül hagyja a régi telepítést. Az új környezet első sikeres helyreállítása után a Sonata eltávolítja a régi, csak helyreállításra használt Pythont, PyTorchot és modelleket. Forrásfelvételek és hangbankok megmaradnak. A helyreállítás jóval tovább tarthat a szokásos klónozásnál.</p>
 <p>A helyreállított felvétel a generált Pocket hangbank mellett tárolódik <code>-resemble-enhanced.wav</code> a nevén, hogy közvetlenül meghallgassa.</p>
 <p>A fejlesztés során a helyreállítás Robert Browning hangját visszanyerte egy 1888-as felvételtől. Az is izolált egy használható hangot egy stációs azonosítóból, melynek keveredése zenével és egy élő baseball tömeggel. Végül elég hangos információt visszanyert a zajos Apollo 11 Hold-szállás átviteléből, hogy tiszta, értelmezhető PocketTTS hangot hozzon létre, bár a klón megtartotta a továbbítás rádiós hangját. A PocketTTS sok hangklonja, amelyet a fejlesztés során készítettek, nem lett volna lehetséges ez a helyreállítási lépés nélkül.</p>
 <p>Az AI helyreállítása opcionális, és egy tiszta forrást általában nélküle kell klónozni. Az eredmények még mindig a felvételtől függnek, ezért figyeljen mind a megőrzött helyreállított felvételre, mind a kész klónra. Egyes források artefaktákat tartalmazhatnak, vagy esetleg nem hozhatnak használható hangot.</p>
@@ -240,7 +257,7 @@ li { margin: .3rem 0; }
 <li>Válassz egy hangot.</li>
 <li>Nyomja be vagy válassza ki <strong>Előzetes előnézet</strong>.</li>
 </ol>
-<p>A előzetes nézőszava az alapértelmezett gomb, mert ez a leggyorsabb módja annak, hogy ellenőrizd egy újonnan telepített vagy klonolt hangot. A telepített hanglistán több karakteres beírást támogatnak, így a CR beírás gyorsan közvetlenül olyan névre költözhet, mint a Crystal. Az első előzetes tölt és melegíti a Pocket-t ennek a párbeszédnek; a későbbi előzetes nézők újra használják és gyorsabban kezdik el. A hosszabb előzetes nézőszava ugyanazt a darabokkal, sorban játszott visszajátszási stílust használja, mint a normális Pocket-olvasás. Amíg játszik, Alt+P Válassza ki egy másik hangot anélkül, hogy megzavarná a jelenlegi előnézetet, majd nyomja Alt+P A pocket ki van töltve a NVDA Ha ez a párbeszéd lezáródik.</p>
+<p>Az Előnézet (Preview) az alapértelmezett gomb, mert ez ellenőrzi leggyorsabban az újonnan telepített vagy klónozott hangot. A hanglista többkarakteres beírást támogat: a gyors CR közvetlenül például a Crystal névre ugorhat. Az első előnézet betölti és előkészíti a Pocketet a párbeszédhez; a későbbiek újrahasználják, és gyorsabban indulnak. A hosszú minta részekben, sorba állítva szól, mint a szokásos Pocket-olvasás. Lejátszáskor az Alt+P az Előnézet leállítása (Preview stop) művelet lesz. Választhat másik hangot az aktuális minta megszakítása nélkül; nyomjon Alt+P-t egyszer a leállításhoz, majd újra az új választás indításához. A párbeszéd bezárásakor a Pocket felszabadul az NVDA memóriájából.</p>
 <h3>Nevezd át egy hangot.</h3>
 <ol>
 <li>Válassza ki a hangot.</li>
@@ -261,9 +278,9 @@ li { margin: .3rem 0; }
 <p>Nyitva <strong>Sonata Pocket Voice Manager</strong> És válasszon <strong>Parametrek</strong>.</p>
 <p>A párbeszéd tartalmazza:</p>
 <ul>
-<li><strong>A hőmérséklet</strong>Az alacsonyabb értékek általában következetesebb és kiszámíthatóbb beszédet hoznak létre.</li>
-<li><strong>A beszéd végére vonatkozó küszöbérték</strong>Ez ellenőrzi, amikor Pocket úgy dönt, hogy a beszéd véget ért.</li>
-<li><strong>Visszaállítása</strong>, amely helyreállítja a jelenlegi alapértelmezett adatokat.</li>
+<li>Hőmérséklet (Temperature), 0.0 és 2.0 között. Az alacsonyabb értékek általában következetesebb, kiszámíthatóbb beszédet adnak; a 0.0 kikapcsolja a mintavételezés véletlenszerűségét. Az alapértelmezés 0.1.</li>
+<li>Beszédvégi küszöb (End-of-speech threshold), -10.0 és 0.0 között. Meghatározza, mikor tekinti a Pocket befejezettnek a beszédet. Az alapértelmezés -2.0.</li>
+<li>Az Alapértelmezések visszaállítása (Restore defaults) ezeket a jelenlegi alapértékeket állítja vissza.</li>
 </ul>
 <p>Használja a fel- és leülő nyílokat bármelyik szerkesztési mezőben, hogy a értéket 0,1-kal módosítsa.</p>
 <p>Az alapértelmezett eszközök arra szolgálnak, hogy kiszámítható képernyőolvasó beszédet nyújtsanak. Egy adott klónált bank jobban működhet különböző értékekkel. Egy időben módosítsa az egyik beállítást, előzetes előnézést vagy hangvizsgálatot, és térjen vissza a alapértelmezettekre, ha a eredmény kevésbé megbízható lesz.</p>
@@ -318,7 +335,7 @@ li { margin: .3rem 0; }
 <li>Takarítsd meg a NVDA naplót.</li>
 <li>A vizsgálat befejezése után a leállítási szintet normális beállításaira kell visszaállítani.</li>
 </ol>
-<p>Egy nem szerkesztett hibakönyv tartalmazhatja a beírott vagy olvasott szöveget, a fájl útvonalat, a fiók nevét és más magáninformációkat.</p>
+<p>A szerkesztetlen hibakeresési napló tartalmazhat beírt vagy felolvasott szöveget, fájlútvonalakat, fiókneveket és más magánadatokat. Nyilvános megosztás előtt tekintse át.</p>
 <p>Ha egy problémát jelentesz, írd be a kiegészítő verziót, a NVDA verziót, a kiválasztott hangot, változatot, hangszóró, mit tettél, mit vártál, és mi történt.</p>
 <h2>Gyors hivatkozás</h2>
 <p>A modellek telepítésére vagy eltávolítására:</p>
@@ -328,6 +345,7 @@ li { margin: .3rem 0; }
 <p>A Pocket hangok klonálására, letöltésére, előnézetbeállítására, átnevezésére vagy törlésére:</p>
 <p><strong>NVDA menü &gt; Előállítások &gt; Beállítások &gt; Sonata Pocket Voice Manager</strong></p>
 <p>A Pocket kategória csak akkor jelenik meg, ha egy kompatibilis Pocket modellt telepítettek.</p>
-<section id="release-project-information"><h2>Projektinformáció</h2><p><strong>Forgatókönyvíró és kapcsolattartó: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> jbgrimsby@gmail.com</p><p><strong>A jogosítvány: </strong>A Sonata Sherpa Voices egy szabad szoftver, amelyet a GNU General Public License verziója 3 vagy bármely későbbi verzió alapján adnak ki. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL verzió 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>A hitel és az engedélyek</h2><p>A Sonata Sherpa Voices a következő emberek és projektek munkáját építi fel vagy építi fel.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Az eredeti Sonata NVDA kiegészítő  Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx  k2-fsa hozzájárulók</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA  NV Access és hozzájárulók</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 vagy újabb, kivéve a NVDA</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS  Kyutai és a hozzájáruló</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT kód; a modell és a hangengedély eltérő</a></li><li><a href="https://github.com/timonvanhasselt">NVDA integráció  Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 engedélyezéssel</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export és következtetés  KevinAHM</a> — <a href="https://creativecommons.org/licenses/by/4.0/">Apache 2.0 kód; CC BY 4.0 modell súlya</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime  Microsoft és a résztvevők</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Fordítások</h2><p>A nem angol fordításokat automatizált fordítási eszközökkel készítették, és beta fordításként szolgálnak.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p></section></main>
+<section id="whats-new-2026-3"><h2>Újdonságok a 2026.3-ban</h2><p id="whats-new-models">Új modellcsaládok és hangok: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS és AuroraTTS; Kokoro 7M English, Nabra Arabic és Noa Hebrew; további sanoTTS-hangok és hivatalosan szolgáltatott hindi és indonéz Pocket-modellek. Elérhetőség, hardverigény és licenckorlátok: a modell részleteiben.</p><p id="whats-new-features">Új funkciók: a Pocket English három mérete közös hangbankkönyvtárat használ, külön mentett bankválasztásokkal. A választható modellmegtartás és előzetes nyelv-/beszédelőkészítés csökkenti a váltási szüneteket. Az AI-helyreállítás már nem igényel PyTorchot. Az új Pocket-hangok NVDA-újraindítás nélkül megjelennek a hanggyűrűben; a rövid gépelési/navigációs beszéd hamarabb indul. A fenti részek ismertetik a funkciókat és kisebb Pocket-modellek megbízhatósági korlátait.</p><p id="whats-new-fixes">Fontos javítások: hiányzó modellletöltések és telepítési/frissítési visszajelzések; Pocket-beszélőváltás, hangátnevezés/-eltávolítás; többnyelvű szöveg, láthatatlan formázás és szóköz nélküli nyelvek szóhatárai. Javult a beszéd helyreállása és a Folyamatos felolvasás pozíciójelzése az előregenerálás megtartásával. A letöltések Windows-tanúsítvány- és kiszolgálónév-ellenőrzést használnak.</p></section>
+<section id="release-project-information"><h2>Projekt információk</h2><p><strong>Szerző és kapcsolattartó: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Engedély: </strong>A Sonata Sherpa Voices egy ingyenes szoftver, amelyet a GNU General Public License 3. verziója vagy bármely újabb verziója alatt adtak ki. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Hitelek és licencek</h2><p>A Sonata Sherpa Voices a következő személyek és projektek munkáját foglalja magában, vagy épít rájuk. Hozzájárulásaik a megfelelő engedélyük alatt maradnak.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Fordítások</h2><p>Fordításellenőrzés: a korábbi holland és török hozzájárulások megőrzik az anyanyelvi ellenőrzésért járó elismerést. A 2026.3 dokumentáció új részei eszközös segítséggel készültek, anyanyelvi ellenőrzésük még nem történt meg. Más nem angol kézikönyvek továbbra is bétaverziós fordítások; eltéréskor az angol útmutató az irányadó.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
 </body>
 </html>
