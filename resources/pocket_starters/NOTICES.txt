@@ -1,0 +1,53 @@
+Pocket English starter voices - genuine audio-derived embeddings, revision 1
+
+Except Rafael, converted by Sonata Sherpa Voices with the shipped PocketTTS.cpp Mimi encoder
+for English April 2026. These NumPy embeddings are shared by Big, Small and
+Very small English; size-specific conditioning is derived by the existing
+fingerprinted converter. They are not original speakers' recordings of any
+generated text and do not imply endorsement.
+
+The accompanying starter-bank-manifest.json (manifest.json in the add-on)
+identifies every original recording, pinned source revision, source SHA256,
+converted bank SHA256 and encoder SHA256. Conversion changes the representation
+of the original recording into a speaker embedding; no speech identity is
+invented from saved model key/value states. Rafael retains Kyutai's genuine
+precomputed state for each of the three exact checkpoints because his original
+source WAV was unavailable. The states, their sources and hashes are separately
+identified in the manifest; they are not claimed to be NumPy embeddings or
+new conversions. Renaming or deleting a bank uses the normal per-bank cache
+lifecycle; a known factory state is never mistaken for an arbitrary user state.
+
+Attribution and terms, as identified by Kyutai's voice repository:
+https://huggingface.co/kyutai/tts-voices/blob/323332d33f997de8394f24a193e1a76df720e01a/README.md
+
+Alba: Alba MacKenna, alba-mackenna/casual.wav - CC BY 4.0.
+Anna, Azelma, Charles, Eponine, Eve, Fantine, George, Jane, Mary, Michael, Paul,
+Vera: VCTK speakers, original pNNN recording identifiers in the manifest -
+CC BY 4.0. VCTK corpus: https://datashare.ed.ac.uk/handle/10283/3443
+
+Bill Boerst, Caro Davy, Peter Yearsley, Stuart Bell: voice-zero / LibriVox
+recordings selected by Kyutai - CC0.
+Javert, Marius: Kyutai voice-donations (Butter.wav and Selfie.wav) - CC0.
+Estelle: Kyutai's developpeuse-3.wav recording - CC0.
+
+Cosette: Expresso, ex04-ex02_confused_001_channel1_499s.wav - CC BY-NC 4.0.
+Jean: EARS speaker p010, freeform_speech_01_enhanced.wav - CC BY-NC 4.0.
+These two voices are restricted to noncommercial use; inclusion here does not
+grant commercial rights. Their restrictions do not apply to unrelated voices.
+
+Giovanni, Lola, Juergen, Rafael: original predefined-voice source recordings
+distributed in Kyutai's Pocket TTS repository under its CC BY 4.0 declaration:
+https://huggingface.co/kyutai/pocket-tts/tree/64ab7d24c479d736a83b8cc666c4a776fca30fda
+Exact source file identifiers and revision are retained in the manifest.
+
+Licence texts:
+CC BY 4.0: https://creativecommons.org/licenses/by/4.0/legalcode.en
+CC BY-NC 4.0: https://creativecommons.org/licenses/by-nc/4.0/legalcode.en
+CC0 1.0: https://creativecommons.org/publicdomain/zero/1.0/legalcode.en
+Keep attribution and applicable terms when sharing these derived banks.
+
+The four additional Sonata banks (Jim Grimsby Jr, Raquel Vega, Bria, Loona)
+are the previously supplied Sonata starter banks, not Kyutai predefined voices.
+Their existing permissions and attribution are retained in Sonata's
+THIRD_PARTY_NOTICES.txt. Jim Grimsby Jr's included recording is source material,
+not a separately selectable speaker. User-created banks remain user data.

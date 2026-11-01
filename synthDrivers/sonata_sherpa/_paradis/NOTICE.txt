@@ -1,0 +1,21 @@
+Paradis-TTS by IvannP39 / IvannP, Apache-2.0.
+https://github.com/IvannP39/Paradis-TTS-release
+https://huggingface.co/IvannP/Paradis-TTS
+Pinned model/runtime revision:3815937c283e9f63aa63791d3b5455b9270e426f.
+audio.py is the original NumPy-only postprocessing implementation.
+Sonata's adapter implements the exported harmonic-source contract, bounded
+generation and cancellation. No neural weights or training recordings bundled.
+
+Architecture/export: Paradee, Sahil Mahendrakar, Apache-2.0,
+9c8b4d7504cbee7e64de2d0341bb690f0b0ab708.
+Teacher: hexgrad/Kokoro-82M, Apache-2.0,
+f3ff3571791e39611d31c381e3a41a3af07b4987, ff_siwis.
+SIWIS provenance: Yamagishi, Honnet, Garner and Lazaridis (2017),
+The SIWIS French Speech Synthesis Database, 2016, University of Edinburgh,
+CC BY4.0, https://doi.org/10.7488/ds/1705 . No endorsement implied.
+
+French IPA conversion follows Misaki0.9.4's EspeakG2P mapping (Apache-2.0,
+hexgrad/Misaki); punctuation handling follows phonemizer-fork3.3.2 (GPL-3.0).
+The matching eSpeak1.52.0 runtime/data supplied by NVDA is used through Sonata's
+existing private, reference-counted DLL frontend. No Python Misaki, Torch,
+downloaded executable code or additional eSpeak distribution is needed.

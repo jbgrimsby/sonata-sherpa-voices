@@ -1,0 +1,81 @@
+num2words 0.5.14, LGPL 2.1 or later; source https://github.com/savoirfairelinux/num2words/tree/v0.5.14
+Wheel SHA256: 1c8e5b00142fc2966fd8d685001e36c4a9911e070d1b120e1beb721fa1edb33d
+Only changes: TH/TET absolute imports made relative to keep each package independent.
+English semantic rules copied from accepted 1st Essentials Test271 (acae5a2).
+English letter names are a new curated table; no international fallback is claimed.
+unicode-rbnf 2.4.1 (MIT), https://github.com/rhasspy/unicode-rbnf; CLDR data notices retained in XML. Vendored __version__ is a constant; CLI omitted.
+indic-num2words 1.3.2 (Apache-2.0), https://github.com/raj-sutariya/indic-num2words; unchanged source.
+symbols.json: single-symbol replacements from NVDA release 2026.1.1 source locale/*/symbols.dic (GPL); no English fallback is added for a missing locale. Character descriptions are not used as letter names.
+Urdu RBNF: pinned upstream CLDR 8ed394566f9364759a772179b76056b9f31c08ae; Unicode license and original XML retained in unicode_rbnf/urdu-provenance; only XML representation converted for this interpreter.
+Spanish letter-name facts: RAE/ASALE DPD per-letter URLs in letter-name-provenance.json; vowels use contextual letra to avoid raw isolated-letter requests. English A/E use pronounceable ay/ee; C uses requested homophone see.
+Galician: Numbertext fixed gl.sor and pure Python Soros interpreter; Modified BSD license option, source pins/hashes/notices in numbertext/. Only bounded numeric strings are evaluated.
+Bashkir/Chuvash: pinned CLDR digit tables preserved; bounded Cyrillic unsigned cardinal extension and original source/UnicodeV3 license in unicode_rbnf/cldr-2026-ba-cv. No decimal claim.
+Galician: Numbertext fixed gl.sor and pure Python Soros interpreter; Modified BSD license option, source pins/hashes/notices in numbertext/. Only bounded numeric strings are evaluated.
+Bashkir/Chuvash: pinned CLDR digit tables preserved; bounded Cyrillic unsigned cardinal extension and original source/UnicodeV3 license in unicode_rbnf/cldr-2026-ba-cv. No decimal claim.
+Malayalam/Telugu: Unicode CLDR b5a68e61ac365706856ea8796585783579c9a3ff (Unicode-DFS-2016) supersedes older hundred concatenations. Original CDATA XML, hashes, native usage references, and structural conversion are retained in unicode_rbnf/cldr-2026-provenance. CDATA converted to legacy rule nodes; [nonzero|zero] becomes n/n+1 plus private remainder helpers so later exact multiples retain the zero suffix. Upstream lexical literals and spacing unchanged; ML joined125 differs from spaced primary usage only in word boundaries. Telugu explicitly prefers CLDR over preserved num2words, including decimals.
+
+2026-10-17 revised candidate:99 digit tables and58 scoped letter-name tables; exact capabilities are in text-words-coverage.json. Malayalam/Telugu cardinals now prefer pinned Unicode CLDR b5a68e61ac365706856ea8796585783579c9a3ff; original data, conversion, native usage citations and full license retained in unicode_rbnf/cldr-2026-provenance. Earlier generators remain bundled for provenance/other languages, not preferred for ml/te. English A/E now use ay/ee with isolated packet punctuation; adjacent English spelling names use comma pauses. Source-specific new alphabet facts/native context and Tabasaran secondary dictionary-transcription tier are retained in sourced-lexical-data.
+
+Current English vowel names: ay and ee. Isolated A/E packets append a period for prosody; explanatory letter-prefix wording removed. Short-token ASR uncertainty is not a reason to inject extra spoken words.
+
+Word apostrophes: preserve NVDA in-word punctuation intent and normalize retained U+2019 to model-supported ASCII apostrophe after word characters (including trailing possessives/combining marks). Explicit character-review names and already spoken NVDA punctuation names remain intact. No textual tick/right tick phrases are reconstructed or suppressed.
+
+2026-10-17 continuation: 60 cardinal converters, 100 complete digit capabilities, two separately declared partial digit tables (Siberian Tatar/Tsakhur 1–9), 60 letter-name tables including partial Bashkir40/Tajik3. Aghul community digit facts and primary Siberian Tatar/Tsakhur evidence are scoped in sourced-lexical-data/resumed-digit-evidence.json. Unverified zero preserved.
+
+Native-unit continuation: uniseg0.10.1, MIT/Unicode licenses and provenance in uniseg/. New isolated primary letter facts: Luxembourgish teaching guide; Serbian standardization decision41; Toraighyrov University Kazakh alphabet table and bounded native letter-noun context. Exact URLs, scope, facts and limits in primary-*-letter-names.json. Crimean/Gagauz Latin candidates are not defaults; no inferred Cyrillic names.
+
+2026-10-17 Mari/Erzya continuation: three explicitly partial source-backed letter tables (33 Meadow Mari,33 Hill Mari,29 Erzya). Small factual mappings/citations and exact withheld cases: sourced-lexical-data/primary-{mhr,mrj,myv}-letter-names.json. No full copyrighted works included. Canonical extended vowel names rejected by retained frontends remain unmapped; no inferred phonetic replacements.
+
+Unpackaged post47/Test285: bounded_cardinals.py independently authored from cited primary numeric facts. Exact unsigned ranges, four enabled languages and withheld Turkmen candidate in sourced-lexical-data/bounded-cardinal-provenance.json.13 finite Uzbek Cyrillic numeral spellings in uz-cardinal-model-lexicon.json; published by Imlo.uz with Lotin.uz attribution. No external implementation copied.
+
+Native composition continuation:Turkmen exact primary Cyrillic numeral lexicon and native nol0;Asturian2021 Academy forms;explicit EFA Aragonese variant;Lengadocian Occitan native dictionary anchors. Eight total bounded unsigned converters. Balayan Armenian100/1000 RBNF correction and primary Kannada25 lexical repair. Exact facts,scope,licenses and excluded source typo in sourced-lexical-data/bounded-cardinal-provenance.json and native-number-composition-repairs.json.
+
+Post48/Test286 follow-up: Kannada21–29 and Armenian lexical forms corrected from explicitly attributed teaching sources; source/method/variant limits in native-number-composition-repairs.json. ba/cv structural rule adaptation only; no lexical rewriting. New Silero typed segment rejection/recovery does not establish pronunciation support.
+
+ConsolidatedUralic:independent arithmetic and small numeric facts,not copiedFSTimplementation. Sourcepins,individual/root license observations,nativeMari corrections and Manipuri blockers in sourced-lexical-data/uralic-cardinal-facts.json;complete gap taxonomy in remaining-coverage-gaps.json. ActualViennaPDFCC-BY-SA3.0notice retained as reference;not claimed publicdomain. No books,sourcegraphs or original explanatory tables bundled.
+
+Unpackaged source after52/Test290: Avar1..999 from individually verified2006native dictionary connectors (primary PDF visually checked);Aghul1..99 from the same community dictionary as accepted digits plus2016composition rules. No2017dialect forms mixed in. Small numeric facts/citations only;no full books or machine-translated dictionary entries shipped. Natural letter names and descriptive fallbacks are separately classified in natural-name-versus-descriptive-fallback.json;MeadowMari remains partial. No native pronunciation acceptance.
+
+Unpackaged priority natural-letter research,18October2026: current Tajik2021
+Resolution268,annex1 section1 supplies35names;sourceG=ге replaces earlierгэ.
+Swahili23single letters plusCH use TIE native teaching names,23corroborated
+visually in Y.I.Rubanza's university journal pp71-72. TIE's explicitly indexed
+me supplies the M omitted from the journal;direct TIE file currentlylogin.
+Danish onlynine native vowel readings;Norwegian only15of29units,including
+dictionary-attestedjodd. No inferred English/Danish substitutions,descriptive
+letter prefixes or native pronunciation acceptance. Finite facts and source URLs
+are in sourced-lexical-data/priority-natural-letter-names-20261018.json.
+Original PDFs,images,website/client files and dictionary responses are not bundled.
+Frisian/Persian mappings unchanged: accessible leads do not yet prove safe new
+orthographic letter-name expansions. Delivered .55/Test293 installers unchanged.
+
+Source-only TTS pronunciation aliases,2026-10-18 follow-up:
+Twenty Latin Crimean Tatar consonants use finite Cyrillic TTS aliases derived from Folio primary letter names and Useinov/Mireev/Sakhadzhiev2005 printedp196 explicit reading table. Nine Norwegian consonants use plain-text aliases with exact existing eSpeak nb letter-name phoneme equality. These are explicitly labeled TTS aliases, not conventional written letter names. No new phoneme engine, generic transliteration, numeric or model edits. See the two *tts-pronunciation-aliases-20261018.json files for finite facts, exact source links, derivations and exclusions. Runtime/audio acceptance is separate from native pronunciation acceptance, which remains false. Delivered55/Test293 and accepted44/Test282 unchanged.
+
+Gagauz follow-up:21Latin consonant names use finite TTS aliases from grade2p8names and MarunevichCentre2016p4literalCyrillic readings,including nativeӂ U04C2 and е. These are explicitly derived pronunciation aliases,not conventional Cyrillic written-name claims. Ten vowels and I-casing unresolved; no runtime/model/numeric changes or native acceptance.
+
+tyv:bounded native-vowel reading policy from explicit original primary pronunciation pages. Identity outputs are native vowel readings,not newly invented expanded spellings or conventional consonant names. Source glyph/font handling,exact pages and exclusions are preserved in tyv-primary-vowel-reading-policy-20261018.json. No neighboring-language substitution.
+
+nog:bounded native-vowel reading policy from explicit original primary pronunciation pages. Identity outputs are native vowel readings,not newly invented expanded spellings or conventional consonant names. Source glyph/font handling,exact pages and exclusions are preserved in nog-primary-vowel-reading-policy-20261018.json. No neighboring-language substitution.
+
+SiberianTatar follow-up:7native vowel readings from original Sagidullin2008alphabetpp17-21,not a neighboringTatar table or conventional-name completeness claim. Exactsourceglyphs retained;contextualУ/Ү and unverified consonant names withheld. No numeric/zero changes.
+
+kv:Bounded Komi-Zyrian native-vowel policy plus source-explicit dottedI reading alias. Explicitly partial,not a completed conventional-name table. See kv-five-language-vowel-policy-20261018.json for exact primary links,pages,source/dialect/retrieval qualifications and withheld units. No neighboring-language substitution,phoneme runtime or generic transliteration.
+
+mdf:Bounded native-vowel policy plus two source-explicit initial-reading TTS aliases. Explicitly partial,not a completed conventional-name table. See mdf-five-language-vowel-policy-20261018.json for exact primary links,pages,source/dialect/retrieval qualifications and withheld units. No neighboring-language substitution,phoneme runtime or generic transliteration.
+
+os:Bounded Iron native-vowel readings plus exact source-glyph compatibility alias. Explicitly partial,not a completed conventional-name table. See os-five-language-vowel-policy-20261018.json for exact primary links,pages,source/dialect/retrieval qualifications and withheld units. No neighboring-language substitution,phoneme runtime or generic transliteration.
+
+xal:Bounded short-native-vowel reading policy from modern school teaching programme. Explicitly partial,not a completed conventional-name table. See xal-five-language-vowel-policy-20261018.json for exact primary links,pages,source/dialect/retrieval qualifications and withheld units. No neighboring-language substitution,phoneme runtime or generic transliteration.
+
+kjh:Bounded literary Khakas vowel policy plus three isolated source-glyph compatibility aliases. Explicitly partial,not a completed conventional-name table. See kjh-five-language-vowel-policy-20261018.json for exact primary links,pages,source/dialect/retrieval qualifications and withheld units. No neighboring-language substitution,phoneme runtime or generic transliteration.
+
+kbd: Explicit native vowel readings and two finite reading aliases, not conventional letter names. Explicitly partial. See kbd-caucasian-kaa-reading-policy-20261018.json for primary page, exact finite mappings and withheld units.
+
+kaa: Nine source-name inputs with finite Cyrillic TTS aliases for retained Cyrillic models. Explicitly partial. See kaa-caucasian-kaa-reading-policy-20261018.json for primary page, exact finite mappings and withheld units.
+
+lez: Four source-explicit isolated native vowel readings; not a completed name table. lez-isolated-vowel-policy-20261018.json documents original page and exclusions.
+
+tab: Four source-explicit isolated native vowel readings; not a completed name table. tab-isolated-vowel-policy-20261018.json documents original page and exclusions.
+
+Ingush source-only follow-up:45actual names from Kodzoev2016p4;12finite multigraph units. DuplicateЕ,absentЁ retained as a source defect; no inventedЁ or LatinI alias. Nativepalochka transcribed to model-supportedӏ;see inh-kodzoev2016-letter-names.json. Delivered56/Test294 unchanged.

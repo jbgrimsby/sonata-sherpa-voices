@@ -1,0 +1,69 @@
+{
+  "purpose": "Native orthographic context for already-sourced letter names. This can prevent the selected model runtime's false-empty cleaning guard without changing phonetics or the marked runtime. Source research only; parent performs model tests.",
+  "cv": {
+    "nativeNoun": "\u0441\u0430\u0441\u043f\u0430\u043b\u043b\u0438",
+    "publishedSpacedVariant": "\u0441\u0430\u0441 \u043f\u0430\u043b\u043b\u0438",
+    "recommendedTemplate": "{letter} \u0441\u0430\u0441 \u043f\u0430\u043b\u043b\u0438",
+    "order": "letter identifier before native noun",
+    "evidence": [
+      {
+        "url": "https://cv.wikipedia.org/w/index.php?title=\u04f2&action=history",
+        "readUrl": "https://cv.wikipedia.org/wiki/\u04f2",
+        "exactShortExample": "\u04f2\u04f3 \u0441\u0430\u0441 \u043f\u0430\u043b\u043b\u0438",
+        "retrieval": "Full native article directly read through web tool2026-10-17; current permalink not extracted. It explicitly states letter name\u04f3."
+      },
+      {
+        "url": "https://cv.wikipedia.org/w/index.php?title=\u0415_(\u0441\u0430\u0441\u043f\u0430\u043b\u043b\u0438)&oldid=663571",
+        "exactShortExample": "\u0415\u0435 \u0441\u0430\u0441 \u043f\u0430\u043b\u043b\u0438",
+        "retrieval": "Native article text read via search result; explicitglyph+noun construction."
+      },
+      {
+        "url": "https://cv.wikipedia.org/w/index.php?title=\u04d0&oldid=603470",
+        "exactShortExample": "\u0423\u043d\u04d1\u043d \u044f\u0447\u04d7 \u2014 \u00ab\u04d1\u00bb",
+        "retrieval": "Fullnative article directly inspected; also identifiesletter as \u0441\u0430\u0441 \u043f\u0430\u043b\u043b\u0438."
+      },
+      {
+        "url": "https://cv.wikipedia.org/w/index.php?title=\u04d6&oldid=871021",
+        "exactShortExample": "\u0423\u043d\u04d1\u043d \u044f\u0447\u04d7 \u2014 \u00ab\u04d7\u00bb",
+        "retrieval": "Fullnative article directly inspected; usesboth\u0441\u0430\u0441\u043f\u0430\u043b\u043b\u0438 and\u0441\u0430\u0441 \u043f\u0430\u043b\u043b\u0438 spellings."
+      },
+      {
+        "url": "https://cv.wikipedia.org/w/index.php?title=\u0421\u0430\u0441\u043f\u0430\u043b\u043b\u0438&oldid=666160",
+        "retrieval": "Native encyclopedic lexicaldefinition explicitly identifies\u0441\u0430\u0441\u043f\u0430\u043b\u043b\u0438 as alphabetic sign/grapheme; search-resulttext inspected."
+      }
+    ],
+    "engineeringApplication": "Template parameter is the selected existing orthographic letter identifier/name; applying the published construction to additional letters is an explicit engineering generalization of a grammatical pattern, not a claim every expanded phrase appeared verbatim. No Russiannoun or phoneticdescription added.",
+    "attribution": "Chuvash Wikipedia contributors, CC-BY-SA4.0; minimal lexical facts/examples only."
+  },
+  "sah": {
+    "nativeNoun": "\u0431\u0443\u0443\u043a\u0443\u0431\u0430",
+    "recommendedTemplate": "{letter} \u0431\u0443\u0443\u043a\u0443\u0431\u0430",
+    "order": "letter identifier before native noun",
+    "evidence": [
+      {
+        "url": "https://sah.wikipedia.org/wiki/\u04ae",
+        "exactShortExample": "\u04ae \u0431\u0443\u0443\u043a\u0443\u0431\u0430",
+        "retrieval": "Native article exactindexed sentence read; directpage fetch failed through web tool. Complete indexed sentence identifies\u04ae as28thalphabetletter."
+      },
+      {
+        "url": "https://edersaas.ru/latviya-homuschut-nd-r-j/",
+        "exactShortExample": "\u2018\u04e8\u2019\u0431\u0443\u0443\u043a\u0443\u0431\u0430\u0442\u0442\u0430\u043d",
+        "sourceType": "Originalnative-language interview, \u042d\u0434\u044d\u0440\u0441\u0430\u0430\u0441 journal",
+        "retrieval": "Full originalHTML successfully retrieved via authorized read-only shell2026-10-17 and inspected asUTF8. Explicit base noun and inflectedforms all present; not snippet-only.",
+        "localFile": "sah-native-interview.html",
+        "sha256": "cbc7ab1943289eeab1cffdaf6bae951f35cfdf9b4a1201ac222af92fd3579e32"
+      },
+      {
+        "url": "https://ykt-dou82.obr.sakha.gov.ru/uploads/1944/829cc023ca54e7a71254c83443eae902c781d8bd.pdf",
+        "exactShortExample": "\u04e8 \u0431\u0443\u043a\u0443\u0431\u0430",
+        "sourceType": "OfficialSakhaeducationportal kindergartenprogramme",
+        "retrieval": "Search-indexedprogramme lists lesson18; directwebfetch unavailable, separate shellattempttimedout. Supportingvariantonly, not claimedPDFread.",
+        "variant": "Uses single\u0443 \u0431\u0443\u043a\u0443\u0431\u0430; retained as sourcevariant, not silentlyequated with standarddoubled\u0443\u0443 spelling."
+      }
+    ],
+    "variantDecision": "Select doubled\u0443\u0443 \u0431\u0443\u0443\u043a\u0443\u0431\u0430 as explicitlypublishednativeWiki/journal form. Single\u0443 \u0431\u0443\u043a\u0443\u0431\u0430 appearsinlocalschoolmaterial; both recorded, no inventedloanwordspelling.",
+    "engineeringApplication": "Samepublishedglyph+noun construction generalizedtoexistingletteridentifiers\u04e9/\u04af/\u0451 as needed. Not a claim each expansion was verbatimsourcephrase, and no phoneticdescription changed.",
+    "attribution": "SakhaWikipedia contributors CC-BY-SA4.0; \u042d\u0434\u044d\u0440\u0441\u0430\u0430\u0441 interview andofficialschoolprogramme attributedabove. Minimal lexicalfacts/examples only."
+  },
+  "validation": "No model/audio tests performed by research agent. Do not report native-sourceverification as runtime success."
+}

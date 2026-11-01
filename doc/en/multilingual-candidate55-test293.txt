@@ -1,0 +1,56 @@
+Audited multilingual PARTIAL candidate: Sonata2026.2.55 / First1.00.703 Test293.
+
+102 catalog entries; 100 bounded cardinal providers (different ranges), 100
+complete digit tables, two partial digit tables (sty/tkr zero unverified),
+66 letter tables/fallbacks including 18 explicitly partial. Twelve languages
+use native grapheme reading, not conventional letter names. Twenty-four lack
+a conventional letter-name table. No all-language or native acceptance claim.
+
+Since .54/Test292: sourced cardinals for os/ku/xal/lbe/dar/lez/inh/abq/ady,
+and literal mni1..20, kbd1..22, tkr1..20. Kabardian is an attributed native
+HTML transcription: original printed scan remains unverified. Rajasthani
+and Tabasaran retain digit fallback. Individual source scopes, scripts and
+exact bounded domains remain in _spokenWords provenance files. General
+vendor/CLDR gates are not promises of every interior cardinal: terminal
+numeric-format rules and signed exceptions are disclosed in the audit.
+
+Fixed provider NoRule/KeyError fallback without losing surrounding text.
+Preserve an unsourced numeric minus as U+2212 rather than a disposable hyphen.
+Silero validates letters, marks, numbers and symbols before inference and
+rejects unsupported input explicitly. NFC canonical composition precedes
+validation. Missing conventional character names queue typed feedback before
+provider creation; following speech/index/done continue. First preserves the
+original CharacterMode packet if any requested name is unavailable, so the
+Sonata guard still applies. Native-reading policy remains explicit.
+
+First282 dot, Chat and Work runtime rules remain unchanged. Shared standalone
+bundles agree, double-expansion and apostrophe/A-E-C fixes remain tested.
+No live NVDA install, restart, focus change, playback or publication.
+These are private test installers with changed runtime normalization, not
+a public release or continuation of earlier human runtime acceptance.
+
+The 102-entry audit records zeros/digits, provider gates, outside-range
+fallbacks, conventional versus descriptive/native reading, and per-model
+frontend acceptance or explicit rejection. Unknown zeros remain raw 0 and
+reject if the selected frontend cannot preserve them; they are not invented.
+No retained Silero profile exists for 45 catalog entries, so frontend/model
+proof is limited to the available 57 entries and 332 fixed-speaker profiles.
+
+Historical51 recognition disagreements: six canonical strings changed,
+45 unchanged. Fresh PCM is not byte-identical to historical files; decoded
+comparison finds the same rate/frame count in all45, correlation >=0.99999994,
+RMS delta <=0.000043902, and25 within one PCM16 step. This supports absence of
+a material new waveform regression in those45, not native correctness.
+Fresh supported ASR is evidence, not native pronunciation acceptance. See
+multilingual-audit-asr-summary.json for actual counts and unresolved cases.
+All synthesis/ASR used modest serial CPU, no unsupported-language ASR loops.
+
+Research leads excluded from implementation: Manipuri2024 primer additional
+nine teaching pages give keyword examples, not verified letter names;
+Tabasaran Genko2005 reproduces older dialectal/archaic material, not a modern
+literary composition rule; the DGU2022 PDF is a syllabus; modern2014 grammar
+original remains unavailable. Rajasthani isolated Lalas fixtures do not justify
+a mixed dialect general converter. No guessed linguistic forms were added.
+
+Known limitations remain actionable; see multilingual-audit-102-contracts.json
+and _spokenWords/sourced-lexical-data/remaining-coverage-gaps.json.

@@ -1,0 +1,57 @@
+Consolidated bounded cardinals and native composition repairs
+
+Eight independently authored unsigned cardinal converters: eu/fy/ast/an/oc
+0..999999;tt-Cyrl/uz-Latn/tk-Latn0..999999999999. Unsupported explicit scripts,
+negative/decimal forms and larger scales retain existing bounded fallback.
+Digit mode remains independently selectable. This is cardinal composition,
+not digit fallback relabeled as completion. No all-language completion claim.
+
+Turkmen now uses thirteen primary-published Cyrillic numeral pairs at the
+restricted Silero boundary. Native journal confirms nol0;existing нол retained,
+superseding the earlier nul candidate. Uzbek retains its thirteen published
+numeral pairs. Other engines receive canonical Latin words;no generic script
+converter or guessed Cyrillic letter names were added.
+
+Asturian follows2021 Academy forms,cientu before remainder and native unu1;
+the previous digit-only uno1 is corrected. Its permitted accented trés remains
+in explicit digit mode. Aragonese is explicitly the EFA proposal variant,
+using source-listed uno/quatro and ventiquatro;not a claim of2023 Academy
+orthography. Occitan is Lengadocian/classical:hyphenated vint-e-un,plural
+cents before remainder,but dos cent mila200000 per primary dictionary.
+
+Two primary-backed general repairs:Armenian omits one before hundred/thousand
+and separates higher hundred counts;Kannada shared25 entry is ಇಪ್ಪತ್ತೈದು,
+fixing25/125/225/etc. Kannada's existing explicitಒಂದು before125 remains.
+These correct source defects independently of ASR;recognition remains unresolved.
+Original vendor notices/licenses retained;local data changes documented.
+
+Regression:Sonata122 passed,1 gatedskip,6018 subtests;First219 passed,1964
+subtests on an undisplayed desktop. Standalone processors agree;explicit
+character/digit choices,commands,apostrophes and letter fixes remain intact.
+Earlier32480 Tatar/Uzbek frontend checks across32 profiles passed;new5041
+Turkmen/Armenian/Kannada checks across6 profiles also pass,with no alphabetic
+loss. New stage11 nonzero Silero clips(including4 old controls) plus4 Aragonese
+eSpeak clips. Local eSpeak inventory lacks Asturian,Occitan,Frisian,Tajik.
+
+New stage ASR:11 supported clips disagree,4 Aragonese clips lack a supported
+Whisper language,2 language rows lack a local eSpeak voice. No native
+pronunciation acceptance. Turkmen217685 is recognized as217.685;grouping
+notation is kept ambiguous,not automatically accepted. Historical51 unresolved
+cases remain immutable;Armenian112/Kannada132 now have separately proven source
+repairs,not a claim that their ASR disagreements are solved. Regenerated old
+controls need not match historical PCM hashes;no byte-identity claim is made.
+All model/ASR jobs serialized BelowNormal;retained ORT intra-op2,WhisperCPU1.
+
+Exact coverage:102 catalog codes;68 bounded cardinal capabilities;34 codes
+without a cardinal converter;100 complete digit capabilities;2 partial digit
+tables(sty/tkr zero unverified);66 letter tables,20 explicitly partial.
+Coverage-label correction:36 codes have no letter-name table,comprising24
+conventional-name source gaps plus12 groups with native-reading unit policies.
+The earlier24 figure counted the first group only. Native-unit preservation
+does not establish complete character-name or native pronunciation coverage.
+
+All provenance and excluded/ambiguous facts are bundled in sourced-lexical-data.
+No source books,definitions or copied number-library implementation included.
+Accepted44/Test282 and all earlier candidates remain preserved. No live NVDA
+install,restart,focus change,playback,push or publication. This remains an
+unaccepted partial test candidate. Installed versions stay unchanged.

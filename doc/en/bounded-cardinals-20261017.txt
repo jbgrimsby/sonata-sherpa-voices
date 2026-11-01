@@ -1,0 +1,33 @@
+Unpackaged work after Sonata47 / FirstTest285
+
+Four independently authored unsigned cardinal converters now replace digit
+fallback within explicitly researched bounds: Basque/Frisian0..999999;
+TatarCyrillic/UzbekLatin0..999999999999. New rules cover actual cardinal
+composition, not a digit fallback relabeled as completion. Larger quantities,
+negative numbers and decimals retain existing fallback behavior. Existing
+identifiers, leading-zero policy and protected date/time forms stay bounded.
+No claim of all signed/scaled cardinal forms or native pronunciation acceptance.
+
+Tatar uses fused11..19. Basque follows first-listed standard forms and tested
+eta boundaries. Frisian uses sechtjin/sechtich and grouped cardinal pronunciation,
+not special year readings. Uzbek uses thirteen individually published Cyrillic
+numeral spellings only at the restricted Silero model boundary; other engines
+receive canonical Latin words. Existing apostrophe/letter-name fixes preserved.
+
+Turkmen Latin algorithm is implemented/tested but NOT enabled: new emitted words
+need verified native Cyrillic lexical equivalents for retained models, and nul
+vs existing digit nol requires explicit source reconciliation. Asturian/Aragonese
+orthography conflicts and Occitan variety/primary enumeration remain pending.
+No generic transliterator, invented linguistic form or model change introduced.
+
+Coverage now64 bounded cardinal capabilities,100 complete digit capabilities,
+two partial digit tables,66 letter tables across102 codes.38 codes have no
+cardinal converter at all; the new ranges above remain limited.24 codes still
+have no letter table;20 letter tables explicitly partial. sty/tkr zero unverified.
+Detailed source facts, rules, limits and pending decisions are bundled in
+sourced-lexical-data/bounded-cardinal-provenance.json and
+sourced-lexical-data/uz-cardinal-model-lexicon.json.
+
+Do not rebuild using an existing filename.47/Test285 installers remain immutable
+snapshots; the next consolidated package must receive a distinct new version.
+No installed-version, live NVDA, focus, dot/Chat/Work or publication changes.

@@ -1,0 +1,424 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Phonon TTS - WebAssembly Demo</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: system-ui, sans-serif; max-width: 640px; margin: 40px auto; padding: 0 20px; background: #111; color: #ddd; }
+  .subtitle { color: #888; margin-bottom: 24px; }
+  .subtitle a { color: #60a5fa; }
+  .section { margin-bottom: 20px; }
+  label { display: block; font-weight: 600; margin-bottom: 6px; color: #ccc; }
+  select, textarea, button { font-family: inherit; font-size: 14px; }
+  select { padding: 6px 10px; border: 1px solid #444; border-radius: 4px; background: #222; color: #ddd; }
+  textarea { width: 100%; padding: 10px; border: 1px solid #444; border-radius: 4px; resize: vertical; background: #1a1a1a; color: #ddd; }
+  button { padding: 10px 24px; background: #2563eb; color: #fff; border: none; border-radius: 4px; cursor: pointer; }
+  button:disabled { background: #334155; color: #64748b; cursor: not-allowed; }
+  button:hover:not(:disabled) { background: #1d4ed8; }
+  #status { margin-top: 12px; padding: 10px; background: #1a1a2e; border: 1px solid #333; border-radius: 4px; font-size: 13px; white-space: pre-wrap; color: #aaa; }
+  .progress-bar { width: 100%; height: 6px; background: #333; border-radius: 3px; margin-top: 6px; overflow: hidden; }
+  .progress-bar .fill { height: 100%; background: #2563eb; transition: width 0.2s; }
+  audio { width: 100%; margin-top: 12px; }
+  .controls { display: flex; flex-wrap: wrap; gap: 10px; align-items: end; }
+  .controls .section { margin-bottom: 0; }
+  #visualizer { width: 100%; height: 140px; margin-top: 16px; display: block; }
+  .slider-section { margin-bottom: 0; margin-left: auto; }
+  .slider-section label { display: block; font-weight: 600; margin-bottom: 6px; color: #ccc; }
+  .slider-section input[type="range"] { width: 120px; vertical-align: middle; }
+  .slider-section .slider-value { color: #aaa; font-size: 14px; margin-left: 4px; }
+</style>
+</head>
+<body>
+
+<p class="subtitle"><a href="https://github.com/gradium-ai/xn-ptts" target="_blank">Phonon</a> running in the browser via WebAssembly, with the <a href="https://www.npmjs.com/package/phonon-tts" target="_blank">phonon-tts</a> package</p>
+
+<div class="section">
+  <label for="text">Text to speak</label>
+  <textarea id="text" rows="3">This is a test of on-device text to speech, running entirely in your browser.</textarea>
+</div>
+
+<div class="controls">
+  <div class="section">
+    <label for="voice">Voice</label>
+    <select id="voice" disabled><option>default</option></select>
+  </div>
+  <div class="section">
+    <label for="quant">Quantization</label>
+    <select id="quant"></select>
+  </div>
+  <div class="section">
+    <label for="device">Device</label>
+    <select id="device"><option value="cpu">cpu</option><option value="webgpu">webgpu</option><option value="auto">auto</option></select>
+  </div>
+  <button id="load-btn" disabled>Load Weights</button>
+  <button id="generate-btn" style="display:none">Generate</button>
+  <button id="stop-btn" style="display:none" disabled>Stop</button>
+  <div class="slider-section">
+    <label for="temperature">Temperature <span id="temp-value" class="slider-value">0.3</span></label>
+    <input type="range" id="temperature" min="0.1" max="1.0" step="0.1" value="0.3">
+  </div>
+</div>
+
+<div class="progress-bar" id="progress-bar" style="display:none"><div class="fill" id="progress-fill"></div></div>
+<div id="status"></div>
+<canvas id="visualizer"></canvas>
+<div id="audio-container"></div>
+
+<script type="module">
+const statusEl = document.getElementById('status');
+const loadBtn = document.getElementById('load-btn');
+const btn = document.getElementById('generate-btn');
+const stopBtn = document.getElementById('stop-btn');
+const voiceSelect = document.getElementById('voice');
+const quantSelect = document.getElementById('quant');
+const deviceSelect = document.getElementById('device');
+const progressBar = document.getElementById('progress-bar');
+const progressFill = document.getElementById('progress-fill');
+const canvas = document.getElementById('visualizer');
+const canvasCtx = canvas.getContext('2d');
+const tempSlider = document.getElementById('temperature');
+const tempValue = document.getElementById('temp-value');
+
+tempSlider.addEventListener('input', () => {
+  tempValue.textContent = tempSlider.value;
+});
+
+// `make demo MODEL_DIR=...` links a model folder as `model/` and describes it in `model.json`:
+// a static server cannot list a directory, so the page cannot find the weights and voices
+// itself. Without `model.json` the page loads the package's default model. Fetched before the
+// module script below runs anything else, so the load button only enables once the page knows
+// what it would download.
+let demoModel = null;
+function updateLoadBtnLabel() {
+  const bytes = demoModel?.sizes[quantSelect.value];
+  loadBtn.textContent = bytes ? `Load Weights (${Math.round(bytes / 1e6)} MB)` : 'Load Weights';
+}
+quantSelect.addEventListener('change', updateLoadBtnLabel);
+try {
+  const res = await fetch('model.json');
+  if (!res.ok) throw new Error(`model.json: HTTP ${res.status}`);
+  demoModel = await res.json();
+  const quants = Object.keys(demoModel.model.weights);
+  quantSelect.innerHTML = quants.map((q) => `<option value="${q}">${q}</option>`).join('');
+  quantSelect.value = quants.includes('q8') ? 'q8' : quants[0];
+  loadBtn.disabled = false;
+  updateLoadBtnLabel();
+} catch {
+  demoModel = null;
+  quantSelect.innerHTML = ['q8', 'f32'].map((q) => `<option value="${q}">${q}</option>`).join('');
+  quantSelect.value = 'q8';
+  loadBtn.disabled = false;
+  statusEl.textContent = 'Loads the default model from the Hugging Face Hub.';
+}
+
+function log(msg) {
+  statusEl.textContent = msg;
+  console.log(msg);
+}
+
+function showProgress(pct) {
+  progressBar.style.display = 'block';
+  progressFill.style.width = pct + '%';
+}
+
+function hideProgress() {
+  progressBar.style.display = 'none';
+}
+
+// ---- Visualizer ----
+let analyser = null;
+let animFrameId = null;
+
+const BAR_COUNT = 32;
+const SEG_COUNT = 16;
+const SEG_GAP = 2;
+
+function resizeCanvas() {
+  canvas.width = canvas.clientWidth * devicePixelRatio;
+  canvas.height = canvas.clientHeight * devicePixelRatio;
+}
+resizeCanvas();
+window.addEventListener('resize', resizeCanvas);
+
+function segmentColor(segIndex, totalSegs) {
+  const t = segIndex / (totalSegs - 1); // 0 = bottom, 1 = top
+  if (t < 0.1) return '#e03030';       // red
+  if (t < 0.25) return '#e07020';      // orange
+  return '#30c040';                     // green
+}
+
+function makeAnalyser(ctx) {
+  const a = ctx.createAnalyser();
+  a.fftSize = 1024;
+  a.minDecibels = -90;
+  a.maxDecibels = -10;
+  a.smoothingTimeConstant = 0.5;
+  return a;
+}
+
+function drawBars() {
+  animFrameId = requestAnimationFrame(drawBars);
+
+  const w = canvas.width;
+  const h = canvas.height;
+  canvasCtx.fillStyle = '#111';
+  canvasCtx.fillRect(0, 0, w, h);
+
+  if (!analyser) return;
+
+  const freqData = new Uint8Array(analyser.frequencyBinCount);
+  analyser.getByteFrequencyData(freqData);
+
+  const barWidth = Math.floor(w / BAR_COUNT);
+  const gap = 2 * devicePixelRatio;
+  const innerBarW = barWidth - gap;
+  const segH = Math.floor(h / SEG_COUNT);
+  const segGap = SEG_GAP * devicePixelRatio;
+  const innerSegH = segH - segGap;
+
+  // Use only the lower half of the spectrum (most relevant for speech)
+  const usableBins = Math.floor(freqData.length / 2);
+  const binsPerBar = Math.max(1, Math.floor(usableBins / BAR_COUNT));
+
+  for (let i = 0; i < BAR_COUNT; i++) {
+    // Peak (not average) of the frequency bins for this bar — more visible
+    let peak = 0;
+    const startBin = i * binsPerBar;
+    for (let b = 0; b < binsPerBar; b++) {
+      peak = Math.max(peak, freqData[startBin + b]);
+    }
+    const litSegs = Math.round((peak / 255) * SEG_COUNT);
+
+    const x = i * barWidth + gap / 2;
+
+    for (let s = 0; s < litSegs; s++) {
+      const y = h - (s + 1) * segH + segGap / 2;
+      canvasCtx.fillStyle = segmentColor(s, SEG_COUNT);
+      canvasCtx.fillRect(x, y, innerBarW, innerSegH);
+    }
+
+    // Draw dim segments above the lit ones
+    for (let s = litSegs; s < SEG_COUNT; s++) {
+      const y = h - (s + 1) * segH + segGap / 2;
+      canvasCtx.fillStyle = '#191919';
+      canvasCtx.fillRect(x, y, innerBarW, innerSegH);
+    }
+  }
+}
+
+function startVisualizer() {
+  if (animFrameId) cancelAnimationFrame(animFrameId);
+  drawBars();
+}
+
+// ---- TTS ----
+import { PhononTTS, encodeWav, concatPcm } from './phonon-tts/index.js';
+
+// The language the demo normalizes its input as. The package requires one: the spoken forms
+// of `@`, `+` and `=` differ per language, so there is nothing safe to default to.
+const LANG = 'en';
+
+let tts = null;
+let audioCtx = null;
+let replayAudioCtx = null;
+let generating = false;
+let activeSpeech = null;
+let stopped = false;
+let audioUrl = null;
+let playbackTimer = null;
+
+function formatFeatures(f) {
+  // Show every flag with a clear on/off marker. Wasm builds normally
+  // only enable simd128, but listing avx/neon/f16c too makes it obvious
+  // when one of them is actually active (e.g. in a native re-build).
+  const flags = ['avx', 'neon', 'simd128', 'f16c'];
+  return 'CPU features: ' + flags.map(k => `${k}=${f[k] ? 'on' : 'off'}`).join(' ');
+}
+
+function onProgress({ file, loaded, total, cached }) {
+  const mb = (n) => (n / 1e6).toFixed(1);
+  if (cached) {
+    log(`${file}: from cache (${mb(loaded)} MB)`);
+  } else if (total) {
+    log(`${file}: ${Math.round(loaded / total * 100)}% (${mb(loaded)} / ${mb(total)} MB)`);
+    showProgress(loaded / total * 100);
+  } else {
+    log(`${file}: ${mb(loaded)} MB`);
+  }
+}
+
+async function loadWeights() {
+  loadBtn.disabled = true;
+  quantSelect.disabled = true;
+  deviceSelect.disabled = true;
+  try {
+    log('Downloading tokenizer and model...');
+    tts = await PhononTTS.load({
+      lang: LANG,
+      quant: quantSelect.value,
+      device: deviceSelect.value,
+      model: demoModel?.model,
+      onProgress,
+    });
+  } catch (e) {
+    log('Error: ' + e.message);
+    loadBtn.disabled = false;
+    quantSelect.disabled = false;
+    deviceSelect.disabled = false;
+    return;
+  } finally {
+    hideProgress();
+  }
+  voiceSelect.innerHTML = tts.voices
+    .map(v => `<option value="${v}">${v[0].toUpperCase() + v.slice(1)}</option>`)
+    .join('');
+  voiceSelect.disabled = false;
+  loadBtn.style.display = 'none';
+  btn.style.display = '';
+  stopBtn.style.display = '';
+  log(`Ready! Enter text and click Generate.\n${formatFeatures(tts.features)}\nDevice: ${tts.device} (${tts.deviceReason}), threads: ${tts.threads} (${tts.threadsReason})`);
+}
+
+async function generate() {
+  const text = document.getElementById('text').value.trim();
+  if (!text || generating) return;
+
+  generating = true;
+  stopped = false;
+  clearTimeout(playbackTimer);
+  btn.disabled = true;
+  stopBtn.disabled = false;
+  if (audioUrl) URL.revokeObjectURL(audioUrl);
+  audioUrl = null;
+  document.getElementById('audio-container').replaceChildren();
+  const sampleRate = tts.sampleRate;
+  const startTime = performance.now();
+  let firstChunkTime = null;
+  const chunks = [];
+
+  // AudioContext must be created/resumed from a user gesture. Close the last ones first:
+  // browsers cap how many can be open at once.
+  closeAudioContext(audioCtx);
+  closeAudioContext(replayAudioCtx);
+  replayAudioCtx = null;
+  audioCtx = new AudioContext({ sampleRate });
+  analyser = makeAnalyser(audioCtx);
+  analyser.connect(audioCtx.destination);
+  startVisualizer();
+
+  log(`Loading voice ${voiceSelect.value} and generating...`);
+  const speech = activeSpeech = tts.stream(text, {
+    voice: voiceSelect.value,
+    temperature: parseFloat(tempSlider.value),
+  });
+  let nextStartTime = 0;
+  try {
+    for await (const chunk of speech) {
+      if (stopped) break;
+      if (firstChunkTime === null) {
+        firstChunkTime = performance.now() - startTime;
+        nextStartTime = audioCtx.currentTime;
+        log('Generating speech...');
+      }
+      nextStartTime = Math.max(nextStartTime, audioCtx.currentTime);
+      const buf = audioCtx.createBuffer(1, chunk.length, sampleRate);
+      buf.getChannelData(0).set(chunk);
+      const src = audioCtx.createBufferSource();
+      src.buffer = buf;
+      src.connect(analyser);
+      src.start(nextStartTime);
+      nextStartTime += chunk.length / sampleRate;
+      chunks.push(chunk);
+    }
+    const stats = await speech.done;
+    if (stopped || stats.cancelled) {
+      log('Stopped. Enter text and click Generate to speak again.');
+      return;
+    }
+
+    const totalMs = performance.now() - startTime;
+    const durationSec = stats.samples / sampleRate;
+    const f = (x, d = 1) => (x == null ? '?' : x.toFixed(d));
+    log([
+      `Generated ${f(durationSec, 2)}s of audio in ${f(totalMs / 1000, 2)}s ` +
+        `(RTF=${durationSec > 0 ? f(totalMs / 1000 / durationSec, 4) : '?'}, ` +
+        `first audio: ${f(firstChunkTime == null ? null : firstChunkTime / 1000, 2)}s)`,
+      `Text: ${stats.tokens} tokens in ${stats.chunks} chunk(s), prompted in ${f(stats.promptMs, 0)}ms`,
+      `Decode steps: ${stats.frames ?? 0}, avg ${f(stats.stepMs?.avg)}ms (min ${f(stats.stepMs?.min)}, max ${f(stats.stepMs?.max)})`,
+      formatFeatures(tts.features),
+    ].join('\n'));
+
+    // Create WAV download/replay element
+    const url = audioUrl = URL.createObjectURL(encodeWav(concatPcm(chunks), sampleRate));
+    const container = document.getElementById('audio-container');
+    container.innerHTML = '';
+    const audio = document.createElement('audio');
+    audio.controls = true;
+    audio.src = url;
+    container.appendChild(audio);
+    hookAudioElement(audio, sampleRate);
+  } catch (e) {
+    log('Error: ' + e.message);
+    console.error(e);
+  } finally {
+    btn.disabled = false;
+    activeSpeech = null;
+    generating = false;
+    // Partial audio can still be playing after completion or a generation error.
+    if (stopped || nextStartTime <= audioCtx.currentTime) {
+      stopBtn.disabled = true;
+    } else {
+      playbackTimer = setTimeout(() => {
+        stopBtn.disabled = true;
+      }, (nextStartTime - audioCtx.currentTime) * 1000);
+    }
+  }
+}
+
+function closeAudioContext(context) {
+  if (context && context.state !== 'closed') context.close().catch(() => {});
+}
+
+function stopSpeech() {
+  stopped = true;
+  clearTimeout(playbackTimer);
+  activeSpeech?.cancel();
+  closeAudioContext(audioCtx);
+  document.querySelector('#audio-container audio')?.pause();
+  stopBtn.disabled = true;
+  log(generating ? 'Stopping...' : 'Stopped. Enter text and click Generate to speak again.');
+}
+
+function hookAudioElement(audio, sampleRate) {
+  // Set up the audio graph eagerly so it's ready when the user hits play
+  replayAudioCtx = new AudioContext({ sampleRate });
+  const replayAnalyser = makeAnalyser(replayAudioCtx);
+  const replaySource = replayAudioCtx.createMediaElementSource(audio);
+  replaySource.connect(replayAnalyser);
+  replayAnalyser.connect(replayAudioCtx.destination);
+
+  audio.addEventListener('play', () => {
+    clearTimeout(playbackTimer);
+    closeAudioContext(audioCtx);
+    stopBtn.disabled = false;
+    if (replayAudioCtx.state === 'suspended') replayAudioCtx.resume();
+    analyser = replayAnalyser;
+    startVisualizer();
+  });
+  // Pausing manually and reaching the end both fire this event.
+  audio.addEventListener('pause', () => {
+    if (!generating) stopBtn.disabled = true;
+  });
+}
+
+loadBtn.addEventListener('click', loadWeights);
+btn.addEventListener('click', generate);
+stopBtn.addEventListener('click', stopSpeech);
+
+// Start the render loop (draws empty bars until audio plays)
+startVisualizer();
+</script>
+</body>
+</html>

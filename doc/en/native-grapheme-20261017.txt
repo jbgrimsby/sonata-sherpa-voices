@@ -1,0 +1,36 @@
+Native-unit multilingual continuation — 2026.2.46
+
+Character spelling previously inserted spaces inside combining-vowel units and
+conjoining Hangul Jamo. It now preserves Unicode16 extended grapheme clusters
+and canonical NFC forms for twelve native-reading language codes. The later
+symbol pass preserves attached marks while isolated mark review remains named.
+Ordinary Latin/English spelling and the accepted apostrophe handling stay intact.
+Serbian Latin dž/lj/nj are explicit native alphabet units, confined to spelling.
+
+New source-backed names: Luxembourgish A–Z (accents pending); Serbian Cyrillic
+and Latin, including the authoritative ђе/је/ље/ње/ће/џе names; Kazakh Cyrillic42.
+Five isolated Kazakh vowel names hit both retained frontend guards. Sourced
+native letter-noun context fixes those failures without respelling the vowels.
+Primary names and context inference are separately retained in lexical evidence.
+
+Coverage: 102 languages, 60 cardinal converters, 100 complete digit capabilities,
+two partial digit tables, 63 letter-name tables (some partial). Native unit
+boundaries are not a complete character-reading dictionary or pronunciation
+approval. Crimean Tatar/Gagauz Latin source tables are retained as candidates,
+withheld from defaults because all62 values fail the retained Cyrillic frontend.
+Karakalpak's source PDF currently returns403; no Cyrillic names are inferred.
+
+The independent processors match. Accepted Sonata .44/First Test282 and the
+unaccepted .45/Test283 installers remain preserved. First dot/Chat/Work runtime
+and rules are unchanged. No live NVDA install/restart/focus change or publication.
+
+Vendored uniseg0.10.1: only the eight pure-Python modules required by grapheme
+segmentation, with MIT and Unicode licenses and source/hash provenance. Internal
+imports are package-relative; distribution metadata lookup removed. Segmentation
+algorithm/property tables unchanged; all1093 official Unicode tests pass in each
+addon. No global Python dependency, binary extension or model runtime was changed.
+
+CPU evidence clarification: model jobs were serialized. Process environment caps
+were one, but the retained adapted ONNX runtimes explicitly configure two intra-op
+threads. Offline Whisper explicitly uses one CPU thread. Earlier one-thread
+wording described environment limits, not a measured ONNX thread count.

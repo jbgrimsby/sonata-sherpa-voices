@@ -1,0 +1,399 @@
+<!doctype html>
+<html lang="kmr">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Sonata Sherpa Voices Rêberê Bikarhêner</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+
+
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>Rêberê Bikarhêner</h2>
+<p><strong>Ji bo mirî Raquel Vega hatiye pîrozkirin.</strong></p>
+<p><strong>Weşana pêşxistinê:</strong> Ev rêber guhertinên pejirandî yên ji bo 2026.4 têne amadekirin vedibêje. Weşana belavkirî 2026.3 ye; hin taybetmendiyên jêrîn hîn di wê de nînin. Cudahî li <a href="#whats-new-2026-4">Nû di 2026.4 de</a> bibîne.</p>
+<p id="translation-review-status"><strong>Kontrola wergeran:</strong> Beşdariyên berê yên holendî û tirkî krediyên kontrola axêverên zikmakî diparêzin. Zêdekirinên 2026.4 bi alîkarî hatine wergerandin û hîn kontrola zikmakî nehatine kirin.</p>
+<p>Welcome to Sonata Sherpa Voices. Ev add-on ji bikarhênerên NVDA a fireh ên dengên ku li ser komputera xwe dimeşin, ji dengên bi lez ji bo bikaranîna screen-reader rojane ji bo dengên bi kalîte bilind ji bo xwendina berdewam. Ev jî destûrê dide te ji bo afirandina dengên Pocket ji tomarên hilbijartina xwe.</p>
+<p>Sonata birêvebirê modela pêkanîn, birêvebirê dengê Pocket, kontrolên rêje û pitch yên serbixwe, guhertina ziman a otomatîk û alîkarê dengê yê cuda ye ku ji bo guhdarkirina NVDA hatiye dîzaynkirin.</p>
+<p><strong>Krediya koda bi pakêtê re:</strong> Pêşberê xwecihî yê bilêvkirina îngilîzî ji bo Kokoro û Paradee <a href="https://github.com/Lyrcaxis/MisakiSharp">MisakiSharp by Lyrcaxis and contributors</a> di bin Apache 2.0 de bi kar tîne. Pêçeka NativeAOT ya serbixwe beşên .NET Runtime bi lîsansa MIT dihewîne; sazkirina .NET ne pêwîst e. Lîsans û agahdariyên resen li <code>resources/licenses</code> ne; li <a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a> binêre. Mercên modelên daxistî di Hûrgiliyên rêvebera dengan de dimînin.</p>
+<p>Piştî ku modelek hatiye daxistin, hemû axaftin li herêmî tê çêkirin û pêdivî bi pêwendiyeke înternetê nîne. Pêdivî bi pêwendiyeke înternetê heye tenê ji bo lêgerîna kataloga modelê, daxistina model û pêşbînîyan, bidestxistina dengên Pocket, an sazkirinê pêkhateyên veguhastina AI yên bijartî.</p>
+<h2>Pêdiviyên</h2>
+<ul>
+<li>NVDA 2026.1 an piştî.</li>
+<li>Versiyoneke 64-bit a Windows a ku ji aliyê NVDA ve tê destekirin.</li>
+<li>Ji bo modelên ku hûn hilbijêre, cihê diskê ya gengaz e. Mezinahiya model û pêdiviyên pêvajoyê gelek cuda ye.</li>
+<li>Têkiliya înternetê dema daxistina modelan, pêşbînî, dengên Pocket, an pêkhateyên sererastkirina AI yên bijartî.</li>
+</ul>
+<p>Modelên zûtir an biçûktir bi gelemperî ji bo echo keyboard, navigation diyalog, û karên din yên interaktiv screen-reader baştir in. modelên mezin dikarin dengê baştir, lê dikarin dirêjtir ji bo dest bi axaftina, bi taybetî li ser pêvajoyeke pitir.</p>
+<p>Ev add-on li ser komputera kevin hatiye çêkirin û testkirin. Heta li ser wê sîstema, modelên mezintir wek Pocket ji bo bikaranîna rojane NVDA bi qasî rehet bûn. Performance li gorî komputera û dengê cuda ye, ji ber vê yekê modelên ku hûn li ber xwe didin, ji bilî ku li gorî ku modeleke mezintir dê pir hêdî be, ceribandin.</p>
+<h2>Sazkirinê</h2>
+<ol>
+<li>Vekirina <code>.nvda-addon</code> pakêt.</li>
+<li>Destûr bide ku NVDA ji bo sazkirina add-on.</li>
+<li>NVDA dema ku tê xwestin ji nû ve dest pê bike.</li>
+</ol>
+<p>Modelên axaftinê li derveyî xwe yên zêde-onê tên veşartin. Ev destûrê dide ku modelên sazkirinê ji nûjenkirina zêde-onê re bijîn. Sazkirinê ya zêde-onê bi awayekî otomatîk modeleke axaftinê saz nake.</p>
+<p id="long-path-setup">Gava ku Sonata dest pê dike, ew bêdeng kontrol dike ka piştgirîya riya dirêj a Windows-ê çalak e. Ger mîheng neçalak be, Sonata diyar dike ku dibe ku sazkirina dengê neuralî têk biçe û pêşkêşî dike ku wê bi destûra rêveberê çalak bike. Piştî ku mîheng were çalak kirin, Sonata pêşniyar dike ku Windows-ê ji nû ve dest pê bike da ku guhertin bandor bike. Ger piştgiriya riya dirêj jixwe çalak be, tu peyam xuya nake û mîhenga pergalê nayê guhertin.</p><p>Di serî de, eger model neyê sazkirin, Sonata pirsî ku hûn dixwazin ku Rêveberê Dengê vekirin. Ji bo destpêkirina sazkirinê dengê hilbijêre Erê. Tu jî dikarî rêveberê piştre ji menuya Amûrên NVDA vekir.</p>
+<h2>Sazkirin a modela axaftinê</h2>
+<ol>
+<li>Menûya NVDA veke.</li>
+<li>Amûrên vekirî.</li>
+<li>Hilbijêre <strong>Sonata Sherpa Voice Manager</strong>.</li>
+<li>Biçe ser <strong>Dengên daxistinê</strong> kategoriyê.</li>
+<li>Li benda kataloga ji bo barkirinê.</li>
+<li>Modelek ji <strong>Modelên hene</strong> lîsteya.</li>
+<li>Bişîne Enter an hilbijêre <strong>Sazkirin</strong>.</li>
+<li>Li benda daxistin û sazkirina bi dawî bibe.</li>
+<li>Kolona Status ya modelê ji Available to Installed guhert.</li>
+<li>Modelên din ên ku hûn dixwazin saz bikin, paşê Bigire (Close) hilbijêrin.</li>
+<li>Ger guhertinên dengê pêwîstî bi ji nû ve destpêkirinê, Sonata pirsî ku gelo divê NVDA ji nû ve destpêkirin.</li>
+</ol>
+<p>Lîsteya Models Available dide zanîn ku çiqas modelan niha têne nîşandan û hejmara giştî ya di kataloga de. Her rêze name model, ziman, malbata model, kalîte, hejmara axaftvanan, û rewşa sazkirina tê de.</p>
+<section id="hosted-models"><h3>Modelên Silero, Ito, STEER, SupraTTS û AuroraTTS ku cuda tên mêvandarkirin</h3><p>Ev model bi kontrolên asayî yên daxistinê di rêveberê dengan de, bê hesabê Hugging Face, tên sazkirin. Katalog pelên modelê yên bi guhertoyan ku Sonata li GitHub mêvandar dike bi kar tîne û arşîv û her pelê kontrol dike. Giraniyên modelê cuda tên daxistin û qet di pêvekê de nînin.</p><p>STEER xwedî 200 dengên sabît ên îngilîzî ye; Ito modelên nêr û mê yên cuda heye; SupraTTS û AuroraTTS her yek dengê îngilîzî yê sabît ê yekane heye. Ev model klonkirina dengê nakin. Silero ji bo zimanan tomarên cuda dide ku li cihê guncaw pelên akustîk parve dikin. Pêvajoyên heyî yên ketinê, betalkirin û girtina vebijarkî ya modelên barkirî tên bikaranîn.</p><p>Model lîsansên cuda hene. Berî daxistin an bikaranînê Hûrguliyên (Details) her modelê kontrol bikin; daxistin agahdariyên têkildar jî dihewîne.</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Phonon 31M English di malbata Phonon de heye. Modela giştî Q8 û dengê wê yê yekane yê standard rasterast ji depoya fermî, bê hesab û bi kontrola mezinahî û kontrolkomê tên daxistin. Hawîrdora xwemalî ya Rust dengê bi alîkar, pêvajoya nivîsê, betalkirin û girtina vebijarkî ya modelên heyî yên Sonata dişîne. Ev guhertoya Windows CPU-ya asta x86-64-v3/AVX2 dixwaze. Klonkirina ewrê an modelên cuda yên 40M bi gihîştina sînorkirî zêde nake û model an motorên Pocket naguherîne.</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Noa Hebrew di VITS / Piper de ji bo îbranî (Îsraîl) heye. Modela akustîk a eslî û pêşpêvajoya bilêvkirinê ya renikud a lihevhatî ji depoyên fermî, bê hesab û bi kontrola mezinahî û kontrolkomê tên daxistin. Ev dengekî îbranî yê zêde ye, ne cîgirê SASPEECH; her du pêşpêvajoyên xwe yên cuda diparêzin. Noa pêvajoya hejmar û tîpan, dengê cîgir ji bo îngilîziya tevlihev, betalkirin û girtina vebijarkî ya modelên heyî bi kar tîne. Axêverê îngilîzî LJSpeech ê modela eslî di vê profîla îbranî de nayê pêşkêşkirin. Qalîteya bilêvkirina xwemalî serbixwe nehatiye kontrolkirin.</p></section>
+<h3>Arbo MCU bi îngilîzî û îndonezî</h3>
+<p><strong>Arbo MCU</strong> di malbata heyî <strong>sanoTTS</strong> de wek modelên cuda ji bo îngilîzî (Dewletên Yekbûyî) û îndonezî heye. Her yek dengekî sabît dide, bê klonkirin. Rêveber pakêta piçûk a gelemperî dadixe û di sazkirinê de dike pakêteke dengê ya nêzî 3 MB. Ew bingeha sanoTTS ya heyî, xebitandina hejmar/tîpan, lez, bilindahiya deng, betalkirin, guhertina ziman û hiştina modelan di bîrê de ya bijarte bi kar tîne. Hesab, PyTorch an hawîrdora xebatê ya din ne pêwîst e. Kredî û merc di <strong>Hûrgilî</strong> û agahdariyên daxistî de ne.</p>
+<h3>Paradee English 1.2</h3>
+<p><strong>Paradee 8M English</strong> di bin <strong>Kokoro</strong> de ye. 1.2 çar dengên sabît dide: Heart (<code>af_heart</code>) û Puck (<code>am_puck</code>) bi bilêvkirina amerîkî, Isabella (<code>bf_isabella</code>) û Fable (<code>bm_fable</code>) bi ya brîtanî. Bi <strong>Axaftvan</strong> hilbijêre. Heart wek standard dimîne. Sazkirinên heyî bi nûkirina normal a modelê wan distînin; sazkirina tomarek duyem a Paradee ne pêwîst e. Ev model klonkirinê nade.</p>
+<h3>Leokani English</h3>
+<p><strong>Leokani 7M English</strong> di malbata <strong>Leokani</strong> de ye. Dengekî sabît ê jina amerîkî dadixe, bê hesab an PyTorch. Xebitandina hejmar/tîpan, lez, bilindahiya deng, betalkirin û hiştina modelan di bîrê de ya bijarte ya heyî ya Sonata bi kar tîne. Merc û kredî di <strong>Hûrgilî</strong> û agahdariyên daxistî de ne.</p>
+<h3>EMA Lightning Turkish</h3>
+<p><strong>EMA Lightning Turkish</strong> di malbata <strong>EMA Lightning</strong> de ye. Dengekî sabît ê tirkî bi grafên ONNX yên fermî yên gelemperî dadixe, bê hesab an PyTorch. Xebitandina hejmar/tîpan, lez, bilindahiya deng, betalkirin, guhertina ziman a otomatîk û hiştina modelan di bîrê de ya bijarte ya heyî bi kar tîne. Kredî û mercên lîsansê di <strong>Hûrgilî</strong> û agahdariyên daxistî de ne.</p>
+<p><strong>Krediya koda bi pakêtê re:</strong> Alfabeya tirkî, plansaziya demê, dengê rasthatî yê bi nirxa destpêkê û vekodkirina pencereyî koda Apache-2.0 ji <a href="https://github.com/fr0stb1rd/ema-lightning-web">EMA Lightning Web by fr0stb1rd</a> diguherînin, li ser bingeha EMA Lightning ya Canberk Aslan. Li <a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a> û lîsansa kodê ya <code>libs/sonata_licenses/ema-lightning-Apache-2.0.txt</code> binêre.</p>
+<h3>ViFastTts bi vîetnamî</h3>
+<p><strong>ViFastTts Ngọc Huyền</strong> di malbata <strong>ViFastTts</strong> de ji bo vîetnamî (Vîetnam) ye. Modelên ONNX yên fermî rasterast ji depoya gelemperî dadixe, bi kontrola mezinahî û kontrolsumê, bê hesab. Ev dengekî sabît ê jinê ye, ne klonkirin. Pêşberê nivîsa vîetnamî yê têkildar û alîkarê heyî yê Sonata, lez, bilindahiya deng, betalkirin, guhertina ziman a otomatîk û hiştina modelan di bîrê de ya bijarte bi kar tîne. Berî daxistinê sînorên bikaranînê li <strong>Hûrgilî</strong> kontrol bike. Kontrolên otomatîk ên axaftin û naskirinê pejirandina bilêvkirinê ji aliyê axêverên zikmakî ve nînin.</p>
+<p><strong>Small FP32</strong> û <strong>BASE FP32</strong> daxistinên cuda ne. Yek an her du saz bike û bi <strong>Varyant</strong> ya sentezkerê hilbijêre. Her yek serbixwe dixebite; BASE ne şûna Small digire û ne jî nûkirina sazkirina Small ya heyî dixwaze.</p>
+<p><strong>Krediya koda bi pakêtê re:</strong> Pêşberê vîetnamî û avakirina ji nû ve ya dengê bi NumPy koda MIT ji <a href="https://github.com/dvchd/ViFastTts">ViFastTts by dvchd and contributors</a> bi kar tînin, li alîkarê heyî yê Sonata hatî guncandin. Lîsansa resen û tomara guncandinê li <code>_vifasttts/LICENSE</code> û <code>_vifasttts/NOTICE.txt</code> ne; herwiha li <a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a> binêre. Mercên modelê di Hûrgiliyên katalogê û agahdariyên daxistî de dimînin.</p>
+<h3>Ghana Nano Twi</h3>
+<p><strong>Ghana Nano Twi</strong> di bin <strong>Matcha</strong> de ji bo twi (Gana) ye. Yek daxistin dengekî sabît bi varyantên <strong>4 gav</strong> (standard) û <strong>2 gav</strong> a zûtir dihewîne. Reqem yek bi yek bi twi têne xwendin; ev rêzimana temam a hejmar, dîrok an pereyan nîne. Tîpên zikmakî yên tenê xwendinên dengnasî bi kar tînin, ne navên tîpan ên kevneşopî yên piştrastkirî. Merc û agahdarî di <strong>Hûrgilî</strong> û peldanka modelê ya daxistî de ne.</p>
+<h3>Ji bo ku modelek bibîne</h3>
+<p>Di kategoriya dengên daxistinê de sê rê hene ku kataloga kêm bikin:</p>
+<ul>
+<li><strong>Ziman</strong> modelên ji bo yek ziman an hemû zimanên nîşan dide.</li>
+<li><strong>Malbata model</strong> nîşan dide yek malbata motor an hemû malbatên.</li>
+<li><strong>Lêgerîn</strong> Filter bi navê model, nasname, malbat, ziman, an jî kalîte.</li>
+</ul>
+<p>Hilbijêre <strong>Katalojiya nûjenkirinê</strong> ji bo wergirtina agahiyên katalogê yên niha ji înternetê.</p>
+<h3>Pêşbînkirina modelê</h3>
+<p>Previews online ji bo modelên Piper piştgirî heye.</p>
+<ol>
+<li>Modela Piper hilbijêre.</li>
+<li>Heke zêdetir ji yek dengbêj heye, ji box Speaker ji dengbêj hilbijêre.</li>
+<li>Hilbijêre <strong>Pêşbînî</strong>.</li>
+</ol>
+<p>A pêşbînî modelê saz nake. Di dema ku a pêşbînî play, heman fermana Alt+P bibe Preview stop. Tu dikarî modeleke din hilbijêre dema guhdarî; zextê Alt+P carekê ji bo rawestandina pêşbînî niha û careke din ji bo pêşbînî hilbijartina nû. button têne qedexekirin dema ku pêşbînî lihevhatî tune ye.</p>
+<h3>Dîtina detayên modelê</h3>
+<p>Model hilbijêre û hilbijêre <strong>Çareseriya Demokratîk</strong> ji bo dîtina agahiyên ku di nav têketina katalogê de têne pêşkêşkirin. Ev dikare ziman, malbat, kalîte, hejmara dengbêjan, çavkaniya, lîsans û hûrgilîyên din ên teknîkî jî bigirin.</p>
+<h3>Bikaranîna Keyboard di Rêveberê Dengê de</h3>
+<ul>
+<li>Bi bikaranîna Tab û Shift+Tab ji bo derbasî di navbera kontrolên. bi bikaranîna Control+Tab an Control+Shift+Tab ji bo guhertina di navbera dengên sazkirin û dengên Downloadable kategoriyên ji her cihekî di diyalogê de.</li>
+<li>Di lîste û qutiyên hilbijartinê (combo box) de bişkokên tîran bi kar bînin.</li>
+<li>Alt û key access ragihandinê bikar bînin ji bo gihîştina kontrolên wek Ziman, malbata Model, Lêkolîn, Catalog Refresh, Install, Uninstall, Details, Speaker, û Preview.</li>
+<li>Ji bo sazkirina wê, li ser modeleke heye Enter bitikîne.</li>
+<li>Ji bo vekêşandina wê, li ser modela sazkirinê Enter bişînin.</li>
+<li>Ji bo girtina Rêveberê Dengê, bişkoka 'Escape' bişkîne.</li>
+</ul>
+<p>Install an Uninstall li gor modela hilbijartî dibe button default.</p>
+<h3 id="warm-model-retention">Hiştina modelan amade ji bo guhertinê</h3>
+<p>Hiştina modelan di bîrê de bijarte ye û wek standard neçalak e. Modelên neçalak ên nû hatine bikaranîn barkirî dihêle û ji bo guhertina zûtir bîra zêdetir dixwaze.</p>
+<ol>
+<li><strong>Sonata Sherpa Voice Manager</strong> ji menuya Amûrên NVDA veke.</li>
+<li><strong>Hiştina modelan di bîrê de</strong> li kêleka Bigire hilbijêre. Di diyaloga îngilîzî de Alt+W digihîje vê bişkojkê.</li>
+<li><strong>Modelên nehatine bikaranîn ji bo guhertina zûtir di bîrê de bihêle</strong> nîşan bike.</li>
+<li><strong>Hejmara modelên neçalak ên bên hiştin</strong> saz bike. Nirxa destpêkê 1 e; modela çalak tê de nayê jimartin, lewma 1 modela çalak û yek neçalak dihêle.</li>
+<li>OK hilbijêre. Mîheng tê tomarkirin û li alîkarê tê sepandin; heke tavilê nebe, di barkirina modela paş de bandor dike.</li>
+</ol>
+<p>Hejmar ji 1 heta 16 e. Modelên neçalak ên kevintir pêşî ji bîrê tên derxistin. Li gorî bîra berdest hilbijêre; mezinahî pir cuda ne. Ev modelan saz nake, hemû modelên sazkirî barkirî nahêle û Deng, Varyant an Axaftvan naguhere.</p>
+<p>Bi hiştinê re Sonata dikare modela ziman a paş di rêzê de amade bike û dema dengê heyî tê lîstin beşeke axaftinê ya paş çêbike. Sînor li <a href="#language-switching">Guhertina ziman a otomatîk</a> ne. Neçalakkirina wê vê hiştin û amadekirina pêşwext a bijarte neçalak dike.</p>
+<h2>Ji sazkirina modela axaftinê</h2>
+<p>Tu dikarî modelek ji her du kategoriyên Rêveberê Dengê derxîne.</p>
+<p>Ji dengên sazkirinê, ji bo vegerîna lîsteya dengên sazkirinê, Alt+V bişîne:</p>
+<ol>
+<li>Modela hilbijêre.</li>
+<li>Hilbijêre <strong>Ji sazkirina</strong>, an jî bişîne Enter.</li>
+<li>Derxistina xwe piştrast bikin.</li>
+</ol>
+<p>Ji dengên daxistinê:</p>
+<ol>
+<li>Modela ku Statusê wê hatiye sazkirin hilbijêre.</li>
+<li>Hilbijêre <strong>Ji sazkirina</strong>, an jî bişîne Enter.</li>
+<li>Derxistina xwe piştrast bikin.</li>
+</ol>
+<p>Lîste piştî rakirinê tê nûkirin. Gava ku hûn rêveberê bişkînin, NVDA pêşniyar dike ku ji nû ve destpê bike, eger pêwîst be ji bo guhertinê bi kar bîne.</p>
+<p>Ji her modelê dernekevin dema ku Sonata Sherpa Voices synthesizerê xwe ya çalak e. pêşî synthesizereke din hilbijêre, an jî bi kêmî ve yek modela bikaranîn saz bike.</p>
+<h2>Hilbijartina Sonata wek synthesizer xwe</h2>
+<p>Piştî ku bi kêmî ve yek model hatiye sazkirin:</p>
+<ol>
+<li>Menûya NVDA veke.</li>
+<li>Hilbijartinên vekirî, piştre Avakirin.</li>
+<li>Kategorîya axaftinan veke.</li>
+<li>Hilbijêre <strong>Guhertin</strong> li nêzî hilbijartina synthesizer, an jî bi kar tînin fermana Select Synthesizer ji NVDA.</li>
+<li>Hilbijêre <strong>Sonata Sherpa Voices</strong>.</li>
+<li>Hilbijêre OK.</li>
+</ol>
+<p>Tu dikarî model û dengbêj ji NVDA's Speech mîhengên an ji ringê mîhengên synthesizer hilbijêre.</p>
+<h2>Fêmkirina Deng, Variant û Axaftvan</h2>
+<p>Sonata grupên girêdayî modelên sazkirinê da ku kontrolên NVDA'ê bi rêveberî bimînin.</p>
+<ul>
+<li><strong>Deng</strong> hilbijêre malbata model, wek Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect, an jî Supertonic.</li>
+<li><strong>Variant</strong> bi zimanekî taybetî, bi versiyona modelê, bi asta kalîteyê, bi type modelê, an jî bi kalîteya dengê di nav wê malbatê de hilbijêre.</li>
+<li><strong>Axaftvan</strong> ji dengên ku ji aliyê variant hilbijartî peyda kirin. ji bo Pocket, ev di nav de bankên dengê sazkirin û klonkirin.</li>
+</ul>
+<p>Girtiyên rast girêdayî tiştê ku hûn saz kirine. Guherandina Dengê dikare Variantên hene biguherîne, û guherandina Variant dikare Axaftvanên hene biguherîne.</p>
+<p><strong>Pocket English</strong> yek sazkirin e bi <strong>Big</strong> (veguherîna standard a Nîsanê), <strong>Big Fast</strong> (veguherîna optimîzekirî ya Nîsanê ya berê hatî dayîn), <strong>Small</strong> (6.9M) û <strong>Very small</strong> (1.9M). Lîsteya axêverên sazkirî parve dikin. Big û Big Fast heman nifşa Nîsanê ne; Fast veguherîna optimîzekirî ye, ne xalek kontrolê ya îngilîzî ya nûtir. Hilbijartinên Big yên berê li heman modela optimîzekirî dimînin, ku niha Big Fast e. Klonkirin carekê ye; yên piçûk li gorî pêdiviyê daneyên lihevhatî derdixin û di cache de dihêlin. Ew prosesorê asta x86-64-v3/AVX2 dixwazin. Bankeke kevn a rewşa tomarkirî bê embeddingeke vegerandinbar divê ji tomara resen ji nû ve bê çêkirin ji bo yên piçûk; her du Big piştgiriya rewşên tomarkirî diparêzin. Tomarên Pocket yên din hilbijartinên Deng ên cuda ne, ne varyantên îngilîzî.</p>
+<p id="pocket-variant-bank-selection">Her guhertoya îngilîzî ya Pocket banka dengê ya xwe di profîla mîhengên NVDA de bi bîr tîne. Ev bi mebest e: bankeke baş ji bo guhertoyekê dikare bi ya din kêmtir pêbawer be. Di bikaranîna yekem de bê vebijarka tomarkirî banka lihevhatî ya niha digire; paşê dema vegerê banka xwe ya tomarkirî vedigerîne. Vebijarka her yekê bi kontrola axêverê biguherînin; pêwîst nake heman deng ji bo her mezinahiya modelê cuda were klonkirin.</p>
+<p id="pocket-small-reliability"><strong>Pêbaweriya Small û Very small:</strong> Encam bi bankê ve girêdayî ye, ne tenê mezinahiyê. Hin baş dixebitin; hin dikarin peyvan winda an dubare bikin, aksana neçaverêkirî an axaftina nehevseng bidin. Bankeke baş bi Big heman encam bi piçûkan garantî nake û dirêjahiya tomarê tenê lihevhatinê nîşan nade. Xwendin û gerandina nimûneyî bi her bank û varyantê guhdar bike. Heke piçûk ne pêbawer be, bankeke din an Big an Big Fast biceribîne. Yên piçûk bijarte dimînin.</p>
+<p id="maintenance">Di sazkirin an nûkirina pêvekê de Sonata revîzyonên guherî, guhertoyên hêmanên pêwîst û pelên mecbûrî yên kêm di modelên katalogê yên sazkirî de kontrol dike. Nûkirinên pêwîst di rêveberê dengan ê asayî de tên nîşandan. Yên redkirî an têkçûyî li bendê dimînin; daxistin sazkirina ne temam wek nûkirî nîşan nake. Bankên Pocket û qeydkirinên eslî tên parastin; guhertinên amadekirî modela berê ji bo vegerê diparêzin. Înternet û cihê vala yê têr pêwîst in. Piştî nûkirinan NVDA ji nû ve bidin destpêkirin.</p>
+<p>Sazkirina her çar varyantên îngilîzî her çaran di bîrê de nahêle. Mîhenga heyî hejmara modelên neçalak ên barkirî kontrol dike. Pelên şertkirina axêverê daneyên çêkirî yên veşartî ne, ne axêverên zêde; guhertin, navguhertin an jêbirina bankê pelên wê yên derketî betal an jê dike. Tomarên WAV yên resen qet tomarên axêveran nînin.</p>
+<p id="prepare">Dema girtina modelan çalak be, Sonata dikare modela zimanê ya sazkirî ya bê ji axaftina ku NVDA berê xistiye rêzê amade bike. Piştî hilberîna dengê ya niha û dema lêdana dengê di tamponê de dest pê dike, hejmara rezervê ya heyî bi kar tîne, deng an axêverê hilbijartî naguherîne û qet modelê daxîne. Mîheng ji destpêkê ve girtî ye. Guhertin dîsa dikare raweste heke zimanê bê zû nehatibe zanîn; betalkirin encama amadekirinê ya kevn davêje, lê barkera xwemalî dibe ku dem ji bo qedandinê bixwaze.</p>
+<p id="lookahead">Ji bo parçeya zimanê ya bê ya guncaw, Sonata dikare di dema vê lêdanê de jî dengê hilberîne, li şûna benda guhertinê. Tenê parçeyek pêşde tê hilberandin; ew zû nayê lêdan an ragihandin. Dengê pêşerojê sînoreke bîrê ya sabît heye û bi betalkirinê tê avêtin. Parçeyên mezintir an derbasbûna sînorê tamponê hilberîna asayî ya li gor daxwazê bi kar tînin. Ev dikare derengiya sentezê di guhertina modelê de kêm bike, lê bêdengiya di dengê de ranake û amadebûna her parçeya bê garantî nake.</p>
+<p id="indexes">Nîşankera cihê ya destpêkê ya Xwendina Hemûyan di destpêka axaftina wê ya di rêzê de tê ragihandin; yên din sînorên lêdana deng/modelê yên heyî bi kar tînin li şûna ku hemû li benda dawiya koma pirzimanî bin. Ev bi mebest komkirina nivîsê û hilberîna pêşde diparêze. Nîşankerên di nav blokeke axaftinê ya yekgirtî de hê li benda dawiya wê ne; ev şopandina peyv bi peyv an ya bi rastiya nimûneya dengê nîne.</p>
+<p>Eger du variant bi armancên cuda xizmet bikin, navên wan cudahiya nîşan didin. Mînakên wan di nav de modêlên Pocket bi awayekî zû û bi kalîte, mezinbûnên cuda yên Kitten, an jî modêlên Standard bi awayekî zû ye. Guhertoyên qalîteyê dikarin ji bo xwendina domdar guncawtir bin.</p>
+<h2>Rêje, rêjeya zêdekirina, pitch, û volume</h2>
+<p>Sonata piştgiriya NVDA standard Rate, Rate boost, Pitch, û Volume kontrolên.</p>
+<p>The modelên bi lezên xwe yên normal biaxivin. Sonata pêvajoya xwe ya dawî û pêvajoya pitch bi kar tîne da ku kontrolên li ser malbatên modelên cuda bi rêkûpêk tevbigerin.</p>
+<ul>
+<li>Li Rate 50, playback bi qasî speed xwezayî model e.</li>
+<li>Armancên di bin 50'an de axaftina xwe zûtir dikin.</li>
+<li>Nirxên li ser 50 speed axaftina.</li>
+<li>Zêdekirina rêjeyê dirêjkirina dawiya jorîn a range speed.</li>
+<li>Pitch guhertina pitch bêyî rêjeya.</li>
+<li>Volûma kontrolkirina asta encamê Sonata.</li>
+</ul>
+<p>Eger axaftina dijwar bibe, Rate kêm bikin an jî Rate boost jêre bişkînin.</p>
+<h2 id="language-switching">Guhertina ziman a otomatîk</h2>
+<p>Sonata piştgiriya fermanên guhertina ziman NVDA di belgeyan de dema ku NVDA <strong>Guhestina zimanê otomatîk</strong> Opsiyon vekirî ye.</p>
+<p>Ji bo her guhertina ziman, Sonata li jêrîn hewl dide:</p>
+<ol>
+<li>Di malbata modelê ya niha hilbijartî de varianteke lihevhatî hatiye sazkirin.</li>
+<li>Dengekî hevbeş ji malbata Sonata din a sazkirî ye.</li>
+<li>Dengê eSpeak ya NVDA wek veguhastina demkî dema ku dengeke mêjûyî ya hevbeş neyê sazkirin.</li>
+</ol>
+<p>Dema ku belge vegere zimanê eslî, Sonata vegere dengê bi destve hilbijartî. Ev guhertinên demkî dengê û Variantê yên ku di mîhengên axaftinê de tê nîşandan, nîne cihê.</p>
+<p>Guherandina ziman bi awayekî ceribandinî ye, ji ber ku dengdanê di her zimanekî ku piştgirî tê dayîn de ji aliyê nivîskarê lê zêde bike ve nehatiye nirxandin.</p>
+<p>Guhertin agahdariya ziman ji NVDA dişopîne; ew hemû zimanan di nivîsa bê nîşan de bi awayekî giştî nas nake. Nîşanên şaş an tune dikarin hilbijartineke neçaverêkirî bidin. Bilêvkirin û qalîteya modelê ji mekanîzmayê cuda ne; qebûlkirina zimanê têketinê xwezayîbûna her peyvê garantî nake.</p>
+<p id="latin-fallback">Hin model nikarin tîpên latînî yên di nav nivîsa zimanê xwe de bilêv bikin. Di van rêyên ketinê yên sînorkirî de Sonata nivîsa xwemalî li modela wê dihêle û parçeyên latînî dişîne dengê bingehîn ê hilbijartî heke karibe; an dengê îngilîzî yê sazkirî yê guncaw, dengekî din ê sazkirî yê guncaw an eSpeak-a NVDA. Ev dengê tomarkirî naguherîne, modelê daxîne nake û hilberîna pêşde ranake. Bilêvkirin bi modelê ve girêdayî ye; pejirandina latînî bilêvkirina rast a îngilîzî garantî nake.</p>
+<h3>Tîp, hejmar û nivîsa bê piştgirî</h3>
+<p>Sonata tîp û hejmarên piştgirîkirî ji bo modelên ku peyvên axaftî dixwazin amade dike. Qapsam bi ziman û cureyê gotinê ve girêdayî ye; ji bo her karakterê Unicode, dîrok, pere an formata hejmarê temam nîne. Hin tîpên neasayî li şûna navên kevneşopî xwendinên raveker ên pişta wan bi çavkaniyan tê girtin hene. Heke rêya heyî nikaribe tiştekê bixebitîne, dengekî sazkirî yê cîgir an eSpeak a demkî dikare bixwîne û vegere modela hilbijartî.</p>
+<p>Ji bo rêyên tatarî ya Sîbîryayê û tsakhur a Silero, peyvên zikmakî yên sifirê hîn nehatine piştrastkirin. Heta delîl hebe, hejmara ku sifir dihewîne dengekî îngilîzî yê sazkirî an eSpeak a demkî bi kar tîne; nivîsa zikmakî ya derdorê û hilbijartina tomarkirî dimînin. Daneyên reqeman ên zikmakî yên piştrastkirî pêşî tên.</p>
+<p>ViFastTts nivîs û peyvên hejmarê yên vîetnamî di pêşberê xwe de dihêle. Beşên îngilîzî yên li derve tên naskirin pêşî dengekî îngilîzî yê sazkirî, an heke modela guncav tune be eSpeak îngilîzî bi kar tînin. Nivîsa din a bê piştgirî rêya vegerandinê ya heyî bi kar tîne li şûna rawestandina Hemûyê bixwîne. Ev naskirina temam a îngilîzî an wergerê soz nade.</p>
+<h2>Rêveberê Dengê Pocket</h2>
+<p>The Pocket Voice Manager tenê piştî ku modela PocketTTS ya lihevhatî hatiye sazkirin û NVDA ji nû ve hatiye destpêkirin tê dîtin.</p>
+<p>Ji bo vekirina wê:</p>
+<ol>
+<li>Menûya NVDA veke.</li>
+<li>Hilbijartinên vekirî, piştre Avakirin.</li>
+<li>Hilbijêre <strong>Sonata Pocket Voice Manager</strong> ji lîsteya kategoriyan.</li>
+</ol>
+<p><strong>Ziman</strong> ê Pocket yê sazkirî ku dixwazî pê bixebitî hilbijêre. Di kategoriyê de çar bişkojk jî hene:</p>
+<ul>
+<li><strong>Dengê zêde bike</strong> ji bo tomarkirina nimûneyekê, hilbijartina pelê dengê, an jî avakirina dengên ji lîseyekê, menuyek vedike.</li>
+<li><strong>Dengan bistîne</strong> dareke zimanên Pocket yên sazkirî bi tomarên berdest di bin her zimanî de nîşan dide. Tomarekê ji bo hûrgilî, guhdarkirin an sazkirinê di modela guncav de hilbijêre.</li>
+<li><strong>Rêvebirina dengên sazkirî</strong> pêşbînî, navên guhertin, û ji pocket voice ji holê rakin.</li>
+<li><strong>Parametreyên</strong> tevgera generation Pocket guhertin.</li>
+</ul>
+<p>Guhertinên dengê Pocket di nav driverê de tên nûkirin. Bi gelemperî tu ne hewce ye ku NVDA ji nû ve dest pê bike piştî ku tu dengê Pocket zêde bike, saz bike, navê xwe guherîne an jê bike.</p>
+<p>Berî zêdekirin an rêvebirina dengan <strong>Ziman</strong> hilbijêre. Kodker û pirtûkxaneya sazkirî yên lihevhatî otomatîk tên hilbijartin; hilbijêrek modelê ya cuda tune ye. Her ziman pirtûkxaneya xwe heye; Big, Big Fast, Small û Very small yên îngilîzî yekê parve dikin. Dengekî îngilîzî carekê çêkirî ji bo her çaran e. Zimanên din kodkerên xwe bi kar tînin, lewma rewşên modelên cuda ne cîgirên hev in.</p>
+<p>Rêvebera îngilîzî Big Fast ji bo klonkirin û pêşdîtinên çêkirî bi kar tîne. Ev varyant an axêverê ji bo axaftina NVDA hilbijartî naguhere.</p>
+<p><strong>Pocket Mandarin</strong> modela cuda ya çar qatî ye, bi pirtûkxane û kodkera klonkirinê ya xwe. Rêvebera Pocket ya heyî bi kar tîne, bê PyTorch. Nivîsa latînî rêya cîgir a ziman a normal bi kar tîne. Gotinên kurt dikarin peyvan winda an dubare bikin; xwendina nimûneyî bi bankê biceribîne. Pocket îngilîzî naguhere.</p>
+<p>Zimanên Pocket yên din ên şeş qatî daxistinên cuda ne. <strong>Big</strong> veguherîna standard û <strong>Big Fast</strong> ya optimîzekirî ya xala kontrolê ya ziman e. Piştî sazkirinê hilbijartin di <strong>Varyant</strong> de ne; koreyî niha her duyan, baskî tenê Big dide. Her du veguherînên heman xalê pirtûkxane parve dikin. Big û Big Fast îngilîzî li Nîsanê dimînin. Wek modelên îngilîzî yên piçûk, hin xalên ziman dikarin bi hin bankan peyvan winda an dubare bikin; berî gumanê li heman tevgerê bankeke din biceribîne.</p>
+<p>Heke nûkirin xalek kontrolê ya din bîne, Sonata bankên xala kevn cuda dihêle û lihevhatî nahesibîne. Dengekî daxîne an tomara wê bi kodkera nû klon bike. Nûkirinên heman xalê bank û jêbirinên biqest diparêzin. <strong>Ziman</strong> kodkereke sazkirî ya lihevhatî bi awayekî otomatîk hildibijêre; tu pelê kodkerê xwe hilnabijêrî.</p>
+<p>Farisî beşên nivîsê yên kurt û normalîzekirina xwe bi kar tîne. Nimûneyeke paqij a du heta pênc çirkeyan bi kar bîne; kodker herî zêde pênc çirkeyên pêşî digire û tomara resen naguherîne. Rêgez koda MIT ji <a href="https://huggingface.co/mehdi-hf/pocket-tts-farsi">mehdi-hf/pocket-tts-farsi</a> diguherînin; li <code>libs/sonata_licenses/pocket-farsi-normalization-MIT.txt</code> binêre. Mercên modelê di Hûrgilî û agahdariyên daxistî de dimînin.</p>
+<p>Tirkî parastina destpêka hevokê ya bêalî bi tîpên piçûk a weşangerê bi kar tîne, ji <a href="https://github.com/witetech/pocket-tts-turkish">witetech/pocket-tts-turkish</a> di bin Apache-2.0 de hatî guncandin. Çavkanî û hûrgiliyên nivîsa lîsansê ya hevpar di <code>THIRD_PARTY_NOTICES.txt</code> de ne. Hestekê hilnabijêre û modelên Pocket yên din naguhere.</p>
+<p>Sazkirinên nû bi dengên zimanê dest pê dikin. Tomarên katalogê yên gelemperî vebijark in, ne dengên destpêkê yên zêde yên di pakêtê de. Heke dengekî destpêkê nemabe, sazkirin tomareke kontrolkirî dadixe û bankê çêdike. Tomarên ku berê bi Sonata re hatine dayîn lê daxistina gelemperî nînin di pakêtê de dimînin. Nûkirin dengên heyî diparêzin û dengên destpêkê yên te jêbirî venagerînin. Tu dikarî tomara xwe bi zimanekî din jî klon bikî; modela armancê cihê tomarkirinê û zimanê pêşdîtinê destnîşan dike.</p>
+<h2>Bi çêkirina dengê Pocket klon</h2>
+<p>Hilbijêre <strong>Dengê zêde bike</strong>, paşê hilbijêre <strong>Dengek tomar bikin</strong>, <strong>Ji fayla dengî zêde bike</strong>, an jî <strong>Ji lîstika dengê zêde bike</strong>.</p>
+<h3>Dengek tomar bikin</h3>
+<ol>
+<li>Ji lîsteyê de Mikrofonê Default an mikrofoneke din hilbijêre.</li>
+<li>Destpêkirina qeydkirinê (Start recording) hilbijêrin û heta 30 saniyeyan biaxivin. Dema xelas bûn Rawestandina qeydkirinê (Stop recording) hilbijêrin; qeydkirin di 30 saniyeyan de bi xwe jî radiweste.</li>
+<li>Hilbijêre <strong>Pêşbînî</strong> ji bo guhdarîkirina nimûneyê. heman fermana Alt+P dibe <strong>Sînorê pêşbînî</strong> di dema playback de.</li>
+<li>Ger pêwîst be, hilbijêre <strong>Dest bi tomarkirina</strong> ji nû ve ji nû ve dest pê bikin.</li>
+<li>Hilbijêre <strong>Paşê</strong>. Navê bikarhênerê Windowsê ya pêşniyarkirinê biguherîne, eger pêwîst be, hilbijêre ku hûn sererastkirina AI bikar bînin, paşê hilbijêre OK.</li>
+</ol>
+<p>Recording û kloning li ser komputera dimînin. Sonata rêjeya axaftina çalak ji bo axaftina herî bilind a qeydê di heman demê de bi parastina bêdengî û rê li ber clipping. <code>voice-name-source.wav</code>WAV-ya çavkaniyê bi bankê dengê re piştgiriya bike da ku dengê piştî guhertina bankê ya pêşerojê dikare ji nû ve were avakirin.</p>
+<h3>Pêşniyarên mikrofan û dengê odeyê</h3>
+<ul>
+<li>Di dema tomarkirinê de her ku derfet be, headset bikar bînin. NVDA axaftin û dengên din yên kompîterê ji ku bi dengê xwe têne girtin.</li>
+<li>Di sîstemên Windows 11 yên piştgiriya de, taybetmendiyên dengê yên mikrofonê hilbijêre.</li>
+<li>Berî klonkirinê li Pêşguhdarî (Preview) guhdarî bikin. Heke veqetandina dengê ya Windows dengê odeyê bi paqijî rake, qutiya hilbijartinê ya sererastkirina AI bê nîşan bihêlin. Dema muzîk, dengê girseyan, vegera dengê, zirarê qeydkirinê an dengên din ên nexwestî dimînin sererastkirinê bi kar bînin.</li>
+</ul>
+<p>WAV-ê bêyî dengê odeya derdora xwe tê de, ji ber vê yekê sererastkirina AI pêwîst nebû.</p>
+<h3>Ji fayla dengî zêde bike</h3>
+<p>Pêdivî bi tomarkirinê yek kesê ku di axaftinê de ye. pelên WAV, FLAC û OGG ji aliyê hilbijêrê pelê ve tê qebûlkirin.</p>
+<ol>
+<li>vekirî <strong>Sonata Pocket Voice Manager</strong> di NVDA Settings de.</li>
+<li>Berî Zêde bike deng <strong>Ziman</strong> ê sazkirî yê dengê nû hilbijêre.</li>
+<li>Hilbijêre <strong>Dengê zêde bike</strong>, wê demê <strong>Ji fayla dengî zêde bike</strong>.</li>
+<li>Hilbijêre nimûneya dengê.</li>
+<li>Navê ku tu dixwazî ji bo dengê bi kar bînî, bigihîje.</li>
+<li>Biryara hilbijartina <strong>Paqijkirin û vegerandina tomarkirina bi AI</strong>.</li>
+<li>Hilbijêre OK û li benda klonkirina bi dawî bibe.</li>
+<li>Diyaloga piştrastkirinê radigihîne ku deng hatiye afirandin û ji bo bikaranînê amade ye.</li>
+</ol>
+<p>Dengê nû di lîsteya axaftvanan de ji bo modela Pocket a sazkirî tê xuya kirin.</p>
+<h3>Ji lîseyekê dengên zêde bike</h3>
+<p>Ev amûra veguhastinê piştî guhertina formata bankê gelek bankên Pocket ji nû ve çêdike. Pêşî <strong>Ziman</strong> ê armancê di rêveberê de hilbijêre, paşê peldankeke tomarên WAV, FLAC an OGG ji bo modelê. Binpeldank nayên lêgerîn. Navê pelê bê paşpirtik dibe navê dengê.</p>
+<p>Cloning directory bikaranîna veguhastina AI ne û tu carî guhertina tomarên çavkaniyê. Dengên bi yek di demekê de tên pêvekirin. A bankê lihevhatî sazkirin tenê piştî ku bankê nû çêkirin derbasî validation veguhastin. Yek qeydkirina têkçûnê ne rawestîne yên din yên partiyê. Tu dikarî betal piştî ku dengê niha bi dawî dibe, û raporta dawî ya summary temam, têkçûnê, û dengên skip.</p>
+<h3>Hilbijartina tomarê</h3>
+<p>Pocket dikare encamên gelek cuda ji navçeyên cuda yên heman axaftvanê.</p>
+<p>Ji bo baştirîn şansên serkeftinê:</p>
+<ul>
+<li>Bi tenê yek dengbêj bi kar bînin û dengên wan bi hev re nînin.</li>
+<li>Ji muzîkê û dengê bilind ên paşverû dûr bikevin.</li>
+<li>Dema ku bikaribe, ji axaftina qewimî, dengbêjî û xebatên giran dûr bixe.</li>
+<li>Bi nimûneyeke ku nîşan bide şêwaza axaftinê ya ku tu dixwazî bikar bîne.</li>
+<li>Berî ku hûn li ser wê biparêzin, klona temamkirinê pêşbînî bikin.</li>
+<li>Heke encam dengên qutkirî dide, di axaftinê de disekine an ne mîna axaftvanê ye, beşeke din biceribîne û dîsa klon bike.</li>
+</ul>
+<p>Pocket ji bankê dengê çêkirinê ve diçe, ji ber vê yekê ji bo axaftina rojane pêwîstî bi tomarkirina çavkaniyê nîne.</p>
+<p>Tenê dengên ku destûra bikaranîna wan ji we re hatiye dayîn klon bikin. Maf û pêdiviyên razîbûnê yên ji bo qeydkirinê û bikaranîna ku hûn dixwazin kontrol bikin.</p>
+<h3>Dengê Jim Grimsby Jr.</h3>
+<p>Modela English Pocket a dengê Jim Grimsby Jr. ya sentetîk ku ji tomarkirineke ji aliyê Jim Grimsby Jr. ve hatiye çêkirin pêk tê. Ev encama tomarkirinê çêkirî ya Sonata û xebatên rêza axaftinê nîşan dide.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Destûra ji bo bikaranîna, kopî, redistribûyon û çêkirina axaftina bi vê dengê sintetik ji bo her armanceke qanûnî hatiye dayîn. axaftina çêkirî divê wek tomarkirineke rastîn ji Jim Grimsby Jr. neyê nîşandan û bikaranîna dengê ne tê wateya piştgiriya wî.</p>
+<h3 id="restoration-onnx">Vegerandina dengê ya bijarte bi AI</h3>
+<p>Hilbijêre <strong>Paqijkirin û vegerandina tomarkirina bi AI</strong> Dema ku dengbêj bi muzîkê, dengbêjên gel, dengbêjên derdorê, dengbêjên dengbêj, dengbêjên dengbêj, dengbêjên dengbêjên dengbêjên dengbêj, dengbêjên dengbêjên dengbêj, dengbêjên dengbêjên dengbêj, dengbêjên dengbêjên dengbêj, dengbêjên dengbêjên dengbêj, dengbêjên dengbêjên dengbêj, dengbêjên dengbêjên dengbêj, dengbêjên dengbêj, dengbêjên dengbêj, dengbêjên dengbêj, dengbêjên dengbêjên dengbêj, dengbêjên dengbêj, dengbêjên dengbêj û dengbêjên dengbêjên dengbêjên dengbêjên dengbêjên dengbêjên dengbêjên dengbêjên dengbêjên dengbêjên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj ên dengbêj yên dengbêj yên dengbêj yên dengbêj ên dengbêj yên dengbêj yên dengbêj yên dengbêj yên dengbêj ên dengbêj ên dengbêj ên dengbêj ên dengbêj ên dengbêj ên dengbêj ên dengbêj ên dengbêj ên dengbêj ên dengj ên dengbêj ên dengbêj ên dengbêj ên dengbêj ên dengj ên dengbêj ên dengj ên dengbêj ên dengbêj ên dengbêj ên dengbêj ên deng dengj ên dengj ên dengj ên dengj ên dengj ên dengbêj ên dengj ên dengbêj ên dengbêj Pergala sererastkirinê dikare axêver cuda bike û qeydên ku kêmkirina dengê derdorê ya asayî nikare tamîr bike vegerîne.</p>
+<p>Bikaranîna yekem, an yekem piştî nûkirina sazkirina sererastkirinê ya kevn, nêzî 1.5 GB modelên ONNX û hêmanên hejmarî yên kontrolkirî dixwaze. Sonata berî daxistinê destûr dixwaze û Python û ONNX Runtime-a xwe ji nû ve bi kar tîne; PyTorch nayê sazkirin. Daxistina têkçûyî sazkirina kevn sax dihêle. Piştî sererastkirina qeydekê bi hawîrdora nû, Sonata Python, PyTorch û modelên kevn ên tenê ji bo sererastkirinê radike. Qeydên eslî û bankên dengê tên parastin. Sererastkirin dikare pir dirêjtir ji klonkirina asayî bidome.</p>
+<p>The recording restored next next to the generated Pocket voice bank with <code>-resemble-enhanced.wav</code> Bi navê wê da ku hûn dikarin rasterast bidest xistin.</p>
+<p>Di dema pêşveçûnê de, restorasyon dengê Robert Browning ji tomarkirineke 1888'an vegerand. Ev jî dengekî bikaranîn ji stasyonê nasnameya tevli bi muzîkê û gelên baseball live. Di dawiyê de, ew ji agahiyên dengî yên dengî yên dengî yên dengî yên dengî ji Apollo 11 Moon-dikevin vegerand ku dengeke pocketTTS a zelal û têgihiştinê çêbike, her çiqas ku klon dengê radyoyê ya weşana bidomîne. Gelek klonên dengê PocketTTS yên di dema pêşveçûnê de hatine çêkirin bêyî vê gavê vegerandinê nehatibûn pêkanîn.</p>
+<p>A.I. restorasyon vebijêrk e, û çavkaniyeke paqij divê bi gelemperî bê klonkirin bê wê. Encamên hîn jî girêdayî tomarkirina, ji ber vê yekê guhdarî her du qeydkirina vegerandinê parastî û klona bi dawî. Hin çavkaniyên dikarin artefak hene an jî nikarin dengekî bikaranîn çêkin.</p>
+<h2>Ji bo daxistinê dengên Pocket</h2>
+<ol>
+<li>vekirî <strong>Sonata Pocket Voice Manager</strong>.</li>
+<li>Hilbijêre <strong>Dengên xwe bigirin</strong>.</li>
+<li>Zimanekî di darê de fireh bike. Tenê zimanên bi modela Pocket ya sazkirî tên nîşandan.</li>
+<li>Tomarekê hilbijêre. <strong>Hûrgilî</strong> ji bo çavkanî, ziman, lîsans, kredî û sînorên xebitandin an naskirina ziman bixwîne. Nîşanên ziman ên makîneyê derxistî kontrola zikmakî ya piştrastkirî nînin.</li>
+<li>Kodker û pirtûkxaneya sazkirî yên guncav otomatîk tên hilbijartin. Varyantên îngilîzî pirtûkxane parve dikin.</li>
+<li><strong>Pêşdîtin</strong> hilbijêre ji bo tomara resen an, heke bankeke pêşhesabkirî hebe, nimûneya çêkirî bi zimanê modela hilbijartî.</li>
+<li>Hilbijêre <strong>Saz saz bike</strong>, an jî ji bo afirandina û sazkirina bankê dengê Pocket xwe Enter bişîne.</li>
+<li>Li benda peyama piştrastkirina ku dengê hatiye sazkirin û amade ye ji bo bikaranîna.</li>
+</ol>
+<p>Deng saz bike bişkojka standard e. Pêşdîtin dengekî saz nake. Banka pêşhesabkirî tenê ji bo modela xwe ye; tomara resen bi modela hilbijartî tê kodkirin.</p>
+<p>Lîsansên dengên daxistî dikarin cuda bin. Berî bikaranîn an parvekirinê <strong>Hûrgilî</strong> kontrol bike. Pêşdîtin tiştekî saz nake û modela ku diaxive naguhere.</p>
+<h2>Rêveberiya dengên Pocket sazkirî</h2>
+<p>vekirî <strong>Sonata Pocket Voice Manager</strong>, paşê hilbijêre <strong>Rêvebirina dengên sazkirî</strong>.</p>
+<h3>Berbiçavkirina dengê</h3>
+<ol>
+<li>Dengek hilbijêre.</li>
+<li>Bişîne Enter an hilbijêre <strong>Pêşbînî</strong>.</li>
+</ol>
+<p>Pêşguhdarî (Preview) bişkoka standard e, ji ber ku ew rêya herî bilez e ji bo kontrolkirina dengekî nû sazkirî an klonkirî. Lîsteya dengên sazkirî nivîsandina çend tîpan piştgirî dike; nivîsandina bilez a CR dikare rasterast biçe navekî wek Crystal. Pêşguhdariya yekem Pocket ji bo vê diyalogê bar dike û amade dike; yên paşê wê ji nû ve bi kar tînin û zûtir dest pê dikin. Nimûneya dirêj wek xwendina asayî ya Pocket bi parçeyan di rêzê de tê lêdan. Dema ew lê dide, Alt+P dibe Rawestandina pêşguhdarî (Preview stop). Hûn dikarin dengekî din hilbijêrin bê ku ya niha rawestînin; paşê Alt+P carekê bitikînin ji bo rawestandinê û careke din ji bo destpêkirina hilbijartina nû. Dema ev diyalog tê girtin, Pocket ji bîra NVDA tê derxistin.</p>
+<h3>Navê dengekî dinêre</h3>
+<ol>
+<li>Deng hilbijêre.</li>
+<li>Hilbijêre <strong>Navên din</strong>.</li>
+<li>Navê nû binivîse û OK hilbijêre.</li>
+</ol>
+<p>Lîsteya Axaftvanan di cih de nû dibe. Eger dengê bi navê nû ve hat hilbijartin, Sonata dengê bi navê nû ve hat hilbijartin, dema ku pêkanî ye.</p>
+<p>Navê dengê dinêjin û navê dengê wê yê xilas kirin. <code>-source.wav</code> û <code>-resemble-enhanced.wav</code> dema ku ew hene.</p>
+<h3>Dengek ji holê rake</h3>
+<ol>
+<li>Deng hilbijêre.</li>
+<li>Hilbijêre <strong>Hilweşîne</strong>.</li>
+<li>Berpirsiyarkirina hilweşandinê.</li>
+</ol>
+<p>Eger dengê hate hilweşandin, Sonata dengekî din a Pocketê hilbijêre berî jêbirinê ji bo ku axaftina neyê winda kirin.</p>
+<p>Hilweşandinê bankê dengê çêkirî û girêdayî wê derdixe <code>-source.wav</code> û <code>-resemble-enhanced.wav</code> Ev tu backup cuda ku hûn li cihê din biparêzin dernakeve.</p>
+<h2>Parametreyên Cizîrê</h2>
+<p>vekirî <strong>Sonata Pocket Voice Manager</strong> û hilbijêre <strong>Parametreyên</strong>.</p>
+<p>Di diyalogê de wiha tê gotin:</p>
+<ul>
+<li>Germahî (Temperature), ji 0.0 heta 2.0. Nirxên kêmtir bi gelemperî axaftina bi rêkûpêktir û pêşbînîbar çêdikin; 0.0 rasthatîbûna nimûnegirtinê neçalak dike. Nirxa standard 0.1 e.</li>
+<li>Sînorê dawiya axaftinê (End-of-speech threshold), ji -10.0 heta 0.0. Ev diyar dike kengê Pocket axaftinê qediyayî dibîne. Nirxa standard -2.0 e.</li>
+<li>Vegerandina nirxên standard (Restore defaults) van nirxên standard ên heyî vedigerîne.</li>
+</ul>
+<p>Di her yek ji her du qadên nivîsandinê de, bi tîrên Jor (Up Arrow) û Jêr (Down Arrow) nirxê bi 0.1 biguherînin.</p>
+<p>Nirxên standard ji bo axaftina pêşbînîbar a bernameya xwendina ekranê ne. Bankeke klonkirî ya taybetî dikare bi nirxên din baştir bixebite. Her carê tenê mîhengeke biguherînin, dengê pêşbibihîzin an biceribînin, û heke encam kêmtir pêbawer bû vegerin nirxên standard.</p>
+<h2>Mînakên fayl û daneyên parvekirinê</h2>
+<p>Sonata dengên daxistin û daneyên piştgiriya di peldanka konfîgîronên bikarhênerên NVDA de di <code>sonataSherpaVoices</code>.</p>
+<p>Mîhrîcanên hevbeş, di nav de daneyên eSpeak ên ku ji aliyê malbatên modelên lihevhatî ve tên bikaranîn, li şûna ku li her modelê ya sazkirinê bêne kopî kirin, tên parvekirin. Dema ku modelê dawî ku li ser pêkhateyeke parvekirinê girêdayî ye, rêveber dikare pêkhateyê jî jê bike.</p>
+<p>Navên modelên sazkirinê bi destê xwe nebihîjin, nekevin, an jî bi qismî jêbirin. Bi kar tînin Rêveberê Dengê da ku pelên parvekirinê û metadata modelê hevbeş bin.</p>
+<p>Berî ku guhertinên mezin ên sîstema bikin, ji hemû tomarkirinên pocket source û bankên dengê klon kirin ên ku bi dijwarî bên guhertin, piştgirî bikin.</p>
+<h2>Çareseriya pirsgirêkan</h2>
+<h3>Sonata di lîsteya sintezîzeran de ne amade ye</h3>
+<ul>
+<li>Bi kêmanî yek model hatiye sazkirin.</li>
+<li>Rêveberê Dengê girt û NVDA dema pêşkêş kirin ji nû ve destpê bike.</li>
+<li>Piştrast bikin ku hûn NVDA 2026.1 an jî paştir bikar tînin.</li>
+</ul>
+<h3>Rêveberê Dengê Pocket nehatiye dîtin</h3>
+<ul>
+<li>Modela PocketTTS ya lihevhatî bi rêya Sonata Sherpa Voice Manager saz bikin.</li>
+<li>Rêveberê girtî û NVDA ji nû ve dest pê bike.</li>
+<li>Ji nû ve vekirina NVDA Settings û lêgerîn <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>Modelê wê neyê sazkirin</h3>
+<ul>
+<li>Têkiliyên înternetê kontrol bikin.</li>
+<li>Hilbijêre <strong>Katalojiya nûjenkirinê</strong> û careke din hewl bidin.</li>
+<li>Tiştê ewle bikin ku cihê diskê bi qasî be.</li>
+<li>Di xeletiyên sertîfîka an girêdana ewle de nûkirinên Windows, saeta pergalê û torê kontrol bike. Sonata piştrastkirina sertîfîka û navê hostê ya Windows bi kar tîne; kontrola sertîfîkayê neçalak neke. Parastina webê ya antivîrusê, kontrola HTTPS an VPN jî dikarin daxistinê qut bikin. Xeletî bi tena xwe nabêje kîjan beşê girêdan girt.</li>
+<li>Berî girtina wê, bernameya serbixwe ya peyama erê bişopînin.</li>
+<li>Eger pirsgirêk berdewam be, piştî ku têkçûna têkçûnê veguhastin logeke NVDA xilas bikin.</li>
+</ul>
+<h3>Modelekî bar dike, lê bêyî axaftinê</h3>
+<ul>
+<li>Demkî ji bo sintezîzerekî karî yê naskirî veguhêzin da ku hûn dengê di dema çareserkirina pirsgirêkan de bigirin.</li>
+<li>NVDA ji nû ve dest pê bike.</li>
+<li>Vegere Sonata û deng, Variant, û Spikerê ku tê zanîn dixebitin hilbijêre.</li>
+<li>Heke tenê modelek têk bibe, wê modelê ji saz bikin û ji nû ve saz bikin.</li>
+</ul>
+<h3>Di destpêka axaftinê de hêdî e</h3>
+<p>Ji bo bikaranîna înteraktîf, dema ku yek heye, bi awayekî zû, hêsantî, nano, micro, an INT8 variantê biceribînin.</p>
+<h3>Kloneke Pocket dengê xwe xirab dibîne an jî axaftina xwe qedexe dike</h3>
+<ul>
+<li>Dengê pêşî bibînin.</li>
+<li>Ji heman axaftvanê derheqê çavkaniyeke din de bixwînin.</li>
+<li>Kontrol bikin ku tomarkirin baş destpê bike û bi dawî bibe.</li>
+<li>Parametreyên Pocket'ê yên bingehîn pêşî biceribînin.</li>
+<li>Bi kar bînin sererastkirina AI tenê dema ku çavkaniyê bi rastî hewcedariya sererastkirinê heye.</li>
+</ul>
+<h3>Komkirina log NVDA bikêrhatî</h3>
+<ol>
+<li>Ger axaftina Sonata bê aram be, bi sîntesizereke pêbawer veguhêje.</li>
+<li>Di NVDA Settings de, rêjeya logging ji bo Debug saz bike.</li>
+<li>Pirsgirêk carek din veguherîne.</li>
+<li>Logê NVDAê biparêzin.</li>
+<li>Dema ku ceribandin bi dawî dibe, asta çandinê vegerîne nav mîhengê xwe yê normal.</li>
+</ol>
+<p>Di rojnameya guherandinê de bê guhertin dikare tekstê ku hûn nivîsandin an xwendin, rêyên pelê, navên hesabê û agahiyên din yên taybet be. Berî ku hûn wan bi raya giştî re parve bikin, lêkolîn bikin.</p>
+<p>Dema ku pirsgirêkekê radigihîne, wergerîna zêde bike, wergerîna NVDA, deng, Variant, Speaker hilbijartî, çi kirî, çi hêvî dikî, û çi li şûna wê çêbû.</p>
+<h2>Referanseke lezgîn</h2>
+<p>Ji bo sazkirina an rakirina modelên:</p>
+<p><strong>NVDA menu &gt; Amûrên &gt; Sonata Sherpa Voice Manager</strong></p>
+<p>Ji bo hilbijartina Sonata û konfîgure axaftina:</p>
+<p><strong>NVDA menu &gt; Preferences &gt; Settings &gt; Speech</strong></p>
+<p>Ji bo klonkirina, daxistin, pêşbînî, guhertina navê, an jî hilweşandina dengên Pocket:</p>
+<p><strong>NVDA menu &gt; Preferences &gt; Settings &gt; Sonata Pocket Voice Manager</strong></p>
+<p>Kategorîya Pocket tenê dema ku modela Pocket ya lihevhatî hatiye sazkirin tê nîşandan.</p>
+<section id="whats-new-2026-4">
+<h2>Nû di 2026.4 de (di pêşxistinê de)</h2>
+<p><strong>Model û dengên nû:</strong> ViFastTts Vietnamese Small û BASE, EMA Lightning Turkish, Leokani English, Ghana Nano Twi û Arbo MCU îngilîzî/îndonezî. Paradee English 1.2 bi nûkirina modela heyî çar dengên amerîkî û brîtanî zêde dike. Merc û sînor di Hûrgilî û agahdariyên daxistî de dimînin.</p>
+<p><strong>Pocket:</strong> Modelên ziman ên zêdetir klonkirinê bi dengên destpêkê yên guncav û pirtûkxaneyên cuda piştgirî dikin. Dengan bistîne tomaran li gorî zimanê sazkirî kom dike. Îngilîzî Big, Big Fast, Small û Very small bi pirtûkxaneya hevpar heye; her varyant banka xwe bi bîr tîne. Koreyî Big û Big Fast heye, mandarîn model û klonkirina xwe heye. Nûkirin bank û jêbirinên biqest diparêzin.</p>
+<p><strong>Sererastkirinên girîng:</strong> Xebitandina nivîsa Pocket ya ne-îngilîzî, hilbijartina dengên destpêkê û asta dengê ya nizim a tomara destpêkê ya estonî hatin sererastkirin; fokusê katalogê û ragihandinên sazkirinê baştir bûn. ViFastTts ji nivîsa bê piştgirî vedigere û li cihê guncav dengekî îngilîzî yê sazkirî bi kar tîne li şûna rawestandina xwendinê. Raveyên karakteran ên bi çavkaniyan zêde bûn, bilêvkirinên îngilîzî live/lived yên eşkere di sanoTTS de sererast bûn û lihevhatina SupraTTS bi ferhenga bilêvkirinê ya hevpar vegeriya. Guhertina ziman, betalkirin û çêkirina axaftinê ya pêşwext berdest dimînin.</p>
+</section>
+<section id="whats-new-2026-3"><h2>Nû di 2026.3 de</h2><p id="whats-new-models">Malbat û dengên nû: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS û AuroraTTS; Kokoro 7M English, Nabra Arabic û Noa Hebrew; dengên sanoTTS yên zêde û modelên Pocket ên hindî û îndonezî yên bi fermî mêvandarkirî. Ji bo hebûn, pêdiviyên hardware û sînorên lîsansê hûrguliyên her modelê bixwînin.</p><p id="whats-new-features">Taybetmendiyên nû: Pocket English sê mezinahiyan bi pirtûkxaneya bankên hevpar û vebijarkên bankê yên cuda yên tomarkirî dide. Girtina vebijarkî ya modelan û amadekirina ziman/axaftinê ya pêşde rawestanên guhertinê kêm dikin. Sererastkirina AI êdî PyTorch naxwaze. Dengên Pocket yên nû bê destpêkirina NVDA di zengila dengan de xuya dibin; axaftina kurt a nivîsîn/gerandinê zûtir dest pê dike. Beşên jor taybetmendî û sînorên pêbaweriya modelên biçûk rave dikin.</p><p id="whats-new-fixes">Sererastkirinên girîng: daxistinên modelan ên kêm û raporkirina sazkirin/nûkirinê; guhertina axêverê Pocket û navguhertin/rakirina dengan; nivîsa pirzimanî, formatkirina nedîtbar û sînorên peyvan di zimanan de bê valahî baştir bûn. Vegera axaftinê û raporkirina cihê Xwendina Hemûyan bi parastina hilberîna pêşde baştir in. Daxistin kontrola sertîfîka û navê mêvandarê ya Windows bi kar tînin.</p></section>
+<section id="release-project-information"><h2>Agahdariya projeyê</h2><p><strong>Nivîskar û têkilî: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Îcaze: </strong>Sonata Sherpa Voices nermalava belaş e ku di bin lîsansa Giştî ya GNU guhertoya 3 an guhertoyek paşê de hatî berdan. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Kredî û lîsans</h2><p>Sonata Sherpa Voices xebata ji kes û projeyên jêrîn vedihewîne an ava dike. Beşdariyên wan di bin lîsansên wan ên têkildar de dimînin.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Wergeran</h2><p>Pêşçavkirina wergeran: beşdariyên berê yên holendî û tirkî krediyên kontrola axêverên xwemalî diparêzin. Zêdekirinên belgeyên 2026.3 bi alîkariya amûran hatine amadekirin û hê ji aliyê axêverên xwemalî ve nehatine kontrolkirin. Rêberên din ên neîngilîzî hê wergerên beta ne; di cudahiyan de rêbera îngilîzî bingeh e.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
+</body>
+</html>

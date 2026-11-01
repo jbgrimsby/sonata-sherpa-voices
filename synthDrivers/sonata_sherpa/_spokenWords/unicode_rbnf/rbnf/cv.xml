@@ -1,0 +1,105 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright © 2026-2026 Unicode, Inc.
+CLDR data files are interpreted according to the LDML specification (http://unicode.org/reports/tr35/)
+For terms of use, see http://www.unicode.org/copyright.html
+-->
+<!-- Structural compatibility conversion; upstream lexical literals retained. -->
+<ldml>
+  <identity>
+    <version number="$Revision$" />
+    <language type="cv" />
+  </identity>
+  <rbnf>
+    <rulesetGrouping type="SpelloutRules">
+      <ruleset type="spellout-numbering-year">
+        <rbnfrule value="x.x">=0.0=;</rbnfrule>
+        <rbnfrule value="0">=%spellout-cardinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="and-numbering" access="private">
+        <rbnfrule value="0">те =%spellout-numbering=;</rbnfrule>
+        <rbnfrule value="20">=%spellout-numbering=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-numbering">
+        <rbnfrule value="-x">минус &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">&lt;&lt; пӗтӗм &gt;&gt;;</rbnfrule>
+        <rbnfrule value="0">нуль;</rbnfrule>
+        <rbnfrule value="1">пӗрре;</rbnfrule>
+        <rbnfrule value="2">иккӗ;</rbnfrule>
+        <rbnfrule value="3">виҫҫӗ;</rbnfrule>
+        <rbnfrule value="4">тӑваттӑ;</rbnfrule>
+        <rbnfrule value="5">пиллӗк;</rbnfrule>
+        <rbnfrule value="6">улттӑ;</rbnfrule>
+        <rbnfrule value="7">ҫиччӗ;</rbnfrule>
+        <rbnfrule value="8">саккӑр;</rbnfrule>
+        <rbnfrule value="9">тӑххӑр;</rbnfrule>
+        <rbnfrule value="10">вуннӑ;</rbnfrule>
+        <rbnfrule value="11">вун&gt;%%compat-remainder-spellout-numbering-10&gt;;</rbnfrule>
+        <rbnfrule value="20">ҫирӗм[ &gt;%spellout-cardinal&gt;];</rbnfrule>
+        <rbnfrule value="30">вӑтӑр[ &gt;%spellout-cardinal&gt;];</rbnfrule>
+        <rbnfrule value="40">хӗрӗх[ &gt;%spellout-cardinal&gt;];</rbnfrule>
+        <rbnfrule value="50">аллӑ[ &gt;%spellout-cardinal&gt;];</rbnfrule>
+        <rbnfrule value="60">утмӑл[ &gt;%spellout-cardinal&gt;];</rbnfrule>
+        <rbnfrule value="70">ҫитмӗл[ &gt;%spellout-cardinal&gt;];</rbnfrule>
+        <rbnfrule value="80">сакӑрвуннӑ[ &gt;%spellout-cardinal&gt;];</rbnfrule>
+        <rbnfrule value="90">тӑхӑрвуннӑ[ &gt;%spellout-cardinal&gt;];</rbnfrule>
+        <rbnfrule value="100">ҫӗр[ &gt;%%and-numbering&gt;];</rbnfrule>
+        <rbnfrule value="200">&lt;%spellout-cardinal&lt; ҫӗр[ &gt;%%and-numbering&gt;];</rbnfrule>
+        <rbnfrule value="1000">пин[ &gt;%%and-numbering&gt;];</rbnfrule>
+        <rbnfrule value="2000">&lt;%spellout-cardinal&lt; пин[ &gt;%%and-numbering&gt;];</rbnfrule>
+        <rbnfrule value="1000000">&lt;%spellout-cardinal&lt; миллион[ &gt;%%and-numbering&gt;];</rbnfrule>
+        <rbnfrule value="1000000000">&lt;%spellout-cardinal&lt; миллиард[ &gt;%%and-numbering&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000">&lt;%spellout-cardinal&lt; триллион[ &gt;%%and-numbering&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000000">&lt;%spellout-cardinal&lt; квадриллион[ &gt;%%and-numbering&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##0=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-cardinal">
+        <rbnfrule value="-x">минус &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">&lt;&lt; пӗтӗм &gt;&gt;;</rbnfrule>
+        <rbnfrule value="0">нуль;</rbnfrule>
+        <rbnfrule value="1">пӗр;</rbnfrule>
+        <rbnfrule value="2">ик;</rbnfrule>
+        <rbnfrule value="3">виҫӗ;</rbnfrule>
+        <rbnfrule value="4">тӑват;</rbnfrule>
+        <rbnfrule value="5">пилӗк;</rbnfrule>
+        <rbnfrule value="6">улт;</rbnfrule>
+        <rbnfrule value="7">ҫич;</rbnfrule>
+        <rbnfrule value="8">сакӑр;</rbnfrule>
+        <rbnfrule value="9">тӑхӑр;</rbnfrule>
+        <rbnfrule value="10">вуннӑ;</rbnfrule>
+        <rbnfrule value="11">вун&gt;%%compat-remainder-spellout-cardinal-10&gt;;</rbnfrule>
+        <rbnfrule value="20">ҫирӗм[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="30">вӑтӑр[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="40">хӗрӗх[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="50">аллӑ[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="60">утмӑл[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="70">ҫитмӗл[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="80">сакӑрвуннӑ[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="90">тӑхӑрвуннӑ[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="100">ҫӗр[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="200">&lt;&lt; ҫӗр[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000">пин[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="2000">&lt;&lt; пин[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000">&lt;&lt; миллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000">&lt;&lt; миллиард[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000">&lt;&lt; триллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000000">&lt;&lt; квадриллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##0=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-ordinal">
+        <rbnfrule value="-x">минус &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">=#,##0.#=;</rbnfrule>
+        <rbnfrule value="0">=%spellout-numbering=мӗш;</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##0='мӗш;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-numbering-10" access="private">
+        <rbnfrule value="0">нӑ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-cardinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-cardinal-10" access="private">
+        <rbnfrule value="0">нӑ;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-cardinal=;</rbnfrule>
+      </ruleset>
+    </rulesetGrouping>
+  </rbnf>
+</ldml>
