@@ -1,0 +1,33 @@
+{
+  "language": "an",
+  "scope": {
+    "ordinaryUnsigned": [
+      0,
+      999999999999
+    ],
+    "exclusiveUpper": 1000000000000,
+    "semanticCapsUnchanged": true
+  },
+  "primarySources": [
+    {
+      "url": "https://www.efaragonesa.org/biblio/Edacar10_GBAprovisional.pdf",
+      "identity": "Estudio de Filolochía Aragonesa / Academia de l’Aragonés, Gramatica Basica de l’Aragonés, EDACAR10, March2017 version0.1, TEXTO PROVISIONAL",
+      "ownerRead": "Title/imprint and complete numeral/million/one/morphology discussion section8.1, printed76–77 / PDF113–114, extracted4702–4725. Text only; no facsimile or raw-asset hash claim.",
+      "directEvidence": "Higher-than999999 collective nouns, numeral coefficient before noun; millón singular/millons plural; nonround million+lower-group composition; prenominal un versus standalone un/uno and masculine compound-one/hundreds."
+    }
+  ],
+  "rules": [
+    "Split into coefficient1..999999 and remainder0..999999 at one million.",
+    "Exactly coefficient1 is un millón; otherwise retain old _iberian(q,an) plus millons. No Spanish millones.",
+    "Nonzero remainder uses untouched old _iberian(r,an), including standalone uno for remainder1. Omit zero remainders and do not insert a new outer conjunction.",
+    "One billion is mil millons. Names billón/trillón are present but this passage does not establish their numeric mapping; no10^12+ admission."
+  ],
+  "selectedOldStyle": "Same EFA proposal tradition as existing lower facts; preserve old vintiun accent policy, ventiquatro, cient/ciento, docientos, standalone uno and independent digit spellings. Provisional selected register, not all varieties or current orthographies.",
+  "inference": "Arbitrary complex coefficients, descending remainders and skipped zero groups are productive applications of source rules, not per-value quotations or native review. Direct source nonround example has a counted feminine noun; old masculine lower rendering is retained for bare integers, not a copied noun/case form.",
+  "excluded": [
+    "AN ordinary negative grammar",
+    "New signs, zero, decimals, ordinals, arithmetic or identifiers",
+    "Date/time/currency/unit/duration/percent cap changes",
+    "Model/acoustic/installed NVDA or native editorial acceptance"
+  ]
+}

@@ -1,0 +1,413 @@
+<!doctype html>
+<html lang="bos">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Sonata Sherpa Voices Priručnik korisnika</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+
+
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>Priručnik korisnika</h2>
+<p><strong>Posvećeno pokojnoj Raquel Vega. Veoma nam nedostaješ.</strong></p>
+<p><strong>Razvojno izdanje:</strong> Ovaj priručnik opisuje prihvaćene promjene koje se pripremaju za 2026.4. Objavljeno izdanje je 2026.3; neke opisane funkcije još nisu u njemu. Razlike su u odjeljku <a href="#whats-new-2026-4">Novosti za 2026.4</a>.</p>
+<p id="translation-review-status"><strong>Pregled prijevoda:</strong> Prethodne zasluge za pregled nizozemskog i turskog od izvornih govornika ostaju. Ove najnovije promjene dokumentacije prevedene su i pregledane agentom, ne izvornim govornicima. U slučaju razlika mjerodavan je engleski.</p>
+<p>Dobrodošli u Sonata Sherpa Voices. Ovaj dodatak daje korisnicima NVDA širok spektar glasova koji se pokreću na vlastitim računarima, od brzih glasova pogodnih za svakodnevno korišćenje čitača ekrana do glasova višeg kvaliteta za kontinuirano čitanje.</p>
+<p>Sonata uključuje pristupni menadžer modela, poklopac glasnog menadžera, nezavisne kontrole frekvencije i pozicije, automatsko prebacivanje jezika i poseban govorni pomoćnik dizajniran da zadrži NVDA odgovoran.</p>
+
+<p>Nakon što se model preuzme, sav govor se generiše lokalno i ne zahteva internet vezu.</p>
+<h2>Zahtjevi</h2>
+<ul>
+<li>NVDA 2026.1 ili noviji.</li>
+<li>64-bitna verzija Windows-a podržana od strane NVDA.</li>
+<li>Za modelove koje odaberete imate dovoljno slobodnog prostora na disku.</li>
+<li>Internet veza prilikom preuzimanja modela, previewova, Pocket glasova ili opcionalnih AI obnovljivih komponenti.</li>
+</ul>
+<p>Brži ili manji modeli su obično bolji za ekko klavijature, navigaciju dijalogom i drugi interaktivni rad na čitaču ekrana.</p>
+<p>Ovaj dodatak je razvijen i testiran na starijem računaru. Čak i na tom sistemu, veći modeli kao što je Pocket bili su dovoljno odgovorni za svakodnevnu upotrebu NVDA.</p>
+<h2>Instalacija dodatka</h2>
+<ol>
+<li>Otvori <code>.nvda-addon</code> paket.</li>
+<li>Dajte NVDA da instalira dodatak.</li>
+<li>Ponovno pokretanje NVDA-a kada se traži.</li>
+</ol>
+<p>Modela govora se čuvaju izvan samog dodatka. To omogućava instaliranim modelima da prežive ažuriranje dodatka.</p>
+<p id="long-path-setup">Kad god se Sonata pokrene, tiho provjerava da li je Windows podrška za duge staze omogućena. Ako je postavka onemogućena, Sonata objašnjava da instalacija neuronskog glasa možda neće uspjeti i nudi da je omogući uz dozvolu administratora. Nakon što je postavka omogućena, Sonata nudi ponovno pokretanje Windowsa kako bi promjena stupila na snagu. Ako je podrška za dugu stazu već omogućena, neće se pojaviti poruka niti se mijenjaju sistemske postavke.</p><p>Na prvom pokretu, ako nema instaliranog modela, Sonata pita da li želite da otvorite Voice Manager. NVDAU meniju alata.</p>
+<h2>Instalacija govornog modela</h2>
+<ol>
+<li>Otvori meni NVDA.</li>
+<li>Otvoreni alati.</li>
+<li>Izbor <strong>Sonata Sherpa Glas menadžer</strong>.</li>
+<li>Premeštaj se u <strong>Glasovi za preuzimanje</strong> kategorije.</li>
+<li>Čekajte da se nađe katalog.</li>
+<li>Izaberite model iz <strong>Dostupni modeli</strong> Spisak.</li>
+<li>Kliknite Enter ili izaberite <strong>Instalacija</strong>.</li>
+<li>Čekaj da se preuzme i instalira.</li>
+<li>Kolona Status modela se menja od Dostupna na instalirana.</li>
+<li>Instalirajte željene dodatne modele, zatim izaberite Zatvori (Close).</li>
+<li>Ako promjene u glasu zahtijevaju ponovnu pokretanje, Sonata pita da li treba ponovo pokrenuti NVDA.</li>
+</ol>
+<p>Popis dostupnih modela prikazuje koliko je modela trenutno prikazano i ukupni broj u katalogu.</p>
+<section id="hosted-models"><h3>Odvojeno smješteni modeli Silero, Ito, STEER, SupraTTS i AuroraTTS</h3><p>Ovi modeli instaliraju se uobičajenim kontrolama preuzimanja Upravitelja glasova bez računa Hugging Face. Katalog koristi verzionirane datoteke modela koje Sonata objavljuje na GitHubu i provjerava arhivu i svaku datoteku. Težine modela preuzimaju se odvojeno i nikada nisu uključene u dodatak.</p><p>STEER ima 200 fiksnih engleskih glasova, Ito odvojene muške i ženske modele, a SupraTTS i AuroraTTS po jedan fiksni engleski glas. Ovi modeli ne omogućuju kloniranje glasova. Silero nudi odvojene jezične unose koji prema potrebi dijele akustičke datoteke. Primjenjuju se postojeća obrada ulaza, otkazivanje i neobavezno zadržavanje učitanih modela u upravljačkom programu.</p><p>Modeli imaju zasebne licence. Provjerite Pojedinosti (Details) svakog modela prije preuzimanja ili korištenja; preuzimanje uključuje i primjenjive obavijesti.</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Phonon 31M English dostupan je u porodici Phonon. Javni model Q8 i njegov jedini podrazumijevani glas preuzimaju se izravno iz službenog repozitorija, uz provjeru veličine i kontrolnog zbroja, bez računa. Izvorno izvršno okruženje Rust šalje zvuk kroz postojeći pomoćni proces, obradu teksta, otkazivanje i neobavezno zadržavanje učitanih modela Sonate. Ova verzija za Windows zahtijeva procesor klase x64. Ne dodaje kloniranje u oblaku ni zasebne 40M modele s ograničenim pristupom te ne zamjenjuje modele ili pozadinske sustave Pocket.</p>
+<p id="cpu-runtime-compatibility">Phonon i Pocket Small/Very small automatski biraju optimizirano ili osnovno x64 izvršno okruženje prema procesoru. Nije potrebno ponovo preuzimati modele ni klonirati glasove; brzina zavisi od računara.</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Noa Hebrew dostupan je pod VITS / Piper za hebrejski (Izrael). Izvorni akustički model i odgovarajući renikud sustav izgovora preuzimaju se iz službenih repozitorija, uz provjeru veličine i kontrolnog zbroja, bez računa. To je dodatni hebrejski glas, ne zamjena za SASPEECH. Oba glasa zadržavaju različite sustave izgovora. Noa koristi postojeću obradu brojeva i znakova, zamjenski glas za umetnuti engleski, otkazivanje i neobavezno zadržavanje učitanih modela. Ovaj hebrejski profil ne nudi engleskog govornika LJSpeech izvornog modela. Kvaliteta izvornog izgovora nije neovisno pregledana.</p></section>
+<h3>Arbo MCU za engleski i indonezijski</h3>
+<p><strong>Arbo MCU</strong> dostupan je u postojećoj porodici <strong>sanoTTS</strong> kao zasebni modeli za engleski (Sjedinjene Države) i indonezijski. Svaki pruža jedan fiksni glas, bez kloniranja. Upravitelj preuzima mali javni paket i tokom instalacije pretvara ga u glasovni paket od približno 3 MB. Koristi postojeći sanoTTS pogon, obradu brojeva i slova, brzinu, visinu glasa, prekid govora, promjenu jezika i opcionalno zadržavanje modela u memoriji. Nisu potrebni račun, PyTorch ni dodatno izvršno okruženje. Zasluge i uvjeti modela nalaze se u <strong>Detaljima</strong> i preuzetim obavijestima.</p>
+<h3>Paradee English 1.2</h3>
+<p><strong>Paradee 8M English</strong> dostupan je pod <strong>Kokoro</strong>. Verzija 1.2 nudi četiri fiksna glasa: Heart (<code>af_heart</code>) i Puck (<code>am_puck</code>) s američkim izgovorom te Isabella (<code>bf_isabella</code>) i Fable (<code>bm_fable</code>) s britanskim izgovorom. Odaberite ih kontrolom <strong>Govornik</strong>. Heart ostaje podrazumijevani glas. Postojeće instalacije primaju nove glasove uobičajenim ažuriranjem modela; nije potrebno instalirati drugu stavku Paradee. Ovaj model ne omogućuje kloniranje.</p>
+<h3>Leokani English</h3>
+<p><strong>Leokani 7M English</strong> dostupan je u porodici <strong>Leokani</strong>. Preuzima jedan fiksni američki ženski glas bez računa ili PyTorcha. Koristi postojeću obradu brojeva i slova, brzinu, visinu glasa, prekid govora i opcionalno zadržavanje modela u memoriji u Sonati. Uvjeti i zasluge nalaze se u <strong>Detaljima</strong> upravitelja i preuzetim obavijestima.</p>
+<p id="leokani-added-models">Dodatna odvojena preuzimanja: Leokani 7M Pono English (muški) i Leokani 4.5M Dala English (manji ženski model). Postojeći glas Dala 7M ostaje dostupan.</p>
+<h3>Africa TTS Big Fast</h3>
+<p id="africa-tts-workflow">Africa TTS Big Fast dijeli jedan model i koder između 92 afričke jezičke varijante. Svaka ima vlastiti početni glas i biblioteku; prije kloniranja odaberite jezik u upravitelju Pocket. Engleske banke Pocket ostaju odvojene. Izgovor i postavke završetka govora specifični su za model. Brojevi bez izvorno potvrđene obrade na jeziku koriste engleski/eSpeak rezervni glas; podrška za izvorne znakove nije potpuna. Uslovi modela nalaze se u <strong>Detalji</strong>.</p>
+<h3>EMA Lightning Turkish</h3>
+<p><strong>EMA Lightning Turkish</strong> dostupan je u porodici <strong>EMA Lightning</strong>. Preuzima jedan fiksni turski glas sa službenim javnim ONNX grafovima; nisu potrebni račun ni PyTorch. Koristi postojeću obradu brojeva i slova, brzinu, visinu glasa, prekid govora, automatsku promjenu jezika i opcionalno zadržavanje modela u memoriji. Zasluge i licencni uvjeti nalaze se u <strong>Detaljima</strong> i preuzetim obavijestima.</p>
+
+<h3>ViFastTts za vijetnamski</h3>
+<p><strong>ViFastTts Ngọc Huyền</strong> dostupan je u porodici <strong>ViFastTts</strong> za vijetnamski (Vijetnam). Službeni ONNX modeli preuzimaju se direktno iz javnog repozitorija uz provjeru veličine i kontrolnog zbira, bez računa. To je jedan fiksni ženski glas, bez kloniranja. Koristi odgovarajuću vijetnamsku obradu teksta i postojeći pomoćni proces Sonate, brzinu, visinu glasa, prekid govora, automatsku promjenu jezika i opcionalno zadržavanje modela u memoriji. Prije preuzimanja provjerite ograničenja upotrebe u <strong>Detaljima</strong>. Automatske provjere govora i prepoznavanja nisu potvrda izgovora izvornih govornika.</p>
+<p><strong>Small FP32</strong> i <strong>BASE FP32</strong> zasebna su preuzimanja u upravitelju. Instalirajte bilo koji, ili oba za odabir kontrolom <strong>Varijanta</strong> sintetizatora. Svaki radi neovisno; BASE ne zamjenjuje Small niti traži ažuriranje postojeće instalacije Small.</p>
+
+<h3>Ghana Nano Twi</h3>
+<p><strong>Ghana Nano Twi</strong> dostupan je pod <strong>Matcha</strong> za twi (Gana). Jedno preuzimanje uključuje fiksni glas s varijantama <strong>4 koraka</strong> (podrazumijevano) i bržom <strong>2 koraka</strong>. Znamenke se čitaju pojedinačno na twiju; to nije potpuna gramatika brojeva, datuma ili valuta. Izolirana domaća slova koriste fonetska čitanja umjesto provjerenih uobičajenih naziva slova. Uvjeti i obavijesti su u <strong>Detaljima</strong> upravitelja i preuzetoj mapi modela.</p>
+<h3>Pronaći model</h3>
+<p>Kategorija Downloadable voices pruža tri načina za suženje kataloge:</p>
+<ul>
+<li><strong>Jezik</strong> prikazuje modele za jedan jezik ili sve jezike.</li>
+<li><strong>Modelna porodica</strong> prikazuje jednu porodicu motora ili sve porodice.</li>
+<li><strong>Traženje</strong> Filteri po nazivu modela, identifikatoru, porodici, jeziku ili kvalitetu.</li>
+</ul>
+<p>Izbor <strong>Katalog osvežavanja</strong> za preuzimanje trenutnih informacija o katalogu sa interneta.</p>
+<h3>Pregled modela</h3>
+<p>Online preglede dostupne su za podržane modele Piper.</p>
+<ol>
+<li>Izberite model Piper.</li>
+<li>Ako model ima više govornika, izaberite jednog u polju Govornik.</li>
+<li>Izbor <strong>Prethodni pregled</strong>.</li>
+</ol>
+<p>Preview ne instalira model. Dok se preview igra, ista zapovijed Alt+P postaje preview stop. Možete odabrati drugi model dok slušate; pritisnite Alt+P jednom da zaustavite trenutnu preview i ponovo da preview novi izbor.</p>
+<h3>Prikazivanje detalja modela</h3>
+<p>Izaberite model i izaberite <strong>Detalji</strong> Za pregled informacija koje pruža njegov katalog, to može uključivati jezik, porodicu, kvalitet, broj govornika, izvor, licencu i druge tehničke detalje.</p>
+<h3>Klavira u Glasnom menadžeru</h3>
+<ul>
+<li>Koristite tab i Shift+Tab za prelazak između kontrolnih funkcija. Koristite Control+Tab ili Control+Shift+Tab za prelazak između kategorija instaliranih glasova i preuzimanog glasova sa bilo kog mesta u dijalogu.</li>
+<li>Koristite ključeve sa strelicama u listima i kombinovanim poljima.</li>
+<li>Koristite Alt plus najavljen pristupni ključ za pristup kontrolnim funkcijama kao što su jezik, porodica modela, pretraživanje, obnova kataloga, instaliranje, deinstalacija, detalji, govornik i pregledavanje.</li>
+<li>Kliknite Enter na dostupan model da biste ga instalirali.</li>
+<li>Kliknite Enter na instaliranom modelu da biste ga uninstallirali.</li>
+<li>Pritisni Escape da zatvoriš Voice Manager.</li>
+</ul>
+<p>Instaliraj ili Uninstall postaje podrazumevan dugme u zavisnosti od odabrane modele.</p>
+<h3 id="warm-model-retention">Zadržavanje modela spremnih za promjenu</h3>
+<p>Zadržavanje modela u memoriji opcionalno je i podrazumijevano isključeno. Zadržava nedavno korištene neaktivne modele učitanima, uz veću potrošnju memorije za bržu promjenu.</p>
+<ol>
+<li>Otvorite <strong>Sonata Sherpa Voice Manager</strong> iz NVDA izbornika Alati.</li>
+<li>Odaberite <strong>Zadržavanje modela u memoriji</strong> pokraj Zatvori. U engleskom dijalogu Alt+W vodi na ovo dugme.</li>
+<li>Označite <strong>Zadrži nekorištene modele u memoriji za bržu promjenu</strong>.</li>
+<li>Postavite <strong>Broj neaktivnih modela za zadržavanje</strong>. Početna vrijednost je 1; aktivni model nije uključen, pa 1 dopušta aktivni model i jedan neaktivni.</li>
+<li>Odaberite U redu. Postavka se sprema i primjenjuje na pomoćni proces; ako se ne može primijeniti odmah, primijenit će se pri sljedećem učitavanju modela.</li>
+</ol>
+<p>Broj može biti od 1 do 16. Najprije se oslobađaju stariji neaktivni modeli. Odaberite prema raspoloživoj memoriji; veličine modela znatno se razlikuju. Ova postavka ne instalira modele, ne zadržava sve instalirane modele učitanima i ne mijenja odabrani Glas, Varijantu ili Govornika.</p>
+<p>Kad je zadržavanje uključeno, Sonata može pripremiti sljedeći jezični model u redu i generirati jedan nadolazeći segment dok se trenutni zvuk reproducira. Ograničenja pripreme opisana su pod <a href="#language-switching">Automatska promjena jezika</a>. Isključivanje zadržavanja isključuje ovu opcionalnu funkciju i pripremu unaprijed.</p>
+<h2>Ukidanje instalacije modela govora</h2>
+<p>Možete ukloniti model iz bilo koje kategorije Voice Manager-a.</p>
+<p>Iz instaliranih glasova, pritisnite Alt+V da biste se vratili na listu instaliranih glasova:</p>
+<ol>
+<li>Izaberite model.</li>
+<li>Izbor <strong>Uninstall</strong>, ili pritisnite Enter.</li>
+<li>Potvrdi uklanjanje.</li>
+</ol>
+<p>Iz preuzimanog glasova:</p>
+<ol>
+<li>Izaberite model čiji je Status instaliran.</li>
+<li>Izbor <strong>Uninstall</strong>, ili pritisnite Enter.</li>
+<li>Potvrdi uklanjanje.</li>
+</ol>
+<p>Kada zatvorite menadžer, NVDA nudi da se ponovo pokrene ako je to neophodno da bi promena stupila na snagu.</p>
+<p>Ne uklanjajte svaki model dok je Sonata Sherpa Voices vaš aktivni sintetizator.</p>
+<h2>Izbor Sonate kao sintezera</h2>
+<p>Nakon instaliranja najmanje jednog modela:</p>
+<ol>
+<li>Otvori meni NVDA.</li>
+<li>Otvorite Preferencije, a zatim Nastavke.</li>
+<li>Otvori kategoriju govor.</li>
+<li>Izbor <strong>Promjena</strong> pored selekcije sintetizatora, ili koristite komandu Select Synthesizer u NVDA.</li>
+<li>Izbor <strong>Sonata Sherpa Voices</strong>.</li>
+<li>Izaberite OK.</li>
+</ol>
+<p>Zatim možete odabrati model i govornika iz NVDA-a Speech postavke ili iz sintezerskih postavki ring.</p>
+<h2>Razumijevanje glasa, varijante i govornika</h2>
+<p>Sonata grupe povezane instalirane modele tako da kontrole NVDA ostaju upravljive.</p>
+<ul>
+<li><strong>Glas</strong> bira porodicu modela, kao što su Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect ili Supertonic.</li>
+<li><strong>Varijanta</strong> selektuje određeni jezik, verziju modela, nivo kvaliteta, tip modela ili opciju kvaliteta zvuka u okviru te porodice.</li>
+<li>Govornik (Speaker) bira jedan od glasova odabrane varijante. Za Pocket to uključuje instalirane i klonirane banke glasa.</li>
+</ul>
+<p>Tačni podaci zavise od toga šta ste instalirali.</p>
+<p><strong>Pocket English</strong> jedna je instalacija s varijantama <strong>Big</strong> (standardna travanjska pretvorba), <strong>Big Fast</strong> (prethodno isporučena optimizirana travanjska pretvorba), <strong>Small</strong> (6.9M) i <strong>Very small</strong> (1.9M). Dijele isti popis instaliranih govornika. Big i Big Fast koriste istu travanjsku generaciju; Fast je optimizirana pretvorba, a ne novija engleska kontrolna točka. Postojeći odabiri Big ostaju na istom optimiziranom modelu, sada nazvanom Big Fast. Kloniranje se obavlja jednom; manje varijante prema potrebi izvode i predmemoriraju kompatibilne podatke. Zahtijevaju procesor klase x64. Stara banka spremljenog stanja bez obnovljivog vektora glasa mora se ponovno izraditi iz izvorne snimke za manje varijante; obje Big varijante zadržavaju podršku za spremljena stanja. Ostale Pocket stavke kataloga zasebni su odabiri Glasa, a ne engleske varijante.</p>
+<p id="pocket-variant-bank-selection">Svaka engleska varijanta Pocket pamti vlastiti izbor banke glasa u konfiguracijskom profilu NVDA. To je namjerno: banka koja dobro radi s jednom varijantom može biti manje pouzdana s drugom. Pri prvoj uporabi bez spremljenog izbora varijanta nasljeđuje trenutno odabranu kompatibilnu banku. Nakon toga pri povratku vraća vlastitu spremljenu banku. Izbor svake varijante mijenja se kontrolom govornika; isti glas ne morate klonirati posebno za svaku veličinu modela.</p>
+<p id="pocket-small-reliability"><strong>Pouzdanost Small i Very small:</strong> Rezultati ovise o banci glasa, ne samo o veličini modela. Neke rade dobro, a druge mogu izostavljati ili ponavljati riječi, stvarati neočekivane naglaske ili nestabilan govor. Dobra banka s Big varijantom ne jamči iste rezultate s manjima, a samo trajanje snimke ne predviđa kompatibilnost. Poslušajte reprezentativno čitanje i navigaciju sa svakom bankom i varijantom. Ako je manja varijanta nepouzdana, pokušajte drugu banku ili Big odnosno Big Fast. Manje varijante ostaju opcionalne.</p>
+<p id="maintenance">Pri instalaciji ili nadogradnji dodatka Sonata provjerava promijenjene revizije, potrebne verzije komponenti i nedostajuće obvezne datoteke instaliranih modela iz kataloga. Potrebne se nadogradnje prikazuju u uobičajenom Upravitelju glasova. Odbijene ili neuspjele nadogradnje ostaju na čekanju; preuzimanje ne označava nepotpunu instalaciju ažurnom. Pocket banke i izvorne snimke ostaju sačuvane; pripremljene zamjene čuvaju prethodni model za povratak. Potrebni su internet i dovoljno slobodnog prostora. Ponovno pokrenite NVDA nakon nadogradnji.</p>
+<p>Instaliranje sve četiri engleske varijante ne zadržava sve četiri u memoriji. Postojeća postavka zadržavanja određuje broj učitanih neaktivnih modela. Pomoćne datoteke za uvjetovanje govornika skriveni su generirani podaci, ne dodatni govornici; zamjena, preimenovanje ili brisanje banke poništava ili uklanja njezine izvedene datoteke. Izvorne WAV snimke nikada nisu stavke govornika.</p>
+<p id="prepare">Kad je zadržavanje učitanih modela uključeno, Sonata može pripremiti sljedeći instalirani jezični model prema govoru koji je NVDA već stavio u red. Priprema počinje nakon generiranja trenutnog govora, dok se reproducira zvuk iz međuspremnika. Koristi postojeći broj rezervi, ne mijenja odabrani glas ili govornika i nikad ne preuzima model. Postavka ostaje podrazumijevano isključena. Promjena još može zastati ako sljedeći jezik nije bio dovoljno rano poznat; otkazivanje odbacuje zastarjeli rezultat pripreme, iako izvorno učitavanje može trebati vremena da završi.</p>
+<p id="lookahead">Za prikladan sljedeći jezični segment Sonata može i generirati govor tokom te reprodukcije, bez čekanja na promjenu. Unaprijed se generira samo jedan sljedeći segment; ne reproducira se niti najavljuje prerano. Budući zvuk ima fiksno memorijsko ograničenje i odbacuje se pri otkazivanju. Veći segmenti ili prekoračenje međuspremnika koriste uobičajenu sintezu na zahtjev. To može smanjiti kašnjenje sinteze pri promjeni modela, ali ne uklanja tišinu u postojećem zvuku niti jamči spremnost svakog sljedećeg segmenta.</p>
+<p id="indexes">Početna oznaka položaja značajke Čitaj sve prijavljuje se na početku njezina govora u redu; druge koriste postojeće granice reprodukcije govora/modela umjesto da sve čekaju kraj cijelog višejezičnog niza. Time se namjerno čuvaju grupiranje teksta modela i unaprijed generiran govor. Oznake unutar jednog spojenog govornog bloka i dalje čekaju njegov kraj; praćenje nije riječ po riječ ni precizno po uzorku.</p>
+<p>Ako dve varijante služe različitim svrhom, njihova imena opisuju razliku. Primjeri uključuju brze versus kvalitetne poklopne modele, različite veličine Kitten, ili standardne versus brze modele. Varijante usmjerene na kvalitet mogu biti prikladnije za neprekidno čitanje.</p>
+<h2>Brzina, povećanje brzine, pozicija i volumen</h2>
+<p>Sonata podržava NVDA-ov standardni Rate, Rate boost, Pitch i Volume kontrole.</p>
+<p>Modelovi stvaraju govor normalnom brzinom. Sonata primjenjuje vlastitu krajnju brzinu i procesiranje pozicije tako da se kontrole ponašaju dosledno u različitim porodicama modela.</p>
+<ul>
+<li>Pri stopi 50, reprodukcija je približno prirodna brzina modela.</li>
+<li>vrijednosti ispod 50 usporavaju govor.</li>
+<li>Vrednosti iznad 50 ubrzavaju govor.</li>
+<li>Povećanje brzine proširuje gornji dio raspona brzine.</li>
+<li>Pitch menja pitch nezavisno od brzine.</li>
+<li>Volumen kontroliše nivo izlaza Sonate.</li>
+</ul>
+<p>Vrlo visoka stopa može smanjiti jasnost. Ako govor postaje teško razumeti, smanjite stopu ili isključite stopu.</p>
+<h2 id="language-switching">Automatska promjena jezika</h2>
+<p>Sonata podržava NVDA komande za promjenu jezika u dokumentima kada je NVDA <strong>Automatsko prebacivanje jezika</strong> opcija je omogućena.</p>
+<p>Za svaku promenu jezika, Sonata pokušava sledeće:</p>
+<ol>
+<li>U skladu sa člankom 6. stavkom 1.</li>
+<li>Primeran glas iz druge instalirane Sonate porodice.</li>
+<li>NVDA eSpeak glas kao privremeni povratak kada nije instaliran odgovarajući neuronski glas.</li>
+</ol>
+<p>Kada se dokument vrati na izvorni jezik, Sonata se vraća na ručno izabran glas.</p>
+<p>Prebacivanje jezika je eksperimentalno jer izgovor u svakom podržanom jeziku nije procenjen od strane autora dodatka.</p>
+<p>Promjena slijedi podatke o jeziku koje daje NVDA; ne otkriva općenito svaki jezik u neoznačenom tekstu. Pogrešne ili nedostajuće jezične oznake mogu dovesti do neočekivanog odabira. Izgovor i kvaliteta modela odvojeni su od mehanizma promjene; prihvaćanje ulaznog jezika ne jamči da će svaka riječ zvučati prirodno.</p>
+<p id="latin-fallback">Neki modeli ne mogu izgovarati latinična slova umetnuta u tekst njihova jezika. Na tim ograničenim ulaznim putovima Sonata zadržava izvorni tekst s njegovim modelom i šalje latinične dijelove odabranom osnovnom glasu ako može, inače prikladnom instaliranom engleskom glasu, drugom prikladnom instaliranom glasu ili eSpeaku NVDA. To ne mijenja spremljeni glas, ne preuzima model i ne uklanja unaprijed generiran govor. Izgovor i dalje ovisi o modelu; prihvaćanje latinice ne jamči ispravan engleski izgovor.</p>
+<h3>Slova, brojevi i nepodržani tekst</h3>
+<p>Sonata priprema podržana slova i brojeve prije slanja modelima kojima trebaju izgovorene riječi. Pokrivenost ovisi o jeziku i vrsti izraza; nije potpuna za sve Unicode znakove, datume, valute ili brojevne formate. Neka neobična slova imaju opisna čitanja potkrijepljena izvorima umjesto uobičajenih naziva. Kad trenutni put ne može obraditi stavku, postojeći instalirani zamjenski glas ili privremeni eSpeak može je pročitati i vratiti se odabranom modelu.</p>
+<p>Za Silerove putove sibirskog tatarskog i cahurskog jezika izvorne riječi za nulu ostaju neprovjerene. Dok nedostaje dokaz, broj koji sadrži nulu koristi instalirani engleski glas ili privremeni eSpeak; okolni izvorni tekst i spremljeni odabir ostaju sačuvani. Provjereni izvorni podaci o znamenkama imaju prednost.</p>
+<p>ViFastTts zadržava vijetnamski tekst i brojevne riječi u svojoj vijetnamskoj obradi. Prepoznati engleski odsječci izvan nje prvo koriste instalirani engleski glas ili engleski eSpeak ako nema prikladnog modela. Drugi nepodržani tekst koristi postojeći put oporavka umjesto prekidanja Čitaj sve. To ne jamči savršeno prepoznavanje engleskog ni prevođenje teksta.</p>
+<h2>Pocket Voice Manager</h2>
+<p>Pocket Voice Manager se pojavljuje samo nakon što je instaliran kompatibilan model PocketTTS i nakon što je NVDA ponovo pokrenut.</p>
+<p>Da ga otvorim:</p>
+<ol>
+<li>Otvori meni NVDA.</li>
+<li>Otvorite Preferencije, a zatim Nastavke.</li>
+<li>Izbor <strong>Sonata Pocket Voice Manager</strong> iz liste kategorija.</li>
+</ol>
+<p>Odaberite instalirani Pocket <strong>Jezik</strong> s kojim želite raditi. Kategorija sadrži i četiri dugmeta:</p>
+<ul>
+<li><strong>Dodaj glas</strong> Otvara meni za snimanje uzorka, odabir audio datoteke ili obnovu glasova iz direktorija.</li>
+<li><strong>Dobijte glasove</strong> — Prvo izaberite instalirani jezik u Pocket upravitelju. Dobijte glasove koristi taj jezik, bez drugog izbora jezika ili modela. Govornik s jednim snimkom može se izabrati direktno; proširite govornika s više snimaka. Dugmad Nazad i Sljedeće prikazuju po 100 govornika ili snimaka. Imena i stilovi potiču iz izvora; slična imena ne dokazuju istu osobu. Neidentifikovani govornici mogu sadržavati više osoba. Dokazani audio duplikati prikazuju se jednom, a različite izvedbe ostaju dostupne. Objavljene emocije ili stilovi ne garantuju ponašanje klona.</li>
+<li><strong>Manage installed voices</strong> Preverzije, preimenovanje i brisanje Pocket glasova.</li>
+<li><strong>Parametri</strong> podešava način generisanja govora modela Pocket.</li>
+</ul>
+<p>Pocket glasove se menjaju unutar pokretnog upravljača. Obično ne morate ponovo pokrenuti NVDA nakon dodavanja, instalacije, preimenovanja ili brisanja Pocket glasova.</p>
+<p>Odaberite <strong>Jezik</strong> prije dodavanja ili upravljanja glasovima. Odgovarajući instalirani koder i biblioteka odabiru se automatski; nema zasebnog odabira modela. Svaki jezik ima svoju biblioteku; engleski Big, Big Fast, Small i Very small dijele jednu. Jednom izrađen engleski glas dostupan je svim četirima. Drugi jezici koriste vlastite kodere pa spremljena stanja različitih modela nisu zamjenjiva.</p>
+<p>Engleski upravitelj koristi Big Fast za kloniranje i generirani pretpregled. To ne mijenja varijantu ili govornika odabrane za govor NVDA-e.</p>
+<p><strong>Pocket Mandarin</strong> zaseban je četveroslojni model s vlastitom bibliotekom i koderom za kloniranje. Koristi postojeći Pocket upravitelj bez PyTorcha. Latinični tekst koristi uobičajeni jezični zamjenski put. Kratke rečenice mogu izostavljati ili ponavljati riječi; isprobajte reprezentativno čitanje s odabranom bankom. Engleski Pocket ostaje nepromijenjen.</p>
+<p>Dodatni šestoslojni Pocket jezici zasebna su preuzimanja modela. <strong>Big</strong> je standardna, a <strong>Big Fast</strong> optimizirana pretvorba kontrolne točke tog jezika. Dostupni odabiri pojavljuju se u <strong>Varijanti</strong> nakon instalacije; korejski sada uključuje obje, a baskijski samo Big. Obje pretvorbe iste kontrolne točke dijele biblioteku. Engleski Big i Big Fast ostaju na travanjskoj generaciji. Kao i manji engleski modeli, neke jezične kontrolne točke mogu izostavljati ili ponavljati riječi s pojedinim bankama; isprobajte drugu banku prije pretpostavke da se obje pretvorbe moraju ponašati jednako.</p>
+<p>Kad ažuriranje uvede drugu kontrolnu točku, Sonata drži banke starije točke odvojeno i ne smatra ih kompatibilnima. Preuzmite glas ili klonirajte njegovu izvornu snimku koderom novog modela. Ažuriranja iste kontrolne točke čuvaju banke i namjerna brisanja. Kontrola <strong>Jezik</strong> automatski odabire kompatibilan instalirani koder; ne trebate sami birati datoteku kodera.</p>
+<p>Perzijski koristi vlastite kratke tekstne odsječke i normalizaciju. Koristite čistu glasovnu referencu od dvije do pet sekundi; koder koristi najviše prvih pet sekundi i ne mijenja izvornu snimku.</p>
+
+<p>Nove instalacije modela započinju glasovima za taj jezik. Javno dostupne snimke kataloga opcionalni su odabiri, a ne dodatni uključeni početni glasovi. Ako ne ostane početni glas, instalacija preuzima jednu provjerenu snimku kataloga i izrađuje banku. Snimke već isporučene sa Sonatom koje nisu javno dostupne ostaju uključene. Ažuriranja čuvaju postojeće glasove i ne vraćaju početne koje ste izbrisali. I dalje možete klonirati vlastitu snimku na drugom jeziku; odabrani ciljni model određuje mjesto spremanja i jezik pretpregleda.</p>
+
+<p>Nakon snimanja, uvoza datoteke ili izbora u Dobijte glasove, pritisnite Pregled ili Alt+P. Sonata najavi Izvorni snimak i reproducira izvor, zatim najavi Pocket pregled i pročita probni tekst na jeziku modela. Pocket se priprema dok izvor svira; vrlo kratak izvor može završiti ranije. Oba dijela čuju se u sredini na oba uha. Alt+P postaje Zaustavi pregled i prekida reprodukciju i pripremu u pozadini. Zaustavljanje izvora sprečava Pocket dio. Pregled ne otvara unos imena niti sprema glas.</p>
+<p>Za kreiranje glasa izaberite Instaliraj. U dijalogu za kloniranje uredite predloženo ime i po potrebi izaberite Clean and restore recording with AI. Potvrdom se kreira glas; Odustani ga ne instalira. Neizmijenjeno kodiranje pregleda ponovo se koristi, dok obnova pravi novo kodiranje iz očišćenog izvora. Pregled i instalacija ne mijenjaju aktivni glas. Originalna datoteka ostaje netaknuta.</p>
+<p id="local-audio-preparation">Koristite snimak jedne osobe. WAV, FLAC, Ogg, MP3, M4A/AAC i podržani WebM/Opus s jednom zvučnom stazom koriste postojeće dekodere. Lokalne datoteke nemaju ograničenje ukupne veličine: Sonata čita ograničeni odsječak, a ne cijeli snimak u memoriju. Traži zvuk u prvih 30 sekundi, uklanja početnu gotovo tišinu s kratkim uvodom, a zatim čuva najviše 30 sekundi; kraća ograničenja modela i dalje važe. Tihe odsječke pojačava s rezervom, bez preopterećenja i promjene unutrašnjih pauza. Original ostaje nepromijenjen. MP3/M4A trebaju Windows zvučnu podršku. Zaštite internetskog preuzimanja, integriteta i obrade ostaju. Uvoz direktorija ostaje odvojeni skupni postupak za WAV/FLAC/OGG. Katalog dohvaća odabrane snimke po potrebi, ne cijelu zbirku. Sačuvane banke bez izvornog zvuka zadržavaju generisani pregled i postojeći postupak instalacije.</p>
+<p>U Dobijte glasove tihi snimci automatski se pojačavaju bez izobličenja i bez promjene originalnog preuzimanja. Isti pripremljeni isječak koristi se za kloniranje, i pri instalaciji bez pregleda. Unaprijed izračunata banka bez izvora zadržava generisani pregled. Neki snimci imaju samo provjere indeksa dok Pregled ili Instaliraj ne provjeri originalne bajtove i dekodiranje. Detalji navode izvor, licencu, zasluge i ograničenja; ograničeno djelimično preuzimanje nije provjera cijele datoteke.</p>
+<h2>Kreiranje kloniranog Pocket glasa</h2>
+<p>Izbor <strong>Dodaj glas</strong>, onda izaberite <strong>Snimite glas</strong>, <strong>Dodaj iz audio datoteke</strong>, ili <strong>Dodajte glasove iz direktorija</strong>.</p>
+<h3>Zapisi glas</h3>
+<ol>
+<li>Izberite Default mikrofon ili drugi mikrofon iz liste.</li>
+<li>Izbor <strong>Početak snimanja</strong> i razgovarajte do 30 sekundi. <strong>Zaustavi snimanje</strong> kada je završen; snimanje se takođe automatski zaustavlja u 30 sekundi.</li>
+<li>Nakon snimanja, uvoza datoteke ili izbora u Dobijte glasove, pritisnite Pregled ili Alt+P. Sonata najavi Izvorni snimak i reproducira izvor, zatim najavi Pocket pregled i pročita probni tekst na jeziku modela. Pocket se priprema dok izvor svira; vrlo kratak izvor može završiti ranije. Oba dijela čuju se u sredini na oba uha. Alt+P postaje Zaustavi pregled i prekida reprodukciju i pripremu u pozadini. Zaustavljanje izvora sprečava Pocket dio. Pregled ne otvara unos imena niti sprema glas.</li>
+<li>Ako je potrebno, izaberite <strong>Početak snimanja</strong> ponovo da odbacimo to i počnemo ponovo od nule.</li>
+<li>Izbor <strong>Sljedeće</strong>Redigirajte predloženo Windows korisničko ime ako je potrebno, izaberite da li želite da koristite AI obnovu, a zatim izaberite OK.</li>
+</ol>
+<p>Snimanje i kloniranje ostaju na računaru. Sonata izjednačava nivo aktivnog govora prema najglasnijem govoru u snimku, uz očuvanje tišine i sprečavanje izobličenja zbog preopterećenja. Preslušavanje i kloniranje koriste taj prilagođeni zvuk, koji se čuva uz nastalu banku kao <code>voice-name-source.wav</code>. Napušteni ili ponovo započeti pokušaji snimanja odbacuju se. Sačuvajte rezervnu kopiju izvornog WAV-a uz banku glasa radi ponovne izrade nakon buduće promjene formata banke.</p>
+<h3>Mikrofoni i preporuke za zvuke u prostoriji</h3>
+<ul>
+<li>Koristite slušalice tokom snimanja kad god je to moguće, što sprečava snimanje NVDA govora i drugih računarskih zvuka svojim glasom.</li>
+<li>Na podržanim sistemima Windows 11, otvorite svojstva zvuka izabrane mikrofone. Ako je dostupna izolacija glasova ili fokus glasova, postavite ga na Automatic. Dostupnost i formulacija zavisi od računara, mikrofona i audio upravljača.</li>
+<li>Slušajte Preview pre kloniranja. Ako Windows glasovna izolacija čisti uklanja šum sobe, ostavite obnovljanje AI neprovjereno. Koristite obnovu kada muzika, buku publike, eho, oštećenje ili drugi neželjeni zvuk ostaje.</li>
+</ul>
+<p>Jim Grimsby Jr.-ov izvorni snimak je napravljen u bučnoj prostoriji sa Windows glasovnom izolacijom postavljenom na Automatic.</p>
+<h3>Dodavanje iz audio datoteke</h3>
+<p id="local-audio-import">Odaberite snimak jedne osobe. Gore opisana lokalna priprema zvuka važi i ovdje; izvorna datoteka se ne mijenja. Uvoz direktorija ostaje odvojeni skupni postupak.</p>
+<ol>
+<li>Otvorena <strong>Sonata Pocket Voice Manager</strong> U NVDA podešavanja.</li>
+<li>Odaberite instalirani <strong>Jezik</strong> za novi glas prije odabira Dodaj glas.</li>
+<li>Izbor <strong>Dodaj glas</strong>, onda <strong>Dodaj iz audio datoteke</strong>.</li>
+<li>Izberite audio uzorak.</li>
+<li>Nakon snimanja, uvoza datoteke ili izbora u Dobijte glasove, pritisnite Pregled ili Alt+P. Sonata najavi Izvorni snimak i reproducira izvor, zatim najavi Pocket pregled i pročita probni tekst na jeziku modela. Pocket se priprema dok izvor svira; vrlo kratak izvor može završiti ranije. Oba dijela čuju se u sredini na oba uha. Alt+P postaje Zaustavi pregled i prekida reprodukciju i pripremu u pozadini. Zaustavljanje izvora sprečava Pocket dio. Pregled ne otvara unos imena niti sprema glas.</li>
+<li>Za kreiranje glasa izaberite Instaliraj. U dijalogu za kloniranje uredite predloženo ime i po potrebi izaberite Clean and restore recording with AI. Potvrdom se kreira glas; Odustani ga ne instalira. Neizmijenjeno kodiranje pregleda ponovo se koristi, dok obnova pravi novo kodiranje iz očišćenog izvora. Pregled i instalacija ne mijenjaju aktivni glas. Originalna datoteka ostaje netaknuta.</li>
+<li>Ubaci ime koje želiš da koristiš za glas.</li>
+<li>Odluči da li treba odabrati <strong>Clean and restore recording with AI</strong>.</li>
+<li>Izaberite OK i sačekajte da kloniranje završi.</li>
+<li>Dijalog potvrde izveštava da je glas stvoren i spreman za upotrebu.</li>
+</ol>
+<p>Novi glas se pojavljuje u spisak govornika za instalirani model Pocket.</p>
+<h3>Dodavanje glasova iz direktorija</h3>
+<p>Ovaj alat za migraciju ponovno izrađuje više Pocket banaka nakon promjene formata. Najprije odaberite ciljni <strong>Jezik</strong> u upravitelju, zatim jednu mapu s izvornim WAV, FLAC ili OGG snimkama za taj model. Podmape se ne pretražuju. Naziv datoteke bez nastavka postaje naziv glasa.</p>
+<p>Kloniranje direktorija ne koristi AI obnovu i nikada ne menja izvorne snimke. Glasovi se obrađuju jedan po jedan. Primješan instaliran bank se zamjenjuje tek nakon što njegova novog generisanog banaka provede validaciju.</p>
+<h3>Izbor snimke</h3>
+<p>Pocket može proizvesti vrlo različite rezultate iz različitih izlomaka istog govornika.</p>
+<p>Za najbolje šanse za uspeh:</p>
+<ul>
+<li>Koristite jednog govornika bez preklapajućih glasova.</li>
+<li>Izbegavajte muziku i jaki pozadinski zvuk.</li>
+<li>Ukoliko je to moguće, izbjegavaj preskupljene reči, ekko i teške obrade.</li>
+<li>Koristite uzorak koji predstavlja stil govora koji želite.</li>
+<li>Preuzmi kompletirani klon pre nego što se oslanjaš na njega.</li>
+<li>Ako rezultat odsijeca zvukove, zastajkuje ili ne liči na govornika, probajte drugi odlomak i ponovo klonirajte.</li>
+</ul>
+<p>Sačuvaj originalne izvorne snimke na sigurnom mestu. Pocket radi iz generirane banke glasova, tako da ne treba izvorni snimak za svakodnevni govor.</p>
+<p>Klonirajte samo glasove za koje imate dozvolu za korištenje. Provjerite prava i zahtjeve za saglasnost koji se odnose na snimak i namjeravanu upotrebu.</p>
+<h3>-Jim Grimsby Jr. glas.</h3>
+<p>English Pocket model uključuje sintetički glas Džima Grimsbija mlađeg koji je kreiran iz snimke koju je snabdevao Džim Grimsbija mlađi.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Dozvoljeno je korištenje, kopiranje, redistribucija i stvaranje govora ovim sintetičkim glasom u bilo koju zakonitu svrhu. Stvoreni govor ne smije se predstavljati kao autentičan snimak Jim Grimsby Jr.; korištenje glasa ne podrazumijeva njegovu podršku.</p>
+<h3 id="restoration-onnx">Opcionalna obnova umjetnom inteligencijom</h3>
+<p>Izaberite <strong>Clean and restore recording with AI</strong> kada je glas govornika pomiješan s muzikom, bukom publike, bukom iz okruženja, šuštanjem, odjekom ili kada je snimak ozbiljno oštećen. Sistem obnove može izdvojiti govornika i obnoviti snimke koje uobičajeno smanjenje šuma ne može popraviti.</p>
+<p>Prva uporaba, ili prva nakon nadogradnje starije instalacije obnove, zahtijeva oko 1,5 GB provjerenih ONNX modela i numeričkih komponenti. Sonata traži dopuštenje prije preuzimanja. Ponovno koristi Python i ONNX Runtime Sonate; PyTorch se ne instalira. Neuspjelo preuzimanje ostavlja staru instalaciju netaknutom. Nakon uspješne obnove snimke novim izvršnim okruženjem Sonata uklanja stari Python, PyTorch i modele namijenjene samo obnovi. Izvorne snimke i banke glasa ostaju sačuvane. Obnova može trajati mnogo duže od običnog kloniranja.</p>
+<p>Obnovljena snimka je sačuvana pored generirane Pocket glasne banke sa <code>-resemble-enhanced.wav</code> U njeno ime, tako da ga možete direktno audicionirati.</p>
+<p>Tokom razvoja, restauracija je pronašla glas Roberta Browningova iz snimke iz 1888. godine. Također je izolovao upotrebljiv glas iz identifikacije stanice mešan sa muzikom i živom bejzbolom. Mnoge PocketTTS glasovne klone napravljene tokom razvoja ne bi bile moguće bez ovog koraka restauracije.</p>
+<p>Rezervacija AI-a je opcionalna, a čist izvor obično treba klonirati bez njega. Rezultati i dalje zavise od snimanja, pa slušajte i očuvan obnavljeni snimak i završen klon. Neki izvori mogu sadržavati artefakt ili možda ne proizvode upotrebljiv glas.</p>
+<h2>Dobivanje preuzimanja Pocket glasova</h2>
+<ol>
+<li>Otvorite Sonata Pocket Voice Manager, izaberite instalirani jezik pa Dobijte glasove.</li>
+<li>Izaberite govornika i snimak. Proširite govornike s više snimaka i koristite Nazad ili Sljedeće za stranice.</li>
+<li>U Detaljima pročitajte izvor, jezik, licencu, zasluge i ograničenja provjere ili identifikacije jezika. Mašinski procijenjeni jezici nisu potvrđena provjera izvornog govornika.</li>
+<li>Odgovarajući instalirani koder i biblioteka automatski se biraju za taj jezik. Engleske varijante dijele biblioteku.</li>
+<li>Pritisnite Pregled ili Alt+P da čujete izvor pa Pocket. Ponovni Alt+P zaustavlja bilo koji dio.</li>
+<li>Izaberite Instaliraj glas ili Enter. Uredite ime, po potrebi uključite AI obnovu i potvrdite. Možete instalirati bez pregleda.</li>
+<li>Sačekajte potvrdu. Banka se pojavljuje bez ponovnog pokretanja NVDA, a aktivni glas ostaje isti.</li>
+</ol>
+<p>Prvo izaberite instalirani jezik u Pocket upravitelju. Dobijte glasove koristi taj jezik, bez drugog izbora jezika ili modela. Govornik s jednim snimkom može se izabrati direktno; proširite govornika s više snimaka. Dugmad Nazad i Sljedeće prikazuju po 100 govornika ili snimaka. Imena i stilovi potiču iz izvora; slična imena ne dokazuju istu osobu. Neidentifikovani govornici mogu sadržavati više osoba. Dokazani audio duplikati prikazuju se jednom, a različite izvedbe ostaju dostupne. Objavljene emocije ili stilovi ne garantuju ponašanje klona.</p>
+<p>U Dobijte glasove tihi snimci automatski se pojačavaju bez izobličenja i bez promjene originalnog preuzimanja. Isti pripremljeni isječak koristi se za kloniranje, i pri instalaciji bez pregleda. Unaprijed izračunata banka bez izvora zadržava generisani pregled. Neki snimci imaju samo provjere indeksa dok Pregled ili Instaliraj ne provjeri originalne bajtove i dekodiranje. Detalji navode izvor, licencu, zasluge i ograničenja; ograničeno djelimično preuzimanje nije provjera cijele datoteke.</p>
+<p>Licence se mogu razlikovati po snimku. Pročitajte Detalje prije korištenja ili dijeljenja. Pregled ništa ne instalira. Unaprijed izračunata banka odgovara samo svom modelu; izvor se kodira izabranim modelom. Instaliraj glas je zadano dugme. Sačekajte poruku da je glas instaliran i spreman za korištenje. Unaprijed izračunata banka ima samo generisani pregled na jeziku izabranog modela.</p>
+<p>Nakon snimanja, uvoza datoteke ili izbora u Dobijte glasove, pritisnite Pregled ili Alt+P. Sonata najavi Izvorni snimak i reproducira izvor, zatim najavi Pocket pregled i pročita probni tekst na jeziku modela. Pocket se priprema dok izvor svira; vrlo kratak izvor može završiti ranije. Oba dijela čuju se u sredini na oba uha. Alt+P postaje Zaustavi pregled i prekida reprodukciju i pripremu u pozadini. Zaustavljanje izvora sprečava Pocket dio. Pregled ne otvara unos imena niti sprema glas.</p>
+<h2>Upravljanje instaliranim Pocket glasovima</h2>
+<p>Otvorena <strong>Sonata Pocket Voice Manager</strong>, onda izaberite <strong>Upravljanje instaliranim glasovima</strong>.</p>
+<h3>Prethodni pregled glasa</h3>
+<ol>
+<li>Izaberite glas.</li>
+<li>Kliknite Enter ili izaberite <strong>Prethodni pregled</strong>.</li>
+</ol>
+<p>Preslušavanje (Preview) je zadano dugme jer najbrže provjerava novoinstaliran ili kloniran glas. Lista podržava unos više znakova, pa brzi unos CR može odmah izabrati ime poput Crystal. Prvo preslušavanje učitava i priprema Pocket za ovaj dijalog; kasnija ga ponovo koriste i počinju brže. Duži uzorak koristi isti način reprodukcije po dijelovima u redu kao redovno Pocket čitanje. Tokom reprodukcije Alt+P postaje Zaustavi preslušavanje (Preview stop). Možete izabrati drugi glas bez prekidanja trenutnog uzorka, zatim pritisnuti Alt+P jednom za zaustavljanje i ponovo za početak novog izbora. Pocket se oslobađa iz memorije NVDA kada se dijalog zatvori.</p>
+<h3>Preimenovati glas</h3>
+<ol>
+<li>Izaberite glas.</li>
+<li>Izbor <strong>Preimenovanje</strong>.</li>
+<li>Unes novi naziv i izaberi OK.</li>
+</ol>
+<p>Ako je glas preimenovan, Sonata zadržava glas preimenovan kada je moguće.</p>
+<p>Preimenovanje glasa takođe preimenovanje spasio <code>-source.wav</code> i <code>-resemble-enhanced.wav</code> snimke kada su prisutne.</p>
+<h3>Izbrišite glas</h3>
+<ol>
+<li>Izaberite glas.</li>
+<li>Izbor <strong>Izbrišite</strong>.</li>
+<li>Potvrdi brisanje.</li>
+</ol>
+<p>Ako je izbrisani glas bio aktivan, Sonata pre uklanjanja bira drugi dostupan Pocket glas, tako da se govor ne gubi.</p>
+<p>Ukidanje uklanja generisanu glasnu banku i njenu povezanost <code>-source.wav</code> i <code>-resemble-enhanced.wav</code> Ne uklanja zasebne rezerve koje čuvaš drugde.</p>
+<h2>Parametri džepa</h2>
+<p>Otvorena <strong>Sonata Pocket Voice Manager</strong> i izabrati <strong>Parametri</strong>.</p>
+<p>Dijalog sadrži:</p>
+<ul>
+<li>Temperatura (Temperature), od 0.0 do 2.0. Niže vrijednosti obično daju dosljedniji i predvidljiviji govor; 0.0 isključuje slučajnost uzorkovanja. Zadana vrijednost je 0.1.</li>
+<li>Prag kraja govora (End-of-speech threshold), od -10.0 do 0.0. Određuje kada Pocket smatra govor završenim. Zadana vrijednost je -2.0.</li>
+<li>Vrati zadane vrijednosti (Restore defaults) vraća ove trenutne zadane vrijednosti.</li>
+</ul>
+<p>Koristite Up i Down Arrow u bilo kojem od polja za uređivanje da biste promenili vrijednost za 0.1.</p>
+<p>Predvođeni podaci su namijenjeni da pruže predvidljiv govor čitača ekrana.</p>
+<h2>Model datoteke i zajednički podaci</h2>
+<p>Sonata skladišti preuzete glasove i podrške podatke u mapi konfiguracije korisnika NVDA u <code>sonataSherpaVoices</code>.</p>
+<p>Zajednički podaci, uključujući podatke eSpeak-a koji koriste kompatibilne modele, dijele se umesto da se kopiraju u svaki instaliran model.</p>
+<p>Ne preimenujte, pomjerite ili delimično izbrisati instalirane fascikle modela.</p>
+<p>Pre nego što napravite velike promjene sistema, backup bilo kakve Pocket izvorne snimke i klonirani glas banke koji bi bili teško zamijeniti.</p>
+<h2>Rešavanje problema</h2>
+<h3>Sonata nije dostupna u spisku sintetizatora</h3>
+<ul>
+<li>Pobrini se da je instaliran bar jedan model.</li>
+<li>Zatvorite Voice Manager i ponovo pokrenite NVDA kada se ponudi.</li>
+<li>Potvrdi da koristite NVDA 2026.1 ili noviji.</li>
+</ul>
+<h3>Pocket Voice Manager se ne pojavljuje</h3>
+<ul>
+<li>Instaliraj kompatibilan model PocketTTS preko Sonate Sherpa Voice Manager-a.</li>
+<li>Zatvori upravljač i ponovo pokrenite NVDA.</li>
+<li>Ponovno otvori NVDA podešavanja i traži <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>Model neće instalirati</h3>
+<ul>
+<li>Provjeri internet.</li>
+<li>Izbor <strong>Katalog osvežavanja</strong> i pokušaj ponovo.</li>
+<li>Pobrini se da ima dovoljno slobodnog prostora na disku.</li>
+<li>Kod pogrešaka certifikata ili sigurne veze provjerite ažuriranja Windowsa, sistemski sat i mrežne postavke. Sonata koristi Windows provjeru certifikata i naziva poslužitelja; ne isključujte provjeru certifikata. Antivirusna zaštita weba, HTTPS nadzor ili VPN također mogu prekinuti preuzimanje. Sama pogreška ne otkriva koja je komponenta zatvorila vezu.</li>
+<li>Napisajte kompletnu poruku greške pre zatvaranja.</li>
+<li>Ako se problem nastavi, sačuvati dnevnik NVDA nakon reprodukcije neuspeha.</li>
+</ul>
+<h3>Model se opterećuje, ali ne proizvodi govor</h3>
+<ul>
+<li>Pripremite se privremeno na poznat radni sintetizator kako biste zadržali govor dok rješavate probleme.</li>
+<li>Ponovno pokretanje NVDA.</li>
+<li>Vratite se na Sonatu i izaberite poznat radni glas, varijanta i govornik.</li>
+<li>Ako samo jedan model ne uspije, deinstališ i ponovo instaliraj taj model.</li>
+</ul>
+<h3>Priča počinje sporo.</h3>
+<p>Prva izjava nakon punjenja modela može potrajati duže dok se model priprema. Veće i kvalitetno orijentisane varijante takođe zahtevaju veću obradu. Za interaktivnu upotrebu, probajte brzu, laganu, nano, mikro ili INT8 varijantu kada je dostupna.</p>
+<h3>Klon džepa zvuči pogrešno ili prekida govor</h3>
+<ul>
+<li>Preview glas.</li>
+<li>Pokušaj još jedan iznos iz istog govornika.</li>
+<li>Proveri da li je snimka počela i završila čisto.</li>
+<li>Prvo probaj predrazumevane parametre Pocket.</li>
+<li>Koristite obnovu veštačke inteligencije samo kada izvor zaista treba popravak.</li>
+</ul>
+<h3>Prikupljanje korisnog dnevnika NVDA</h3>
+<ol>
+<li>Prebaci se na pouzdan sintetizator ako je govor Sonate nestabilan.</li>
+<li>U NVDA postavkama, postavite nivo registracije na Debug.</li>
+<li>Ponovi problem jednom.</li>
+<li>Sačuvaj dnevnik NVDA.</li>
+<li>Na kraju ispitivanja, vrati razinu logiranja na normalno postavljanje.</li>
+</ol>
+<p>Neredigovani zapisnik za otklanjanje grešaka može sadržavati uneseni ili pročitani tekst, putanje datoteka, nazive računa i druge privatne podatke. Pregledajte ga prije javnog dijeljenja.</p>
+<p>Kada prijavite problem, uključite dodatku verziju, NVDA verziju, odabrani glas, varijantu i govornika, šta ste učinili, šta ste očekivali i šta se umjesto toga dogodilo.</p>
+<h2>Brza referenca</h2>
+<p>Za instalaciju ili uklanjanje modela:</p>
+<p><strong>NVDA meni &gt; Alati &gt; Sonata Sherpa Voice Manager</strong></p>
+<p>Za odabir Sonate i konfigurisanje govora:</p>
+<p><strong>NVDA meni &gt; Preferencije &gt; Nastavke &gt; Glasanje</strong></p>
+<p>Za kloniranje, preuzimanje, preprikazivanje, preimenovanje ili brisanje Pocket glasova:</p>
+<p><strong>NVDA meni &gt; Preferencije &gt; Nastavke &gt; Sonata Pocket Voice Manager</strong></p>
+<p>Kategorija Pocket se prikazuje samo kada je instaliran kompatibilan model Pocket.</p>
+<section id="whats-new-2026-4">
+<h2>Novosti za 2026.4 (u razvoju)</h2>
+<p><strong>Novi modeli i glasovi:</strong> ViFastTts Vietnamese Small i BASE, EMA Lightning Turkish, Leokani English, Ghana Nano Twi te Arbo MCU za engleski i indonezijski. Paradee English 1.2 dodaje četiri američka i britanska glasa ažuriranjem postojećeg modela. Uvjeti i ograničenja modela ostaju u Detaljima upravitelja i preuzetim obavijestima.</p>
+<p><strong>Pocket:</strong> Više modela za pojedine jezike podržava kloniranje s odgovarajućim početnim glasovima i zasebnim bibliotekama. Preuzmi glasove grupira snimke prema instaliranom jeziku. Engleski nudi Big, Big Fast, Small i Very small sa zajedničkom bibliotekom; svaka varijanta pamti svoju banku. Korejski uključuje Big i Big Fast, a mandarinski ima vlastiti model i kloniranje. Ažuriranja čuvaju postojeće banke i namjerna brisanja.</p>
+<p><strong>Važni ispravci:</strong> Ispravljeni su obrada neengleskog Pocket teksta, odabir početnih glasova i tiha estonska početna snimka; poboljšani su fokus kataloga i najave instalacije. ViFastTts oporavlja nepodržani tekst i po potrebi koristi instalirani engleski glas umjesto prekidanja čitanja. Prošireni su opisi znakova potkrijepljeni izvorima, ispravljen jasan engleski izgovor live/lived u sanoTTS-u i vraćena kompatibilnost SupraTTS-a sa zajedničkim rječnikom izgovora. Promjena jezika, prekid govora i priprema govora unaprijed ostaju dostupni.</p>
+<p id="latest-maintenance-fixes">Zaustavljeni pregled može se ponovo pokrenuti bez novog odabira izvora; <strong>Instaliraj</strong> ga može zaustaviti i otvoriti dijalog za naziv i neobaveznu obnovu vještačkom inteligencijom. <strong>Dobijte glasove</strong> predlaže poznata imena i traži potvrdu prepisivanja. Instalacija zadržava aktivnog govornika; preimenovanje/brisanje zadržava poziciju liste. Uključeni su automatski odabir okruženja usklađenog s CPU-om, ograničena lokalna priprema zvuka i otkazivanje/vremensko ograničenje dekodera. Ispravljeni su interpunkcija malih modela, predznaci/preciznost brojeva i lažna upozorenja pri gašenju.</p>
+</section>
+<section id="whats-new-2026-3"><h2>Novosti u 2026.3</h2><p id="whats-new-models">Nove porodice modela i glasovi: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS i AuroraTTS; Kokoro 7M English, Nabra Arabic i Noa Hebrew; dodatni sanoTTS glasovi te službeno smješteni hindski i indonezijski Pocket modeli. Provjerite pojedinosti svakog modela za dostupnost, hardverske zahtjeve i ograničenja licence.</p><p id="whats-new-features">Nove mogućnosti: Pocket English nudi tri veličine sa zajedničkom bibliotekom banaka glasa i odvojeno spremljenim izborima banke. Neobavezno zadržavanje učitanih modela i priprema jezika/govora unaprijed smanjuju pauze pri promjeni. AI obnova više ne zahtijeva PyTorch. Novi Pocket glasovi pojavljuju se u prstenu glasova bez ponovnog pokretanja NVDA; kratki govor tipkanja/navigacije počinje ranije. Odgovarajući prethodni odjeljci objašnjavaju mogućnosti i granice pouzdanosti manjih Pocket modela.</p><p id="whats-new-fixes">Važne ispravke: popravljena nedostajuća preuzimanja i izvještavanje o instalaciji/ažuriranju; ispravljena promjena Pocket govornika i preimenovanje/uklanjanje glasova; poboljšani višejezični tekst, nevidljivo formatiranje i granice riječi u jezicima bez razmaka. Poboljšani oporavak govora i izvještavanje o položaju pri Čitaj sve uz očuvanu pripremu unaprijed. Preuzimanja koriste Windows provjeru certifikata i naziva servera.</p></section>
+<section id="release-project-information"><h2>Informacije o projektu</h2><p><strong>Autor i kontakt: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Licenca: </strong>Sonata Sherpa Voices je besplatni softver objavljen pod GNU General Public License verzija 3 ili bilo koju noviju verziju. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
+<p><a href="credits.html">Krediti i licence</a></p></main>
+</body>
+</html>

@@ -1,0 +1,412 @@
+<!doctype html>
+<html lang="dan">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Sonata Sherpa Voices brugervejledning</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+
+
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>Brugervejledning</h2>
+<p><strong>Til minde om afdøde Raquel Vega. Du er dybt savnet.</strong></p>
+<p><strong>Udviklingsudgave:</strong> Denne vejledning beskriver de accepterede ændringer, der forberedes til 2026.4. Den udgivne version er 2026.3; nogle funktioner nedenfor findes endnu ikke dér. Se <a href="#whats-new-2026-4">Nyt i 2026.4</a> for forskellene.</p>
+<p id="translation-review-status"><strong>Oversættelsesgennemgang:</strong> Tidligere kreditering af modersmålsreview af nederlandsk og tyrkisk bevares. Disse seneste dokumentationsændringer er oversat og gennemgået af agenten, ikke af modersmålstalere. Ved forskelle er engelsk gældende.</p>
+<p>Velkommen til Sonata Sherpa Voices. Dette add-on giver NVDA brugere en bred vifte af stemmer, der kører på deres egne computere, fra hurtige stemmer egnet til daglig skærmlesers brug til højere kvalitet stemmer til kontinuerlig læsning. Det giver dig også mulighed for at oprette Pocket stemmer fra optagelser efter eget valg.</p>
+<p>Sonata omfatter en tilgængelig modelmanager, en Pocket voice manager, uafhængige hastigheds- og pitchkontroller, automatisk sprogskiftning og en separat talehjælper designet til at holde NVDA responsive.</p>
+
+<p>Efter en model er blevet downloadet, genereres al tale lokalt og kræver ikke en internetforbindelse. En internetforbindelse er kun nødvendig for at surfe i modelkatalogen, downloade modeller og forhåndsvisninger, få Pocket stemmer eller installere de valgfrie AI-restoreringskomponenter.</p>
+<h2>Forpligtelser</h2>
+<ul>
+<li>NVDA 2026.1 eller nyere.</li>
+<li>En 64-biters version af Windows understøttet af NVDA.</li>
+<li>Modellernes størrelse og behov for behandling varierer betydeligt.</li>
+<li>En internetforbindelse, når man downloader modeller, forhåndsvisninger, Pocket-stemmer eller valgfrie AI-restorationskomponenter.</li>
+</ul>
+<p>De hurtigere eller mindre modeller er generelt bedre til at bruge til et ekko på tastaturet, dialognavigation og andre interaktive skærmlæser.</p>
+<p>Dette add-on blev udviklet og testet på en ældre computer. Selv på det system, større modeller som Pocket var responsive nok til daglig brug NVDA. Performance varierer efter computer og stemme, så prøv de modeller, der interesserer dig i stedet for at antage, at en større model vil være for langsom.</p>
+<h2>Installering af add-on</h2>
+<ol>
+<li>Åbn den <code>.nvda-addon</code> pakke.</li>
+<li>Lad NVDA installere add-on.</li>
+<li>Genstart NVDA, når det anmodes om.</li>
+</ol>
+<p>Talmodeller gemmes uden for selve add-on. Dette gør det muligt for installerede modeller at overleve en add-on opdatering.</p>
+<p id="long-path-setup">Når Sonata starter, kontrollerer den stille, om Windows langvejsunderstøttelse er aktiveret. Hvis indstillingen er deaktiveret, forklarer Sonata, at installationen af ​​neural stemme kan mislykkes, og tilbyder at aktivere den med administratortilladelse. Når indstillingen er aktiveret, tilbyder Sonata at genstarte Windows, så ændringen kan træde i kraft. Hvis understøttelse af lang vej allerede er aktiveret, vises der ingen meddelelse, og ingen systemindstillinger ændres.</p><p>Hvis der ikke er installeret nogen model, spørger Sonata, om du vil åbne Voice Manager. Vælg Ja for at begynde at installere stemmer. NVDAVærktøjmenuen.</p>
+<h2>Installering af en talemodel</h2>
+<ol>
+<li>Åbn menuen NVDA.</li>
+<li>Åbne værktøjer.</li>
+<li>Vælg <strong>Sonata Sherpa Voice Manager</strong>.</li>
+<li>Flyt til <strong>Downloadbare stemmer</strong> kategori.</li>
+<li>Vent på, at katalogen indlæses.</li>
+<li>Vælg en model fra <strong>Tilgængelige modeller</strong> Liste.</li>
+<li>Tryk på Indtaster eller vælg <strong>Installere</strong>.</li>
+<li>Vent til download og installation er færdig.</li>
+<li>Modellens statuskolonne ændres fra Tilgængelig til Installeret.</li>
+<li>Installer de ønskede ekstra modeller, og vælg derefter Luk (Close).</li>
+<li>Hvis lydændringer kræver en genstart, spørger Sonata om NVDA skal genstartes. Vælg Ja for at gøre de nye modeller tilgængelige straks.</li>
+</ol>
+<p>I listen over tilgængelige modeller rapporteres, hvor mange modeller der er vist i øjeblikket og det samlede antal i katalogen. Hver række indeholder modelnavnet, sproget, modelfamilien, kvaliteten, antallet af talere og installationsstatus.</p>
+<section id="hosted-models"><h3>Separat hostede Silero-, Ito-, STEER-, SupraTTS- og AuroraTTS-modeller</h3><p>Disse modeller installeres med stemmeadministratorens normale downloadfunktioner uden Hugging Face-konto. Kataloget bruger versionerede modelfiler hostet af Sonata på GitHub og kontrollerer arkivet og hver fil. Modelvægte downloades separat og indgår aldrig i tilføjelsen.</p><p>STEER har 200 faste engelske stemmer, Ito separate mandlige og kvindelige modeller, SupraTTS og AuroraTTS hver én fast engelsk stemme. De tilbyder ikke stemmekloning. Silero har separate sprogposter med fælles akustiske filer, hvor det er relevant. Eksisterende inputbehandling, annullering og valgfri fastholdelse af indlæste modeller gælder.</p><p>Modeller har separate licenser. Se hver models Detaljer (Details) før download eller brug; downloaden indeholder også de gældende meddelelser.</p></section>
+<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Phonon 31M English findes i Phonon-familien. Den offentlige Q8-model og dens eneste standardstemme downloades direkte fra det officielle lager uden konto med kontrol af størrelse og kontrolsum. Det native Rust-miljø streamer lyd gennem Sonatas eksisterende hjælpeproces, tekstbehandling, annullering og valgfri fastholdelse af indlæste modeller. Denne Windows-version kræver en x64-klasseprocessor. Den tilføjer hverken cloudkloning eller de separate adgangsbegrænsede 40M-modeller og erstatter ikke Pocket-modeller eller backends.</p>
+<p id="cpu-runtime-compatibility">Phonon og Pocket Small/Very small vælger automatisk en optimeret eller grundlæggende x64-runtime til processoren. Modeller skal ikke hentes igen, og stemmer skal ikke klones igen; hastigheden afhænger af computeren.</p></section>
+<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Noa Hebrew findes under VITS / Piper til hebraisk (Israel). Den originale akustiske model og tilhørende renikud-udtalefrontend downloades fra officielle lagre uden konto med kontrol af størrelse og kontrolsum. Dette er en ekstra hebraisk stemme, ikke en erstatning for SASPEECH; de bevarer forskellige udtalefrontends. Noa bruger eksisterende tal- og tegnbehandling, reserveudtale for indlejret engelsk, annullering og valgfri fastholdelse af indlæste modeller. Den oprindelige models engelske LJSpeech-taler tilbydes ikke i denne hebraiske profil. Modersmålsudtalen er ikke uafhængigt kontrolleret.</p></section>
+<h3>Arbo MCU på engelsk og indonesisk</h3>
+<p><strong>Arbo MCU</strong> findes under den eksisterende <strong>sanoTTS</strong>-familie som separate modeller til engelsk (USA) og indonesisk. Hver giver én fast stemme uden kloning. Stemmeadministratoren henter den lille offentlige pakke og omdanner den under installationen til en stemmepakke på cirka 3 MB. Den bruger den eksisterende sanoTTS-motor, tal-/bogstavbehandling, hastighed, tonehøjde, afbrydelse, sprogskift og valgfri fastholdelse af indlæste modeller. Konto, PyTorch eller ekstra kørselsmiljø kræves ikke. Kreditering og modelvilkår findes i <strong>Detaljer</strong> og de downloadede meddelelser.</p>
+<h3>Paradee English 1.2</h3>
+<p><strong>Paradee 8M English</strong> findes under <strong>Kokoro</strong>. Version 1.2 har fire faste stemmer: Heart (<code>af_heart</code>) og Puck (<code>am_puck</code>) med amerikansk udtale samt Isabella (<code>bf_isabella</code>) og Fable (<code>bm_fable</code>) med britisk udtale. Vælg dem med <strong>Taler</strong>. Heart er fortsat standard. Eksisterende installationer får stemmerne gennem normal modelopdatering; en ekstra Paradee-post skal ikke installeres. Modellen giver ikke kloning.</p>
+<h3>Leokani English</h3>
+<p><strong>Leokani 7M English</strong> findes i <strong>Leokani</strong>-familien. Den henter én fast amerikansk kvindestemme uden konto eller PyTorch. Den bruger Sonatas eksisterende tal-/bogstavbehandling, hastighed, tonehøjde, afbrydelse og valgfri fastholdelse af indlæste modeller. Vilkår og kreditering findes i stemmeadministratorens <strong>Detaljer</strong> og downloadede meddelelser.</p>
+<p id="leokani-added-models">Ekstra separate downloads: Leokani 7M Pono English (mand) og Leokani 4.5M Dala English (mindre kvindemodel). Den eksisterende 7M Dala-stemme er stadig tilgængelig.</p>
+<h3>Africa TTS Big Fast</h3>
+<p id="africa-tts-workflow">Africa TTS Big Fast deler én model og encoder mellem 92 afrikanske sprogvarianter. Hver har sin egen startstemme og sit eget stemmebibliotek; vælg sproget i Pocket-manageren før kloning. Engelske Pocket-banker holdes adskilt. Udtale- og stopindstillinger er modelspecifikke. Tal uden dokumenteret behandling på sproget bruger engelsk/eSpeak som reserve; dækningen af sprogets tegn er ufuldstændig. Modelvilkår findes i <strong>Detaljer</strong>.</p>
+<h3>EMA Lightning Turkish</h3>
+<p><strong>EMA Lightning Turkish</strong> findes i <strong>EMA Lightning</strong>-familien. Den henter én fast tyrkisk stemme med de officielle offentlige ONNX-grafer; konto og PyTorch kræves ikke. Den bruger eksisterende tal-/bogstavbehandling, hastighed, tonehøjde, afbrydelse, automatisk sprogskift og valgfri fastholdelse af indlæste modeller. Kreditering og licensvilkår findes i <strong>Detaljer</strong> og downloadede meddelelser.</p>
+
+<h3>ViFastTts på vietnamesisk</h3>
+<p><strong>ViFastTts Ngọc Huyền</strong> findes i <strong>ViFastTts</strong>-familien til vietnamesisk (Vietnam). Den henter officielle ONNX-modeller direkte fra deres offentlige kodelager med kontrol af størrelse og kontrolsum, uden konto. Det er én fast kvindestemme uden kloning. Den bruger den tilhørende vietnamesiske tekstfrontend og Sonatas eksisterende hjælpeproces, hastighed, tonehøjde, afbrydelse, automatisk sprogskift og valgfri fastholdelse af indlæste modeller. Læs brugsbegrænsningerne i <strong>Detaljer</strong> før download. Automatiske tale- og genkendelseskontroller er ikke modersmålsgodkendelse af udtalen.</p>
+<p><strong>Small FP32</strong> og <strong>BASE FP32</strong> er separate downloads i stemmeadministratoren. Installer én eller begge, så du kan vælge med synthesizerens <strong>Variant</strong>. De fungerer uafhængigt; tilføjelse af BASE erstatter ikke Small og kræver ikke opdatering af en eksisterende Small-installation.</p>
+
+<h3>Ghana Nano Twi</h3>
+<p><strong>Ghana Nano Twi</strong> findes under <strong>Matcha</strong> til twi (Ghana). Én download indeholder en fast stemme med <strong>4 trin</strong> (standard) og den hurtigere variant <strong>2 trin</strong>. Cifre læses enkeltvis på twi; det er ikke fuldstændig grammatik for tal, datoer eller valuta. Isolerede indfødte bogstaver bruger fonetiske læsninger frem for verificerede almindelige bogstavnavne. Vilkår og meddelelser findes i stemmeadministratorens <strong>Detaljer</strong> og den downloadede modelmappe.</p>
+<h3>At finde en model</h3>
+<p>I kategorien Downloadbare stemmer findes der tre måder at indsnævre katalogen på:</p>
+<ul>
+<li><strong>Sprog</strong> viser modeller for et sprog eller alle sprog.</li>
+<li><strong>Modellefamilie</strong> viser en motorfamilie eller alle familier.</li>
+<li><strong>Søgning</strong> Filtre efter modelnavn, identifikator, familie, sprog eller kvalitet.</li>
+</ul>
+<p>Vælg <strong>Opfriskningskatalog</strong> at hente aktuelle katalogoplysninger fra internettet.</p>
+<h3>Prøve en model</h3>
+<p>Der er online-forsyninger til modeller med Piper.</p>
+<ol>
+<li>Vælg en Piper-model.</li>
+<li>Hvis der er flere end én taler, skal der vælges en taler i Taler-feltet.</li>
+<li>Vælg <strong>Forhåndsvisning</strong>.</li>
+</ol>
+<p>En forhåndsvisning installerer ikke modellen. Mens en forhåndsvisning spilles, bliver samme Alt+P-kommando Preview stop. Du kan vælge en anden model mens du lytter; trykke på Alt+P én gang for at stoppe den nuværende forhåndsvisning og igen for at forhåndsvise det nye valg. knappen er deaktiveret, når en kompatibel forhåndsvisning ikke er tilgængelig.</p>
+<h3>Se modeldetaljer</h3>
+<p>Vælg et model og vælg <strong>Detaljer</strong> For at se de oplysninger, der er angivet i dennes katalog, kan dette omfatte sprog, familie, kvalitet, tal på talere, kilde, licens og andre tekniske oplysninger.</p>
+<h3>Brug af tastatur i Voice Manager</h3>
+<ul>
+<li>Brug Tab og Shift+Tab til at flytte mellem kontroller. Brug Control+Tab eller Control+Shift+Tab til at skifte mellem de installerede stemmer og downloadbare stemmer kategorier fra hvor som helst i dialogen.</li>
+<li>Brug pilnøglerne i lister og kombinationsfeltet.</li>
+<li>Brug Alt plus den annoncerede adgangstast til at nå kontroller som sprog, modelfamilie, søgning, opdatering katalog, installere, afinstallere, detaljer, talere og forhåndsvisning.</li>
+<li>Tryk på Enter på en tilgængelig model for at installere den.</li>
+<li>Tryk på Enter på en installeret model for at afinstallere den.</li>
+<li>Tryk på Escape for at lukke Voice Manager.</li>
+</ul>
+<p>Install eller Uninstall bliver standardknappen i henhold til den valgte model.</p>
+<h3 id="warm-model-retention">Hold modeller klar til skift</h3>
+<p>Fastholdelse af indlæste modeller er valgfri og slået fra som standard. Den holder nyligt brugte inaktive modeller indlæst og bruger mere hukommelse for hurtigere skift.</p>
+<ol>
+<li>Åbn <strong>Sonata Sherpa Voice Manager</strong> fra NVDAs Værktøjer-menu.</li>
+<li>Vælg <strong>Fastholdelse af indlæste modeller</strong> ved siden af Luk. I den engelske dialog når Alt+W denne knap.</li>
+<li>Markér <strong>Behold ubrugte modeller i hukommelsen for hurtigere skift</strong>.</li>
+<li>Indstil <strong>Antal inaktive modeller, der skal beholdes</strong>. Startværdien er 1; den aktive model tælles ikke med, så 1 tillader den aktive model plus én inaktiv.</li>
+<li>Vælg OK. Indstillingen gemmes og anvendes i hjælpeprocessen; hvis det ikke kan ske straks, træder den i kraft ved næste modelindlæsning.</li>
+</ol>
+<p>Antallet kan være fra 1 til 16. Ældre inaktive modeller frigives først. Vælg efter ledig hukommelse; modelstørrelser varierer meget. Dette installerer ikke modeller, holder ikke alle installerede modeller indlæst og ændrer ikke dit valg af Stemme, Variant eller Taler.</p>
+<p>Med fastholdelse aktiveret kan Sonata også forberede den næste sprogmodel i køen og danne ét kommende talesegment, mens den aktuelle lyd afspilles. Se <a href="#language-switching">Automatisk sprogskift</a> for begrænsningerne. Deaktivering slår denne valgfrie fastholdelse og forberedelse på forhånd fra.</p>
+<h2>Afinstallering af et talemodel</h2>
+<p>Du kan fjerne en model fra begge kategorier af Voice Manager.</p>
+<p>Fra Installerede stemmer tryk på Alt+V for at vende tilbage til listen over installerede stemmer:</p>
+<ol>
+<li>Vælg modellen.</li>
+<li>Vælg <strong>Afinstallere</strong>, eller tryk på Enter.</li>
+<li>- Bekræft fjernelsen.</li>
+</ol>
+<p>Fra downloadbare stemmer:</p>
+<ol>
+<li>Vælg en model, hvis status er installeret.</li>
+<li>Vælg <strong>Afinstallere</strong>, eller tryk på Enter.</li>
+<li>- Bekræft fjernelsen.</li>
+</ol>
+<p>Når du lukker administreren, tilbyder NVDA at genstarte, hvis det er nødvendigt for, at ændringen træder i kraft.</p>
+<p>Fjern ikke alle modeller, mens Sonata Sherpa Voices er din aktive synthesizer. Vælg først en anden synthesizer eller lad mindst en brugbar model være installeret.</p>
+<h2>Vælg Sonata som synthesizer</h2>
+<p>Efter at mindst en model er installeret:</p>
+<ol>
+<li>Åbn menuen NVDA.</li>
+<li>Åbn indstillinger, så indstillinger.</li>
+<li>Åbn talkategorien.</li>
+<li>Vælg <strong>Ændring</strong> ved siden af synthesizerselektionen, eller brug NVDA's Select Synthesizer-kommando.</li>
+<li>Vælg <strong>Sonata Sherpa Voices</strong>.</li>
+<li>Vælg OK.</li>
+</ol>
+<p>Du kan derefter vælge modellen og taleren fra NVDA's taleindstillinger eller fra synthesizerindstillingernes ring.</p>
+<h2>Forståelse af stemme, variant og taler</h2>
+<p>Sonata grupper relaterede installerede modeller, så NVDA's kontroller forbliver håndterbare.</p>
+<ul>
+<li><strong>Stem</strong> vælger en modelfamilie, såsom Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect eller Supertonic.</li>
+<li><strong>Variabel</strong> udvælger et bestemt sprog, modelversion, kvalitetsniveau, modeltype eller lydkvalitetsmulighed i den pågældende familie.</li>
+<li>Taler (Speaker) vælger en af stemmerne i den valgte variant. For Pocket omfatter det installerede og klonede stemmebanker.</li>
+</ul>
+<p>De nøjagtige indlæg afhænger af, hvad du har installeret. Ved at ændre stemme kan du ændre de tilgængelige varianter, og ved at ændre variant kan du ændre de tilgængelige talere.</p>
+<p><strong>Pocket English</strong> er én modelinstallation med <strong>Big</strong> (standardkonverteringen fra april), <strong>Big Fast</strong> (den tidligere leverede optimerede aprilkonvertering), <strong>Small</strong> (6.9M) og <strong>Very small</strong> (1.9M). De deler samme installerede talerliste. Big og Big Fast bruger samme aprilgeneration; Fast er den optimerede konvertering, ikke et nyere engelsk checkpoint. Eksisterende Big-valg bliver på samme optimerede model, nu kaldet Big Fast. Kloning sker én gang; mindre varianter udleder og cacher kompatible stemmedata efter behov. De kræver en processor i x64-klassen. En ældre bank med gemt tilstand uden en gendannelig embedding skal genopbygges fra originaloptagelsen, før mindre varianter kan bruge den; begge Big-varianter understøtter fortsat gemte tilstande. Andre Pocket-katalogposter er separate Stemme-valg, ikke engelske varianter.</p>
+<p id="pocket-variant-bank-selection">Hver engelsk Pocket-variant husker sin egen stemmebank i NVDA-konfigurationsprofilen. Det er tilsigtet: En bank kan være pålidelig med én variant og mindre pålidelig med en anden. Ved første brug uden gemt valg arves den aktuelt valgte kompatible bank; derefter gendannes variantens egen gemte bank ved tilbagevenden. Ændr hvert valg med talerkontrollen; samme stemme skal ikke klones separat til hver modelstørrelse.</p>
+<p id="pocket-small-reliability"><strong>Pålidelighed for Small og Very small:</strong> Resultatet afhænger af stemmebanken, ikke kun modelstørrelsen. Nogle banker virker godt; andre kan udelade eller gentage ord, give uventede accenter eller ustabil tale. Gode resultater med en Big-variant garanterer ikke samme resultat med de mindre; optagelsens længde alene forudsiger ikke kompatibilitet. Lyt til repræsentativ læsning og navigation med hver bank og variant. Hvis en mindre variant er upålidelig, prøv en anden bank eller Big eller Big Fast. De mindre varianter er fortsat valgfrie.</p>
+<p id="maintenance">Ved installation eller opgradering kontrollerer Sonata installerede katalogmodeller for ændrede revisioner, krævede komponentversioner og manglende obligatoriske filer. Nødvendige opdateringer vises i den normale stemmeadministrator. Afviste eller mislykkede opdateringer forbliver afventende; download gør ikke en ufuldstændig installation aktuel. Pocket-banker og kildeoptagelser bevares; klargjorte udskiftninger beholder den tidligere model til tilbagerulning. Internet og tilstrækkelig ledig plads kræves. Genstart NVDA efter opdateringerne.</p>
+<p>Installation af alle fire engelske varianter holder ikke alle fire i hukommelsen. Den eksisterende fastholdelsesindstilling styrer antallet af indlæste inaktive modeller. Hjælpefiler til talerkonditionering er skjulte genererede data, ikke ekstra talere; udskiftning, omdøbning eller sletning af en bank ugyldiggør eller fjerner dens afledte filer. WAV-kildeoptagelser er aldrig talerposter.</p>
+<p id="prepare">Med modelfastholdelse slået til kan Sonata forberede en kommende installeret sprogmodel ud fra tale, NVDA allerede har sat i kø. Det starter efter aktuel talegenerering, mens bufferlyd afspilles, bruger det eksisterende reserveantal, ændrer ikke valgt stemme eller taler og downloader aldrig en model. Indstillingen er fortsat slået fra som standard. Skift kan stadig give pause, hvis næste sprog ikke kendes tidligt nok; annullering kasserer et forældet forberedelsesresultat, selv om den native indlæser kan behøve tid til at afslutte.</p>
+<p id="lookahead">For et egnet næste sprogsegment kan Sonata også generere tale under denne afspilning frem for at vente til skiftet. Kun ét kommende segment genereres på forhånd; det afspilles eller annonceres ikke tidligt. Fremtidig lyd har en fast hukommelsesgrænse og kasseres ved annullering. Større segmenter eller overskredet buffergrænse bruger normal generering efter behov. Det kan reducere synteseforsinkelse ved modelskift, men fjerner ikke stilhed i eksisterende lyd og garanterer ikke, at alle næste segmenter er klar.</p>
+<p id="indexes">Læs alts første positionsmarkør rapporteres ved starten af dens tale i køen; øvrige markører bruger eksisterende afspilningsgrænser for tale/modeller frem for alle at vente til hele den flersprogede gruppe slutter. Dette bevarer bevidst tekstgruppering og forhåndsgenerering. Markører inde i en samlet taleblok venter stadig til blokkens slutning; det er ikke ordvis eller samplepræcis sporing.</p>
+<p>Hvis to varianter tjener forskellige formål, beskriver deres navne forskellen. Eksempler omfatter hurtige mod kvalitets Pocket-modeller, forskellige Kitten-størrelser eller standard mod hurtige modeller. Mindre eller hurtige varianter er normalt bedre for øjeblikkelig interaktiv tale. Kvalitetsvarianter kan være mere egnede til kontinuerlig læsning. Kvalitetsvarianter kan være bedre egnede til sammenhængende læsning.</p>
+<h2>Rate, rate boost, pitch og volume</h2>
+<p>Sonata understøtter NVDA's standard Rate, Rate boost, Pitch og Volume kontroller.</p>
+<p>Modellerne genererer tale ved deres normale hastighed. Sonata anvender sin egen endelige hastighed og pitch behandling, så styrerne opfører sig konsekvent på tværs af forskellige model familier.</p>
+<ul>
+<li>Ved Rate 50 er afspillet omtrent modellen's naturlige hastighed.</li>
+<li>Værdier under 50 bremser talen.</li>
+<li>Værdier over 50 fremskynder talen.</li>
+<li>Rate boost udvider den øverste ende af hastighedsområdet.</li>
+<li>Pitch ændrer pitch uafhængigt af hastighed.</li>
+<li>Volumen styrer Sonatas outputniveau.</li>
+</ul>
+<p>Hvis tale bliver svært at forstå, sænk Rate eller slukke for Rate Boost.</p>
+<h2 id="language-switching">Automatisk sprogskift</h2>
+<p>Sonata understøtter NVDA sprogændringskommandoer i dokumenter, når NVDA's <strong>Automatisk sprogskiftning</strong> Option er aktiveret.</p>
+<p>For hver sprogændring forsøger Sonata følgende:</p>
+<ol>
+<li>En tilsvarende installeret variant i den i øjeblikket valgte modelfamilie.</li>
+<li>En matchende stemme fra en anden installeret Sonata familie.</li>
+<li>NVDA's eSpeak-stemme som et midlertidigt fallback, når der ikke er installeret nogen tilsvarende neuronalstemme.</li>
+</ol>
+<p>Når dokumentet vender tilbage til det oprindelige sprog, vender Sonata tilbage til den manuelt valgte stemme. Disse midlertidige ændringer erstatter ikke stemmen og varianten, der vises i taleindstillinger.</p>
+<p>Sprogskiftning er eksperimentel, fordi udtalelsen i alle støttede sprog ikke er blevet evalueret af add-ons forfatter.</p>
+<p>Skift følger sproginformationen fra NVDA; det registrerer ikke generelt alle sprog i tekst uden sprogmarkering. Forkerte eller manglende sprogmarkeringer kan give et uventet valg. Modellens udtale og stemmekvalitet er adskilt fra skiftemekanismen; accept af et inputsprog garanterer ikke naturlig lyd for hvert ord.</p>
+<p id="latin-fallback">Nogle modeller kan ikke udtale latinske bogstaver indlejret i deres eget sprog. På disse begrænsede inputveje beholder Sonata modersmålsteksten med modellen og sender latinske dele til den valgte basisstemme, hvis den kan; ellers en egnet installeret engelsk stemme, en anden egnet installeret stemme eller NVDAs eSpeak. Det ændrer ikke gemt stemme, downloader ingen model og fjerner ikke forhåndsgenerering. Udtale afhænger stadig af modellen; latinsk input garanterer ikke korrekt engelsk udtale.</p>
+<h3>Bogstaver, tal og ikke-understøttet tekst</h3>
+<p>Sonata forbereder understøttede bogstaver og tal til modeller, som kræver talte ord. Dækningen afhænger af sprog og udtrykstype; den er ikke fuldstændig for alle Unicode-tegn, datoer, valutaer eller talformater. Nogle usædvanlige bogstaver bruger kildeunderbyggede beskrivelser frem for almindelige alfabetnavne. Kan den aktuelle behandlingsvej ikke håndtere noget, kan den eksisterende installerede reservestemme eller midlertidig eSpeak læse det og vende tilbage til den valgte model.</p>
+<p>For Sileros sibirisk-tatariske og tsakhuriske behandlingsveje er indfødte ord for nul stadig ikke verificeret. Så længe dokumentationen mangler, bruger tal med nul en installeret engelsk stemme eller midlertidig eSpeak; omgivende indfødt tekst og dit gemte valg bevares. Verificerede indfødte cifferdata har forrang.</p>
+<p>ViFastTts holder vietnamesisk tekst og talord i sin vietnamesiske frontend. Genkendte engelske passager uden for den bruger først en installeret engelsk stemme eller engelsk eSpeak, hvis ingen passende model er installeret. Anden ikke-understøttet tekst bruger den eksisterende gendannelsesvej frem for at standse Sig alt. Dette lover ikke perfekt engelskregistrering eller oversættelse.</p>
+<h2>Pocket Voice Manager</h2>
+<p>Pocket Voice Manager vises først, når en kompatibel PocketTTS-model er installeret og NVDA er genstartet.</p>
+<p>For at åbne den:</p>
+<ol>
+<li>Åbn menuen NVDA.</li>
+<li>Åbn indstillinger (Preferences), derefter indstillinger (Settings).</li>
+<li>Vælg <strong>Sonata Pocket Voice Manager</strong> fra kategorien.</li>
+</ol>
+<p>Vælg det installerede Pocket-<strong>Sprog</strong>, du vil arbejde med. Kategorien indeholder også fire knapper:</p>
+<ul>
+<li><strong>Tilføj stemme</strong> åbner en menu til at optage en prøve, vælge en lydfil eller genopbygge stemmer fra en mappe.</li>
+<li><strong>Få stemmer</strong> viser talere for det sprog, der allerede er valgt i Pocket-manageren. En enkelt optagelse kan vælges direkte; udvid en taler med flere optagelser for at vælge en prøve. Forhåndsvisning og Installér gælder optagelser, ikke talergrene. Den passende installerede model vælges automatisk; der er ingen ekstra sprog- eller modelvælger.</li>
+<li><strong>Administrer installerede stemmer</strong> giver forhåndsvisning, omdøbning og sletning af Pocket-stemmer.</li>
+<li><strong>Parametre</strong> justerer Pockets talegenerering.</li>
+</ul>
+<p>Gruppering bruger offentliggjorte navne og kildeidentifikatorer; lignende fornavne beviser ikke samme identitet. Beviseligt identisk lyd vises én gang, mens forskellige fremførelser bevares. Uidentificerede talere kan rumme flere personer. Offentliggjorte følelses- eller stilangivelser garanterer ikke klonens opførsel. Lister viser 100 talere eller optagelser ad gangen. Brug Tilbage og Næste ved træet; knappernes navne angiver, hvilken liste de bladrer i. Detaljer bevarer kilde, licens og begrænsninger i kontrollen. Sprog uden en passende installeret model bevares i katalogdata, men vises endnu ikke.</p>
+<p>Lyt først, installér derefter: Tryk på Forhåndsvisning eller Alt+P for at høre kildeoptagelsen, automatisk efterfulgt af Pockets forhåndsvisning på det valgte sprog. Sonata annoncerer begge dele; Pocket forberedes, mens kilden spiller. Begge dele afspilles centreret i begge ører. Alt+P bliver Stop forhåndsvisning; tryk igen for at stoppe afspilning og forberedelse. Forhåndsvisning åbner ingen navnedialog og gemmer ingen stemme. Installér åbner kloningsdialogen med et foreslået navn, der kan redigeres, og valgfri rensning og gendannelse med AI. Bekræft for at oprette stemmen; annullering installerer intet. Uændret kodning fra forhåndsvisningen genbruges; gendannelse kræver ny kodning. Originalfilen og din aktive stemme ændres ikke.</p>
+<p id="local-audio-preparation">Brug en optagelse med én person. WAV, FLAC, Ogg, MP3, M4A/AAC og understøttet WebM/Opus med ét spor bruger de eksisterende dekodere. Lokale filer har ingen grænse for samlet filstørrelse: Sonata læser et afgrænset uddrag i stedet for hele optagelsen i hukommelsen. Den søger efter lyd i de første 30 sekunder, fjerner indledende næsten-stilhed med et kort forløb og beholder derefter højst 30 sekunder; kortere modelgrænser gælder stadig. Svage uddrag forstærkes med niveaumargin uden klipning eller ændring af interne pauser. Originalen ændres ikke. MP3/M4A kræver Windows-lydunderstøttelse. Internet-download-, integritets- og behandlingsværn bevares. Mappeimport er fortsat det separate WAV/FLAC/OGG-batchforløb. Kataloget henter valgte optagelser efter behov, ikke hele samlingen. Gemte banker uden kildelyd beholder den genererede forhåndsvisning og den eksisterende installationsgang.</p>
+
+<p>Pocket-stemmeændringer opdateres inde i den kører driver. Du behøver normalt ikke genstarte NVDA efter at have tilføjet, installeret, omdøbt navn eller slettet en Pocket-stemme.</p>
+<p>Vælg <strong>Sprog</strong> før tilføjelse eller administration af stemmer. Passende installeret encoder og bibliotek vælges automatisk; der er ingen separat modelvælger. Hvert sprog har eget stemmebibliotek; engelske Big, Big Fast, Small og Very small deler ét. En engelsk stemme oprettet én gang bliver tilgængelig for alle fire. Andre sprog bruger egne encodere, så gemte stemmetilstande fra forskellige modeller er ikke udskiftelige.</p>
+<p>Den engelske administrator bruger Big Fast til kloning og genererede eksempler. Det ændrer ikke den variant eller taler, som er valgt til NVDA-tale.</p>
+<p><strong>Pocket Mandarin</strong> er en separat firelagsmodel med eget stemmebibliotek og kloningsencoder. Den bruger den eksisterende Pocket-administrator uden PyTorch. Latinsk tekst bruger den normale reservevej ved sprogskift. Korte ytringer kan udelade eller gentage ord; prøv repræsentativ læsning med den valgte bank. Engelsk Pocket forbliver uændret.</p>
+<p>Yderligere sekslags-Pocket-sprog er separate modeldownloads. <strong>Big</strong> er standardkonverteringen og <strong>Big Fast</strong> den optimerede konvertering af sprogets checkpoint. Tilgængelige valg vises i <strong>Variant</strong> efter installation; koreansk har nu begge, mens baskisk kun har Big. Begge konverteringer af ét checkpoint deler stemmebibliotek. Engelsk Big og Big Fast bliver på april. Som med mindre engelske modeller kan nogle sprogcheckpoints udelade eller gentage ord med bestemte banker; prøv en anden bank, før du antager ens opførsel fra konverteringerne.</p>
+<p>Indfører en opdatering et andet checkpoint, holder Sonata det ældre checkpoints installerede banker adskilt frem for at behandle dem som kompatible. Download en stemme eller klon dens kildeoptagelse med den nye models encoder. Opdateringer af samme checkpoint bevarer banker og bevidste sletninger. <strong>Sprog</strong> vælger automatisk en kompatibel installeret encoder; du skal ikke selv vælge en encoderfil.</p>
+<p>Persisk bruger egne korte tekststykker og normalisering. Brug en ren stemmereference på to til fem sekunder; encoderen bruger højst de første fem sekunder og lader originaloptagelsen være uændret.</p>
+
+<p>Nye modelinstallationer starter med stemmer til det pågældende sprog. Offentligt downloadbare katalogoptagelser er valgfrie, ikke ekstra medfølgende startstemmer. Hvis ingen startstemme er tilbage, henter installationen én kontrolleret katalogoptagelse og opretter dens bank. Optagelser, som allerede leveres med Sonata uden offentlig download, forbliver medfølgende. Opdateringer bevarer eksisterende stemmer og gendanner ikke startstemmer, du har slettet. Du kan stadig klone en egen optagelse på et andet sprog; målmodellen bestemmer lagringssted og sproget for eksemplet.</p>
+<h2>At skabe en kloneret Pocket Voice</h2>
+<p>Vælg <strong>Tilføj stemme</strong>, så vælg <strong>Optag en stemme</strong>, <strong>Tilføj fra lydfil</strong>, eller <strong>Tilføj stemmer fra bibliotek</strong>.</p>
+<h3>Optage en stemme</h3>
+<ol>
+<li>Vælg Standard mikrofon eller en anden mikrofon fra listen.</li>
+<li>Vælg <strong>Start optagelsen</strong> og tale i op til 30 sekunder. <strong>Stop optagelsen</strong> når det er færdigt; optagelsen stopper også automatisk efter 30 sekunder.</li>
+<li>Vælg Forhåndsvisning eller tryk Alt+P for at høre kilden, automatisk efterfulgt af Pocket. Tryk Alt+P igen for at stoppe en af delene. Det gemmer eller installerer ingen stemme. Den samme Alt+P-kommando bliver Stop forhåndsvisning under begge dele.</li>
+<li>Vælg om nødvendigt Start optagelsen (Start recording) igen for at kassere den aktuelle optagelse og begynde forfra fra nul.</li>
+<li>Vælg <strong>Næste</strong>. Redigere det foreslåede Windows-brugernavn, hvis det er nødvendigt, vælg, om du vil bruge AI-restoration, og vælg derefter OK.</li>
+</ol>
+<p>Optagelse og kloning foregår på computeren. Sonata tilpasser niveauet af aktiv tale mod optagelsens kraftigste tale, samtidig med at stilhed bevares og klipning undgås. Forhåndsvisning og kloning bruger denne tilpassede lyd, der gemmes ved siden af banken som <code>voice-name-source.wav</code>. Opgivne eller genstartede optagelsesforsøg kasseres. Sikkerhedskopiér kilde-WAV sammen med stemmebanken, så stemmen kan genskabes efter en fremtidig ændring af bankformatet.</p>
+<h3>Mikrofon- og rumstøjrecommendationer</h3>
+<ul>
+<li>Brug et headset, når det er muligt, så NVDA tale og anden computer lyd ikke bliver optaget med din stemme.</li>
+<li>På understøttede Windows 11-systemer skal du åbne den valgte mikrofons lydegenskaber. Hvis Voice isolation eller Voice Focus er tilgængelig, skal du indstille det til Automatic. Tilgængelighed og formulering afhænger af computeren, mikrofonen og lyddriveren.</li>
+<li>Lyt til Forhåndsvisning før kloning. Hvis Windows-stemmeisolering fjerner rummets støj rent, skal afkrydsningsfeltet for AI-gendannelse være umarkeret. Brug gendannelse, hvis musik, publikumsstøj, ekko, skader eller anden uønsket lyd er tilbage.</li>
+</ul>
+<p>Den bundlede Jim Grimsby Jr.-kildeoptagelse blev lavet i et støjende rum med Windows stemmeisolering indstillet til Automatic.</p>
+<h3>Tilføj fra en lydfil</h3>
+<p id="local-audio-import">Vælg en optagelse med én person. Den lokale lydforberedelse ovenfor gælder også her; originalfilen ændres ikke. Mappeimport er fortsat et separat batchforløb.</p>
+<ol>
+<li>Åben <strong>Sonata Pocket Voice Manager</strong> i NVDA Indstillinger.</li>
+<li>Vælg det installerede <strong>Sprog</strong> til den nye stemme, før du vælger Tilføj stemme.</li>
+<li>Vælg <strong>Tilføj stemme</strong>, så <strong>Tilføj fra lydfil</strong>.</li>
+<li>Vælg lyden.</li>
+<li>Vælg Forhåndsvisning eller tryk Alt+P for at høre kilden, automatisk efterfulgt af Pocket. Tryk Alt+P igen for at stoppe en af delene. Det gemmer eller installerer ingen stemme.</li>
+<li>Vælg Installer, når du er klar, eller Annuller for at lade optagelsen være uinstalleret.</li>
+<li>Angiv det navn, du vil bruge til stemmen.</li>
+<li>Beslut, om du skal vælge <strong>Rens og gendan optagelse med AI</strong>.</li>
+<li>Vælg OK og vent til kloningen er færdig.</li>
+<li>En dialog med bekræftelse rapporterer, at stemmen er oprettet og er klar til brug.</li>
+</ol>
+<p>Den nye stemme vises i talerlisten for den installerede Pocket-model.</p>
+<h3>Tilføj stemmer fra et katalog</h3>
+<p>Dette migreringsværktøj genopbygger mange Pocket-banker efter en ændring af bankformatet. Vælg først mål-<strong>Sprog</strong> i administratoren og derefter én mappe med WAV-, FLAC- eller OGG-kildeoptagelser til modellen. Undermapper gennemsøges ikke. Hvert filnavn uden filendelse bliver stemmens navn.</p>
+<p>Kloning fra en mappe bruger ikke AI-gendannelse og ændrer aldrig kildeoptagelserne. Stemmer behandles én ad gangen. En tilsvarende installeret bank erstattes først, når den nye bank er valideret. En mislykket optagelse stopper ikke resten. Du kan annullere efter den aktuelle stemme er færdig; en afsluttende opsummering viser fuldførte, mislykkede og oversprungne stemmer.</p>
+<h3>Vælg en optagelse</h3>
+<p>Pocket kan producere meget forskellige resultater fra forskellige uddrag af den samme taler.</p>
+<p>For den bedste chance for succes:</p>
+<ul>
+<li>Brug en taler uden overlappende stemmer.</li>
+<li>Undgå musik og kraftig baggrundsstøj.</li>
+<li>Undgå, hvor det er muligt, at tale er klippet, at det er et ekko og at det er svært at behandle.</li>
+<li>Brug en prøve der repræsenterer den talstil, du ønsker.</li>
+<li>Se den færdige klone forud, før du stoler på den.</li>
+<li>Hvis resultatet afklipper lyde, tøver eller ikke ligner taleren, kan du prøve et andet uddrag og klone igen.</li>
+</ul>
+<p>Du skal opbevare dine originale optagelser et sikkert sted. Pocket kører fra den genererede stemmebank, så det ikke behøver den oprindelige optagelse til daglig tale. Du vil have brug for den optagelse igen hvis du senere vil genopbygge klonen.</p>
+<p>Klon kun stemmer, du har tilladelse til at bruge. Kontrollér rettigheder og samtykkekrav for optagelsen og din planlagte brug.</p>
+<h3>Bunden Jim Grimsby Jr. stemme</h3>
+<p>English Pocket-modellen indeholder en syntetisk Jim Grimsby Jr. stemme skabt fra en optagelse leveret af Jim Grimsby Jr. Det viser resultatet af Sonatas indbyggede optagelse og tale-leveling workflow.</p>
+<p>Copyright 2026 Jim Grimsby Jr. Der gives tilladelse til at bruge, kopiere, videredistribuere og generere tale med denne syntetiske stemme til ethvert lovligt formål. Genereret tale må ikke fremstilles som en autentisk optagelse af Jim Grimsby Jr., og brugen af stemmen indebærer ikke hans støtte.</p>
+<h3 id="restoration-onnx">Valgfri AI-restaurering</h3>
+<p>Vælg <strong>Rens og gendan optagelse med AI</strong> når taleren er blandet med musik, publikumsstøj, baggrundsstøj, susen, ekko eller alvorlige optagelsesskader. Gendannelsessystemet kan isolere taleren og redde optagelser, som almindelig støjreduktion ikke kan reparere.</p>
+<p>Første brug, også efter opgradering af en ældre gendannelsesinstallation, kræver cirka 1,5 GB kontrollerede ONNX-modeller og numeriske komponenter. Sonata beder om tilladelse før download og genbruger Sonatas Python og ONNX Runtime; PyTorch installeres ikke. Mislykket download efterlader den gamle installation intakt. Når det nye miljø har gendannet en optagelse korrekt, fjerner Sonata det gamle Python, PyTorch og modeller, som kun blev brugt til gendannelse. Kildeoptagelser og stemmebanker bevares. Gendannelse kan tage langt længere end almindelig kloning.</p>
+<p>Den genoprettede optagelse gemmes ved siden af den genererede Pocket voice bank med <code>-resemble-enhanced.wav</code> I hans navn, så du kan høre det direkte.</p>
+<p>I løbet af udviklingen, restaurering genvundet Robert Browning stemme fra en optagelse i 1888. Det isolerede også en brugbar stemme fra en station identifikation blandet med musik og en live baseball publikum. Endelig genvundet nok vokal information fra den støjende Apollo 11 Moon-landing transmission til at skabe en klar, forståelig PocketTTS stemme, selvom klonen bevarede transmissionens radiolignende lyd. Mange PocketTTS stemmekloner, der blev lavet under udviklingen, ville ikke have været mulige uden dette restaurerings skridt.</p>
+<p>AI restaurering er valgfri, og en ren kilde bør normalt kloneres uden det. Resultaterne afhænger stadig af optagelsen, så lyt til både den bevarede restaurerede optagelse og den færdige klone. Nogle kilder kan indeholde artefakter eller ikke producere en brugbar stemme.</p>
+<h2>Få nedladbare Pocket stemmer</h2>
+<ol>
+<li>Åben <strong>Sonata Pocket Voice Manager</strong>.</li>
+<li>Vælg <strong>Få stemmer</strong>.</li>
+<li>Gennemse talerne for det sprog, der allerede er valgt i Pocket-manageren. Udvid en taler for at vælge mellem de tilgængelige optagelser.</li>
+<li>Vælg en optagelse. Læs <strong>Detaljer</strong> om kilde, optagelsessprog, licens, kreditering og begrænsninger i behandling eller sprogidentifikation. Maskinudledte sprogmarkeringer er ikke bekræftet modersmålsgennemgang.</li>
+<li>Passende installeret encoder og stemmebibliotek vælges automatisk til sproget. Engelske varianter deler bibliotek.</li>
+<li>Vælg Forhåndsvisning eller tryk Alt+P for at høre kildeoptagelsen, automatisk efterfulgt af Pocket, der læser forhåndsvisningsteksten. Stille optagelser forstærkes automatisk til et hørbart niveau uden klipning; den oprindelige download ændres ikke. Den samme forberedte optagelse bruges til kloning. En forudberegnet bank har kun en genereret forhåndsvisning på det valgte models sprog.</li>
+<li>Vælg Installer stemme eller tryk Enter for at åbne den normale kloningsdialog. Redigér det foreslåede navn, vælg eventuelt AI-gendannelse, og bekræft. Du kan også installere uden forhåndsvisning; samme kildeforberedelse anvendes.</li>
+<li>Vent på, at meddelelsen bekræfter, at stemmen er installeret og klar til brug.</li>
+</ol>
+<p>Tryk Alt+P igen for at stoppe en af delene; genvejen er stadig Alt+P, mens knappen viser Stop forhåndsvisning. Pocket forbereder sin tale, mens kilden afspilles. Forhåndsvisning og installation ændrer ikke den aktuelle stemme. Den nye bank vises på talerlisten uden genstart af NVDA.</p>
+<p>Installer stemme er dialogens standardknap. Forhåndslytning installerer ikke en stemme. En forudberegnet bank leveres kun til sin passende model; en kildeoptagelse kodes med den valgte model.</p>
+<p>Downloadbare stemmer kan have forskellige licenser. Læs <strong>Detaljer</strong> før brug eller deling. Forhåndslytning installerer intet og skifter ikke din talende model.</p>
+<h2>Administre installerede Pocket stemmer</h2>
+<p>Åben <strong>Sonata Pocket Voice Manager</strong>, så vælg <strong>Administrere installerede stemmer</strong>.</p>
+<h3>Prøve en stemme</h3>
+<ol>
+<li>Vælg en stemme.</li>
+<li>Tryk på Indtaster eller vælg <strong>Forhåndsvisning</strong>.</li>
+</ol>
+<p>Forhåndsvisning (Preview) er standardknappen, da den hurtigst kontrollerer en nyinstalleret eller klonet stemme. Stemmelisten understøtter indtastning af flere tegn: hurtigt indtastet CR kan gå direkte til et navn som Crystal. Første forhåndsvisning indlæser og klargør Pocket til dialogen; senere forhåndsvisninger genbruger det og begynder hurtigere. Den lange prøve bruger samme afspilning i dele i kø som normal Pocket-læsning. Under afspilning bliver Alt+P til Stop forhåndsvisning (Preview stop). Du kan vælge en anden stemme uden at afbryde den aktuelle prøve; tryk Alt+P én gang for at stoppe og igen for at starte det nye valg. Pocket frigøres fra NVDAs hukommelse, når dialogen lukkes.</p>
+<h3>Omnavn en stemme</h3>
+<ol>
+<li>Vælg stemmen.</li>
+<li>Vælg <strong>Omnavn</strong>.</li>
+<li>Vælg det nye navn.</li>
+</ol>
+<p>Hvis den omdøbte stemme blev valgt, holder Sonata den omdøbte stemme valgt, når det er muligt.</p>
+<p>Omdøvelse af en stemme omdøvelse af den gemte <code>-source.wav</code> og <code>-resemble-enhanced.wav</code> optagelser, når de er til stede.</p>
+<h3>Slet en stemme</h3>
+<ol>
+<li>Vælg stemmen.</li>
+<li>Vælg <strong>Fjern</strong>.</li>
+<li>Bekræft sletningen.</li>
+</ol>
+<p>Hvis den slettet stemme var aktiv, vælger Sonata en anden tilgængelig Pocket voice, før du fjerner den, så tale ikke går tabt. Pocket skal beholde mindst én stemme; installere en anden stemme, før du forsøger at slette den sidste.</p>
+<p>Sletning fjerner den genererede stemmebank og dens tilhørende <code>-source.wav</code> og <code>-resemble-enhanced.wav</code> Det fjerner ikke noget separat backup, du har andre steder.</p>
+<h2>Pocketparametre</h2>
+<p>Åben <strong>Sonata Pocket Voice Manager</strong> og vælge <strong>Parametre</strong>.</p>
+<p>I dialogen findes følgende:</p>
+<ul>
+<li>Temperatur (Temperature), fra 0.0 til 2.0. Lavere værdier giver normalt mere konsekvent og forudsigelig tale; 0.0 slår samplingens tilfældighed fra. Standardværdien er 0.1.</li>
+<li>Tærskel for taleslut (End-of-speech threshold), fra -10.0 til 0.0. Styrer, hvornår Pocket vurderer, at talen er slut. Standardværdien er -2.0.</li>
+<li>Gendan standardværdier (Restore defaults) gendanner disse aktuelle standardværdier.</li>
+</ul>
+<p>Brug Up og Down Arrow i begge redigering felter for at ændre værdien med 0.1.</p>
+<p>De standarder er beregnet til at give forudsigelig skærmlæser tale. En bestemt kloneret bank kan fungere bedre med forskellige værdier. Ændre en indstilling ad gangen, forhåndsvise eller teste stemmen, og vende tilbage til standarderne, hvis resultatet bliver mindre pålideligt.</p>
+<h2>Modellfiler og delte data</h2>
+<p>Sonata gemmer nedladede stemmer og støttedata i NVDA's brugerkonfigurationsmappe i <code>sonataSherpaVoices</code>.</p>
+<p>Når den sidste model, der er afhængig af en delt komponent, fjernes, kan administreren også fjerne komponenten.</p>
+<p>Brug ikke manuelt omdøbe, flytte eller delvis slette installerede modelmapper. Brug Voice Manager for at dele filer og modelmetadata forbliver ensartede.</p>
+<p>Før du foretager store systemændringer, skal du sikkerhedskopiere alle Pocket-fondeoptagelser og klonede stemmebanker, som ville være vanskelige at erstatte.</p>
+<h2>Problemløsning</h2>
+<h3>Sonata er ikke tilgængelig i listen over synthesizere.</h3>
+<ul>
+<li>Sørg for, at mindst en model er installeret.</li>
+<li>Luk Voice Manager og genstart NVDA, når det tilbydes.</li>
+<li>Bekræft, at du kører NVDA 2026.1 eller senere.</li>
+</ul>
+<h3>Pocket Voice Manager vises ikke</h3>
+<ul>
+<li>Installer en kompatibel PocketTTS-model via Sonata Sherpa Voice Manager.</li>
+<li>Luk forvalteren og genstart NVDA.</li>
+<li>Åben NVDA indstillinger og søg efter <strong>Sonata Pocket Voice Manager</strong>.</li>
+</ul>
+<h3>En model installeres ikke</h3>
+<ul>
+<li>Tjek internetforbindelsen.</li>
+<li>Vælg <strong>Opfriskningskatalog</strong> Og prøv igen.</li>
+<li>Sørg for, at der er nok plads på disken.</li>
+<li>Ved certifikatfejl eller fejl i sikre forbindelser skal du kontrollere Windows-opdateringer, systemur og netværksindstillinger. Sonata bruger Windows' certifikat- og værtsnavnekontrol; slå ikke certifikatkontrol fra. Antivirus-webbeskyttelse, HTTPS-inspektion eller VPN kan også afbryde download. En fejl alene viser ikke, hvilken komponent der lukkede forbindelsen.</li>
+<li>Bemærk den fuldstændige fejlmelding, før du lukker den.</li>
+<li>Hvis problemet fortsætter, skal du gemme en NVDA-log efter at have reproduceret fejlen.</li>
+</ul>
+<h3>En model belastes, men producerer ingen tale</h3>
+<ul>
+<li>Væk midlertidigt til en kendt synthesizer, så du beholder tale, mens du afhjælper fejl.</li>
+<li>Genstart NVDA.</li>
+<li>Vend tilbage til Sonata og vælg en kendt fungerende Voice, Variant og Speaker.</li>
+<li>Hvis kun en model fejler, skal du fjerne og geninstallere den model.</li>
+</ul>
+<h3>Tal er langsomt at begynde.</h3>
+<p>Den første udtalelse efter at have ladt en model kan tage længere tid, mens modellen er forberedt. Større og kvalitetsorienterede varianter kræver også mere behandling. For interaktiv brug, prøv en hurtig, letvægtig, nano, mikro eller INT8 variant, når en er tilgængelig.</p>
+<h3>En Pocket klone lyder forkert eller klipper tale</h3>
+<ul>
+<li>Forhåndsvisning af stemmen.</li>
+<li>Prøv et andet uddrag fra samme taler.</li>
+<li>Tjek, at optagelsen begynder og slutter rent.</li>
+<li>Prøv de standard Pocket parametre først.</li>
+<li>Brug kun AI-restoration, når kilden virkelig har brug for reparation.</li>
+</ul>
+<h3>Samle et nyttigt NVDA-log</h3>
+<ol>
+<li>Hvis Sonata-talken er ustabil, skal du skifte til en pålidelig synthesizer.</li>
+<li>I NVDA-indstillinger indsæt logningsniveauet til Debug.</li>
+<li>Gentag problemet én gang.</li>
+<li>Gem NVDA loggen.</li>
+<li>Tilbage til det normale logningsniveau, når testen er afsluttet.</li>
+</ol>
+<p>En uredigeret fejlfindingslog kan indeholde indtastet eller læst tekst, filstier, kontonavne og andre private oplysninger. Gennemgå den før offentlig deling.</p>
+<p>Når du rapporterer et problem, skal du inkludere add-on-versionen, NVDA-versionen, valgt Voice, Variant, Speaker, hvad du gjorde, hvad du forventede, og hvad der skete i stedet.</p>
+<h2>Hurtig henvisning</h2>
+<p>For at installere eller fjerne modeller:</p>
+<p><strong>NVDA menu &gt; Værktøjer &gt; Sonata Sherpa Voice Manager</strong></p>
+<p>For at vælge Sonata og konfigurere tale:</p>
+<p><strong>NVDA menu &gt; Indstillinger &gt; Indstillinger &gt; Tale</strong></p>
+<p>For at klone, downloade, forhåndsvise, omdøbe eller slette Pocket-stemmer:</p>
+<p><strong>NVDA menu &gt; Indstillinger &gt; Indstillinger &gt; Sonata Pocket Voice Manager</strong></p>
+<p>Pocket-kategorien vises kun, når en kompatibel Pocket-model er installeret.</p>
+<section id="whats-new-2026-4">
+<h2>Nyt i 2026.4 (under udvikling)</h2>
+<p><strong>Nye modeller og stemmer:</strong> ViFastTts Vietnamese Small og BASE, EMA Lightning Turkish, Leokani English, Ghana Nano Twi samt Arbo MCU på engelsk og indonesisk. Paradee English 1.2 tilføjer fire amerikanske og britiske stemmer gennem opdatering af den eksisterende model. Modelvilkår og begrænsninger forbliver i stemmeadministratorens Detaljer og downloadede meddelelser.</p>
+<p><strong>Pocket:</strong> Flere sprogspecifikke modeller understøtter kloning med passende startstemmer og separate biblioteker. Hent stemmer grupperer optagelser efter installeret sprog. Engelsk tilbyder Big, Big Fast, Small og Very small med ét fælles bibliotek; hver variant husker sin egen bank. Koreansk har Big og Big Fast, og mandarin har egen model og kloningsarbejdsgang. Opdateringer bevarer banker og bevidste sletninger.</p>
+<p><strong>Vigtige rettelser:</strong> Rettet ikke-engelsk Pocket-tekstbehandling, valg af startstemmer og lav lyd i estisk startoptagelse; forbedret katalogfokus og installationsmeddelelser. ViFastTts gendanner ikke-understøttet tekst og bruger en installeret engelsk stemme, hvor passende, frem for at standse læsning. Kildeunderbyggede tegnbeskrivelser er udvidet, tydelige engelske live/lived-udtaler rettet i sanoTTS og SupraTTS-kompatibilitet med den fælles udtaleordbog gendannet. Sprogskift, afbrydelse og dannelse af tale på forhånd er fortsat tilgængelige.</p>
+<p id="latest-maintenance-fixes">En stoppet forhåndsvisning kan startes igen uden at vælge kilden igen; <strong>Installer</strong> kan stoppe den og åbne dialogen til navn og valgfri AI-restaurering. <strong>Få stemmer</strong> foreslår kendte navne og beder om bekræftelse før overskrivning. Installation bevarer den aktive taler; omdøbning/sletning bevarer listepositionen. Automatisk CPU-kompatibelt runtimevalg, afgrænset lokal lydforberedelse og dekoderannullering/timeouts er med. Små modellers tegnsætning, talfortegn/-præcision og falske nedlukningsadvarsler er rettet.</p>
+</section>
+<section id="whats-new-2026-3"><h2>Nyt i 2026.3</h2><p id="whats-new-models">Nye modelfamilier og stemmer: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS og AuroraTTS; Kokoro 7M English, Nabra Arabic og Noa Hebrew; flere sanoTTS-stemmer samt officielt hostede hindi- og indonesiske Pocket-modeller. Se hver models detaljer for tilgængelighed, hardwarekrav og licensbegrænsninger.</p><p id="whats-new-features">Nye funktioner: Pocket English har tre størrelser med fælles stemmebankbibliotek og separat gemte bankvalg. Valgfri modelfastholdelse og forberedelse af sprog/tale på forhånd reducerer skiftepauser. AI-gendannelse kræver ikke længere PyTorch. Nye Pocket-stemmer vises i stemmeringen uden NVDA-genstart; kort tale ved indtastning/navigation starter tidligere. Afsnittene ovenfor forklarer funktionerne og de mindre Pocket-modellers pålidelighedsgrænser.</p><p id="whats-new-fixes">Vigtige rettelser: Manglende modeldownloads og installations-/opdateringsrapportering repareret; Pocket-talervalg og omdøbning/fjernelse af stemmer rettet; forbedret blandingssproglig tekst, usynlig formatering og ordgrænser i sprog uden mellemrum. Talegendannelse og positionsrapportering i Læs alt er forbedret uden at fjerne forhåndsgenerering. Downloads bruger Windows&#x27; certifikat- og værtsnavnekontrol.</p></section>
+<section id="release-project-information"><h2>Projektinformation</h2><p><strong>Forfatter og kontakt: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Licens: </strong>Sonata Sherpa Voices er gratis software udgivet under GNU General Public License version 3 eller en senere version. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
+<p><a href="credits.html">Kreditter og licenser</a></p></main>
+</body>
+</html>

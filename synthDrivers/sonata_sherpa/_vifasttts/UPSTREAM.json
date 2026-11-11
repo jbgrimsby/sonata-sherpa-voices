@@ -1,0 +1,29 @@
+{
+  "source": "https://github.com/dvchd/ViFastTts",
+  "revision": "c146d7b712000abac84acb0ec33ee0615d94d953",
+  "input_sha256": {
+    "__init__.py": "07330011f13cd00d6f1378ce444b492507493cdb448d7fbfb08dc47461b95257",
+    "types.py": "de5bb895fee2d4eafd0814e801de38fec7ccbf9683e99a08f52a3692c4bc83f1",
+    "runtime/__init__.py": "553d5c9fa9b2cf47ed3c51a0036030f73d377c0de1e7a49bcf8f8517c2d41d3c",
+    "runtime/istft.py": "76b96319e8ef95d164120b44c86d0ce87bdca8dcfce2d587ea640f2bf0861446",
+    "runtime/postprocess.py": "fbfa4c698b31c91aaa520e92b9042f185bb30bc5c437a3dce339d3ba1fa0e50a",
+    "frontend/__init__.py": "4f4d9b82face89ec421f30db3661048e10275ddf02c2cc84e53d8667a9280ae1",
+    "frontend/custom_reading.py": "6f362f1f5e981e7932416e0e7dc4b323fb7c9f4f240517eebcfbe235a9138bbf",
+    "frontend/dialect.py": "1a9d7799fd4761e3a29455f78905bb4e9df794ea6c867083123a0739d099dad3",
+    "frontend/english_fallback.py": "4540699a1c7c19fd1902704fb634b203137be8526448abc5b2c257c98b9314cd",
+    "frontend/normalizer.py": "e28f98858ab11bbaee3f0adff560a58731e2f8a8bd3ea6fccacbbe288262f5b2",
+    "frontend/oov.py": "f225c3c44827141f1f6404e9d16ad91e1714818805f9c92521fcf157b1897be9",
+    "frontend/orthography.py": "9a4b47d01600b361282907bbafc8d3355ffa6ace749a633815125824e112866b",
+    "frontend/pipeline.py": "253aee31d5710a86ef2fbe89aeab44ad3ff267455e263f516982f839075b2102",
+    "frontend/roman.py": "27b82eb5b628dfda515550d0881391438e708df8f6f892201662a4e2776f710c",
+    "frontend/rules.py": "8e0195ed5b90fab4492f6200eaa31aaebf0ea56b9692800bffc24e4c6a6581f9",
+    "frontend/stem.py": "5fd514624be9f7ce7a1be8d7f8634d0dbda7c7fa50ed7387b720f42929c89033",
+    "frontend/syllable.py": "49509bfce1d6b2fcbe53b5818eac744e2b1a7f9dfb7e8d20855d7fb18ea94823",
+    "frontend/tone.py": "08d6ef2b3d9eaa824ceb6a363167a0887ef184670a890a0b5578fe4419a57fda",
+    "frontend/unicode.py": "4a395c39c655ce0cd1d65c525ce66bd62fa1d693280e9794bb67fefa73afe047",
+    "frontend/vocab.py": "2de682ed84dbc7d8868bd7c3297271c8a9ee86b121cb122d320e07384a5184f1",
+    "LICENSE": "a7ac53cd4de5a790b608d1b7adf3d193aebea3052a1c9e810469ff60ceecada7",
+    "configs/overrides_tech_vi.json": "fe2a4e72978c3f9ee9a7d8ad8c85b61d8f09cc683a374534130d40d81ee2cf1b"
+  },
+  "changes": "Private import namespace; disable working-directory custom-reading file. Only pure frontend/types/NumPy DSP and built-in override data. No train/export/server/Torch/weights."
+}

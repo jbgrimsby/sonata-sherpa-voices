@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta content="width=device-width, initial-scale=1" name="viewport">
+<title>Sonata Sherpa Voices — 学分和许可证</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+<main>
+<h1>Sonata Sherpa Voices — 学分和许可证</h1><p>Sonata Sherpa Voices 合并或建立在以下人员和项目的工作之上。他们的贡献仍然在各自的许可下。</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p>
+<p><strong>内置代码署名：</strong>Kokoro 和 Paradee 的原生英语发音前端使用 <a href="https://github.com/Lyrcaxis/MisakiSharp">Lyrcaxis 及贡献者开发的 MisakiSharp</a>，采用 Apache 2.0 许可证。其独立 NativeAOT 封装包含采用 MIT 许可证的 .NET Runtime 组件；用户无需安装 .NET。许可证和上游声明位于 <code>resources/licenses</code>；另见 <a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a>。下载模型的条款仍在语音管理器的“详细信息”中。</p>
+<p><strong>内置代码署名：</strong>土耳其语字母表、时长规划、带种子的噪声和分窗解码改编自 <a href="https://github.com/fr0stb1rd/ema-lightning-web">fr0stb1rd 的 EMA Lightning Web</a> 中采用 Apache-2.0 许可证的代码，该项目基于 Canberk Aslan 的 EMA Lightning。参见 <a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a> 和内置代码许可证 <code>libs/sonata_licenses/ema-lightning-Apache-2.0.txt</code>。</p>
+<p><strong>内置代码署名：</strong>相应的越南语前端和 NumPy 音频重建使用 <a href="https://github.com/dvchd/ViFastTts">dvchd 及贡献者的 ViFastTts</a> 中采用 MIT 许可证的代码，并适配 Sonata 现有辅助进程。原始代码许可证及改编记录见 <code>_vifasttts/LICENSE</code> 和 <code>_vifasttts/NOTICE.txt</code>；另见 <a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a>。模型条款仍位于目录详细信息和下载的声明中。</p>
+<p>规范化规则改编自随 <a href="https://huggingface.co/mehdi-hf/pocket-tts-farsi">mehdi-hf/pocket-tts-farsi</a> 发布的 MIT 代码；见 <code>libs/sonata_licenses/pocket-farsi-normalization-MIT.txt</code>。模型条款仍在语音管理器详细信息和下载的声明中。</p>
+<p>土耳其语使用发布者的中性小写句首保护，改编自采用 Apache-2.0 许可证的 <a href="https://github.com/witetech/pocket-tts-turkish">witetech/pocket-tts-turkish</a>。源码及共享许可证文本详情见 <code>THIRD_PARTY_NOTICES.txt</code>。这不会选择情感或更改其他 Pocket 模型。</p>
+<h2>翻译</h2><p>翻译审核：此前荷兰语和土耳其语贡献者的母语审核署名予以保留。新增的 2026.3 内容由 AI 辅助翻译，尚未经母语审核。其他非英语手册仍为测试版翻译；如有歧义，以英语指南为准。 欢迎母语社区成员的更正。如果措辞不同，则以英文文档为准。</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p>Dutch translation and human review: Timon van Hasselt</p>
+<p><a href="https://huggingface.co/fdemelo/pocket-tts-fastdec-7m">FastDec — Flávio Eler de Melo/fdemelo, Pocket FastDec contributors</a> — <a href="../../synthDrivers/sonata_sherpa/pocket_rust/FASTDEC-LICENSE.txt">MIT</a>.</p>
+<p><a href="readme.html">使用者指南</a></p>
+</main>
+</body>
+</html>
+<h2>Python / CFFI / libffi</h2>
+<ul>
+<li><a href="https://github.com/python-babel/babel">babel 2.18.0 — Babel Team</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">BSD-3-Clause / Unicode</a></li>
+<li><a href="https://github.com/python-cffi/cffi">cffi 2.0.0 — Armin Rigo and Maciej Fijalkowski</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">MIT-0; separate libffi notice below</a></li>
+<li><a href="https://github.com/scrapinghub/dateparser">dateparser 1.1.8 — Scrapinghub and contributors</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">BSD-3-Clause</a></li>
+<li><a href="https://github.com/docopt/docopt">docopt 0.6.2 — Vladimir Keleshev</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">MIT</a></li>
+<li><a href="https://github.com/rhasspy/gruut">gruut 2.4.0 — Michael Hansen</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">MIT</a></li>
+<li><a href="https://github.com/rhasspy/gruut-ipa">gruut-ipa 0.13.0 — Michael Hansen</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">MIT</a></li>
+<li><a href="https://github.com/rhasspy/gruut">gruut-lang-en 2.0.1 — Michael Hansen</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">MIT (upstream declaration)</a></li>
+<li><a href="https://github.com/wbolster/jsonlines">jsonlines 1.2.0 — wouter bolsterlee</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">BSD-3-Clause</a></li>
+<li><a href="https://github.com/networkx/networkx">networkx 3.6.1 — NetworkX Developers</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">BSD-3-Clause</a></li>
+<li><a href="https://github.com/numpy/numpy">numpy 2.4.1 — NumPy Developers and contributors</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">BSD-3-Clause / third-party notices</a></li>
+<li><a href="https://github.com/rhasspy/phonemes2ids">phonemes2ids 1.0.0 — Michael Hansen</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">MIT</a></li>
+<li><a href="https://github.com/google/sentencepiece">sentencepiece 0.2.1 — Google and SentencePiece contributors</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">Apache-2.0 / third-party notices</a></li>
+<li><a href="https://github.com/bastibe/python-soundfile">soundfile 0.13.1 — Bastian Bechtold</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">BSD-3-Clause</a></li>
+<li><a href="https://github.com/libffi/libffi">libffi — Red Hat, Inc., and contributors</a> — <a href="../../resources/licenses/bundled-python-LICENSES.txt">MIT-style libffi licence</a></li>
+</ul>
+<p><a href="https://github.com/OHF-Voice/piper1-gpl/tree/31c3011967fe18501621032937acdcd6bd358438">Piper Chinese / g2pW — Yi-Chang Chen and OHF-Voice/Piper contributors</a> — <a href="../../libs/sonata_licenses/g2pW-Apache-2.0.txt">Apache-2.0; original notices and local-adaptation notice</a>.</p>

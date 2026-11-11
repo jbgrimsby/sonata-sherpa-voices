@@ -1,0 +1,48 @@
+[package]
+name = "ptts"
+version = "0.4.0-rc.3"
+edition = "2024"
+description = "Phonon text-to-speech inference and serving"
+repository = "https://github.com/gradium-ai/xn-ptts"
+license = "MIT OR Apache-2.0"
+autobins = false
+autoexamples = false
+
+# Library-only snapshot of gabrieldemarmiesse/xn-ptts
+# 7efa26973f81bba42cf2ace8da2c1eb9b605d54d. Dependencies/features retain
+# the pinned workspace declarations; only optional decoder loading is changed.
+[dependencies]
+xn = "0.2.11"
+ebur128 = "0.1"
+rand = { version = "0.9.0", default-features = false, features = ["std_rng"] }
+rand_distr = "0.5.0"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1"
+tracing = "0.1.44"
+tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }
+safetensors = "0.7.0"
+thiserror = "2"
+anyhow = { version = "1", optional = true }
+clap = { version = "4", features = ["derive"], optional = true }
+hf-hub = { version = "1.0", features = ["blocking"], optional = true }
+tracing-chrome = { version = "0.7.2", optional = true }
+rubato = { version = "0.15.0", optional = true }
+symphonia = { version = "0.5.3", features = ["all"], optional = true }
+tokenizers = { version = "0.23.1", default-features = false, features = ["fancy-regex"], optional = true }
+half = { version = "2.7.1", features = ["num-traits"], optional = true }
+
+[target.'cfg(unix)'.dependencies]
+libc = { version = "0.2", optional = true }
+
+[features]
+default = []
+hub = ["dep:hf-hub"]
+cli = ["hf", "audio", "hub", "dep:anyhow", "dep:clap", "dep:tracing-chrome", "dep:libc"]
+hf = ["dep:tokenizers"]
+audio = ["dep:symphonia", "dep:rubato"]
+cuda = ["xn/cuda", "dep:half"]
+vulkan = ["xn/vulkan"]
+metal = ["xn/metal", "dep:half"]
+webgpu = ["xn/webgpu"]
+accelerate = ["xn/accelerate"]
+kai = ["xn/kai"]

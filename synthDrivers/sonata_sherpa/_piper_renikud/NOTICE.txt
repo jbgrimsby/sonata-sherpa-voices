@@ -1,0 +1,28 @@
+Noa Hebrew / renikud separate frontend
+
+Noa acoustic model by thewh1teagle:
+https://huggingface.co/thewh1teagle/piper-he-noa
+Revision 23f8e06909e9a1e562a50f99df63e3785451379a. CC BY 4.0.
+Weights and original model card are downloaded separately, not bundled.
+The model's original two-speaker graph/configuration are unchanged. This profile
+selects Hebrew Noa (speaker 0); the English LJSpeech speaker is not exposed.
+Noa training uses synthetic Chatterbox Hebrew; see the original model card.
+
+renikud by Maxim Melichov, Yakov Kolani and Morris Alper:
+https://github.com/renikud/renikud
+https://huggingface.co/renikud/renikud
+Model revision a59c632c8cbac0f8c63f298cad77ef3a3a2547c9. CC BY 4.0.
+Original model card and full licence accompany the installed data.
+
+Inference port from thewh1teagle/piper1-gpl:
+https://github.com/OHF-Voice/piper1-gpl/pull/344
+Revision 14a2d8ca25c2a49a5024f08cc02b3ca5ac67ced5.
+The upstream port identifies itself as an inference-only renikud_onnx port under
+CC BY 4.0; its full licence is in LICENSE. Retain attribution when adapting it.
+Sonata modifications: optional bounded ONNX session settings, close method,
+explicit-model wrapper preserving upstream niqqud stripping and NFD IPA output.
+No pronunciation/model-weight changes; no runtime network access.
+Other Sonata adapter/installer code is GPL-3.0-or-later.
+No affiliation or endorsement is claimed.
+
+The old SASPEECH/Nakdimon frontend remains separate and unchanged.

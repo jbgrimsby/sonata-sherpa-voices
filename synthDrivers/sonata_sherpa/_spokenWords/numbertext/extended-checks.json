@@ -1,0 +1,23 @@
+{
+  "ur_bound_samples": {
+    "999999999999": "نو کھرب ننانوے ارب ننانوے کروڑ ننانوے لاکھ ننانوے ہزار نو سو ننانوے",
+    "999999999999999": "نو ہزار نو سو ننانوے کھرب ننانوے ارب ننانوے کروڑ ننانوے لاکھ ننانوے ہزار نو سو ننانوے",
+    "999999999999999999": "NoRuleForNumberError",
+    "1000000000000000000": "NoRuleForNumberError",
+    "999999999999999999999": "NoRuleForNumberError",
+    "-999999999999999": "منفی نو ہزار نو سو ننانوے کھرب ننانوے ارب ننانوے کروڑ ننانوے لاکھ ننانوے ہزار نو سو ننانوے"
+  },
+  "ur_safe_integer_bound": "Conservative abs(n) < 10**15 for this interpreter; upstream fallback starts at 10**18 but 10**18-1 fails due numeric precision. Larger values must digit-spell.",
+  "gl_samples": {
+    "2026": "dous mil vinte e seis",
+    "1000000": "un millón",
+    "1000000000000": "un billón",
+    "1000000000000000000": "un trillón",
+    "999999999999999999999": "novecentos noventa e nove trillóns novecentos noventa e nove mil novecentos noventa e nove billóns novecentos noventa e nove mil novecentos noventa e nove millóns novecentos noventa e nove mil novecentos noventa e nove",
+    "-999999999999999999999": "menos novecentos noventa e nove trillóns novecentos noventa e nove mil novecentos noventa e nove billóns novecentos noventa e nove mil novecentos noventa e nove millóns novecentos noventa e nove mil novecentos noventa e nove"
+  },
+  "gl_threaded_calls": 4028,
+  "gl_threaded_failures": 0,
+  "gl_api": "Soros.compile(fixed_trusted_program, \"gl\") once, then compiled.run(str(int_value)); strictly bound abs integer to <10**21; never pass arbitrary speech text to interpreter. For identifiers/leading zero preservation use verified digit table. Validate output contains letters/spaces/hyphens only and no decimal digits/private-use tokens.",
+  "gl_source_review": "Imports re and sys only. Import compiles one constant regex. compile constructs self.lines. run/_run read self.lines and use local variables; no file, network, process or eval calls. Error branches print to stderr. Shared compiled object is read-only after init and concurrent smoke checks passed. Soros has no built-in recursion/input limits: caller must enforce bounds."
+}

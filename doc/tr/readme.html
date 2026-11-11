@@ -1,0 +1,427 @@
+<!doctype html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sonata Sherpa Voices Kullanım Kılavuzu</title>
+<style>
+:root { color-scheme: light dark; }
+body { font-family: "Segoe UI", Arial, sans-serif; line-height: 1.6; max-width: 58rem; margin: 0 auto; padding: 1.5rem; background: #fff; color: #1b1b1b; }
+h1, h2, h3 { line-height: 1.25; }
+h1 { border-bottom: 2px solid #555; padding-bottom: .35rem; }
+h2 { margin-top: 2rem; border-bottom: 1px solid #aaa; padding-bottom: .2rem; }
+a { color: #075aa8; }
+code { font-family: Consolas, monospace; background: #eee; padding: .1rem .25rem; border-radius: .2rem; }
+li { margin: .3rem 0; }
+@media (prefers-color-scheme: dark) {
+  body { background: #111; color: #eee; }
+  a { color: #7cbcff; }
+  code { background: #292929; }
+}
+@media print {
+  body { max-width: none; padding: 0; color: #000; background: #fff; }
+  a { color: #000; }
+}
+</style>
+</head>
+<body>
+
+<main>
+<h1>Sonata Sherpa Voices</h1>
+<h2>Kullanım Kılavuzu</h2>
+<p><strong>Merhum Raquel Vega'ya ithaf edilmiştir. Seni çok özlüyoruz.</strong></p>
+<p><strong>Geliştirme sürümü:</strong> Bu kılavuz, 2026.4 için hazırlanan kabul edilmiş değişiklikleri açıklar. Yayımlanmış sürüm 2026.3'tür; aşağıdaki bazı özellikler onda henüz yoktur. Farklar için <a href="#whats-new-2026-4">2026.4 yenilikleri</a> bölümüne bakın.</p>
+<p id="translation-review-status"><strong>Çeviri incelemesi:</strong> Önceki Hollandaca ve Türkçe ana dil inceleme kredileri korunur. Bu son belge değişiklikleri çevrilmiş ve ajan tarafından gözden geçirilmiştir; ana dil incelemesi yapılmamıştır. Farklılıkta İngilizce esas alınır.</p>
+<p>Sonata Sherpa Voices'a hoş geldiniz. Bu eklenti, NVDA kullanıcılarına günlük ekran okuyucu kullanımına uygun hızlı seslerden, kesintisiz okuma için daha yüksek kaliteli seslere kadar kendi bilgisayarlarında çalışan geniş bir ses yelpazesi sunar. Ayrıca seçtiğiniz kayıtlardan Pocket sesleri oluşturmanıza da olanak tanır.</p>
+<p>Sonata; erişilebilir bir model yöneticisi, bir Pocket ses yöneticisi, bağımsız hız ve perde kontrolleri, otomatik dil değiştirme ve NVDA'nın yanıt verme hızını korumak için tasarlanmış ayrı bir konuşma yardımcısı içerir.</p>
+
+<p>Bir model indirildikten sonra, tüm konuşmalar yerel olarak üretilir ve internet bağlantısı gerektirmez. İnternet bağlantısı yalnızca model kataloğuna göz atmak, modelleri ve önizlemeleri indirmek, Pocket seslerini edinmek veya isteğe bağlı yapay zekâ iyileştirme bileşenlerini yüklemek için gereklidir.</p>
+<h2>Gereksinimler</h2>
+<ul>
+<li>NVDA 2026.1 veya üstü.</li>
+<li>NVDA tarafından desteklenen Windows'un 64 bit sürümü.</li>
+<li>Seçtiğiniz modeller için yeterli boş disk alanı. Model boyutları ve işlem gereksinimleri büyük farklılıklar gösterir.</li>
+<li>Modelleri, önizlemeleri, Pocket seslerini veya isteğe bağlı yapay zekâ iyileştirme bileşenlerini indirirken bir internet bağlantısı.</li>
+</ul>
+<p>Daha hızlı veya daha küçük modeller, klavye yankısı, iletişim kutusu navigasyonu ve diğer etkileşimli ekran okuyucu görevleri için genellikle daha uygundur. Daha büyük modeller kulağa daha iyi gelebilir ancak özellikle eski bir işlemcide konuşmaya başlaması daha uzun sürebilir.</p>
+<p>Bu eklenti eski bir bilgisayarda geliştirilmiş ve test edilmiştir. Bu sistemde bile Pocket gibi daha büyük modeller, günlük NVDA kullanımı için yeterince duyarlıydı. Performans bilgisayara ve sese göre değişiklik gösterir; bu nedenle daha büyük bir modelin çok yavaş olacağını varsaymak yerine ilginizi çeken modelleri deneyin.</p>
+<h2>Eklentiyi Yükleme</h2>
+<ol>
+<li><code>.nvda-addon</code> paketini açın.</li>
+<li>NVDA'nın eklentiyi yüklemesine izin verin.</li>
+<li>İstendiğinde NVDA'yı yeniden başlatın.</li>
+</ol>
+<p>Konuşma modelleri eklentinin kendi dizini dışında depolanır. Bu sayede yüklü modeller eklenti güncellemelerinden etkilenmeden korunur. Eklentinin yüklenmesi otomatik olarak bir konuşma modeli yüklemez.</p>
+<p id="long-path-setup">Sonata her başlatıldığında, Windows uzun yol desteğinin etkin olup olmadığını sessizce kontrol eder. Ayar devre dışı bırakılırsa Sonata, sinir sesi kurulumunun başarısız olabileceğini açıklar ve bunu yönetici izniyle etkinleştirmeyi teklif eder. Ayar etkinleştirildikten sonra Sonata, değişikliğin etkili olabilmesi için Windows'u yeniden başlatmayı önerir. Uzun yol desteği zaten etkinse hiçbir mesaj görünmez ve hiçbir sistem ayarı değişmez.</p><p>İlk çalıştırmada, herhangi bir model yüklü değilse Sonata, Ses Yöneticisi'ni açmak isteyip istemediğinizi sorar. Sesleri yüklemeye başlamak için Evet'i seçin. Yöneticiyi daha sonra NVDA'nın Araçlar menüsünden de açabilirsiniz.</p>
+<h2>Konuşma Modeli Yükleme</h2>
+<ol>
+<li>NVDA menüsünü açın.</li>
+<li>Araçlar'ı açın.</li>
+<li><strong>Sonata Sherpa Ses Yöneticisi</strong>'ni seçin.</li>
+<li><strong>İndirilebilir sesler</strong> kategorisine geçin.</li>
+<li>Kataloğun yüklenmesini bekleyin.</li>
+<li><strong>Kullanılabilir modeller</strong> listesinden bir model seçin.</li>
+<li>Enter'a basın veya <strong>Yükle</strong>'yi seçin.</li>
+<li>İndirme ve yükleme işleminin tamamlanmasını bekleyin.</li>
+<li>Modelin Durum sütunu Kullanılabilir'den Yüklendi olarak değişir.</li>
+<li>İstediğiniz diğer modelleri yükleyin, ardından <strong>Kapat</strong>'ı seçin.</li>
+<li>Ses değişiklikleri yeniden başlatma gerektiriyorsa Sonata, NVDA'nın yeniden başlatılmasını isteyip istemediğinizi sorar. Yeni modelleri hemen kullanıma sunmak için Evet'i seçin.</li>
+</ol>
+<p>Kullanılabilir modeller listesi, şu anda kaç modelin gösterildiğini ve katalogdaki toplam sayıyı bildirir. Her satır; model adını, dilini, model ailesini, kalitesini, konuşmacı sayısını ve yükleme durumunu içerir.</p>
+<section id="hosted-models">
+<h3>Ayrı barındırılan Silero, Ito, STEER, SupraTTS ve AuroraTTS modelleri</h3>
+<p>Bu modeller, Hugging Face hesabı gerektirmeden Ses Yöneticisi'nin normal indirme denetimleriyle kurulur. Katalog, Sonata'nın GitHub'da barındırdığı sürümlü model dosyalarını kullanır ve arşivi ve her dosyayı doğrular. Model ağırlıkları ayrı indirilir; eklentiye hiçbir zaman dahil edilmez.</p>
+<p>STEER'in 200 sabit İngilizce sesi, Ito'nun ayrı erkek ve kadın modelleri vardır. SupraTTS ve AuroraTTS'nin her biri tek sabit İngilizce ses sunar. Bu modeller ses klonlamaz. Silero, uygun durumlarda akustik dosyaları paylaşan ayrı dil seçenekleri sunar. Mevcut metin işleme, iptal ve isteğe bağlı modelleri bellekte tutma özellikleri geçerlidir.</p>
+<p>Modellerin ayrı lisansları vardır. İndirmeden veya kullanmadan önce her modelin <strong>Ayrıntılar</strong> bölümüne bakın; indirme, geçerli bildirimleri de içerir.</p>
+</section>
+<section id="phonon-31m">
+<h3>Phonon 31M English</h3>
+<p>Phonon 31M English, Phonon ailesinde bulunur. Herkese açık Q8 modeli ve tek varsayılan sesi, hesap gerektirmeden, boyut ve sağlama toplamı doğrulanarak doğrudan resmî depodan indirilir. Yerel Rust çalışma zamanı, Sonata'nın mevcut yardımcısı, metin işlemesi, iptal desteği ve isteğe bağlı model saklaması üzerinden ses akışı sağlar. Bu Windows sürümü x64 sınıfı işlemci gerektirir. Bulut klonlaması veya ayrı erişim kısıtlı 40M modellerini eklemez ve Pocket modellerini ya da arka uçlarını değiştirmez.</p>
+<p id="cpu-runtime-compatibility">Phonon ve Pocket Small/Very small, işlemciye uygun olarak iyileştirilmiş veya temel x64 çalışma zamanını otomatik seçer. Bunun için modeli yeniden indirmek ya da sesi yeniden klonlamak gerekmez; hız bilgisayara bağlıdır.</p>
+</section>
+<section id="noa-hebrew">
+<h3>Noa Hebrew</h3>
+<p>Noa Hebrew, İbranice (İsrail) için <strong>VITS / Piper</strong> altında bulunur. Özgün akustik model ve eşleşen renikud telaffuz ön ucu, hesap gerekmeden, boyut ve sağlama toplamı doğrulanarak resmî depolarından indirilir. Bu ek bir İbranice sestir; SASPEECH'in yerine geçmez. İki ses farklı telaffuz ön uçlarını korur. Noa; mevcut sayı ve karakter işlemeyi, metin içindeki İngilizce için yedek sese geçişi, iptali ve isteğe bağlı model saklamayı kullanır. Özgün modelin İngilizce LJSpeech konuşmacısı bu İbranice profilinde sunulmaz. Telaffuz kalitesi, anadili konuşan kişilerce bağımsız olarak incelenmemiştir.</p>
+</section>
+<h3>İngilizce ve Endonezce Arbo MCU</h3>
+<p><strong>Arbo MCU</strong>, mevcut <strong>sanoTTS</strong> ailesinde ayrı İngilizce (Amerika Birleşik Devletleri) ve Endonezce modeller olarak bulunur. Her biri klonlama olmadan tek sabit ses sunar. Ses Yöneticisi küçük herkese açık paketi indirir ve kurulumda yaklaşık 3 MB'lık ses paketine dönüştürür. Mevcut sanoTTS arka ucunu, sayı/harf işlemeyi, hız ve perdeyi, iptali, dil değiştirmeyi ve isteğe bağlı modeli bellekte tutmayı kullanır. Hesap, PyTorch veya ek çalışma ortamı gerekmez. Katkılar ve model koşulları <strong>Ayrıntılar</strong>'da ve indirilen bildirimlerdedir.</p>
+<h3>Paradee English 1.2</h3>
+<p><strong>Paradee 8M English</strong>, <strong>Kokoro</strong> altında bulunur. 1.2 dört sabit ses sunar: Amerikan telaffuzlu Heart (<code>af_heart</code>) ve Puck (<code>am_puck</code>), Britanya telaffuzlu Isabella (<code>bf_isabella</code>) ve Fable (<code>bm_fable</code>). <strong>Konuşmacı</strong> ile seçin. Heart varsayılan kalır. Mevcut kurulumlar sesleri normal model güncellemesiyle alır; ikinci bir Paradee girdisi kurmak gerekmez. Model klonlama sunmaz.</p>
+<h3>Leokani English</h3>
+<p><strong>Leokani 7M English</strong>, <strong>Leokani</strong> ailesindedir. Hesap veya PyTorch olmadan tek sabit Amerikan kadın sesi indirir. Sonata'nın mevcut sayı/harf işlemesini, hız ve perdeyi, iptali ve isteğe bağlı modeli bellekte tutmayı kullanır. Koşullar ve katkılar <strong>Ayrıntılar</strong>'da ve indirilen bildirimlerdedir.</p>
+<p id="leokani-added-models">Ek, ayrı indirmeler: Leokani 7M Pono English (erkek) ve Leokani 4.5M Dala English (daha küçük kadın modeli). Mevcut 7M Dala sesi kullanılmaya devam eder.</p>
+<h3>Africa TTS Big Fast</h3>
+<p id="africa-tts-workflow">Africa TTS Big Fast, 92 Afrika dili varyantı için tek model ve kodlayıcı paylaşır. Her dilin başlangıç sesi ve ses kitaplığı ayrıdır; klonlamadan önce Pocket yöneticisinde dili seçin. İngilizce Pocket bankaları ayrı kalır. Telaffuz ve konuşmayı bitirme ayarları modele özgüdür. Kaynakla doğrulanmış yerel işlemesi olmayan sayılar İngilizce/eSpeak yedeğini kullanır; yerel karakter kapsamı eksiktir. Model koşulları <strong>Ayrıntılar</strong> içindedir.</p>
+<h3>EMA Lightning Turkish</h3>
+<p><strong>EMA Lightning Turkish</strong>, <strong>EMA Lightning</strong> ailesindedir. Resmî herkese açık ONNX grafikleriyle tek sabit Türkçe ses indirir; hesap veya PyTorch gerekmez. Mevcut sayı/harf işlemeyi, hız ve perdeyi, iptali, otomatik dil değiştirmeyi ve isteğe bağlı modeli bellekte tutmayı kullanır. Katkılar ve lisans koşulları <strong>Ayrıntılar</strong>'da ve indirilen bildirimlerdedir.</p>
+
+<h3>Vietnamca ViFastTts</h3>
+<p><strong>ViFastTts Ngọc Huyền</strong>, Vietnamca (Vietnam) için <strong>ViFastTts</strong> ailesindedir. Resmî ONNX modellerini doğrudan herkese açık depodan, boyut ve sağlama toplamı doğrulamasıyla, hesap gerektirmeden indirir. Klonlama değil, tek sabit kadın sesidir. Eşleşen Vietnamca metin ön ucunu ve Sonata'nın mevcut yardımcısını, hız ve perdeyi, iptali, otomatik dil değiştirmeyi ve isteğe bağlı bellekte tutmayı kullanır. İndirmeden önce kullanım kısıtlamalarını <strong>Ayrıntılar</strong>'dan kontrol edin. Otomatik konuşma ve tanıma testleri, anadili konuşurları tarafından telaffuz onayı değildir.</p>
+<p><strong>Small FP32</strong> ve <strong>BASE FP32</strong> ayrı indirmelerdir. Birini veya ikisini yükleyip sentezleyicinin <strong>Varyant</strong> denetimiyle seçin. Her biri bağımsız çalışır; BASE, Small'ın yerine geçmez veya mevcut Small kurulumunun güncellenmesini gerektirmez.</p>
+
+<h3>Ghana Nano Twi</h3>
+<p><strong>Ghana Nano Twi</strong>, Twi (Gana) için <strong>Matcha</strong> altındadır. Tek indirme, <strong>4 adım</strong> (varsayılan) ve daha hızlı <strong>2 adım</strong> varyantlarıyla sabit ses içerir. Rakamlar Twi dilinde tek tek okunur; sayılar, tarihler veya para birimleri için eksiksiz dil bilgisi sunmaz. Tek başına yerel harfler, doğrulanmış geleneksel harf adları yerine fonetik okumalar kullanır. Koşullar ve bildirimler <strong>Ayrıntılar</strong>'da ve indirilen model klasöründedir.</p>
+<h3>Model Bulma</h3>
+<p>İndirilebilir sesler kategorisi, kataloğu daraltmak için üç yol sunar:</p>
+<ul>
+<li><strong>Dil</strong>, tek bir dilin veya tüm dillerin modellerini gösterir.</li>
+<li><strong>Model ailesi</strong>, tek bir motor ailesini veya tüm aileleri gösterir.</li>
+<li><strong>Ara</strong>; model adına, tanımlayıcıya, aileye, dile veya kaliteye göre filtreleme yapar.</li>
+</ul>
+<p>En güncel katalog bilgilerini internetten almak için <strong>Kataloğu yenile</strong>'yi seçin.</p>
+<h3>Model Önizleme</h3>
+<p>Desteklenen Piper modelleri için çevrim içi önizlemeler mevcuttur.</p>
+<ol>
+<li>Bir Piper modeli seçin.</li>
+<li>Birden fazla konuşmacısı varsa, Konuşmacı kutusundan bir konuşmacı seçin.</li>
+<li><strong>Önizleme</strong>'yi seçin.</li>
+</ol>
+<p>Önizleme, modeli yüklemez. Önizleme çalınırken aynı Alt+P kısayolu Önizlemeyi durdur haline gelir. Dinlerken başka bir model seçebilirsiniz; geçerli önizlemeyi durdurmak için Alt+P'ye bir kez, yeni seçimi önizlemek için tekrar basın. Uyumlu bir önizleme mevcut olmadığında düğme devre dışı kalır.</p>
+<h3>Model Ayrıntılarını Görüntüleme</h3>
+<p>Bir model seçin ve katalog girdisi tarafından sağlanan bilgileri görüntülemek için <strong>Ayrıntılar</strong>'ı seçin. Bu bilgiler dili, aileyi, kaliteyi, konuşmacı sayısını, kaynağı, lisansı ve diğer teknik ayrıntıları içerebilir.</p>
+<h3>Ses Yöneticisinde Klavye Kullanımı</h3>
+<ul>
+<li>Denetimler arasında gezinmek için Tab ve Shift+Tab tuşlarını kullanın. İletişim kutusunun herhangi bir yerinden Yüklü sesler ve İndirilebilir sesler kategorileri arasında geçiş yapmak için Control+Tab veya Control+Shift+Tab tuşlarını kullanın.</li>
+<li>Listelerde ve açılır kutularda yön tuşlarını kullanın.</li>
+<li>Dil, Model ailesi, Ara, Kataloğu yenile, Yükle, Kaldır, Ayrıntılar, Konuşmacı ve Önizleme gibi denetimlere ulaşmak için Alt tuşuyla birlikte seslendirilen erişim tuşunu kullanın.</li>
+<li>Kullanılabilir bir modeli yüklemek için üzerinde Enter tuşuna basın.</li>
+<li>Yüklü bir modeli kaldırmak için üzerinde Enter tuşuna basın.</li>
+<li>Ses Yöneticisi'ni kapatmak için Escape tuşuna basın.</li>
+</ul>
+<p>Seçilen modele göre Yükle veya Kaldır varsayılan düğme haline gelir.</p>
+<h3 id="warm-model-retention">Modelleri geçiş için hazır tutma</h3>
+<p>Modelleri bellekte tutma isteğe bağlıdır ve varsayılan olarak kapalıdır. Yakın zamanda kullanılan etkin olmayan modelleri yüklü tutarak daha hızlı geçiş için ek bellek kullanır.</p>
+<ol>
+<li>NVDA'nın Araçlar menüsünden <strong>Sonata Sherpa Voice Manager</strong>'ı açın.</li>
+<li>Kapat'ın yanındaki <strong>Modelleri bellekte tutma</strong>'yı seçin. İngilizce iletişim kutusunda Alt+W bu düğmeye ulaşır.</li>
+<li><strong>Daha hızlı geçiş için kullanılmayan modelleri bellekte tut</strong> seçeneğini işaretleyin.</li>
+<li><strong>Tutulacak etkin olmayan model sayısı</strong>'nı ayarlayın. Başlangıç değeri 1'dir; etkin model sayılmaz, dolayısıyla 1 etkin modele ek bir etkin olmayan modele izin verir.</li>
+<li>Tamam'ı seçin. Ayar kaydedilip yardımcıya uygulanır; hemen uygulanamıyorsa bir sonraki model yüklemesinde geçerli olur.</li>
+</ol>
+<p>Sayı 1 ile 16 arasında olabilir. Daha eski etkin olmayan modeller önce bellekten çıkarılır. Kullanılabilir belleğe göre seçin; model boyutları çok değişir. Bu ayar model kurmaz, tüm yüklü modelleri bellekte tutmaz ve Ses, Varyant veya Konuşmacı seçiminizi değiştirmez.</p>
+<p>Tutma etkinken Sonata sıradaki dil modelini hazırlayabilir ve mevcut ses çalarken bir sonraki konuşma bölümünü üretebilir. Hazırlama sınırları için <a href="#language-switching">Otomatik dil değiştirme</a> bölümüne bakın. Kapatılması bu isteğe bağlı tutma ve ön hazırlama davranışını devre dışı bırakır.</p>
+<h2>Konuşma Modelini Kaldırma</h2>
+<p>Bir modeli Ses Yöneticisi'nin her iki kategorisinden de kaldırabilirsiniz.</p>
+<p>Yüklü sesler bölümünden, yüklü ses listesine dönmek için Alt+V tuşlarına basın:</p>
+<ol>
+<li>Modeli seçin.</li>
+<li><strong>Kaldır</strong>'ı seçin veya Enter'a basın.</li>
+<li>Kaldırma işlemini onaylayın.</li>
+</ol>
+<p>İndirilebilir sesler bölümünden:</p>
+<ol>
+<li>Durumu Yüklendi olan bir model seçin.</li>
+<li><strong>Kaldır</strong>'ı seçin veya Enter'a basın.</li>
+<li>Kaldırma işlemini onaylayın.</li>
+</ol>
+<p>Liste kaldırma işleminden sonra güncellenir. Yöneticiyi kapattığınızda, değişikliğin geçerli olması için gerekliyse NVDA yeniden başlatma teklifinde bulunur.</p>
+<p>Sonata Sherpa Voices etkin sentezleyiciniz iken tüm modelleri silmeyin. Önce başka bir sentezleyici seçin veya en az bir kullanılabilir modelin yüklü kalmasını sağlayın.</p>
+<h2>Sonata'yı Sentezleyiciniz Olarak Seçme</h2>
+<p>En az bir model yüklendikten sonra:</p>
+<ol>
+<li>NVDA menüsünü açın.</li>
+<li>Tercihler'i, ardından Ayarlar'ı açın.</li>
+<li>Konuşma kategorisini açın.</li>
+<li>Sentezleyici seçiminin yanındaki <strong>Değiştir</strong>'i seçin veya NVDA'nın Sentezleyici Seç iletişim kutusu komutunu kullanın.</li>
+<li><strong>Sonata Sherpa Voices</strong>'ı seçin.</li>
+<li>Tamam'ı seçin.</li>
+</ol>
+<p>Ardından NVDA'nın Konuşma ayarlarından veya sentezleyici ayar halkasından modeli ve konuşmacıyı seçebilirsiniz.</p>
+<h2>Ses, Varyant ve Konuşmacı Kavramlarını Anlama</h2>
+<p>Sonata, NVDA denetimlerinin yönetilebilir kalması için ilgili yüklü modelleri gruplandırır.</p>
+<ul>
+<li><strong>Ses</strong>; Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect veya Supertonic gibi bir model ailesi seçer.</li>
+<li><strong>Varyant</strong>; bu aile içindeki belirli bir dili, model sürümünü, kalite düzeyini, model türünü veya ses kalitesi seçeneğini belirler.</li>
+<li><strong>Konuşmacı</strong>; seçilen varyant tarafından sunulan seslerden birini seçer. Pocket için bu, yüklü ve klonlanmış ses bankalarını içerir.</li>
+</ul>
+<p>Tam girişler neleri yüklediğinize bağlıdır. Ses seçeneğini değiştirmek kullanılabilir Varyantları, Varyant seçeneğini değiştirmek ise kullanılabilir Konuşmacıları değiştirebilir.</p>
+<h3>Pocket English: Big, Big Fast, Small ve Very small</h3>
+<p><strong>Pocket English</strong>; <strong>Big</strong> (standart Nisan dönüşümü), <strong>Big Fast</strong> (önceden sunulan optimize Nisan dönüşümü), <strong>Small</strong> (6.9M) ve <strong>Very small</strong> (1.9M) içeren tek kurulumdur. Aynı yüklü konuşmacı listesini paylaşırlar. Big ve Big Fast aynı Nisan neslindendir; Fast optimize dönüşümdür, daha yeni bir İngilizce kontrol noktası değildir. Eski Big seçimleri aynı optimize modelde, artık Big Fast adıyla kalır. Klonlama bir kez yapılır; küçük varyantlar gerektiğinde uyumlu veriyi türetip önbelleğe alır. x64 sınıfı işlemci gerektirirler. Kurtarılabilir gömme verisi olmayan eski durum bankası, küçük varyantlar için özgün kayıttan yeniden oluşturulmalıdır; iki Big de kayıtlı durum desteğini korur. Diğer Pocket katalog girdileri ayrı Ses seçimleridir, İngilizce varyantları değildir.</p>
+<p id="pocket-variant-bank-selection">Her Pocket English varyantı, NVDA yapılandırma profilinizde kendi ses bankası seçimini hatırlar. Bu bilinçli bir tasarımdır: bir varyantta iyi çalışan banka, diğerinde daha az güvenilir olabilir. Henüz kaydedilmiş seçimi olmayan bir varyant, ilk kullanımda o anda seçili olan uyumlu bankayı devralır. Daha sonra o varyanta döndüğünüzde kendi kaydedilmiş seçimi geri yüklenir. Her varyantın seçimini Konuşmacı denetiminden değiştirebilirsiniz; aynı sesi her model boyutu için ayrı ayrı klonlamanız gerekmez.</p>
+<p id="pocket-small-reliability"><strong>Small ve Very small güvenilirliği:</strong> Sonuç yalnızca boyuta değil ses bankasına bağlıdır. Bazıları iyi çalışır; diğerleri sözcük atlayabilir veya tekrarlayabilir, beklenmedik aksan veya kararsız konuşma verebilir. Big ile iyi çalışan banka küçüklerde aynı sonucu garanti etmez; kayıt uzunluğu tek başına uyumluluğu öngörmez. Her banka ve varyantla temsili okuma ve gezinme dinleyin. Küçük varyant güvenilir değilse başka banka veya Big ya da Big Fast deneyin. Küçükler isteğe bağlı kalır.</p>
+<h3>Kullanılmayan modelleri bellekte hazır tutma</h3>
+<p id="model-maintenance">Eklenti kurulurken veya güncellenirken Sonata, yüklü katalog modellerinin değişen revizyonlarını, gerekli bileşen sürümlerini ve eksik zorunlu dosyalarını denetler. Gerekli güncellemeler normal Ses Yöneticisi'nde sunulur. Reddedilen veya başarısız güncellemeler beklemede kalır; yalnızca indirme, eksik kurulumu güncel yapmaz. Pocket bankaları ve kaynak kayıtlar korunur. Hazırlanan değiştirmeler, geri dönülebilmesi için önceki modeli saklar. İnternet bağlantısı ve yeterli boş depolama gerekir. Güncellemelerden sonra NVDA'yı yeniden başlatın.</p>
+<p>Dört İngilizce varyantın kurulması, dördünü de bellekte tutmaz. Mevcut bellekte tutma ayarı, kaç etkin olmayan modelin yüklü kalacağını belirler.</p>
+<p>Konuşmacı koşullandırmasına ait yardımcı dosyalar gizli, üretilmiş verilerdir; ek konuşmacı sayılmaz. Bir banka değiştirilir, yeniden adlandırılır veya silinirse bu türetilmiş dosyalar geçersiz kılınır ya da kaldırılır. Kaynak WAV kayıtları hiçbir zaman konuşmacı seçeneği değildir.</p>
+<p>Özellik etkin olduğunda Sonata, mevcut konuşmanın üretimi bittikten sonra, arabellekteki ses çalınırken sıradaki yüklü dil modelini hazırlayabilir. Yalnızca NVDA'nın önceden sıraya aldığı konuşma kullanılır; model indirilmez, seçili sesiniz veya konuşmacınız değişmez. İptal işlemi eski hazırlık sonucunu geçersiz kılar, ancak yerel yükleyicinin tamamlanması biraz zaman alabilir.</p>
+<p>Sonata aynı çalma süresi içinde, uygun olan tek bir sonraki dil bölümünün konuşmasını da önceden üretebilir. Bu ses erkenden çalınmaz. Sabit bir bellek sınırı vardır ve iptal edildiğinde kullanılmamış gelecek ses silinir. Daha büyük bölümler veya sınır aşımı durumunda normal, gerektiğinde üretim kullanılır. Böylece dil geçişindeki duraklama azalabilir; ancak her sonraki bölümün zamanında hazır olacağı garanti edilmez.</p>
+<p>Tümünü oku işlevinin ilk konum işareti, ilgili konuşmanın başında bildirilir. Diğer işaretler mevcut çalma ve model sınırlarında bildirilir. Tek bir birleştirilmiş konuşma bloğunun içindeki işaretler hâlâ o bloğun sonunu bekler. Bu yaklaşım önceden konuşma üretimini korur; sözcük veya ses örneği düzeyinde kesin izleme sağlamaz.</p>
+<p>İki varyant farklı amaçlara hizmet ediyorsa adları bu ayrımı açıklar. Hızlı ile kaliteli Pocket modelleri, farklı Kitten boyutları veya Standart ile Speedy modelleri buna örnektir. Daha küçük veya hızlı varyantlar normalde anlık etkileşimli konuşma için daha iyidir. Kalite odaklı varyantlar ise kesintisiz okuma için daha uygun olabilir.</p>
+<h2>Hız, Hız Artırma, Perde ve Ses Düzeyi</h2>
+<p>Sonata; NVDA'nın standart Hız, Hız artırma, Perde ve Ses düzeyi denetimlerini destekler.</p>
+<p>Modeller konuşmayı kendi normal hızlarında üretir. Sonata, denetimlerin farklı model aileleri arasında tutarlı davranması için kendi nihai hız ve perde işlemlerini uygular.</p>
+<ul>
+<li>Hız 50 değerindeyken oynatma yaklaşık olarak modelin doğal hızıdır.</li>
+<li>50'nin altındaki değerler konuşmayı yavaşlatır.</li>
+<li>50'nin üzerindeki değerler konuşmayı hızlandırır.</li>
+<li>Hız artırma, hız aralığının üst sınırını genişletir.</li>
+<li>Perde, hızdan bağımsız olarak ses perdesini değiştirir.</li>
+<li>Ses düzeyi, Sonata'nın çıkış seviyesini kontrol eder.</li>
+</ul>
+<p>Çok yüksek hızlar anlaşılırlığı azaltabilir. Konuşmanın anlaşılması zorlaşırsa Hızı düşürün veya Hız artırmayı kapatın.</p>
+<h2 id="language-switching">Otomatik Dil Değiştirme</h2>
+<p>Sonata, NVDA'nın <strong>Otomatik dil değiştirme</strong> seçeneği etkinleştirildiğinde belgelerdeki NVDA dil değiştirme komutlarını destekler.</p>
+<p>Her dil değişikliği için Sonata sırasıyla şunları dener:</p>
+<ol>
+<li>Şu anda seçili olan model ailesinde eşleşen yüklü bir varyant.</li>
+<li>Yüklü başka bir Sonata ailesinden eşleşen bir ses.</li>
+<li>Eşleşen bir sinirsel ses yüklü olmadığında geçici bir yedek olarak NVDA'nın eSpeak sesi.</li>
+</ol>
+<p>Belge orijinal dile döndüğünde Sonata manuel olarak seçilen sese geri döner. Bu geçici değişiklikler, Konuşma ayarlarında gösterilen Ses ve Varyantın yerini almaz.</p>
+<p>Bazı modeller kendi dillerindeki metne gömülü Latin harflerini söyleyemez. Bu sınırlı giriş yollarında Sonata, yerel metni kendi modelinde tutar; Latin bölümlerini uygunsa seçili temel sese, değilse uygun yüklü bir İngilizce sese, başka uygun yüklü sese veya NVDA'nın eSpeak sesine gönderir. Bu işlem kayıtlı sesinizi değiştirmez, model indirmez ve konuşmayı önceden üretme özelliğini kaldırmaz. Telaffuz yine modele bağlıdır; Latin girdisini kabul etmek doğru İngilizce telaffuzu garanti etmez.</p>
+<p>Geçiş, NVDA'nın verdiği dil bilgisini izler; işaretlenmemiş metindeki her dili genel olarak algılamaz. Yanlış veya eksik dil etiketleri beklenmedik seçimlere yol açabilir. Model telaffuzu ve ses kalitesi geçiş mekanizmasından ayrıdır; giriş dilini kabul etmek her sözcüğün doğal duyulacağını garanti etmez.</p>
+<p>NVDA'daki <strong>Karakter ve simgeleri işlerken sesin diline güven</strong> seçeneği etkinleştirilebilir veya devre dışı bırakılabilir. Bunu devre dışı bırakmak Sonata'nın konuşmayı kaybetmesine neden olmamalıdır.</p>
+<h3>Harfler, sayılar ve desteklenmeyen metin</h3>
+<p>Sonata, konuşulan sözcük isteyen modeller için desteklenen harf ve sayıları hazırlar. Kapsam dile ve ifade türüne bağlıdır; tüm Unicode karakterleri, tarihleri, para birimlerini veya sayı biçimlerini kapsamaz. Bazı alışılmadık harflerin geleneksel adlar yerine kaynaklarla desteklenen betimleyici okumaları vardır. Geçerli yol bir öğeyi işleyemiyorsa mevcut yüklü yedek ses veya geçici eSpeak okuyup seçilen modele dönebilir.</p>
+<p>Silero'nun Sibirya Tatarcası ve Tsakhur yollarında yerel sıfır sözcükleri henüz doğrulanmamıştır. Kanıt eksikken sıfır içeren sayı yüklü İngilizce ses veya geçici eSpeak kullanır; çevredeki yerel metin ve kayıtlı seçim korunur. Doğrulanmış yerel rakam verisi önceliklidir.</p>
+<p>ViFastTts, Vietnamca metin ve sayı sözcüklerini Vietnamca ön uçta tutar. Bunun dışındaki tanınan İngilizce bölümler önce yüklü İngilizce sesi, uygun model yoksa İngilizce eSpeak'i kullanır. Diğer desteklenmeyen metin, Tümünü oku'yu durdurmak yerine mevcut kurtarma yolunu kullanır. Bu, kusursuz İngilizce algılama veya çeviri iddiası değildir.</p>
+<h2>Pocket Ses Yöneticisi</h2>
+<p>Pocket Ses Yöneticisi, yalnızca uyumlu bir PocketTTS modeli yüklendikten ve NVDA yeniden başlatıldıktan sonra görünür.</p>
+<p>Açmak için:</p>
+<ol>
+<li>NVDA menüsünü açın.</li>
+<li>Tercihler'i, ardından Ayarlar'ı açın.</li>
+<li>Kategori listesinden <strong>Sonata Pocket Ses Yöneticisi</strong>'ni seçin.</li>
+</ol>
+<p>Çalışmak istediğiniz yüklü Pocket <strong>Dil</strong>'ini seçin. Kategori ayrıca dört düğme içerir:</p>
+<ul>
+<li><strong>Ses ekle</strong>; bir örnek kaydetmek, bir ses dosyası seçmek veya bir dizinden sesleri yeniden oluşturmak için bir menü açar.</li>
+<li><strong>Sesleri al</strong>, Pocket Yöneticisinde zaten seçili olan dilin konuşmacılarını gösterir. Tek kayıt doğrudan seçilebilir; birkaç kaydı olan konuşmacıyı genişleterek örnek seçin. Önizleme ve Yükle, konuşmacı dallarında değil kayıtlarda çalışır. Uygun yüklü model otomatik seçilir; ikinci bir dil veya model seçicisi yoktur.</li>
+<li><strong>Yüklü sesleri yönet</strong>; Pocket seslerini önizler, yeniden adlandırır ve siler.</li>
+<li><strong>Parametreler</strong>; Pocket üretim davranışını ayarlar.</li>
+</ul>
+<p>Gruplama, yayımlanmış adları ve kaynak tanımlayıcılarını kullanır; benzer adlar aynı kişinin kanıtı değildir. Aynı olduğu kanıtlanan ses bir kez gösterilir; farklı okumalar kullanılabilir kalır. Kimliği belirlenmemiş konuşmacılar kategorisinde birden fazla kişi bulunabilir. Yayımlanmış duygu veya söyleyiş etiketleri klonun davranışını garanti etmez. Listelerde bir kerede 100 konuşmacı veya kayıt gösterilir. Ağacın yanındaki Geri ve Sonraki düğmelerini kullanın; etiketler hangi listenin sayfalandığını belirtir. Kaynak, lisans ve doğrulama sınırları Ayrıntılar içinde korunur. Uyumlu modeli yüklenmemiş diller katalog verilerinde saklanır, ancak henüz gösterilmez.</p>
+<p>Önce önizleyin, sonra yükleyin: Önizleme veya Alt+P ile kaynak kaydı, ardından seçili dildeki Pocket önizleme metnini otomatik dinleyin. Sonata iki bölümü de duyurur; kaynak çalarken Pocket hazırlanır. İkisi de iki kulakta ortalanmış olarak çalar. Alt+P, Önizlemeyi durdur olur; tekrar basmak oynatmayı ve hazırlığı durdurur. Önizleme adlandırma iletişim kutusu açmaz veya ses kaydetmez. Yükle, düzenlenebilir önerilen ad ve isteğe bağlı yapay zekâ ile temizleme ve onarma seçeneğiyle klonlama iletişim kutusunu açar. Sesi oluşturmak için onaylayın; iptal etmek hiçbir şey yüklemez. Değişmeyen önizleme kodlaması yeniden kullanılır; onarma yeni kodlama gerektirir. Özgün dosya ve kullandığınız etkin ses değişmez.</p>
+<p id="local-audio-preparation">Tek kişinin konuştuğu bir kayıt kullanın. WAV, FLAC, Ogg, MP3, M4A/AAC ve desteklenen tek izli WebM/Opus mevcut çözücülerle işlenir. Yerel dosyanın toplam boyut sınırı yoktur: Sonata tüm kaydı belleğe almak yerine sınırlı bir kesit okur. İlk 30 saniyede ses arar, kısa bir ön pay bırakarak başlangıçtaki yaklaşık sessizliği kırpar ve ardından en fazla 30 saniye tutar; modelin daha kısa sınırı geçerliliğini korur. Kısık kesitler, kırpılma olmadan ve iç duraklamaları değiştirmeden güvenli payla yükseltilir. Özgün dosya değişmez. MP3/M4A, Windows ses desteği gerektirir. İnternet indirme, bütünlük ve işleme korumaları korunur. Dizin içe aktarma ayrı WAV/FLAC/OGG toplu iş akışıdır. Katalog gerektiğinde seçilen kayıtları alır, tüm koleksiyonu değil. Kaynak sesi olmayan kayıtlı bankalar, üretilmiş önizlemeyi ve mevcut yükleme akışını korur.</p>
+
+<p>Pocket ses değişiklikleri çalışan sürücü içinde anında yenilenir. Bir Pocket sesi ekledikten, yükledikten, yeniden adlandırdıktan veya sildikten sonra normalde NVDA'yı yeniden başlatmanız gerekmez.</p>
+<p>Ses eklemeden veya yönetmeden önce <strong>Dil</strong>'i seçin. Eşleşen yüklü kodlayıcı ve kitaplık otomatik seçilir; ayrı model seçici yoktur. Her dil kendi kitaplığını tutar; İngilizce Big, Big Fast, Small ve Very small bir kitaplığı paylaşır. Bir kez oluşturulan İngilizce ses dördünde de kullanılabilir. Diğer diller kendi kodlayıcılarını kullanır; farklı modellerin kayıtlı ses durumları birbirinin yerine kullanılamaz.</p>
+<p>İngilizce yönetici klonlama ve üretilen önizlemeler için Big Fast kullanır. Bu, NVDA konuşması için seçilen varyantı veya konuşmacıyı değiştirmez.</p>
+<p><strong>Pocket Mandarin</strong>, kendi kitaplığı ve klonlama kodlayıcısı olan ayrı dört katmanlı modeldir. PyTorch gerektirmeden mevcut Pocket yöneticisini kullanır. Latin metin normal dil yedek yolunu kullanır. Kısa ifadelerde sözcük atlama veya tekrarı olabilir; seçtiğiniz bankayla temsili okuma deneyin. İngilizce Pocket değişmez.</p>
+<p>Diğer altı katmanlı Pocket dilleri ayrı model indirmeleridir. <strong>Big</strong> o dilin kontrol noktasının standart, <strong>Big Fast</strong> optimize dönüşümüdür. Seçenekler kurulumdan sonra <strong>Varyant</strong>'ta görünür; Korece artık ikisini, Baskça yalnız Big'i sunar. Aynı kontrol noktasının iki dönüşümü kitaplığı paylaşır. İngilizce Big ve Big Fast Nisan'da kalır. Küçük İngilizce modeller gibi bazı dil kontrol noktaları belirli bankalarda sözcük atlayabilir veya tekrarlayabilir; aynı davranışı varsaymadan önce başka banka deneyin.</p>
+<p>Güncelleme farklı kontrol noktası getirirse Sonata eski noktanın yüklü bankalarını uyumlu saymak yerine ayrı tutar. Bir ses indirin veya kaynak kaydını yeni kodlayıcıyla klonlayın. Aynı kontrol noktası güncellemeleri bankaları ve bilinçli silmeleri korur. <strong>Dil</strong> uyumlu yüklü kodlayıcıyı otomatik seçer; kodlayıcı dosyasını kendiniz seçmezsiniz.</p>
+<p>Farsça kendi kısa metin parçalarını ve normalleştirmesini kullanır. Temiz iki-beş saniyelik örnek kullanın; kodlayıcı en fazla ilk beş saniyeyi alır ve özgün kaydı değiştirmez.</p>
+
+<p>Yeni kurulumlar o dilin başlangıç sesleriyle başlar. Herkese açık katalog kayıtları isteğe bağlı seçeneklerdir, ek paketlenmiş başlangıç sesleri değildir. Başlangıç sesi kalmazsa kurulum bir doğrulanmış kayıt indirip bankasını oluşturur. Sonata ile zaten verilen ancak herkese açık indirilemeyen kayıtlar paketli kalır. Güncellemeler mevcut sesleri korur ve sildiğiniz başlangıç seslerini geri getirmez. Kendi kaydınızı başka dilde klonlayabilirsiniz; hedef model saklama yerini ve önizleme dilini belirler.</p>
+<h2>Klonlanmış Bir Pocket Sesi Oluşturma</h2>
+<p><strong>Ses ekle</strong>'yi seçin, ardından <strong>Ses kaydet</strong>, <strong>Ses dosyasından ekle</strong> veya <strong>Klasörden sesler ekle</strong> seçeneklerinden birini belirleyin.</p>
+<h3>Ses Kaydet</h3>
+<ol>
+<li>Listeden Varsayılan mikrofonu veya başka bir mikrofonu seçin.</li>
+<li><strong>Kaydı başlat</strong>'ı seçin ve 30 saniyeye kadar konuşun. Bitirdiğinizde <strong>Kaydı durdur</strong>'u seçin; kayıt ayrıca 30 saniyede otomatik olarak durur.</li>
+<li>Önizleme veya Alt+P ile önce kaynağı, sonra otomatik olarak Pocket sesini dinleyin. Her iki bölümü de durdurmak için Alt+P’ye tekrar basın. Bu işlem ses kaydetmez veya yüklemez. Her iki bölümde de aynı Alt+P komutu Önizlemeyi durdur olur.</li>
+<li>Gerekirse bu kaydı atıp sıfırdan yeniden başlamak için tekrar <strong>Kaydı başlat</strong>'ı seçin.</li>
+<li><strong>İleri</strong>'yi seçin. Gerekirse önerilen Windows kullanıcı adını düzenleyin, yapay zekâ iyileştirmesinin kullanılıp kullanılmayacağını seçin, ardından Tamam'ı seçin.</li>
+</ol>
+<p>Kayıt ve klonlama işlemleri bilgisayarınızda kalır. Sonata, sessizliği koruyup ses kırpılmalarını önlerken aktif konuşmayı kaydın en yüksek konuşma seviyesine dengeler. Önizleme ve klonlama, oluşturulan bankanın yanında <code>voice-name-source.wav</code> olarak saklanan bu dengelenmiş sesi kullanır. İptal edilen veya yeniden başlatılan kayıtlar atılır. Gelecekteki olası bir banka biçimi değişikliğinden sonra sesin yeniden oluşturulabilmesi için kaynak WAV dosyasını ses bankasıyla birlikte yedekleyin.</p>
+<h3>Mikrofon ve Oda Gürültüsü Önerileri</h3>
+<ul>
+<li>Kayıt yaparken mümkün olduğunca kulaklık kullanın. Bu, NVDA konuşmasının ve diğer bilgisayar seslerinin sesinizle birlikte yakalanmasını önler.</li>
+<li>Desteklenen Windows 11 sistemlerinde, seçilen mikrofonun ses özelliklerini açın. Ses yalıtımı (Voice isolation) veya Voice Focus mevcutsa bunu Otomatik olarak ayarlayın. Kullanılabilirlik ve adlandırma; bilgisayara, mikrofona ve ses sürücüsüne göre değişiklik gösterir.</li>
+<li>Klonlamadan önce Önizleme'yi dinleyin. Windows ses yalıtımı oda gürültüsünü temiz bir şekilde gideriyorsa Yapay zekâ iyileştirmesini işaretlemeden bırakın. Müzik, kalabalık gürültüsü, yankı, bozulma veya diğer istenmeyen sesler kaldığında iyileştirmeyi kullanın.</li>
+</ul>
+<p>Birlikte gelen Jim Grimsby Jr. kaynak kaydı, Windows ses yalıtımı Otomatik olarak ayarlanmış şekilde gürültülü bir odada yapılmıştır. Kaydedilen WAV dosyası, çevredeki oda gürültüsü olmadan konuşmayı içerir; bu nedenle yapay zekâ iyileştirmesine gerek duyulmamıştır.</p>
+<h3>Ses Dosyasından Ekle</h3>
+<p id="local-audio-import">Tek kişinin konuştuğu bir kayıt seçin. Yukarıda açıklanan yerel ses hazırlığı burada da geçerlidir; özgün dosya değiştirilmez. Dizin içe aktarma ayrı toplu iş akışıdır.</p>
+<ol>
+<li>NVDA Ayarları'nda <strong>Sonata Pocket Ses Yöneticisi</strong>'ni açın.</li>
+<li>Ses ekle'yi seçmeden önce yeni sesin yüklü <strong>Dil</strong>'ini seçin.</li>
+<li><strong>Ses ekle</strong>'yi, ardından <strong>Ses dosyasından ekle</strong>'yi seçin.</li>
+<li>Ses örneğini seçin.</li>
+<li>Önizleme veya Alt+P ile önce kaynağı, sonra otomatik olarak Pocket sesini dinleyin. Her iki bölümü de durdurmak için Alt+P’ye tekrar basın. Bu işlem ses kaydetmez veya yüklemez.</li>
+<li>Hazır olduğunuzda Yükle’yi seçin veya kaydı yüklemeden çıkmak için İptal’i seçin.</li>
+<li>Ses için kullanmak istediğiniz adı girin.</li>
+<li><strong>Kaydı yapay zeka ile temizle ve onar</strong> seçeneğini belirleyip belirlemeyeceğinize karar verin.</li>
+<li>Tamam'ı seçin ve klonlamanın bitmesini bekleyin.</li>
+<li>Bir onay iletişim kutusu, sesin oluşturulduğunu ve kullanıma hazır olduğunu bildirir.</li>
+</ol>
+<p>Yeni ses, yüklü Pocket modelinin Konuşmacı listesinde görünür.</p>
+<h3>Dizinden Sesleri Ekle</h3>
+<p>Bu geçiş aracı, banka biçimi değiştikten sonra birçok Pocket bankasını yeniden oluşturur. Önce yöneticide hedef <strong>Dil</strong>'i, sonra modele ait WAV, FLAC veya OGG kaynak kayıtlarını içeren tek dizini seçin. Alt dizinler taranmaz. Uzantısız her dosya adı sesin adı olur.</p>
+<p>Dizin klonlaması yapay zekâ iyileştirmesini kullanmaz ve kaynak kayıtları asla değiştirmez. Sesler teker teker işlenir. Eşleşen yüklü bir banka, yalnızca yeni oluşturulan bankası doğrulamadan geçtikten sonra değiştirilir. Başarısız olan tek bir kayıt toplu işlemin geri kalanını durdurmaz. Geçerli ses bittikten sonra işlemi iptal edebilirsiniz; nihai bir özet tamamlanan, başarısız olan ve atlanan sesleri raporlar.</p>
+<h3>Kayıt Seçimi</h3>
+<p>Pocket, aynı konuşmacının farklı kesitlerinden çok farklı sonuçlar üretebilir. Mükemmel bir klonlamayı garanti eden tek bir düzenleme kuralı yoktur.</p>
+<p>En iyi başarı şansı için:</p>
+<ul>
+<li>Üst üste binen sesler olmadan tek bir konuşmacı kullanın.</li>
+<li>Müzikten ve güçlü arka plan gürültüsünden kaçının.</li>
+<li>Mümkün olduğunca kırpılmış konuşmalardan, yankıdan ve yoğun ses işlemlerinden kaçının.</li>
+<li>İstediğiniz konuşma tarzını temsil eden bir örnek kullanın.</li>
+<li>Tamamlanan klonu düzenli olarak kullanmaya başlamadan önce önizleyin.</li>
+<li>Sonuçta sesler kırpılıyor, duraksıyor veya konuşmacıya benzemiyorsa başka bir alıntı deneyip tekrar klonlayın.</li>
+</ul>
+<p>Orijinal kaynak kayıtlarınızı güvenli bir yerde saklayın. Pocket, oluşturulan ses bankasından çalışır; bu nedenle günlük konuşma için kaynak kayda ihtiyaç duymaz. Klonu daha sonra yeniden oluşturmak isterseniz bu kayda tekrar ihtiyacınız olacaktır.</p>
+<p>Yalnızca kullanma izniniz olan sesleri klonlayın. Kayıt ve kullanım amacınız için geçerli olan hakları ve onay gereksinimlerini kontrol edin.</p>
+<h3>Birlikte Gelen Jim Grimsby Jr. Sesi</h3>
+<p>İngilizce Pocket modeli, Jim Grimsby Jr. tarafından sağlanan bir kayıttan oluşturulmuş sentetik bir Jim Grimsby Jr. sesi içerir. Bu ses, Sonata'nın yerleşik kayıt ve konuşma dengeleme iş akışının sonucunu gösterir.</p>
+<p>Telif Hakkı 2026 Jim Grimsby Jr. Bu sentetik sesin herhangi bir yasal amaçla kullanılmasına, kopyalanmasına, yeniden dağıtılmasına ve bu sesle konuşma üretilmesine izin verilmektedir. Üretilen konuşma, Jim Grimsby Jr.'ın özgün bir kaydı olarak sunulmamalıdır ve sesin kullanılması onun onayladığı anlamına gelmez.</p>
+<h3 id="restoration-onnx">İsteğe Bağlı Yapay Zekâ İyileştirmesi</h3>
+<p>Konuşmacının sesi müzik, kalabalık gürültüsü, çevresel gürültü, tıslama, yankı veya ciddi kayıt bozulmasıyla karıştığında <strong>Kaydı yapay zeka ile temizle ve onar</strong> seçeneğini belirleyin. İyileştirme sistemi konuşmacıyı ayrıştırabilir ve sıradan gürültü azaltmanın onaramayacağı kayıtları kurtarabilir.</p>
+<p>İlk kullanımda veya eski bir iyileştirme kurulumu güncellendikten sonra yaklaşık 1,5 GB boyutunda doğrulanmış ONNX modelleri ve sayısal bileşenler indirilir. Sonata indirmeden önce izin ister. Sonata'nın mevcut Python ortamı ve ONNX Runtime kullanılır; PyTorch kurulmaz. İndirme başarısız olursa eski kurulum korunur. Yeni çalışma ortamı bir kaydı başarıyla iyileştirdikten sonra Sonata yalnızca eski iyileştirme sistemine ait Python, PyTorch ve model kurulumunu kaldırır. Kaynak kayıtlar ve ses bankaları korunur. İyileştirme sıradan klonlamadan çok daha uzun sürebilir.</p>
+<p>İyileştirilen kayıt, doğrudan dinleyebilmeniz için oluşturulan Pocket ses bankasının yanında adında <code>-resemble-enhanced.wav</code> olacak şekilde kaydedilir.</p>
+<p>Geliştirme sırasında iyileştirme özelliği, Robert Browning'in sesini 1888 tarihli bir kayıttan kurtarmıştır. Ayrıca müzik ve canlı bir beyzbol kalabalığı ile karışmış bir radyo istasyonu anonsundan kullanılabilir bir ses ayrıştırmıştır. Son olarak gürültülü Apollo 11 Ay'a iniş aktarımından net ve anlaşılır bir PocketTTS sesi oluşturmaya yetecek kadar vokal bilgi kurtarmıştır; gerçi klon aktarımın telsiz benzeri sesini korumuştur. Geliştirme sırasında yapılan birçok PocketTTS ses klonu bu iyileştirme adımı olmadan mümkün olamazdı.</p>
+<p>Yapay zekâ iyileştirmesi isteğe bağlıdır ve temiz bir kaynak genellikle bu özellik olmadan klonlanmalıdır. Sonuçlar yine de kayda bağlıdır; bu nedenle hem saklanan iyileştirilmiş kaydı hem de tamamlanmış klonu dinleyin. Bazı kaynaklar yapay ses bozulmaları (artefaktlar) içerebilir veya kullanılabilir bir ses üretmeyebilir.</p>
+<h2>İndirilebilir Pocket Seslerini Edinme</h2>
+<ol>
+<li><strong>Sonata Pocket Ses Yöneticisi</strong>'ni açın.</li>
+<li><strong>Sesleri al</strong>'i seçin.</li>
+<li>Pocket Yöneticisinde zaten seçili dilin konuşmacılarına göz atın. Kullanılabilir kayıtları seçmek için konuşmacıyı genişletin.</li>
+<li>Bir kayıt seçin. Kaynağı, kayıt dili, lisansı, katkıları ve işleme veya dil tanıma sınırlamaları için <strong>Ayrıntılar</strong>'ı okuyun. Makine çıkarımlı dil etiketleri doğrulanmış anadili incelemesi değildir.</li>
+<li>Eşleşen yüklü kodlayıcı ve kitaplık otomatik seçilir. İngilizce varyantlar kitaplığı paylaşır.</li>
+<li>Önizleme veya Alt+P ile kaynak kaydı, ardından otomatik olarak Pocket’ın önizleme metnini okumasını dinleyin. Sessiz kayıtlar kırpılma olmadan duyulabilir düzeye yükseltilir; indirilen özgün dosya değiştirilmez. Aynı hazırlanmış kayıt klonlama için kullanılır. Önceden hesaplanmış bankanın yalnız seçili modelin dilinde oluşturulmuş önizlemesi vardır.</li>
+
+
+<li>Normal klonlama iletişim kutusunu açmak için Sesi yükle veya Enter seçeneğini kullanın. Önerilen adı düzenleyin, gerekirse yapay zekâ ile onarmayı seçip onaylayın. Önizleme yapmadan da yükleyebilirsiniz; aynı kaynak hazırlığı uygulanır.</li>
+<li>Sesin yüklendiğini ve kullanıma hazır olduğunu onaylayan mesajı bekleyin.</li>
+</ol>
+<p>Her iki bölümü de durdurmak için Alt+P’ye tekrar basın; düğmede Önizlemeyi durdur yazarken kısayol Alt+P olarak kalır. Kaynak çalarken Pocket konuşmayı hazırlar. Önizleme ve yükleme, kullandığınız sesi değiştirmez. Yeni banka, NVDA yeniden başlatılmadan konuşmacı listesinde görünür.</p>
+<p>Sesi yükle varsayılan düğmedir. Önizleme ses yüklemez. Önceden hesaplanmış banka yalnız eşleşen model içindir; kaynak kaydı seçilen modelle kodlanır.</p>
+<p>İndirilebilir seslerin lisansları farklı olabilir. Kullanmadan veya paylaşmadan önce <strong>Ayrıntılar</strong>'ı inceleyin. Önizleme hiçbir şey yüklemez ve konuşan modeli değiştirmez.</p>
+<h2>Yüklü Pocket Seslerini Yönetme</h2>
+<p><strong>Sonata Pocket Ses Yöneticisi</strong>'ni açın, ardından <strong>Yüklü sesleri yönet</strong>'i seçin.</p>
+<h3>Sesi Önizleme</h3>
+<ol>
+<li>Bir ses seçin.</li>
+<li>Enter'a basın veya <strong>Önizleme</strong>'yi seçin.</li>
+</ol>
+<p>Önizleme, yeni yüklenen veya klonlanan bir sesi kontrol etmenin en hızlı yolu olduğundan varsayılan düğmedir. Yüklü ses listesi çoklu karakter yazımını destekler, böylece hızlıca CR yazmak doğrudan Crystal gibi bir ada gidebilir. İlk önizleme bu iletişim kutusu için Pocket'ı yükler ve hazırlar; sonraki önizlemeler bunu yeniden kullanır ve daha hızlı başlar. Daha uzun önizleme, normal Pocket okumasıyla aynı parçalı, kuyruğa alınmış oynatma stilini kullanır. Çalınırken Alt+P Önizlemeyi durdur haline gelir. Geçerli önizlemeyi kesintiye uğratmadan başka bir ses seçebilir, ardından durdurmak için Alt+P'ye bir kez ve yeni seçimi başlatmak için tekrar basabilirsiniz. Bu iletişim kutusu kapandığında Pocket bellekten kaldırılır.</p>
+<h3>Sesi Yeniden Adlandırma</h3>
+<ol>
+<li>Sesi seçin.</li>
+<li><strong>Yeniden adlandır</strong>'ı seçin.</li>
+<li>Yeni adı girin ve Tamam'ı seçin.</li>
+</ol>
+<p>Konuşmacı listesi hemen yenilenir. Yeniden adlandırılan ses seçiliyse Sonata mümkün olduğunda yeniden adlandırılan sesi seçili tutar.</p>
+<p>Bir sesi yeniden adlandırmak, varsa kaydedilmiş <code>-source.wav</code> ve <code>-resemble-enhanced.wav</code> kayıtlarını da yeniden adlandırır.</p>
+<h3>Sesi Silme</h3>
+<ol>
+<li>Sesi seçin.</li>
+<li><strong>Sil</strong>'i seçin.</li>
+<li>Silme işlemini onaylayın.</li>
+</ol>
+<p>Silinen ses etkin durumdaysa Sonata konuşmanın kaybolmaması için silmeden önce kullanılabilir başka bir Pocket sesi seçer. Pocket en az bir sesi tutmalıdır; sonuncusunu silmeye çalışmadan önce başka bir ses yükleyin.</p>
+<p>Silme işlemi, oluşturulan ses bankasını ve ilişkili <code>-source.wav</code> ile <code>-resemble-enhanced.wav</code> dosyalarını kaldırır. Başka bir yerde tuttuğunuz harici yedekleri silmez.</p>
+<h2>Pocket Parametreleri</h2>
+<p><strong>Sonata Pocket Ses Yöneticisi</strong>'ni açın ve <strong>Parametreler</strong>'i seçin.</p>
+<p>İletişim kutusu şunları sağlar:</p>
+<ul>
+<li><strong>Sıcaklık (Temperature)</strong>, 0.0 ile 2.0 arası. Düşük değerler genellikle daha tutarlı ve öngörülebilir konuşma üretir; 0.0 örnekleme rastgeleliğini kapatır. Varsayılan değer 0.1'dir.</li>
+<li><strong>Konuşma sonu eşiği (End-of-speech threshold)</strong>, -10.0 ile 0.0 arası. Pocket'ın konuşmanın bittiğine ne zaman karar verdiğini kontrol eder. Varsayılan değer -2.0'dir.</li>
+<li><strong>Varsayılanları geri yükle</strong>, bu geçerli varsayılanları geri yükler.</li>
+</ul>
+<p>Değeri 0.1 artırmak veya azaltmak için düzenleme alanlarının herhangi birinde Yukarı ve Aşağı Yön Tuşlarını kullanın.</p>
+<p>Varsayılanlar, öngörülebilir ekran okuyucu konuşması sağlamak amacıyla tasarlanmıştır. Belirli bir klonlanmış banka farklı değerlerle daha iyi çalışabilir. Ayarları teker teker değiştirin, sesi önizleyin veya test edin ve sonuç daha az kararlı hale gelirse varsayılanlara geri dönün.</p>
+<h2>Model Dosyaları ve Paylaşılan Veriler</h2>
+<p>Sonata indirilen sesleri ve destekleyici verileri NVDA'nın kullanıcı yapılandırma klasörü altında <code>sonataSherpaVoices</code> içinde saklar.</p>
+<p>Uyumlu model aileleri tarafından kullanılan eSpeak verileri de dahil olmak üzere ortak veriler, her yüklü modele kopyalanmak yerine paylaşılır. Paylaşılan bir bileşene bağımlı olan son model kaldırıldığında, yönetici bu bileşeni de kaldırabilir.</p>
+<p>Yüklü model klasörlerini manuel olarak yeniden adlandırmayın, taşımayın veya kısmen silmeyin. Paylaşılan dosyaların ve model meta verilerinin tutarlı kalması için Ses Yöneticisi'ni kullanın.</p>
+<p>Büyük sistem değişiklikleri yapmadan önce, yerine konması zor olacak Pocket kaynak kayıtlarını ve klonlanmış ses bankalarını yedekleyin.</p>
+<h2>Sorun Giderme</h2>
+<h3>Sonata sentezleyici listesinde görünmüyor</h3>
+<ul>
+<li>En az bir modelin yüklü olduğundan emin olun.</li>
+<li>Ses Yöneticisi'ni kapatın ve teklif edildiğinde NVDA'yı yeniden başlatın.</li>
+<li>NVDA 2026.1 veya sonraki bir sürümü çalıştırdığınızı doğrulayın.</li>
+</ul>
+<h3>Pocket Ses Yöneticisi görünmüyor</h3>
+<ul>
+<li>Sonata Sherpa Ses Yöneticisi aracılığıyla uyumlu bir PocketTTS modeli yükleyin.</li>
+<li>Yöneticiyi kapatın ve NVDA'yı yeniden başlatın.</li>
+<li>NVDA Ayarları'nı yeniden açın ve <strong>Sonata Pocket Ses Yöneticisi</strong>'ni arayın.</li>
+</ul>
+<h3>Bir model yüklenmiyor</h3>
+<ul>
+<li>İnternet bağlantısını kontrol edin.</li>
+<li><strong>Kataloğu yenile</strong>'yi seçip tekrar deneyin.</li>
+<li>Yeterli boş disk alanı olduğundan emin olun.</li>
+<li>Sertifika veya güvenli bağlantı hatalarında Windows güncellemelerini, sistem saatini ve ağı kontrol edin. Sonata Windows sertifika ve ana bilgisayar adı doğrulamasını kullanır; sertifika kontrolünü kapatmayın. Antivirüs web koruması, HTTPS denetimi veya VPN de indirmeyi kesebilir. Hata tek başına bağlantıyı hangi bileşenin kapattığını göstermez.</li>
+<li>Hata iletisini kapatmadan önce tam metnini not edin.</li>
+<li>Sorun devam ederse hatayı tekrarladıktan sonra bir NVDA günlüğü kaydedin.</li>
+</ul>
+<h3>Model yükleniyor ancak ses üretmiyor</h3>
+<ul>
+<li>Sorun giderme sırasında konuşmayı kaybetmemek için geçici olarak düzgün çalıştığı bilinen bir sentezleyiciye geçin.</li>
+<li>NVDA'yı yeniden başlatın.</li>
+<li>Sonata'ya geri dönün ve çalıştığı bilinen bir Ses, Varyant ve Konuşmacı seçin.</li>
+<li>Yalnızca tek bir model başarısız oluyorsa o modeli kaldırıp yeniden yükleyin.</li>
+</ul>
+<h3>Konuşmanın başlaması yavaş</h3>
+<p>Bir model yüklendikten sonraki ilk ses üretimi, model hazırlanırken daha uzun sürebilir. Daha büyük ve kalite odaklı varyantlar da daha fazla işlem gücü gerektirir. Etkileşimli kullanım için varsa hızlı, hafif, nano, mikro veya INT8 varyantlarını deneyin.</p>
+<h3>Bir Pocket klonu bozuk duyuluyor veya konuşmayı kırpıyor</h3>
+<ul>
+<li>Sesi önizleyin.</li>
+<li>Aynı konuşmacıdan başka bir kaynak alıntısı deneyin.</li>
+<li>Kaydın temiz bir şekilde başlayıp bittiğini kontrol edin.</li>
+<li>Önce varsayılan Pocket parametrelerini deneyin.</li>
+<li>Yapay zekâ iyileştirmesini yalnızca kaynağın gerçekten onarıma ihtiyacı olduğunda kullanın.</li>
+</ul>
+<h3>Yararlı bir NVDA günlüğü alma</h3>
+<ol>
+<li>Sonata konuşması kararsızsa güvenilir bir sentezleyiciye geçin.</li>
+<li>NVDA Ayarları'nda günlük düzeyini Hata ayıklama (Debug) olarak ayarlayın.</li>
+<li>Sorunu bir kez tekrarlayın.</li>
+<li>NVDA günlüğünü kaydedin.</li>
+<li>Test bittiğinde günlük düzeyini normal ayarına getirin.</li>
+</ol>
+<p>Sansürlenmemiş bir hata ayıklama günlüğü; yazdığınız veya okuduğunuz metinleri, dosya yollarını, hesap adlarını ve diğer özel bilgileri içerebilir. Herkese açık olarak paylaşmadan önce günlüğü gözden geçirin.</p>
+<p>Bir sorun bildirirken eklenti sürümünü, NVDA sürümünü, seçilen Sesi, Varyantı, Konuşmacıyı, ne yaptığınızı, ne beklediğinizi ve bunun yerine ne olduğunu ekleyin.</p>
+<h2>Hızlı Başvuru</h2>
+<p>Modelleri yüklemek veya kaldırmak için:</p>
+<p><strong>NVDA menüsü &gt; Araçlar &gt; Sonata Sherpa Ses Yöneticisi</strong></p>
+<p>Sonata'yı seçmek ve konuşmayı yapılandırmak için:</p>
+<p><strong>NVDA menüsü &gt; Tercihler &gt; Ayarlar &gt; Konuşma</strong></p>
+<p>Pocket seslerini klonlamak, indirmek, önizlemek, yeniden adlandırmak veya silmek için:</p>
+<p><strong>NVDA menüsü &gt; Tercihler &gt; Ayarlar &gt; Sonata Pocket Ses Yöneticisi</strong></p>
+<p>Pocket kategorisi yalnızca uyumlu bir Pocket modeli yüklendiğinde gösterilir.</p>
+<section id="whats-new-2026-4">
+<h2>2026.4 yenilikleri (geliştirme aşamasında)</h2>
+<p><strong>Yeni modeller ve sesler:</strong> ViFastTts Vietnamese Small ve BASE, EMA Lightning Turkish, Leokani English, Ghana Nano Twi ve İngilizce/Endonezce Arbo MCU. Paradee English 1.2 mevcut model güncellemesiyle dört Amerikan ve Britanya sesi ekler. Model koşulları ve kısıtlamalar Ayrıntılar ve indirilen bildirimlerde kalır.</p>
+<p><strong>Pocket:</strong> Daha fazla dile özel model, eşleşen başlangıç sesleri ve ayrı kitaplıklarla klonlamayı destekler. Sesleri edin, kayıtları yüklü dile göre gruplar. İngilizce Big, Big Fast, Small ve Very small ortak kitaplık sunar; her varyant kendi bankasını hatırlar. Korece Big ve Big Fast içerir; Mandarinin kendi modeli ve klonlama akışı vardır. Güncellemeler bankaları ve bilinçli silmeleri korur.</p>
+<p><strong>Önemli düzeltmeler:</strong> İngilizce dışı Pocket metin işlemesi ve başlangıç sesi seçimi düzeltildi; Estonca başlangıç kaydının düşük ses düzeyi sorunu giderildi. Katalog odağı ve kurulum duyuruları iyileştirildi. ViFastTts desteklenmeyen metinden kurtulur ve uygun yerde yüklü İngilizce sesi kullanarak okumayı durdurmaz. Kaynaklı karakter açıklamaları genişletildi, sanoTTS'de açık İngilizce live/lived telaffuzları düzeltildi ve SupraTTS'nin ortak telaffuz sözlüğüyle uyumu geri getirildi. Dil değiştirme, iptal ve önceden konuşma üretimi kullanılabilir kalır.</p>
+<p id="latest-maintenance-fixes">Durdurulan önizleme, kaynak yeniden seçilmeden başlatılabilir; <strong>Yükle</strong>, önizlemeyi durdurup adlandırma ve isteğe bağlı yapay zekâ restorasyonu iletişim kutusunu açabilir. <strong>Sesleri al</strong> bilinen adları önerir ve üzerine yazmayı onaylatır. Yükleme etkin konuşmacıyı, yeniden adlandırma/silme liste konumunu korur. İşlemciye uyumlu otomatik çalışma zamanı seçimi, sınırlı yerel ses hazırlığı ve çözücü iptali/zaman aşımı dahildir. Küçük modellerin noktalaması, sayı işareti/hassasiyeti ve kapanıştaki yanlış uyarılar düzeltildi.</p>
+</section>
+<section id="whats-new-2026-3"><h2>2026.3'teki yenilikler</h2><p id="whats-new-models"><strong>Yeni model aileleri ve sesler:</strong> Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS ve AuroraTTS; Kokoro 7M English, Nabra Arabic ve Noa Hebrew; ek sanoTTS sesleri ve resmî olarak barındırılan Hintçe ve Endonezce Pocket modelleri. Kullanılabilirlik, donanım gereksinimleri ve lisans kısıtlamaları için modelin Ayrıntılar bölümüne bakın.</p><p id="whats-new-features"><strong>Yeni özellikler:</strong> Pocket English, tek ses bankası kitaplığını paylaşan ve ayrı banka seçimlerini kaydeden üç model boyutu sunar. İsteğe bağlı modelleri bellekte tutma ve dili/konuşmayı önceden hazırlama, geçiş duraklamalarını azaltır. Yapay zekâ ile onarım için artık PyTorch gerekmez. Yeni Pocket sesleri NVDA yeniden başlatılmadan ses halkasında görünür; kısa yazma ve gezinme konuşması daha erken başlar. Yukarıdaki ilgili bölümler, özellikleri ve küçük Pocket modellerinin güvenilirlik sınırlarını açıklar.</p><p id="whats-new-fixes"><strong>Önemli düzeltmeler:</strong> eksik model indirmeleri ve kurulum/güncelleme sonuç bildirimleri düzeltildi; Pocket konuşmacı geçişi, sesleri yeniden adlandırma ve kaldırma düzeltildi; karışık dilli metin, görünmez biçimlendirme ve boşluk kullanmayan dillerde sözcük sınırları iyileştirildi. Önceden konuşma üretimi korunarak konuşmanın toparlanması ve Tümünü oku konum bildirimi iyileştirildi. İndirmeler Windows sertifika ve ana bilgisayar adı doğrulamasını kullanır.</p></section>
+<section id="release-project-information"><h2>Proje bilgileri</h2><p><strong>Yazar ve iletişim: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Lisans: </strong>Sonata Sherpa Voices, GNU Genel Kamu Lisansı sürüm 3 veya sonraki herhangi bir sürüm kapsamında yayımlanan ücretsiz bir yazılımdır. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
+<p><a href="credits.html">Krediler ve lisanslar</a></p></main>
+</body>
+</html>

@@ -1,0 +1,61 @@
+[workspace]
+members = [
+  "ptts",
+  "ptts-coreml",
+  "ptts-ffi",
+  "ptts-openai-server",
+  "ptts-pyo3",
+  "ptts-wasm",
+  "ptts-ws-server",
+]
+resolver = "3"
+
+[workspace.package]
+version = "0.4.2"
+description = "Phonon text-to-speech inference and serving"
+repository = "https://github.com/gradium-ai/xn-ptts"
+keywords = ["tts", "text-to-speech", "speech-synthesis", "voice-cloning", "on-device"]
+categories = ["multimedia::audio"]
+license = "MIT OR Apache-2.0"
+
+[workspace.dependencies]
+ptts = { path = "ptts", version = "0.4.2" }
+
+anyhow = "1"
+axum = { version = "0.8", default-features = false, features = ["ws", "tokio", "http1", "macros"] }
+base64 = "0.22"
+byteorder = "1.5.0"
+clap = { version = "4", features = ["derive"] }
+ebur128 = "0.1"
+futures-util = "0.3"
+getrandom = "0.3"
+half = { version = "2.7.1", features = ["num-traits"] }
+hf-hub = { version = "1.0", features = ["blocking"] }
+js-sys = "0.3"
+kaudio = "0.3.0"
+libc = "0.2"
+rand = { version = "0.9.0", default-features = false }
+rand_distr = "0.5.0"
+rubato = "0.15.0"
+safetensors = "0.7.0"
+sha2 = "0.10"
+serde = { version = "1.0", features = ["derive"] }
+serde_json = "1"
+symphonia = { version = "0.5.3", features = ["all"] }
+thiserror = "2"
+tokenizers = { version = "0.23.1", default-features = false, features = ["fancy-regex"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "sync", "time"] }
+tower-http = { version = "0.6", features = ["trace"] }
+tracing = "0.1.44"
+tracing-chrome = "0.7.2"
+tracing-subscriber = { version = "0.3.22", features = ["env-filter"] }
+uuid = { version = "1", features = ["v4"] }
+wasm-bindgen = "0.2"
+wasm-bindgen-futures = "0.4"
+xn = "0.2.11"
+
+# `release` stays lean: it is what the wheels, the xcframework and `cargo install --path` ship.
+# For a profiler, build with `--profile profiling`, which is release plus debug info.
+[profile.profiling]
+inherits = "release"
+debug = true

@@ -1,0 +1,128 @@
+{
+  "language": "uz",
+  "scope": "Exact existing24single-character keys only. No arbitrary-word converter, no newdigraph matching.",
+  "canonical_names": {
+    "a": "a",
+    "b": "be",
+    "d": "de",
+    "e": "e",
+    "f": "ef",
+    "g": "ge",
+    "h": "he",
+    "i": "i",
+    "j": "je",
+    "k": "ka",
+    "l": "el",
+    "m": "em",
+    "n": "en",
+    "o": "o",
+    "p": "pe",
+    "q": "qa",
+    "r": "re",
+    "s": "es",
+    "t": "te",
+    "u": "u",
+    "v": "ve",
+    "x": "xa",
+    "y": "ye",
+    "z": "ze"
+  },
+  "contextual_names": {
+    "a": "a harfi",
+    "b": "be",
+    "d": "de",
+    "e": "e harfi",
+    "f": "ef",
+    "g": "ge",
+    "h": "he",
+    "i": "i harfi",
+    "j": "je",
+    "k": "ka",
+    "l": "el",
+    "m": "em",
+    "n": "en",
+    "o": "o harfi",
+    "p": "pe",
+    "q": "qa",
+    "r": "re",
+    "s": "es",
+    "t": "te",
+    "u": "u harfi",
+    "v": "ve",
+    "x": "xa",
+    "y": "ye",
+    "z": "ze"
+  },
+  "word_map_latin_to_cyrillic": {
+    "a": "а",
+    "be": "бе",
+    "de": "де",
+    "e": "э",
+    "ef": "эф",
+    "ge": "ге",
+    "he": "ҳе",
+    "i": "и",
+    "je": "же",
+    "ka": "ка",
+    "el": "эл",
+    "em": "эм",
+    "en": "эн",
+    "o": "о",
+    "pe": "пе",
+    "qa": "қа",
+    "re": "ре",
+    "es": "эс",
+    "te": "те",
+    "u": "у",
+    "ve": "ве",
+    "xa": "ха",
+    "ye": "е",
+    "ze": "зе",
+    "harfi": "ҳарфи"
+  },
+  "canonical_changes": {
+    "h": {
+      "old": "ha",
+      "new": "he"
+    },
+    "r": {
+      "old": "er",
+      "new": "re"
+    }
+  },
+  "examples": {
+    "a": "а ҳарфи",
+    "e": "э ҳарфи",
+    "i": "и ҳарфи",
+    "o": "о ҳарфи",
+    "u": "у ҳарфи",
+    "h": "ҳе",
+    "r": "ре",
+    "y": "е"
+  },
+  "sources": [
+    {
+      "url": "https://lex.uz/docs/-112286",
+      "kind": "Primary national alphabet law931-XII2Sept1993 as amended6May1995No71-I",
+      "evidence": "Explicit alphabet table has Latin letters, Talaffuz names, Cyrillic equivalents. Names for24existingkeys: a be de e ef ge he i je ka el em en o pe qa re es te u ve xa ye ze. h=he,r=re source-authoritative updates. Also sh=she but outside24keys."
+    },
+    {
+      "url": "https://lex.uz/docs/-1625271",
+      "kind": "Primary Cabinet Resolution33924Aug1995 basic Uzbek spellingrules",
+      "evidence": "Sections1–6 use letter+harfi context, e.g A a harfi and E e harfi. Establishes native noun/context construction."
+    },
+    {
+      "url": "https://uz.wiktionary.org/w/index.php?title=harf&oldid=635460",
+      "kind": "Native dictionary entry using O'zbek tilining izohli lug'ati",
+      "evidence": "Exact examples A harfi,V harfi; letter headword harf; context noun spelling. CC-BY-SA attribution Wiktionary contributors."
+    },
+    {
+      "url": "https://en.wikipedia.org/wiki/Uzbek_alphabet",
+      "kind": "Secondary orthographic correspondence reference",
+      "evidence": "E э/е distinction; Cyrillic Е at wordinitial/aftervowel corresponds Latin ye. h→ҳ,x→х,q→қ. Finite adapted namewords rather than independently attested historic Cyrillic letter names."
+    }
+  ],
+  "inference": "Cyrillic outputs are language-specific orthographic renderings of primary-law namewords; they are not claimed as separately attested historical Cyrillic alphabet names. Initial plain e renders э (e,ef,el,em,en,es), postconsonant e renders е (be,de,ge,he,je,pe,re,te,ve,ze); initial ye renders е. The24entry wordmap is explicit and finite. Vowel context construction engineering wrapper supported by primary native use.",
+  "validation": "Count24keys,25finitewordmapentries includingharfi. No model token/audio tests in this research artifact.",
+  "license": "Law facts and minimal word facts retained with attribution; native Wiktionary context fact CC-BY-SA4.0. Do not copy fulldictionary."
+}
