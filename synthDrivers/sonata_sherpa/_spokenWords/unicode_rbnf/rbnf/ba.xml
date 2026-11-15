@@ -1,0 +1,212 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+Copyright © 2026-2026 Unicode, Inc.
+CLDR data files are interpreted according to the LDML specification (http://unicode.org/reports/tr35/)
+For terms of use, see http://www.unicode.org/copyright.html
+-->
+<!-- Structural compatibility conversion; upstream lexical literals retained. -->
+<ldml>
+  <identity>
+    <version number="$Revision$" />
+    <language type="ba" />
+  </identity>
+  <rbnf>
+    <rulesetGrouping type="SpelloutRules">
+      <ruleset type="spellout-numbering-year">
+        <rbnfrule value="0">=%spellout-numbering=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-numbering">
+        <rbnfrule value="-x">минус &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">&lt;&lt; бөтөн &gt;%%fractions&gt;;</rbnfrule>
+        <rbnfrule value="Inf">сикһеҙлек;</rbnfrule>
+        <rbnfrule value="NaN">һан түгел;</rbnfrule>
+        <rbnfrule value="0">нуль;</rbnfrule>
+        <rbnfrule value="1">бер;</rbnfrule>
+        <rbnfrule value="2">ике;</rbnfrule>
+        <rbnfrule value="3">өс;</rbnfrule>
+        <rbnfrule value="4">дүрт;</rbnfrule>
+        <rbnfrule value="5">биш;</rbnfrule>
+        <rbnfrule value="6">алты;</rbnfrule>
+        <rbnfrule value="7">ете;</rbnfrule>
+        <rbnfrule value="8">һигеҙ;</rbnfrule>
+        <rbnfrule value="9">туғыҙ;</rbnfrule>
+        <rbnfrule value="10">ун[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="20">егерме[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="30">утыҙ[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="40">ҡырҡ[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="50">илле[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="60">алтмыш[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="70">етмеш[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="80">һикһән[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="90">туҡһан[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="100">йөҙ[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="200">&lt;&lt; йөҙ[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000">мең[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="2000">&lt;&lt; мең[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000">миллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="2000000">&lt;&lt; миллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000">миллиард[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="2000000000">&lt;&lt; миллиард[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000">триллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="2000000000000">&lt;&lt; триллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000000">квадриллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="2000000000000000">&lt;&lt; квадриллион[ &gt;&gt;];</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##0=;</rbnfrule>
+      </ruleset>
+      <ruleset type="fractions" access="private">
+        <rbnfrule value="10">ундан &lt;%spellout-numbering&lt;;</rbnfrule>
+        <rbnfrule value="100">йөҙҙән &lt;%spellout-numbering&lt;;</rbnfrule>
+        <rbnfrule value="1000">меңдән &lt;%spellout-numbering&lt;;</rbnfrule>
+        <rbnfrule value="10000">ун меңдән &lt;%spellout-numbering&lt;;</rbnfrule>
+        <rbnfrule value="100000">йөҙ меңдән &lt;%spellout-numbering&lt;;</rbnfrule>
+        <rbnfrule value="1000000">миллиондан &lt;%spellout-numbering&lt;;</rbnfrule>
+        <rbnfrule value="10000000">=#,##0=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-cardinal">
+        <rbnfrule value="0">=%spellout-numbering=;</rbnfrule>
+      </ruleset>
+      <ruleset type="spellout-ordinal">
+        <rbnfrule value="-x">минус &gt;&gt;;</rbnfrule>
+        <rbnfrule value="x.x">=#,##0.#=;</rbnfrule>
+        <rbnfrule value="0">нуленсе;</rbnfrule>
+        <rbnfrule value="1">беренсе;</rbnfrule>
+        <rbnfrule value="2">икенсе;</rbnfrule>
+        <rbnfrule value="3">өсөнсө;</rbnfrule>
+        <rbnfrule value="4">дүртенсе;</rbnfrule>
+        <rbnfrule value="5">бишенсе;</rbnfrule>
+        <rbnfrule value="6">алтынсы;</rbnfrule>
+        <rbnfrule value="7">етенсе;</rbnfrule>
+        <rbnfrule value="8">һигеҙенсе;</rbnfrule>
+        <rbnfrule value="9">туғыҙынсы;</rbnfrule>
+        <rbnfrule value="10">унынсы;</rbnfrule>
+        <rbnfrule value="11">унынсы;</rbnfrule>
+        <rbnfrule value="12">ун&gt;%%compat-remainder-spellout-ordinal-11&gt;;</rbnfrule>
+        <rbnfrule value="20">егерменсе;</rbnfrule>
+        <rbnfrule value="21">егерме&gt;%%compat-remainder-spellout-ordinal-20&gt;;</rbnfrule>
+        <rbnfrule value="30">утыҙынсы;</rbnfrule>
+        <rbnfrule value="31">утыҙ&gt;%%compat-remainder-spellout-ordinal-30&gt;;</rbnfrule>
+        <rbnfrule value="40">ҡырҡынсы;</rbnfrule>
+        <rbnfrule value="41">ҡырҡ&gt;%%compat-remainder-spellout-ordinal-40&gt;;</rbnfrule>
+        <rbnfrule value="50">илленсе;</rbnfrule>
+        <rbnfrule value="51">илле&gt;%%compat-remainder-spellout-ordinal-50&gt;;</rbnfrule>
+        <rbnfrule value="60">алтмышынсы;</rbnfrule>
+        <rbnfrule value="61">алтмыш&gt;%%compat-remainder-spellout-ordinal-60&gt;;</rbnfrule>
+        <rbnfrule value="70">етмешенсе;</rbnfrule>
+        <rbnfrule value="71">етмеш&gt;%%compat-remainder-spellout-ordinal-70&gt;;</rbnfrule>
+        <rbnfrule value="80">һикһәненсе;</rbnfrule>
+        <rbnfrule value="81">һикһән&gt;%%compat-remainder-spellout-ordinal-80&gt;;</rbnfrule>
+        <rbnfrule value="90">туҡһанынсы;</rbnfrule>
+        <rbnfrule value="91">туҡһан&gt;%%compat-remainder-spellout-ordinal-90&gt;;</rbnfrule>
+        <rbnfrule value="100">йөҙөнсө;</rbnfrule>
+        <rbnfrule value="101">йөҙ&gt;%%compat-remainder-spellout-ordinal-100&gt;;</rbnfrule>
+        <rbnfrule value="200">&lt;%spellout-numbering&lt; йөҙөнсө;</rbnfrule>
+        <rbnfrule value="201">&lt;%spellout-numbering&lt; йөҙ&gt;%%compat-remainder-spellout-ordinal-200&gt;;</rbnfrule>
+        <rbnfrule value="1000">меңенсе;</rbnfrule>
+        <rbnfrule value="1001">мең&gt;%%compat-remainder-spellout-ordinal-1000&gt;;</rbnfrule>
+        <rbnfrule value="2000">&lt;%spellout-numbering&lt; меңенсе;</rbnfrule>
+        <rbnfrule value="2001">&lt;%spellout-numbering&lt; мең&gt;%%compat-remainder-spellout-ordinal-2000&gt;;</rbnfrule>
+        <rbnfrule value="1000000">миллионынсы;</rbnfrule>
+        <rbnfrule value="1000001">миллион&gt;%%compat-remainder-spellout-ordinal-1000000&gt;;</rbnfrule>
+        <rbnfrule value="2000000">&lt;%spellout-numbering&lt; миллионынсы;</rbnfrule>
+        <rbnfrule value="2000001">&lt;%spellout-numbering&lt; миллион&gt;%%compat-remainder-spellout-ordinal-2000000&gt;;</rbnfrule>
+        <rbnfrule value="1000000000">миллиардынсы;</rbnfrule>
+        <rbnfrule value="1000000001">миллиард&gt;%%compat-remainder-spellout-ordinal-1000000000&gt;;</rbnfrule>
+        <rbnfrule value="2000000000">&lt;%spellout-numbering&lt; миллиардынсы;</rbnfrule>
+        <rbnfrule value="2000000001">&lt;%spellout-numbering&lt; миллиард&gt;%%compat-remainder-spellout-ordinal-2000000000&gt;;</rbnfrule>
+        <rbnfrule value="1000000000000">триллионынсы;</rbnfrule>
+        <rbnfrule value="1000000000001">триллион&gt;%%compat-remainder-spellout-ordinal-1000000000000&gt;;</rbnfrule>
+        <rbnfrule value="2000000000000">&lt;%spellout-numbering&lt; триллионынсы;</rbnfrule>
+        <rbnfrule value="2000000000001">&lt;%spellout-numbering&lt; триллион&gt;%%compat-remainder-spellout-ordinal-2000000000000&gt;;</rbnfrule>
+        <rbnfrule value="1000000000000000">квадриллионынсы;</rbnfrule>
+        <rbnfrule value="1000000000000001">квадриллион&gt;%%compat-remainder-spellout-ordinal-1000000000000000&gt;;</rbnfrule>
+        <rbnfrule value="2000000000000000">&lt;%spellout-numbering&lt; квадриллионынсы;</rbnfrule>
+        <rbnfrule value="2000000000000001">&lt;%spellout-numbering&lt; квадриллион&gt;%%compat-remainder-spellout-ordinal-2000000000000000&gt;;</rbnfrule>
+        <rbnfrule value="1000000000000000000">=#,##0=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-11" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-20" access="private">
+        <rbnfrule value="0">нсе;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-30" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-40" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-50" access="private">
+        <rbnfrule value="0">нсе;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-60" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-70" access="private">
+        <rbnfrule value="0">енсе;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-80" access="private">
+        <rbnfrule value="0">енсе;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-90" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-100" access="private">
+        <rbnfrule value="0">өнсө;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-200" access="private">
+        <rbnfrule value="0">өнсө;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000" access="private">
+        <rbnfrule value="0">енсе;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000" access="private">
+        <rbnfrule value="0">енсе;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000000" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000000" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000000000" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000000000" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000000000000" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000000000000" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-1000000000000000" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+      <ruleset type="compat-remainder-spellout-ordinal-2000000000000000" access="private">
+        <rbnfrule value="0">ынсы;</rbnfrule>
+        <rbnfrule value="1"> =%spellout-ordinal=;</rbnfrule>
+      </ruleset>
+    </rulesetGrouping>
+  </rbnf>
+</ldml>

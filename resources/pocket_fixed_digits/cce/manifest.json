@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-cce",
+  "sample_rate": 24000,
+  "digits": {
+    "4": {
+      "phoneticCount": "mune",
+      "sourceRepresentation": "IPA",
+      "bytes": 91244,
+      "sha256": "2b50d143afc79e65f8de57baf60bd02e7de739494b81d3d396736f173486fe23",
+      "seconds": 0.95,
+      "generatedSourceSHA256": "369d7c49fc5c6535235ba5a3a62e3e0e31f418593869ae06529cdd5f8988f019",
+      "sourceStartFrame": 14879,
+      "sourceEndFrame": 36239
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "103c88fa0f92aebc3476fefd387509d32d887734c7e245c8dc79a192fa1c7c09",
+    "reference": {
+      "name": "sherpa-onnx/voices/cce.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/cce.wav",
+      "bytes": 232124,
+      "sha256": "4ce923d4e2b082fdc74a73cfa22bb9e603162bc9b50e692d2d5c1fc910e30152"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Chopi.htm",
+        "sha256": "2071b07fd8be4d957f07854053730e0d649666de52c9b970df8da76ab21fa45d",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Explicit original first independent counting set and pinned Numeralbank facts. Source phonetics are not native orthographic words and are never inserted into ordinary text normalization.",
+  "qualificationSHA256": "e4ccd8c295a10147c96a2d637f75c85067708b6865958f6e3404f96d922029cf",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    4
+  ],
+  "unqualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

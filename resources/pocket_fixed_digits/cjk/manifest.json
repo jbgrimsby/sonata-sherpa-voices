@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-cjk",
+  "sample_rate": 24000,
+  "digits": {
+    "6": {
+      "phoneticCount": "sambana",
+      "sourceRepresentation": "IPA",
+      "bytes": 94124,
+      "sha256": "8bbe89e323a30de7dee2d105e65f5b748e66b32def930fdb5f564bd6359ea7bd",
+      "seconds": 0.98,
+      "generatedSourceSHA256": "94d92d7f61f19c05b5ca45db1ff3b19a4b6b9108ebf3e93a279940769bee627a",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 22080
+    },
+    "8": {
+      "phoneticCount": "nake",
+      "sourceRepresentation": "IPA",
+      "bytes": 92208,
+      "sha256": "418a1c43fd60e8ebcd1ac16e3af39b2ed59de19cb2d5a9569190551c4a5c4090",
+      "seconds": 0.9600416666666667,
+      "generatedSourceSHA256": "94d92d7f61f19c05b5ca45db1ff3b19a4b6b9108ebf3e93a279940769bee627a",
+      "sourceStartFrame": 41759,
+      "sourceEndFrame": 63360
+    },
+    "9": {
+      "phoneticCount": "livwe",
+      "sourceRepresentation": "IPA",
+      "bytes": 79916,
+      "sha256": "a272cc729e226e9d6144679614bd1a4540d8ac0c2690e64fd41a34fbe3a56e25",
+      "seconds": 0.832,
+      "generatedSourceSHA256": "94d92d7f61f19c05b5ca45db1ff3b19a4b6b9108ebf3e93a279940769bee627a",
+      "sourceStartFrame": 22559,
+      "sourceEndFrame": 41087
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "770cff083eb93ddf24632d155142c3b5e9a31e7ab125c629f8735e37c1589e41",
+    "reference": {
+      "name": "sherpa-onnx/voices/cjk.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/cjk.wav",
+      "bytes": 254444,
+      "sha256": "fdc3cf8270caddf4d33f74aa5d770ca9fb89e1e700811fd4d1884f0729e1c7b8"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Chokwe.htm",
+        "sha256": "5c722de33a013b07853d8a9ee2fa4183a92e9474ecf59647a2d723ae0248286e",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Explicit original first independent counting set and pinned Numeralbank facts. Source phonetics are not native orthographic words and are never inserted into ordinary text normalization.",
+  "qualificationSHA256": "e4ccd8c295a10147c96a2d637f75c85067708b6865958f6e3404f96d922029cf",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    6,
+    8,
+    9
+  ],
+  "unqualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

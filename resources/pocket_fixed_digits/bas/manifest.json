@@ -1,0 +1,120 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-bas",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "phoneticCount": "pɔɔk",
+      "sourceRepresentation": "IPA",
+      "bytes": 83564,
+      "sha256": "08672c2fedd0b4723fdd19203e73ab5c9459b17eb86131928ff48825e4fae900",
+      "seconds": 0.87,
+      "generatedSourceSHA256": "30fa7eedc08cf2fa221d6ade21ab9e8370d70e092a2b3397de46eac66e3470cf",
+      "sourceStartFrame": 44639,
+      "sourceEndFrame": 64079
+    },
+    "2": {
+      "phoneticCount": "ɓa",
+      "sourceRepresentation": "IPA",
+      "bytes": 55344,
+      "sha256": "e131d1f108036cae3749a5d506b8a2a7c33d4b7d5d1261675869ddac6ce73fb9",
+      "seconds": 0.5760416666666667,
+      "generatedSourceSHA256": "30fa7eedc08cf2fa221d6ade21ab9e8370d70e092a2b3397de46eac66e3470cf",
+      "sourceStartFrame": 85775,
+      "sourceEndFrame": 98160
+    },
+    "3": {
+      "phoneticCount": "aa",
+      "sourceRepresentation": "IPA",
+      "bytes": 49480,
+      "sha256": "539f92f8979d02b9a8827c349f3e9e1918b40f773e940b96c73966d7b93f3985",
+      "seconds": 0.5149583333333333,
+      "generatedSourceSHA256": "30fa7eedc08cf2fa221d6ade21ab9e8370d70e092a2b3397de46eac66e3470cf",
+      "sourceStartFrame": 132360,
+      "sourceEndFrame": 143279
+    },
+    "4": {
+      "phoneticCount": "na",
+      "sourceRepresentation": "IPA",
+      "bytes": 53424,
+      "sha256": "413ab28bf335c423bdf70650be049df11291ba66df9ff971aa2804c9cd6a0107",
+      "seconds": 0.5560416666666667,
+      "generatedSourceSHA256": "30fa7eedc08cf2fa221d6ade21ab9e8370d70e092a2b3397de46eac66e3470cf",
+      "sourceStartFrame": 173927,
+      "sourceEndFrame": 185832
+    },
+    "5": {
+      "phoneticCount": "tan",
+      "sourceRepresentation": "IPA",
+      "bytes": 62636,
+      "sha256": "4625f7b2b0affd1e6e0aaf1912fdd00f6e9251e170bc07f090500d1ccc297fc4",
+      "seconds": 0.652,
+      "generatedSourceSHA256": "30fa7eedc08cf2fa221d6ade21ab9e8370d70e092a2b3397de46eac66e3470cf",
+      "sourceStartFrame": 210719,
+      "sourceEndFrame": 224927
+    },
+    "6": {
+      "phoneticCount": "samal",
+      "sourceRepresentation": "IPA",
+      "bytes": 71660,
+      "sha256": "4cef2d9a63c2363794960bab46724c498caf7adb5dd328052fd5ad00b0785430",
+      "seconds": 0.746,
+      "generatedSourceSHA256": "3b2c8d9e5cb0abf47094656c79fa0bd099a104a4c974d144d0af58b529de1cc3",
+      "sourceStartFrame": 77759,
+      "sourceEndFrame": 94223
+    },
+    "9": {
+      "phoneticCount": "ɓoo",
+      "sourceRepresentation": "IPA",
+      "bytes": 68204,
+      "sha256": "283fa5b55522acde977395a86351d8599fb717ad42a3063c8a8da3caeda67e2f",
+      "seconds": 0.71,
+      "generatedSourceSHA256": "3b2c8d9e5cb0abf47094656c79fa0bd099a104a4c974d144d0af58b529de1cc3",
+      "sourceStartFrame": 106079,
+      "sourceEndFrame": 121679
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "86bbf1cd593785a0d286c11f34ea96e46920ca50d6c1cc60d01f663f284ae935",
+    "reference": {
+      "name": "sherpa-onnx/voices/bas.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/bas.wav",
+      "bytes": 168188,
+      "sha256": "1a1104ad5e8f11cc0614ca694bba0b92e211672cb8ccb4563a687ce7113ec4cf"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Bassa-Bantu.htm",
+        "sha256": "e3e3e7634e718f0332fffd23a38db38318c3fb4c6ac248de423ca951f12f8707",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Explicit original first independent counting set and pinned Numeralbank facts. Source phonetics are not native orthographic words and are never inserted into ordinary text normalization.",
+  "qualificationSHA256": "e4ccd8c295a10147c96a2d637f75c85067708b6865958f6e3404f96d922029cf",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    9
+  ],
+  "unqualifiedValues": [
+    0,
+    7,
+    8
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

@@ -1,0 +1,143 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-rng",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "bytes": 62248,
+      "sha256": "4b858ddae5218cee1d301f9169a0b88e41f621887e267ea3b24b1679521b7232",
+      "seconds": 0.6479583333333333,
+      "generatedSourceSHA256": "600fc1237241385e7b1bbd118e28d6e7861c60725411bd5608b12da5d20ff891",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 14111,
+      "word": "xinwe"
+    },
+    "2": {
+      "bytes": 101324,
+      "sha256": "16bdd6fd96607eb1cb337309e56af9b4db6e014fcdf199d75162d437fc023903",
+      "seconds": 1.055,
+      "generatedSourceSHA256": "600fc1237241385e7b1bbd118e28d6e7861c60725411bd5608b12da5d20ff891",
+      "sourceStartFrame": 14399,
+      "sourceEndFrame": 38279,
+      "word": "svibidzi"
+    },
+    "3": {
+      "bytes": 65128,
+      "sha256": "72722f53e134c006d6bc2acede0366112bc87b949b38de2bd3e170fc4b0af94d",
+      "seconds": 0.6779583333333333,
+      "generatedSourceSHA256": "a5a5f371473ee27adb3d4a28c592eae293d1ceed6fa5bfcfa497a0642fe99c0c",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 14831,
+      "word": "svizazu"
+    },
+    "4": {
+      "bytes": 79724,
+      "sha256": "8249f6ee37a98f8ca2a5a8e05dcbd3526aa6b0dc242f72fb03c02d502c2fdb10",
+      "seconds": 0.83,
+      "generatedSourceSHA256": "600fc1237241385e7b1bbd118e28d6e7861c60725411bd5608b12da5d20ff891",
+      "sourceStartFrame": 67200,
+      "sourceEndFrame": 85680,
+      "word": "mune"
+    },
+    "5": {
+      "bytes": 90184,
+      "sha256": "73657c5bfe6eb00c011e5430bd4e6fcd65361a3d278e80c219c3c943888f3949",
+      "seconds": 0.9389583333333333,
+      "generatedSourceSHA256": "600fc1237241385e7b1bbd118e28d6e7861c60725411bd5608b12da5d20ff891",
+      "sourceStartFrame": 90504,
+      "sourceEndFrame": 111599,
+      "word": "ntlhanu"
+    },
+    "6": {
+      "bytes": 133200,
+      "sha256": "7428551a53683aefdef2ce914e16c0c5e3d47b028941a18ccfba3de8e9413420",
+      "seconds": 1.3870416666666667,
+      "generatedSourceSHA256": "600fc1237241385e7b1bbd118e28d6e7861c60725411bd5608b12da5d20ff891",
+      "sourceStartFrame": 113423,
+      "sourceEndFrame": 145272,
+      "word": "ntlhanu ni xinwe"
+    },
+    "7": {
+      "bytes": 130700,
+      "sha256": "3a5985742dc836652a0d5a750aa20c3b63d7519cfc40ebe4aceafd08d25529e7",
+      "seconds": 1.361,
+      "generatedSourceSHA256": "600fc1237241385e7b1bbd118e28d6e7861c60725411bd5608b12da5d20ff891",
+      "sourceStartFrame": 147359,
+      "sourceEndFrame": 178583,
+      "word": "ntlhanu ni svibidzi"
+    },
+    "8": {
+      "bytes": 133288,
+      "sha256": "4a203cc2a0cdcb99e469783318755d24c8e4acb97a6f84a3b534b5d650099eb5",
+      "seconds": 1.3879583333333334,
+      "generatedSourceSHA256": "600fc1237241385e7b1bbd118e28d6e7861c60725411bd5608b12da5d20ff891",
+      "sourceStartFrame": 178800,
+      "sourceEndFrame": 195360,
+      "word": "ntlhanu ni svizazu",
+      "preparedDataParts": [
+        {
+          "kind": "generated-prefix",
+          "generatedSourceSHA256": "600fc1237241385e7b1bbd118e28d6e7861c60725411bd5608b12da5d20ff891",
+          "startFrame": 178800,
+          "endFrame": 195360
+        },
+        {
+          "kind": "complete-native-unit",
+          "language": "rng",
+          "value": 3,
+          "audioSHA256": "72722f53e134c006d6bc2acede0366112bc87b949b38de2bd3e170fc4b0af94d"
+        }
+      ],
+      "preparation": "Official count8=ntlhanu ni svizazu. Keep source count8five+ni prefix;append complete qualified3with source-finalu instead of the unstable compound-finalo.",
+      "sourceSpanMeaning": "Prefix span only;the second complete count unit is separately identified in preparedDataParts."
+    },
+    "9": {
+      "bytes": 115440,
+      "sha256": "49400b334ff1d4a49ecbc325d0f2b13a40a6218f428ad7a0b864bec09405fd91",
+      "seconds": 1.2020416666666667,
+      "generatedSourceSHA256": "a5a5f371473ee27adb3d4a28c592eae293d1ceed6fa5bfcfa497a0642fe99c0c",
+      "sourceStartFrame": 52799,
+      "sourceEndFrame": 80208,
+      "word": "ntlhanu ni mune"
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "af3ddfbcc3cfdce8af6ca460e458ba3519edbc4c44fc7b6941ec8a658367cca0",
+    "reference": {
+      "name": "sherpa-onnx/voices/rng.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/rng.wav",
+      "bytes": 225644,
+      "sha256": "5515a285db2b179afa1b73c415542daed3472598edb0b39914bcb9d4b55cb0a0"
+    },
+    "lexemeSources": {
+      "primary": {
+        "url": "https://ieda.gov.mz/site/wp-content/uploads/2020/10/6aClasseManual.pdf",
+        "sha256": "140154d7ef868f981b0f219af5bdd89a5906210ded721f1ba7204fc07ccfd17e",
+        "page": 60,
+        "use": "Official Mozambique teacher manual,Ronga count column,visually checked;facts only."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Official Mozambique sixth-grade teacher manual,physical/printed60counting table visually checked. Exact Ronga column,not Macua/Tsonga. Existing complete xinwe/svibidzi/svizazu forms supplied by source,not invented prefixes. Nozero/fullcardinal grammar.",
+  "qualificationSHA256": "61c2eff4990dbb0da0d534ba487e03828ea9e4f3f2ca55e4e57122cae70a8ab1",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "unqualifiedValues": [
+    0
+  ]
+}

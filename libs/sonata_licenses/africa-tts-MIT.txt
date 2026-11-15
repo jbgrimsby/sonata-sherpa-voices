@@ -1,0 +1,44 @@
+MIT License
+
+Copyright (c) 2026 AfriSpeech / Ghana NLP
+Copyright (c) Kyutai (Pocket TTS and its training code in training/)
+
+Permission is hereby granted, free of charge, to any
+person obtaining a copy of this software and associated
+documentation files (the "Software"), to deal in the
+Software without restriction, including without
+limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of
+the Software, and to permit persons to whom the Software
+is furnished to do so, subject to the following
+conditions:
+
+The above copyright notice and this permission notice
+shall be included in all copies or substantial portions
+of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF
+ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED
+TO THE WARRANTIES OF MERCHANTABILITY, FITNESS FOR A
+PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT
+SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
+CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION
+OF CONTRACT, TORT OR OTHERWISE, ARISING FROM, OUT OF OR
+IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER
+DEALINGS IN THE SOFTWARE.
+
+Sonata adapts bounded reference-silence preparation from
+africa_tts/tts.py at b75018b1802d5d10901ed460392aaddfcd604775:
+https://github.com/AfriSpeech/africa-tts
+It runs only for African Pocket voice encoding, before the native encoder.
+Original media, existing user banks, other model families and speech playback
+are unchanged. Model/recording terms are separate from this code licence.
+
+Sonata also adapts English phrase matching from africa_tts/frontend.py at
+f5afb8fec8eea34c0e2db461bf0bc9b5136dfed4. Its compact shared lexicon replaces
+upstream's Python dictionary representation. It preserves punctuation and
+structural boundaries and gives documented native counting-word collisions
+priority. Only African-model text preparation changes; prepared English IPA
+uses the selected African voice, not another model. The original lexical data
+is unchanged and has separately retained CC BY 4.0 source attribution in
+resources/africa_codeswitch/NOTICES.txt.

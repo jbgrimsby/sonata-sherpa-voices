@@ -1,0 +1,60 @@
+{
+  "classification": "Coverage correction,not new pronunciation support;installed baselines and delivered installers unchanged.",
+  "mhr": {
+    "descriptiveFallbacks": {
+      "й": "й буква",
+      "ӧ": "ӧ буква",
+      "ӱ": "ӱ буква"
+    },
+    "naturalNameEvidence": {
+      "ӧ": "Bare canonical name ӧ explicitly printed in Finno-Ugric laboratory table.",
+      "ӱ": "Bare canonical name ӱ explicitly printed in the same table.",
+      "й": "Only Russian descriptor и краткое found in prior table;no independent natural native name confirmed."
+    },
+    "source": "https://wiki.fu-lab.ru/index.php/Марий_йылме",
+    "fallbackSource": "primary-ba-mhr-letter-resolution.json;exact teacher lesson labels,not conventional names.",
+    "frontendEvidence": "Retainedlegacyv4 maps canonicalӧ/ӱ to internalASCIIcodes+/>;its[a-z1-9- ] has-textguard excludes those codes and rejects otherwise retained single symbols. Bare canonical names remain source-backed. Descriptive labels synthesize,which proves fallback availability only,not natural-name equivalence.",
+    "policy": "Keep the three attested descriptive fallbacks available;explicitly partial conventional-name coverage. No frontend/model guard changes or invented phonetic spelling in this source-work milestone.",
+    "conventionalNameEvidenceComplete": false,
+    "modelReadyConventionalNamesComplete": false
+  },
+  "relatedExistingFallbacks": {
+    "mrj": {
+      "descriptiveFallbackCharacters": [
+        "ӓ",
+        "ӧ",
+        "ӱ",
+        "ӹ"
+      ],
+      "conventionalNameEvidenceComplete": true,
+      "modelReadyConventionalNamesComplete": false,
+      "note": "All canonical names sourced,butfour require descriptive context under retained frontend. Complete source alphabet is not complete natural-name synthesis."
+    },
+    "ba": {
+      "descriptiveFallbackCharacters": [
+        "ө",
+        "ү",
+        "ә"
+      ],
+      "conventionalNameEvidenceComplete": true,
+      "modelReadyConventionalNamesComplete": false,
+      "note": "Two former conflicts resolved;three previously retained vowel-context phrases still descriptive.42mappedcharacters is not42naturallyspoken conventional names."
+    }
+  },
+  "nativePronunciationAccepted": false,
+  "perModelErzyaYoFinding": {
+    "status": "Canonical bareё source-backed;nativepronunciation unaccepted.",
+    "frontend": {
+      "v4_cyrillic_b_myv": "Strictfrontend acceptsbareё,no inference yet.",
+      "v5_cis_base_nostress_erz_alexandr": "Original modern has-textguard rejectsbareё."
+    },
+    "decision": "Keepglobalpartialclassification;do not add descriptivephrase merely toclaimcompletion. Existingraw fallback alreadypreservesё.",
+    "v4PracticalSynthesis": {
+      "nonzero": true,
+      "pcm_sha256": "270b97e73220377142e80add25d01c960d46585b72789e8463ceb479a806e3f8",
+      "descriptiveContextAdded": false,
+      "nativePronunciationAccepted": false,
+      "note": "Probe inference/result writing succeeded;terminalprint encodingfailed afterward. PCM and savedresult independentlyverified;no repeatedinference."
+    }
+  }
+}

@@ -1,0 +1,13 @@
+{
+  "package": "uniseg",
+  "version": "0.10.1",
+  "author": "Masaaki Shibata",
+  "source": "https://pypi.org/project/uniseg/0.10.1/",
+  "upstream": "https://bitbucket.org/emptypage/uniseg-py/",
+  "wheel_sha256": "74fe3f7b4ee46bbd703a70ea1e5cd28e04f63eee5af9a10388d93316c554e358",
+  "unicode": "16.0.0",
+  "standard": "https://www.unicode.org/reports/tr29/tr29-45.html",
+  "license": "MIT",
+  "scope": "Only eight pure-Python modules required by graphemecluster; no unrelated line/word wrapping or documentation assets.",
+  "modifications": "Internal uniseg imports made package-relative for independent addon namespace isolation. __init__ fixes package version instead of consulting installed distribution metadata. Segmentation algorithm/property tables unchanged."
+}

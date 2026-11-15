@@ -1,0 +1,48 @@
+Pocket FastDec - model and implementation notices
+=================================================
+
+FastDec by Flávio Eler de Melo (fdemelo) and Pocket FastDec contributors.
+Source: https://huggingface.co/fdemelo/pocket-tts-fastdec-7m
+Pinned revision: fbe07c04deb6b74a1b8b9789fa1d9244c0e8c30b
+Derived from Kyutai Pocket-TTS: https://arxiv.org/abs/2509.06926
+
+Decoder weights: Creative Commons Attribution 4.0 International.
+https://creativecommons.org/licenses/by/4.0/
+https://creativecommons.org/licenses/by/4.0/legalcode
+This permits sharing and adaptation subject to the licence terms,including
+attribution,retained notices and an indication of modifications.
+
+Sonata modifications: ONNX export with explicit streaming state and a native
+Rust/xn CPU port. No claim of endorsement by the original authors.
+For English Big Very Fast,Small and Very small only. Big Standard and Big Fast
+keep their original decoders. Original language-model checkpoints and speaker
+banks are unchanged. Big Very Fast shares Big Fast's hybrid language-model
+graphs; its separate decoder does not change the cloning encoder.
+
+Original Big Fast decoder, redistributed unchanged for offline installation:
+Kyutai Pocket-TTS; ONNX conversion by stephvax using VolgaGerm/PocketTTS.cpp.
+Model weights and conversion: CC BY 4.0.
+https://huggingface.co/stephvax/pocket-tts-onnx/blob/68487948d7f0faae84ac4c11ad566239ef98e667/onnx/english_2026-04/mimi_decoder_int8.onnx
+SHA256: c5556669a25f646b7238be3fe0e84c8ec76578d1bdd56cd76cc163433e7988f0
+Bundled filename: mimi_decoder_original_int8.onnx (22616918 bytes).
+
+Author's training-data disclosure:
+Real-speech training corpora are CC BY 4.0 (LibriTTS,HiFi-TTS,VCTK). Synthetic
+latent training used the21 Pocket catalogue voice embeddings. Cosette and Jean
+derive from Expresso/EARS corpora with noncommercial terms. The author states
+that their original recordings were not used,only Kyutai's distributed voice
+embeddings,and asks users to assess that disclosure for their use case.
+The model card also prohibits unlawful or nonconsensual impersonation/cloning,
+deception/disinformation and unlawful,harmful,abusive,discriminatory or
+privacy-invasive uses. The original card is retained as MODEL-CARD.md beside
+the bundled assets;this notice does not remove any stated conditions.
+
+Code: MIT License
+Copyright (c) 2026 pocket-tts-fastdec contributors
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of the software and associated documentation files
+(the "Software"), to deal in the Software without restriction, including without limitation the rights to use, copy, modify, merge,
+publish, distribute, sublicense, and/or sell copies of the Software, and to permit persons to whom the Software is furnished to do so,
+subject to the following conditions: The above copyright notice and this permission notice shall be included in all copies or
+substantial portions of the Software. THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND.
+(This covers the code only; the decoder weights have their own license, see the model cards.)

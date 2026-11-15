@@ -1,0 +1,27 @@
+{
+  "schema": 1,
+  "upstream_revision": "f5afb8fec8eea34c0e2db461bf0bc9b5136dfed4",
+  "url": "https://raw.githubusercontent.com/AfriSpeech/africa-tts/f5afb8fec8eea34c0e2db461bf0bc9b5136dfed4/africa_tts/data/codeswitch_en.tsv.gz",
+  "sha256": "a0e6c7200971cf0faa6bc9f2b69be931d467b02d04c8b81f4308e0c1bc68e245",
+  "compressed_bytes": 6627517,
+  "expanded_bytes": 29089398,
+  "rows": 633697,
+  "max_phrase_words": 5,
+  "native_guards": {
+    "bci": ["like"],
+    "hau": ["sha"],
+    "her": ["ine"],
+    "kin": ["ine"],
+    "run": ["ine"],
+    "tso": ["mune"],
+    "kea": ["sax"],
+    "mfe": ["sink"]
+  },
+  "guard_sources": "Existing supplied Baoule preview(native LIKE) and already qualified African count words. These prevent known native words from being stolen by identical English dictionary keys;they are not general language identification.",
+  "code_license": "MIT;AfriSpeech / Ghana NLP;Kyutai",
+  "source_data_license": "CC BY 4.0",
+  "source_datasets": [
+    "https://huggingface.co/datasets/AfriSpeech/africa-nouns",
+    "https://huggingface.co/datasets/AfriSpeech/african-named-entities"
+  ]
+}

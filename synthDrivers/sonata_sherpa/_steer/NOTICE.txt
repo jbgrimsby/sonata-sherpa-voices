@@ -1,0 +1,19 @@
+SteerTTS native runtime and Python C binding
+==========================================
+Copyright (c) 2026 The SteerTTS authors. MIT License, retained in LICENSE.
+Source: https://github.com/WhissleAI/steer-tts
+Upstream revision: a3e2950d2098acd4d909eb4c35700a65702a7f96
+
+Sonata adaptations by Jim Grimsby Jr.:
+- Renamed a JSON temporary buffer to avoid Windows SDK's small macro.
+- Enabled AVX2/FMA function attributes for Clang's Windows target.
+- Bound the Python loader to this add-on's DLL, with no PATH or environment
+  fallback. Normalization and playback remain in Sonata's shared driver/helper.
+Native build source is retained at thirdParty/SteerTTS in the development repo.
+The original C runtime attribution is retained in UPSTREAM-NOTICE.txt; the
+original frontend attribution is retained in FRONTEND-NOTICE.txt. References
+there to external converted model weights do not mean those weights are bundled.
+
+No model weights, voices, lexicon or G2P assets are bundled here. Those carry
+separate model/data terms and notices retained with the installed model.
+This adaptation is not an official WhissleAI release or endorsement.

@@ -1,0 +1,144 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-lue",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "bytes": 65900,
+      "sha256": "6f39013ed1a352c18d26ab621153350277e0e19dcac0c796288bb2ca188a3643",
+      "seconds": 0.686,
+      "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+      "sourceStartFrame": 200159,
+      "sourceEndFrame": 215183,
+      "word": "umwe"
+    },
+    "2": {
+      "bytes": 91724,
+      "sha256": "b3169aceeb7259835625e3192bd62bc7a9468136570a3d0eff12f8f3ba788cba",
+      "seconds": 0.955,
+      "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+      "sourceStartFrame": 128159,
+      "sourceEndFrame": 149639,
+      "word": "vavali"
+    },
+    "3": {
+      "bytes": 83560,
+      "sha256": "005bb7d129a7c77fb5b9e069c686e076680647b5469b5dfde800fa7307803c8d",
+      "seconds": 0.8699583333333333,
+      "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 19439,
+      "word": "vatatu"
+    },
+    "4": {
+      "bytes": 102764,
+      "sha256": "1eb5bc5487fd569b388baa81789197d70f3ec505b861f64a4b57cd39d67b8d30",
+      "seconds": 1.07,
+      "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+      "sourceStartFrame": 222719,
+      "sourceEndFrame": 246959,
+      "word": "vawana"
+    },
+    "5": {
+      "bytes": 90380,
+      "sha256": "9b1047c25cbd65c766a2619b0c153e2dd050e7460d6506ccbbae3a4594f4a3e1",
+      "seconds": 0.941,
+      "generatedSourceSHA256": "6fcbe44db72b54d07c1714a161a84a12e360a60411671cb94bc343858e82169b",
+      "sourceStartFrame": 93599,
+      "sourceEndFrame": 114743,
+      "word": "vatanu"
+    },
+    "6": {
+      "bytes": 95468,
+      "sha256": "b9b1379da5773857b082ff2b429fcc4951920f2571fa67bd7a9264a7ed39d1a9",
+      "seconds": 0.994,
+      "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+      "sourceStartFrame": 24647,
+      "sourceEndFrame": 47063,
+      "word": "vatanu-naumwe"
+    },
+    "7": {
+      "bytes": 125708,
+      "sha256": "7b085d02ac90d6d976aedb01372cda5f7badd5c98733307f6025c2c7bba0f056",
+      "seconds": 1.309,
+      "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+      "sourceStartFrame": 252023,
+      "sourceEndFrame": 281999,
+      "word": "vatanu-navavali"
+    },
+    "8": {
+      "bytes": 131372,
+      "sha256": "5a21268e6e3a2047c1f727879aa33ba9af4ae098e0264811e86fb7c773e4beff",
+      "seconds": 1.368,
+      "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+      "sourceStartFrame": 160799,
+      "sourceEndFrame": 192191,
+      "word": "vatanu-navatatu"
+    },
+    "9": {
+      "bytes": 169004,
+      "sha256": "7c6f2b84153986f10a6fe782915fff6e76cb2b4be1886219e1cb48cc8a720623",
+      "seconds": 1.76,
+      "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+      "sourceStartFrame": 162720,
+      "sourceEndFrame": 178800,
+      "word": "vatanu-navawana",
+      "preparedDataParts": [
+        {
+          "kind": "generated-prefix",
+          "generatedSourceSHA256": "49e50e3963fac4b24dfb9aed2b2e9316890afac200beb1e788ff5225bc78743c",
+          "startFrame": 162720,
+          "endFrame": 178800
+        },
+        {
+          "kind": "complete-native-unit",
+          "language": "lue",
+          "value": 4,
+          "audioSHA256": "1eb5bc5487fd569b388baa81789197d70f3ec505b861f64a4b57cd39d67b8d30"
+        }
+      ],
+      "preparation": "Same primary animate count9=vatanu na vawana. Keep correct count8five+na prefix;append complete native4rather than the source9weakened vawana.",
+      "sourceSpanMeaning": "Prefix span only;the second complete count unit is separately identified in preparedDataParts."
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "c0d54e7c9334012092085f37b60087443fd6566db8f2f24ecd854cc0098ab241",
+    "reference": {
+      "name": "sherpa-onnx/voices/lue.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/lue.wav",
+      "bytes": 285164,
+      "sha256": "f7529768ece3d82b689f125ba3f094e029b6cccebc82ce9c213df1f086595706"
+    },
+    "lexemeSources": {
+      "primary": {
+        "url": "https://storybookszambia.net/stories/lue/0327/",
+        "author": "Masho Kaloza,Luvale translation",
+        "work": "Counting animals by Zanele Buthelezi,Thembani Dladla andClare Verbeek",
+        "licence": "CCBY3.0source;independently transcribed facts only",
+        "use": "Published animate count style,not every abstract counting/noun-agreement form. No story images/audio redistributed."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Masho Kaloza original Luvale translation of CountingAnimals,StorybooksZambia,CCBY3.0. Complete animate-count forms as actually written,not an assertion of independent abstract-count standard or arbitrary noun agreement. Model assessment only;no native-acceptance claim.",
+  "qualificationSHA256": "61c2eff4990dbb0da0d534ba487e03828ea9e4f3f2ca55e4e57122cae70a8ab1",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "unqualifiedValues": [
+    0
+  ]
+}

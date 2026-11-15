@@ -1,0 +1,121 @@
+{
+  "id": "pocket-tts-native-mandarin-4l-r23",
+  "name": "Pocket Mandarin",
+  "language": "Mandarin Chinese",
+  "lang": "zh-CN",
+  "engine": "PocketTTS Native",
+  "quality": "Big",
+  "notes": "Uses its own Mandarin encoder and voice library. Short utterances can repeat or omit words; voice-bank choice matters. Numerals use Sonata's existing text expansion. Root language fallback handles Latin text. Temperature defaults to 0.3; one flow step and the graph's EOS threshold are fixed. This is not a Standard/Fast pair or an English model replacement.",
+  "speakers": 1,
+  "voice_cloning": true,
+  "native_pocket": true,
+  "pocket_bundle": "zh-4l-r23-20261030",
+  "latin_input_supported": false,
+  "model_revision": "e969e8bd2a1b2277e5d27ada3a859bdbe283322d+sonata-mandarin1",
+  "required_files": {
+    "onnx/conditioner.onnx": 37580962,
+    "onnx/flowlm_prefill.onnx": 39608,
+    "onnx/flowlm_shared.data": 86634496,
+    "onnx/flowlm_step.onnx": 54288,
+    "onnx/mimi_decode_int8.onnx": 10561094,
+    "onnx/mimi_encode.onnx": 39488710,
+    "onnx/ort_glue.npz": 136460,
+    "onnx/tokenizer.model": 131771,
+    "onnx/bundle.json": 0
+  },
+  "source": "hustfyb PocketTTS-ZH-4L R23; Kyutai PocketTTS; Sonata ONNX adapter by Jim Grimsby Jr. with ChatGPT assistance",
+  "license": "Publisher declares Apache-2.0; inherited Kyutai model components CC BY 4.0. Reference voices retain their own terms. See upstream model card and Voice Manager Details.",
+  "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/tree/e969e8bd2a1b2277e5d27ada3a859bdbe283322d",
+  "mandarin_4l": {
+    "files": [
+      {
+        "name": "conditioner.onnx",
+        "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/resolve/e969e8bd2a1b2277e5d27ada3a859bdbe283322d/conditioner.onnx",
+        "bytes": 37580962,
+        "sha256": "75eaf31a34e03468571abcf4db0abbbe799d226e1c9b9eeb8be663d6a5ecf553"
+      },
+      {
+        "name": "flowlm_prefill.onnx",
+        "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/resolve/e969e8bd2a1b2277e5d27ada3a859bdbe283322d/flowlm_prefill.onnx",
+        "bytes": 39608,
+        "sha256": "32f5aaa0e802b71835a98b0d0cfe2d9f4b904a3b5437bac8afbf7152b4b59bc8"
+      },
+      {
+        "name": "flowlm_shared.data",
+        "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/resolve/e969e8bd2a1b2277e5d27ada3a859bdbe283322d/flowlm_shared.data",
+        "bytes": 86634496,
+        "sha256": "26b1ffe545b816e924853be857b481d818bda29490be4cd62a18b5238cb01e41"
+      },
+      {
+        "name": "flowlm_step.onnx",
+        "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/resolve/e969e8bd2a1b2277e5d27ada3a859bdbe283322d/flowlm_step.onnx",
+        "bytes": 54288,
+        "sha256": "851442933ee92c3e37b9e46b0b2b411a73ee983cde155abba7058722faae4393"
+      },
+      {
+        "name": "mimi_decode_int8.onnx",
+        "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/resolve/e969e8bd2a1b2277e5d27ada3a859bdbe283322d/mimi_decode_int8.onnx",
+        "bytes": 10561094,
+        "sha256": "e23e174cc1af1328cbebdef1d37f4690cfc880238da47da3638907249e0dfb1d"
+      },
+      {
+        "name": "mimi_encode.onnx",
+        "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/resolve/e969e8bd2a1b2277e5d27ada3a859bdbe283322d/mimi_encode.onnx",
+        "bytes": 39488710,
+        "sha256": "8c40f49f4d9432c159d18fc96e76f8abab8f6ad1dd280785a815c60cacafbf2e"
+      },
+      {
+        "name": "ort_glue.npz",
+        "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/resolve/e969e8bd2a1b2277e5d27ada3a859bdbe283322d/ort_glue.npz",
+        "bytes": 136460,
+        "sha256": "d064d9b885515d57e24b75faf32d2f412976fcff1223c99995695431b0b980b6"
+      },
+      {
+        "name": "tokenizer.model",
+        "url": "https://huggingface.co/hustfyb/pocket-tts-zh-4l-onnx/resolve/e969e8bd2a1b2277e5d27ada3a859bdbe283322d/tokenizer.model",
+        "bytes": 131771,
+        "sha256": "039a38b5ee40ac3c8c056dd30c1276b62891ce45806eacaf2bb49537bbc63b86"
+      }
+    ],
+    "bundle": {
+      "architecture": "mandarin-4l-r23",
+      "bundle_name": "zh-4l-r23-20261030",
+      "sample_rate": 24000,
+      "tokenizer_file": "tokenizer.model",
+      "files": {
+        "conditioner.onnx": {
+          "bytes": 37580962,
+          "sha256": "75eaf31a34e03468571abcf4db0abbbe799d226e1c9b9eeb8be663d6a5ecf553"
+        },
+        "flowlm_prefill.onnx": {
+          "bytes": 39608,
+          "sha256": "32f5aaa0e802b71835a98b0d0cfe2d9f4b904a3b5437bac8afbf7152b4b59bc8"
+        },
+        "flowlm_shared.data": {
+          "bytes": 86634496,
+          "sha256": "26b1ffe545b816e924853be857b481d818bda29490be4cd62a18b5238cb01e41"
+        },
+        "flowlm_step.onnx": {
+          "bytes": 54288,
+          "sha256": "851442933ee92c3e37b9e46b0b2b411a73ee983cde155abba7058722faae4393"
+        },
+        "mimi_decode_int8.onnx": {
+          "bytes": 10561094,
+          "sha256": "e23e174cc1af1328cbebdef1d37f4690cfc880238da47da3638907249e0dfb1d"
+        },
+        "mimi_encode.onnx": {
+          "bytes": 39488710,
+          "sha256": "8c40f49f4d9432c159d18fc96e76f8abab8f6ad1dd280785a815c60cacafbf2e"
+        },
+        "ort_glue.npz": {
+          "bytes": 136460,
+          "sha256": "d064d9b885515d57e24b75faf32d2f412976fcff1223c99995695431b0b980b6"
+        },
+        "tokenizer.model": {
+          "bytes": 131771,
+          "sha256": "039a38b5ee40ac3c8c056dd30c1276b62891ce45806eacaf2bb49537bbc63b86"
+        }
+      }
+    }
+  }
+}

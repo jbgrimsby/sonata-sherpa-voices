@@ -1,0 +1,112 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-din",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "word": "tók",
+      "bytes": 58696,
+      "sha256": "7d55b4c3102c8de055647477e70662038866f44b7d47280672b2486a29d07b76",
+      "generatedSourceSHA256": "24807737f1d34cdc601a0920371403cabb7529d7152994466f902d6acba4a347",
+      "sourceStartFrame": 62424,
+      "sourceEndFrame": 75647
+    },
+    "2": {
+      "word": "rou",
+      "bytes": 67244,
+      "sha256": "ba1e9d68a7d777b1614d78264f73290e83ff582c5e17ab0649c8b2e1ac1a1bd3",
+      "generatedSourceSHA256": "24807737f1d34cdc601a0920371403cabb7529d7152994466f902d6acba4a347",
+      "sourceStartFrame": 118943,
+      "sourceEndFrame": 134303
+    },
+    "3": {
+      "word": "diäk",
+      "bytes": 55056,
+      "sha256": "4ff73fa88243f0b88ac2278cd246ab18e10d8ed952c90acc8538d8b874f46882",
+      "generatedSourceSHA256": "24807737f1d34cdc601a0920371403cabb7529d7152994466f902d6acba4a347",
+      "sourceStartFrame": 50111,
+      "sourceEndFrame": 62424
+    },
+    "4": {
+      "word": "ŋuan",
+      "bytes": 63788,
+      "sha256": "8f9d2011bf4cafbae97cbcfa93cf01b9ddcc475f45ee95a7b380754b7ceca774",
+      "generatedSourceSHA256": "24807737f1d34cdc601a0920371403cabb7529d7152994466f902d6acba4a347",
+      "sourceStartFrame": 89207,
+      "sourceEndFrame": 103703
+    },
+    "5": {
+      "word": "dhïec",
+      "bytes": 72712,
+      "sha256": "1c9ba3f5e300241c311107ad4f87ee307345b970d6aff66506d81e7005706a9b",
+      "generatedSourceSHA256": "24807737f1d34cdc601a0920371403cabb7529d7152994466f902d6acba4a347",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 16727
+    },
+    "6": {
+      "word": "detem",
+      "bytes": 66764,
+      "sha256": "5a19faf5df52a65c16a0c1c3ae63a85a689857fed3b3de351ff6337254d44a32",
+      "generatedSourceSHA256": "24807737f1d34cdc601a0920371403cabb7529d7152994466f902d6acba4a347",
+      "sourceStartFrame": 103703,
+      "sourceEndFrame": 118943
+    },
+    "7": {
+      "word": "dhorou",
+      "bytes": 85868,
+      "sha256": "354af1a2b21660a1e5eaa5c08e2bc75d6c80b4ea44a056b39254ded786ccb29b",
+      "generatedSourceSHA256": "24807737f1d34cdc601a0920371403cabb7529d7152994466f902d6acba4a347",
+      "sourceStartFrame": 134303,
+      "sourceEndFrame": 154319
+    },
+    "9": {
+      "word": "dhonuan",
+      "bytes": 75212,
+      "sha256": "587d2bc3892d80f6a97391c9e241cc6dbe1659535f80f43e8ef19104712d6d2c",
+      "generatedSourceSHA256": "24807737f1d34cdc601a0920371403cabb7529d7152994466f902d6acba4a347",
+      "sourceStartFrame": 32759,
+      "sourceEndFrame": 50111
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "8b48069c90add671fda3917a24c4fa5fd4420b324978b8b569aee20bfed4fd27",
+    "reference": {
+      "name": "sherpa-onnx/voices/din.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/din.wav",
+      "bytes": 193340,
+      "sha256": "e1349d0a16ccab9ed0cc99d88ed276c26db3af79f0e3342af43db823bf566541"
+    },
+    "lexemeSources": {
+      "dinka-author-glossary": {
+        "url": "https://www.rogerblench.info/Language/Nilo-Saharan/Nilotic/English-Dinka%20glossary%207%20May.pdf",
+        "use": "Primary factual count table,not book/course audio. Download/font/variety limits remain explicit in research."
+      },
+      "dinka-original-mirror": {
+        "url": "https://paanluelwel.com/wp-content/uploads/2021/06/English-Dinka-glossary-7-May.pdf",
+        "use": "Primary factual count table,not book/course audio. Download/font/variety limits remain explicit in research."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "MikeBrisco2006original English-Dinka glossary printed9complete number table;primary text indexed on author RogerBlench host and original-document mirror. Both local downloads403,so no local/visual font verification claimed. The table explicitly gives SWr-compatible counting forms;model selector is macrolanguage din with unspecified variety. Diagnostic only pending variety/font/acoustic checks;do not conflate later revised table spellings or dialects. Selected partial values now qualify acoustically;unavailable values stay held. Dinka source remains explicitly SWr-compatible;not all dialects certified.",
+  "qualificationSHA256": "0a20ecd8ae694a7f7bcf492826762e60a9ffbc14ab002c2e7e9f0e94fb7df657",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    9
+  ],
+  "unqualifiedValues": [
+    0,
+    8
+  ]
+}

@@ -1,0 +1,23 @@
+Sonata Vaniq-Edge frontend adapter
+================================
+Sonata integration: Jim Grimsby Jr., GPL-3.0-or-later (see add-on LICENSE.txt).
+Vaniq-Edge by Abiray: https://huggingface.co/Abiray/Vaniq-Edge
+Pinned revision: b44ba2107983b7bc0704ffe52f4a3c3ef2a7ca86
+The exact symbol ordering, abbreviation substitutions and English-cleaner
+contract originate in vits_core/text/{symbols,cleaners}.py of that revision.
+VITS architecture: Jaehyeon Kim et al.; original English cleaner credits
+keithito/tacotron. Vaniq's MIT license is reproduced in LICENSE.vaniq.
+Acoustic weights/configuration and their upstream notices download separately
+through the Voice Manager. They are not bundled with the add-on.
+
+Punctuation/IPA postprocessing follows phonemizer-fork 3.3.2, based on
+phonemizer (copyright 2015-2021 Mathieu Bernard, GPL-3.0-or-later):
+https://github.com/bootphon/phonemizer
+It uses NVDA's paired eSpeak DLL and data, through Sonata's existing isolated,
+reference-counted eSpeak wrapper. No extra phonemizer runtime is bundled.
+
+Unidecode 1.4.0, copyright Tomaz Solc, GPL-2.0-or-later, is bundled unchanged
+under libs/unidecode, with its own LICENSE. Original author information remains
+in that library's source. ASCII transliteration applies to this English model
+only; it does not change NVDA's Unicode, braille or character inspection.
+https://pypi.org/project/Unidecode/1.4.0/

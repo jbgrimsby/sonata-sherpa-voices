@@ -1,0 +1,21 @@
+Localized character-word subset
+
+The supplemental-character-words.json layer adds327 previously unresolved
+alphabetic identities from NVDA release2026.3, pinned commit
+7eb1738dd1556775145453fdd8b6b7ca6b397693. Source URLs, SHA256 and original
+notices are retained in supplemental-character-words-provenance.json. These
+are first-description fallback labels, not newly claimed conventional names.
+Existing natural names, native reading policies and primary facts retain
+precedence. One explicitly identified Vietnamese missing-tab row is restored
+without changing its wording; conflicting normalized labels are withheld.
+This additional layer is under the same GPL2-or-later source grant, combined
+with Sonata under its existing GPL3-or-later terms. No external runtime reader
+or network service is introduced.
+
+This subset derives from NVDA release-2026.3beta4 character descriptions and literal Korean symbol names, under GNU GPL version2 or later. Original copyright and other source notices are preserved in localized-character-words-provenance.json. The authoritative complete NVDA license is included as NVDA-COPYING.txt. This license permits combination under Sonata's existing GPLv3-or-later terms through its or-later grant. Other vendored components retain their own licenses.
+
+Modified2026-10-18: extracted only the enumerated character identities, selected first descriptions, normalized lookup keys to NFC, and retained previously tested concatenations of explicitly described components. Data JSON is the preferred editable source. No installed NVDA locale file, user dictionary, network service or other add-on is needed at runtime. No CLDR-derived row is included in this subset.
+
+The separate primary-character-words.json and its provenance now contain107 bounded factual associations. The dated provenance retains the earlier batches and classifications. Authored descriptions and word examples are explicitly distinguished from conventional letter names. These files copy no continuous source text and do not relicense the underlying publications; the authored data belong to this existing GPL component.
+
+November2 additions: two authored Vietnamese base-vowel/tone identifications use factual character identities and the Vietnamese tone name sắc, described in Donny Trương's Vietnamese Typography, https://vietnamesetypography.com/tone-marks/ . No paragraph, illustration or font is copied. The Wolof character identification uses the source word ëllëg from Guide de l'enseignant(e) CE1 - Wolof, Lecture Pour Tous,2019, page70. Credit: Ministère de l'Education nationale du Sénégal / programme Lecture Pour Tous, supported by USAID. The guide states Creative Commons Attribution3.0IGO, https://creativecommons.org/licenses/by/3.0/igo/ . The change is selection of that word as a bounded orthographic example, not a claimed traditional letter name. No endorsement by the source organizations is implied. Full source locations, original Unicode spellings and qualifications are in primary-character-words-provenance.json.

@@ -1,0 +1,100 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-toh",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "phoneticCount": "mweyo",
+      "sourceRepresentation": "IPA",
+      "bytes": 77800,
+      "sha256": "88f02ebc65693e4131c281fe6b2dbb653d6586b177b561d4e1b6a89b145206fd",
+      "seconds": 0.8099583333333333,
+      "generatedSourceSHA256": "71e1ba0ed3cf270d7e433d553ad84ab31d4fe05b002a47445b513bcb5fd9ed1a",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 17999
+    },
+    "2": {
+      "phoneticCount": "mbili",
+      "sourceRepresentation": "IPA",
+      "bytes": 68492,
+      "sha256": "1e734b6f499b3665bd10b41d2a322462b08432911ee6dfa2613947e72e0caadb",
+      "seconds": 0.713,
+      "generatedSourceSHA256": "71e1ba0ed3cf270d7e433d553ad84ab31d4fe05b002a47445b513bcb5fd9ed1a",
+      "sourceStartFrame": 23687,
+      "sourceEndFrame": 39359
+    },
+    "4": {
+      "phoneticCount": "dzina",
+      "sourceRepresentation": "IPA",
+      "bytes": 73104,
+      "sha256": "d4657ae0722d977c04e864346d82960ac4995949340ba0ad99dfda4201328598",
+      "seconds": 0.7610416666666666,
+      "generatedSourceSHA256": "71e1ba0ed3cf270d7e433d553ad84ab31d4fe05b002a47445b513bcb5fd9ed1a",
+      "sourceStartFrame": 45599,
+      "sourceEndFrame": 62424
+    },
+    "5": {
+      "phoneticCount": "liβanɖe",
+      "sourceRepresentation": "IPA",
+      "bytes": 110444,
+      "sha256": "ece30d282dc1c001281d2cd98d2268f9f732b24750aaea5b4329256ea0d259ec",
+      "seconds": 1.15,
+      "generatedSourceSHA256": "71e1ba0ed3cf270d7e433d553ad84ab31d4fe05b002a47445b513bcb5fd9ed1a",
+      "sourceStartFrame": 68159,
+      "sourceEndFrame": 94319
+    },
+    "6": {
+      "phoneticCount": "liβanɖe ni mweyo",
+      "sourceRepresentation": "IPA",
+      "bytes": 134444,
+      "sha256": "c46518f22167ddbc665422c8ff434992b16d0a3a5bafe3dc9ec03d5d222736ca",
+      "seconds": 1.4,
+      "generatedSourceSHA256": "71e1ba0ed3cf270d7e433d553ad84ab31d4fe05b002a47445b513bcb5fd9ed1a",
+      "sourceStartFrame": 98159,
+      "sourceEndFrame": 130319
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "28d26fad2e6b4a23366f74720ab3b7dbddaf4682e363a1647fe3b6acbf1c4a64",
+    "reference": {
+      "name": "sherpa-onnx/voices/toh.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/toh.wav",
+      "bytes": 184364,
+      "sha256": "2926f92ea068f69d8317d17cb45e76cab2695ce5f6277813fff4712174e9b6da"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Gitonga.htm",
+        "sha256": "716dfeb5287dcffe22ad6bb9e7c7ce2d641a1d4e418516df27d62883fa84f6af",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Explicit original first independent counting set and pinned Numeralbank facts. Source phonetics are not native orthographic words and are never inserted into ordinary text normalization.",
+  "qualificationSHA256": "88bf3f58d6730266d149da97ed24026decaee46bd8def31b763af3f2e83e2ad8",
+  "qualification": "At least two hash-distinct recognition recordings for every value,with every repeated occurrence matching in a recording before it counts as compatible. Earlier contradictions and fresh checks retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    4,
+    5,
+    6
+  ],
+  "unqualifiedValues": [
+    0,
+    3,
+    7,
+    8,
+    9
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-fon",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "phoneticCount": "ɖe",
+      "sourceRepresentation": "IPA",
+      "bytes": 54380,
+      "sha256": "02ceed70ad6fed23f43b65323cf180560bbce4b1c342e17fe2ef172ed9915dcd",
+      "seconds": 0.566,
+      "generatedSourceSHA256": "11f4382f83282b8478d14b4ece3cae358439115c762de67f93bb778929aeb7b2",
+      "sourceStartFrame": 122399,
+      "sourceEndFrame": 134543
+    },
+    "2": {
+      "phoneticCount": "we",
+      "sourceRepresentation": "IPA",
+      "bytes": 58792,
+      "sha256": "05fac793bbef69181b950fc483b4aa0c04d39dac222520ec5ddd1fec8ad527ce",
+      "seconds": 0.6119583333333334,
+      "generatedSourceSHA256": "11f4382f83282b8478d14b4ece3cae358439115c762de67f93bb778929aeb7b2",
+      "sourceStartFrame": 67200,
+      "sourceEndFrame": 80447
+    },
+    "4": {
+      "phoneticCount": "ɛnɛ",
+      "sourceRepresentation": "IPA",
+      "bytes": 61872,
+      "sha256": "2b4c8240e83d872838a03c8d15c099b23f324f38e167a949ba6021adbe1887da",
+      "seconds": 0.6440416666666666,
+      "generatedSourceSHA256": "11f4382f83282b8478d14b4ece3cae358439115c762de67f93bb778929aeb7b2",
+      "sourceStartFrame": 80447,
+      "sourceEndFrame": 94464
+    },
+    "6": {
+      "phoneticCount": "ayizɛn",
+      "sourceRepresentation": "IPA",
+      "bytes": 77328,
+      "sha256": "3fbbfa36ef2af194e903e806369b241927eca85543b10ff4147c160d79749775",
+      "seconds": 0.8050416666666667,
+      "generatedSourceSHA256": "11f4382f83282b8478d14b4ece3cae358439115c762de67f93bb778929aeb7b2",
+      "sourceStartFrame": 22127,
+      "sourceEndFrame": 40008
+    },
+    "7": {
+      "phoneticCount": "tɛnwe",
+      "sourceRepresentation": "IPA",
+      "bytes": 69932,
+      "sha256": "ddcc40d98f9dce51d66dcd33d9d7f9532e134ee2b91a50b735427493e4900541",
+      "seconds": 0.728,
+      "generatedSourceSHA256": "4ab284e95a9b751af834913c826ab540583e3c90be69c0d90aaa3b7ebeb9e50a",
+      "sourceStartFrame": 82079,
+      "sourceEndFrame": 98111
+    },
+    "9": {
+      "phoneticCount": "tɛnnɛ",
+      "sourceRepresentation": "IPA",
+      "bytes": 71180,
+      "sha256": "d5b22a46b2ea4b34f7970700c2f6bcf26f280ec95739180c2f73a600c3b90761",
+      "seconds": 0.741,
+      "generatedSourceSHA256": "11f4382f83282b8478d14b4ece3cae358439115c762de67f93bb778929aeb7b2",
+      "sourceStartFrame": 45599,
+      "sourceEndFrame": 61943
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "586a31d6d0166c95c3e5bf0a6bfcece174f511b955ec7a2da2babd83d52f9460",
+    "reference": {
+      "name": "sherpa-onnx/voices/fon.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/fon.wav",
+      "bytes": 277484,
+      "sha256": "552ddfcfbafe391b948e2f32e4d7750a2b4791cad887636929dad5ea21751241"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Fon-Gbe.htm",
+        "sha256": "47f4f1654150079815c6bf7ec73874a4621115a573f6671b4e0a820739265c08",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Explicit original first independent counting set and pinned Numeralbank facts. Source phonetics are not native orthographic words and are never inserted into ordinary text normalization.",
+  "qualificationSHA256": "b74f5c0a0ab39e8f22e86ad80cf5d5058dd1f3f353410dba6da8f43886ec0c5a",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    9
+  ],
+  "unqualifiedValues": [
+    0,
+    3,
+    5,
+    8
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

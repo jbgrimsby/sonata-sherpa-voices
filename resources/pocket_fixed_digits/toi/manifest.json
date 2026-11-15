@@ -1,0 +1,90 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-toi",
+  "sample_rate": 24000,
+  "digits": {
+    "6": {
+      "phoneticCount": "tʃisambomwi",
+      "sourceRepresentation": "IPA",
+      "bytes": 98924,
+      "sha256": "d17075cc07bac6a7c3007c67a017691af43a6886573e8344737f27d843689f43",
+      "seconds": 1.03,
+      "generatedSourceSHA256": "a0f59816b7a489c53f7b649e0398e48ae5f29c29e9b0ad5cac3f1eaf722d52fd",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 23280
+    },
+    "7": {
+      "phoneticCount": "tʃiloβa",
+      "sourceRepresentation": "IPA",
+      "bytes": 85868,
+      "sha256": "eec0f23d6283275a15712a05fdfdf7707e1fcc371adb2e7a28bd59d5ee48063b",
+      "seconds": 0.894,
+      "generatedSourceSHA256": "a0f59816b7a489c53f7b649e0398e48ae5f29c29e9b0ad5cac3f1eaf722d52fd",
+      "sourceStartFrame": 43583,
+      "sourceEndFrame": 63599
+    },
+    "8": {
+      "phoneticCount": "lusele",
+      "sourceRepresentation": "IPA",
+      "bytes": 93548,
+      "sha256": "b691c441bca256fc8b8a1c4b94cfcbc261a6990bb6852250af3659fa5760c881",
+      "seconds": 0.974,
+      "generatedSourceSHA256": "a0f59816b7a489c53f7b649e0398e48ae5f29c29e9b0ad5cac3f1eaf722d52fd",
+      "sourceStartFrame": 67103,
+      "sourceEndFrame": 89039
+    },
+    "9": {
+      "phoneticCount": "fuɣa",
+      "sourceRepresentation": "IPA",
+      "bytes": 78856,
+      "sha256": "6776a3294271c3424f4e009c8ad64e1d56c174db9d0264a2ac770fe5f37e03b3",
+      "seconds": 0.8209583333333333,
+      "generatedSourceSHA256": "a0f59816b7a489c53f7b649e0398e48ae5f29c29e9b0ad5cac3f1eaf722d52fd",
+      "sourceStartFrame": 23736,
+      "sourceEndFrame": 41999
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "7ac0c90ac43a344d3ab1cb61981fd699c6ba715d09cd3cfd2aeb5b1618c11c1e",
+    "reference": {
+      "name": "sherpa-onnx/voices/toi.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/toi.wav",
+      "bytes": 241964,
+      "sha256": "aa29f8b4e68f693a5da589a6f261ae1ffda46c072d5f90708f0599694f1489d9"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Chitonga.htm",
+        "sha256": "2c879939da10eebeb46664ce16cdae5834cae6f6e87379e566bc45be3385183a",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Explicit original first independent counting set and pinned Numeralbank facts. Source phonetics are not native orthographic words and are never inserted into ordinary text normalization.",
+  "qualificationSHA256": "e4ccd8c295a10147c96a2d637f75c85067708b6865958f6e3404f96d922029cf",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    6,
+    7,
+    8,
+    9
+  ],
+  "unqualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

@@ -1,0 +1,16 @@
+SupraTTS 1.0 Preview helper integration
+====================================
+Upstream: https://huggingface.co/SupraLabs/SupraTTS-1.0-Preview
+Revision: 80a6b0bd13c92e30e88b0c22183be9c2bdc7061c
+Copyright (c) 2026 SupraLabs. MIT; complete upstream LICENSE alongside this file.
+
+frontend.py and g2p/*.py are taken from that revision's microtts frontend.
+Sonata adds explicit model/data paths, bounded phoneme chunking, cancellable
+ONNX inference and model-local non-BLAS pronunciation operations. The FP32
+ONNX exporter and parity tests are in tools/supra_onnx in the source repository.
+Integration/adaptations by Jim Grimsby Jr. with ChatGPT assistance, GPL-3.0-or-later.
+
+The exact same Apache-2.0 US English dictionaries and OOV model already shipped
+in libs/sanotts/g2p_data are reused, SHA256 verified, not duplicated. Their
+LICENSE.misaki.txt and NOTICE.md preserve the existing attribution. Acoustic
+weights are not bundled. No downloaded Python source is imported or executed.

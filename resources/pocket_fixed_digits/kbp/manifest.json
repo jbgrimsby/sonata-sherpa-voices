@@ -1,0 +1,111 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-kbp",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "bytes": 62636,
+      "sha256": "ffba6a1192b48d545503dd5cc23aa83d4cd3ec3df14b1f48a63278c87fd3d26a",
+      "seconds": 0.652,
+      "generatedSourceSHA256": "f89290757a0c43b01b04b5759964b91da8a8755a2e6c039c789ab13ed4085a8d",
+      "sourceStartFrame": 100511,
+      "sourceEndFrame": 114719,
+      "phoneticCount": "kʊyʊm",
+      "sourceRepresentation": "IPA"
+    },
+    "2": {
+      "bytes": 84428,
+      "sha256": "af78d71d67f9ed4a9896e5e78020bd0aac5c769ad91c3cf5e1dc751638b649f2",
+      "seconds": 0.879,
+      "generatedSourceSHA256": "80aeba4bed94675371f590d026271ebf55f5af6d426ec8166acc15dbeae35986",
+      "sourceStartFrame": 14879,
+      "sourceEndFrame": 34535,
+      "phoneticCount": "naalɛ",
+      "sourceRepresentation": "IPA"
+    },
+    "3": {
+      "bytes": 112844,
+      "sha256": "3c087050406d414c5bbc175dfd5dad60d6fc6e1f1fe88e965310a66d5d92ffd0",
+      "seconds": 1.175,
+      "generatedSourceSHA256": "80aeba4bed94675371f590d026271ebf55f5af6d426ec8166acc15dbeae35986",
+      "sourceStartFrame": 34535,
+      "sourceEndFrame": 61295,
+      "phoneticCount": "naadozo",
+      "sourceRepresentation": "IPA"
+    },
+    "4": {
+      "bytes": 96812,
+      "sha256": "d815cd2f00b454ee378c9620a31696023c0343afe7e55a25aa9834d728be63e6",
+      "seconds": 1.008,
+      "generatedSourceSHA256": "80aeba4bed94675371f590d026271ebf55f5af6d426ec8166acc15dbeae35986",
+      "sourceStartFrame": 61295,
+      "sourceEndFrame": 84047,
+      "phoneticCount": "naãza",
+      "sourceRepresentation": "IPA"
+    },
+    "5": {
+      "bytes": 76560,
+      "sha256": "0350661b675fc370005aa30bc963614aa55475893cc972601be5f854b74e73b1",
+      "seconds": 0.7970416666666666,
+      "generatedSourceSHA256": "80aeba4bed94675371f590d026271ebf55f5af6d426ec8166acc15dbeae35986",
+      "sourceStartFrame": 84047,
+      "sourceEndFrame": 101736,
+      "phoneticCount": "kaɡ͡bãnzi",
+      "sourceRepresentation": "IPA"
+    },
+    "9": {
+      "bytes": 79724,
+      "sha256": "f563c6fea5361e22a2342f4413e3cdfb29ca9a742b3f3993fbf3a67d88cfc9dd",
+      "seconds": 0.83,
+      "generatedSourceSHA256": "80aeba4bed94675371f590d026271ebf55f5af6d426ec8166acc15dbeae35986",
+      "sourceStartFrame": 155039,
+      "sourceEndFrame": 173519,
+      "phoneticCount": "nakʊ",
+      "sourceRepresentation": "IPA"
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "8761c6fb92d43ae24ae9506183945cd59a0d65614897b69951215b829ee7c16c",
+    "reference": {
+      "name": "sherpa-onnx/voices/kbp.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/kbp.wav",
+      "bytes": 198524,
+      "sha256": "5373d5c3aea7613299f48ceec963aedec4aa912428f2b49f283e303cc6b73a5f"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Kabiye.htm",
+        "sha256": "c8944016b717a205de3d3ac7675499bd39053d65e0e460ef6100362dbc9392a7",
+        "use": "Original Kabiye counting facts/transcription;not French counts or neighboring Kabyle."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CCBY4.0dataset;facts only."
+      }
+    },
+    "referenceLanguage": "French as supplied upstream,not native-speaker certification"
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Six explicit Kabiye counting facts. Supplied upstream starter/reference transcript is French;not relabelled as a native Kabiye speaker or repaired. Source IPA never enters ordinary G2P.0/6/7/8excluded;no l/r-conflation.",
+  "qualificationSHA256": "6f251e7ae0d25131c077830fa72ef7e5254741ea03b1cde1c140ac05d7db5723",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    9
+  ],
+  "unqualifiedValues": [
+    0,
+    6,
+    7,
+    8
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

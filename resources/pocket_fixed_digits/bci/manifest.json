@@ -1,0 +1,108 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-bci",
+  "sample_rate": 24000,
+  "digits": {
+    "0": {
+      "word": "zéro",
+      "bytes": 106892,
+      "sha256": "67bc7f961b9891ce84836f7d32ad26ea466f1dba1a4523bfe7eba59ec1ab7d8c",
+      "generatedSourceSHA256": "5cf13ba316ca45b43e8ac3cf4af57e4b66dfd14eb067d8decfb8f154a4eb7ecf",
+      "sourceStartFrame": 15047,
+      "sourceEndFrame": 40319
+    },
+    "1": {
+      "word": "kun",
+      "bytes": 34220,
+      "sha256": "74c9a1a313ab7e44175f734cc73d5901b5368aee078d46bb13faed03b694bc3d",
+      "generatedSourceSHA256": "5cf13ba316ca45b43e8ac3cf4af57e4b66dfd14eb067d8decfb8f154a4eb7ecf",
+      "sourceStartFrame": 82103,
+      "sourceEndFrame": 89207
+    },
+    "2": {
+      "word": "nnyɔn",
+      "bytes": 84428,
+      "sha256": "7b68b7559f1403adaefebdc4b3b2d94e2905681da4a757641ed11dc5399cbab0",
+      "generatedSourceSHA256": "5cf13ba316ca45b43e8ac3cf4af57e4b66dfd14eb067d8decfb8f154a4eb7ecf",
+      "sourceStartFrame": 154439,
+      "sourceEndFrame": 174095
+    },
+    "3": {
+      "word": "nsan",
+      "bytes": 83272,
+      "sha256": "f84c4d3a76d6da6278555e8bc3c768342e6ae1ee80cdc534af6b54b0f7859fb2",
+      "generatedSourceSHA256": "5cf13ba316ca45b43e8ac3cf4af57e4b66dfd14eb067d8decfb8f154a4eb7ecf",
+      "sourceStartFrame": 62736,
+      "sourceEndFrame": 82103
+    },
+    "4": {
+      "word": "nnan",
+      "bytes": 87308,
+      "sha256": "ff62b908f164a3baf75f127f9377e4614dbc373ac2dd6d944cf853a3dff21138",
+      "generatedSourceSHA256": "5cf13ba316ca45b43e8ac3cf4af57e4b66dfd14eb067d8decfb8f154a4eb7ecf",
+      "sourceStartFrame": 115199,
+      "sourceEndFrame": 135575
+    },
+    "5": {
+      "word": "nnun",
+      "bytes": 65992,
+      "sha256": "62994fb5ecdffd4aa51b793ac3fbb468d820700f703b58d82be390d93057ee67",
+      "generatedSourceSHA256": "5cf13ba316ca45b43e8ac3cf4af57e4b66dfd14eb067d8decfb8f154a4eb7ecf",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 15047
+    },
+    "6": {
+      "word": "nsiɛn",
+      "bytes": 81260,
+      "sha256": "f7699fd48cf5a18948b23536e7e465c98152e853e1cdbddcaf1a4d755f323d16",
+      "generatedSourceSHA256": "5cf13ba316ca45b43e8ac3cf4af57e4b66dfd14eb067d8decfb8f154a4eb7ecf",
+      "sourceStartFrame": 135575,
+      "sourceEndFrame": 154439
+    },
+    "7": {
+      "word": "nso",
+      "bytes": 72620,
+      "sha256": "b9b653a12d0170429f06f77617fc6f35f5fb54d620244a8589598fdb7c3775f0",
+      "generatedSourceSHA256": "5cf13ba316ca45b43e8ac3cf4af57e4b66dfd14eb067d8decfb8f154a4eb7ecf",
+      "sourceStartFrame": 174095,
+      "sourceEndFrame": 190799
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "5fdeb91b715d47cd024677301c25e030afb36217f03de7ba4bb80952a22b72c7",
+    "reference": {
+      "name": "sherpa-onnx/voices/bci.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/bci.wav",
+      "bytes": 182396,
+      "sha256": "6fdac205c38acc51e3f7fff04c2678e971d6cf0d1bae0626421a65c7c0d425cd"
+    },
+    "lexemeSources": {
+      "baoule-teacher": {
+        "url": "https://baoule.ci/je-compte-en-baoule/",
+        "use": "Primary factual count table,not book/course audio. Download/font/variety limits remain explicit in research."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Original Baoule.ci teaching page explicitly labels0as borrowed Zéro and supplies coherent1-9counting forms. Not a proposed new zero from an improved-numeration paper,or a phonetic-to-orthographic guess. No full-cardinal claim;no website code/audio redistributed. Selected partial values now qualify acoustically;unavailable values stay held. Dinka source remains explicitly SWr-compatible;not all dialects certified.",
+  "qualificationSHA256": "0a20ecd8ae694a7f7bcf492826762e60a9ffbc14ab002c2e7e9f0e94fb7df657",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7
+  ],
+  "unqualifiedValues": [
+    8,
+    9
+  ]
+}

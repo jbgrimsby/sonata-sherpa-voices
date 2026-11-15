@@ -1,0 +1,28 @@
+Sonata2026.2.58/FirstTest296: request survival and English Unicode identity fallback; native multilingual coverage remains partial.
+
+This is the final pair from this implementation pass, not all-language native completion. Jim is not responsible for validating foreign pronunciations. No live NVDA install, restart, focus change, playback, push or publication occurred.
+
+CHANGES SINCE57/Test295
+Sonata normalizes numbers and isolated characters at the actual helper boundary, including raw client spelling requests. Unknown units and unsupported residual digits are typed request errors before model inference.
+Model RuntimeError/ValueError/SystemExit are contained per utterance; following speech, index and done tasks continue. Cancellation wins over errors. Partial-audio errors are explicit. Failed model loads invalidate both client generation and released helper cache identity; following speech restores the selected model.
+When native identification or a Silero request fails, Sonata uses NVDA bundled eSpeak English Unicode character descriptions, with its own22050Hz player. This preserves every original code point and says English character descriptions. Native text is not retried. A partial native prefix may already have sounded before an English description of the complete failed segment. No native-name completeness is inferred.
+If independent eSpeak is absent or fails, a braille/tone/log notice remains and later sequence tasks continue. Unknown raw First packets retain their character-mode metadata, allowing Sonata to identify them independently; First remains usable without Sonata.
+Both standalone libraries add21source-backed Karakalpak names:28single units plus2finite SH/CH multigraphs,30units total. Source:2016orthography table printed5 plus Dauletov2005phonetics printed40; finite Cyrillic TTS aliases only. e,ı,i,l remain unresolved. Contiguous SH/CH spelling units never merge separate strings or change prose.
+
+VERIFICATION
+Actual persistent-helper repeat:332retained profiles,12722requests,10671audio ends,1719unsupported inputs,332injected model errors;zero following-valid failures and zero unexpected helper PID changes. The two final Karakalpak multigraphs have82additional real-helper cases across both voices.17real-model recovery/fallback boundaries pass, including native-prefix drain before English fallback.
+Real-model boundary tests cover ValueError,SystemExit,partial-audio RuntimeError,cancel-winning error,invalid speaker,failed SHA model load/restoration,actual driver index/done continuation,English Unicode speech,stream close and intentional private-helper disconnection/restart. No audio playback.
+Existing61whole-recording ASR experiment remains unchanged:2021isolated outputs,155explicit missing/rejected slots,one full file per tested language,zero perfect complete inventories. It predates Ingush and this Karakalpak extension; no new native acoustic acceptance is claimed.
+Five fresh English fallback recordings were passed once each to local Whisper-small CPUint8 without prompts or VAD. Transcripts recover some names/codepoints but contain substitutions, including joiner and hexadecimal labels. These are diagnostics, not a claim of perfect recognition or foreign pronunciation acceptance.
+
+NATIVE COVERAGE
+102catalog entries;100bounded cardinal providers;100complete digit tables;83nonempty letter-name/reading policies including31partial.19without conventional tables include7source gaps plus12native-reading groups. Nonempty tables are not complete alphabets.
+No cardinal provider:raj,tab. Zero unverified:sty,tkr. Out-of-range cardinals use sourced digit words when available. Numeric domains remain unchanged from57; exact ranges and terminal rules remain in multilingual-audit-102-contracts.json.
+Absent conventional tables:abq,agx,dar,fy,ku,lbe,tkr
+Native-reading groups:gu,hi,ja,kn,ko,ml,mr,ne,raj,ta,te,zh
+Explicit partial policies:uz,bn,no,fa,mni,sah,udm,ce,kum,av,krc,ady,lb,mhr,myv,da,crh,gag,tyv,nog,sty,kv,mdf,os,xal,kjh,kbd,kaa,lez,tab,inh
+The accompanying remaining-work matrix gives source-specific reasons. No invented native forms, neighboring-language ASR, or Jim foreign-language acceptance requirement.
+
+Accessible primary material did not settle the listed entries in this pass. This is a concrete bounded result, not an assertion that further primary research is impossible. Accepted .44/Test282 and preserved .57/Test295 packages are unchanged.
+
+Source regression results:Sonata163tests+24104subtests;First377tests+24047subtests. Exact packaged results are recorded in the delivery receipt.

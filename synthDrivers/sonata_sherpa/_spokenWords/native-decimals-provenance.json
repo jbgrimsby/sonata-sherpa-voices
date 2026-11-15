@@ -1,0 +1,96 @@
+{
+  "scope": "Positive ungrouped scalar decimals within0..999999: Azerbaijani1..4 and Kazakh1..5 retained fractional digits. Width selects the denominator before leading-zero numerator conversion. Signs, larger ranges and unsupported basic precision retain previous provider/fallback behavior. First rich scalar units/percent reject unsupported precision whole. Named currency interpretation is unchanged; kk uses established kz provider alias.",
+  "languages": {
+    "az": {
+      "whole": "tam",
+      "denominators": [
+        "onda",
+        "yüzdə",
+        "mində",
+        "on mində"
+      ],
+      "sources": [
+        "https://www.trims.edu.az/noduploads/book/umumtahsil-maktablarinin-6-ci-sinfi-ucun-azarbaycan-dili-tadris-dili-fanni-uzra-metodik-vasait-backup.pdf",
+        "https://www.trims.edu.az/noduploads/book/quot-riyaziyyat-quot-fanni-uzra-4-cu-sinif-ucun-darslik-2-ci-hissa-backup.pdf",
+        "https://www.trims.edu.az/noduploads/book/quot-riyaziyyat-quot-fanni-uzra-5-ci-sinif-ucun-1-ci-hissa-darslik.pdf",
+        "https://www.trims.edu.az/noduploads/book/quot-riyaziyyat-quot-fanni-uzra-5-ci-sinif-ucun-darslik-backup.pdf"
+      ],
+      "maxFraction": 4
+    },
+    "kk": {
+      "providerAlias": "kz",
+      "whole": "бүтін",
+      "denominators": [
+        "оннан",
+        "жүзден",
+        "мыңнан",
+        "он мыңнан",
+        "жүз мыңнан"
+      ],
+      "sources": [
+        "https://nationalbank.kz/file/download/7317",
+        "https://adilet.zan.kz/rus/docs/V2200030299/compare",
+        "https://kgd.gov.kz/sites/default/files/pages/prilozhenie_kaz.pdf",
+        "https://www.gishagi.kz/upload/iblock/50a/f6is4javyo62a7n1tyx6c0s2hy9q25ly.pdf",
+        "https://special-edu.kz/TEXTBOOKS/1RAZDEL/book/7.2.1/files/basic-html/page92.html",
+        "https://zhanibekov.edu.kz/media/university/faculties/materials/2-%D0%BB%D0%B5%D0%BA._%D0%91%D3%A9%D0%BB%D1%88%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D0%B4%D1%8B_%D0%BE%D2%9B%D1%8B%D1%82%D1%83_2.pdf"
+      ],
+      "maxFraction": 5
+    }
+  },
+  "qualification": "Parent primary-school/government research packet2026-10-19. Small factual maps and authored composition,not copied source prose or native listening acceptance.",
+  "extension20261019": {
+    "bounds": {
+      "wholePart": "Existing validated0..999999 coefficient and exact total amount bound; fractional numerator is its lexical digits as an integer.",
+      "azFractionDigits": 4,
+      "kzFractionDigits": 5
+    },
+    "denominators": {
+      "az": [
+        "onda",
+        "yüzdə",
+        "mində",
+        "on mində"
+      ],
+      "kz": [
+        "оннан",
+        "жүзден",
+        "мыңнан",
+        "он мыңнан",
+        "жүз мыңнан"
+      ]
+    },
+    "sources": {
+      "az": [
+        {
+          "url": "https://www.trims.edu.az/noduploads/book/quot-riyaziyyat-quot-fanni-uzra-5-ci-sinif-ucun-1-ci-hissa-darslik.pdf",
+          "pages": "85–86",
+          "evidence": "Official indexed lesson explicitly1.125,5/1000 and zero-padding examples. Character-mapped text; no inspectable screenshot/visual verification claimed; HTTP403 download was not bypassed."
+        },
+        {
+          "url": "https://www.trims.edu.az/noduploads/book/quot-riyaziyyat-quot-fanni-uzra-5-ci-sinif-ucun-darslik-backup.pdf",
+          "pages": "92,exercise4",
+          "evidence": "Official-domain indexed0.0006 reading uses spaced on mində. Full retrieval unavailable."
+        }
+      ],
+      "kz": [
+        {
+          "url": "https://www.gishagi.kz/upload/iblock/50a/f6is4javyo62a7n1tyx6c0s2hy9q25ly.pdf",
+          "pages": "12/paragraph49;17/paragraph68",
+          "evidence": "State institute duplicate of Ministry order335/registration30299. Parent visually verified direct0.625meter and explicit zero-tenths retention1.0."
+        },
+        {
+          "url": "https://special-edu.kz/TEXTBOOKS/1RAZDEL/book/7.2.1/files/basic-html/page92.html",
+          "pages": "printed90",
+          "evidence": "State educational institution lesson:8.431,0.563 and zero whole part."
+        },
+        {
+          "url": "https://zhanibekov.edu.kz/media/university/faculties/materials/2-%D0%BB%D0%B5%D0%BA._%D0%91%D3%A9%D0%BB%D1%88%D0%B5%D0%BA%D1%81%D0%B0%D0%BD%D0%B4%D0%B0%D1%80%D0%B4%D1%8B_%D0%BE%D2%9B%D1%8B%D1%82%D1%83_2.pdf",
+          "pages": "13–14",
+          "evidence": "Parent visually verified thousandths, four-place108.0703 and five-place215.00081 exercises; not a national orthography-standard claim."
+        }
+      ]
+    },
+    "policy": "Retain fraction width before integer conversion:005 is five thousandths,050 is fifty thousandths. All-zero fractions are deliberately composed in this representation-preserving product policy, not claimed direct zero-thousandths attestation. Named money unchanged; no rounding/rescaling or exponent/recurring-decimal support. Azerbaijani fifth-place spacing remains withheld. Other basic-provider fallback remains unchanged. Native listening approval unclaimed."
+  }
+}

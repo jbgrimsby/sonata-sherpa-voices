@@ -1,0 +1,69 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-yao",
+  "sample_rate": 24000,
+  "digits": {
+    "4": {
+      "word": "ncece",
+      "bytes": 79720,
+      "sha256": "1cb51dd651c460a2ae39e5baf74ac846ae37dd2e258ff81465e0516f2b5ee019",
+      "generatedSourceSHA256": "8606a02d490a3dcae248da5a33991f13c9976f45c6463b3868c0fb5bb6c405d4",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 18479
+    },
+    "5": {
+      "word": "nsaano",
+      "bytes": 108524,
+      "sha256": "834b0cb8f11c86b0a95454fc6b3b4aceb736419a253230de068ed38debe52023",
+      "generatedSourceSHA256": "8606a02d490a3dcae248da5a33991f13c9976f45c6463b3868c0fb5bb6c405d4",
+      "sourceStartFrame": 25919,
+      "sourceEndFrame": 51599
+    },
+    "9": {
+      "word": "nsaaná ncece",
+      "bytes": 143468,
+      "sha256": "b38f9d63f46938a965db429bf30aa2f8a4839898458b1b3cda57dcea9d08658b",
+      "generatedSourceSHA256": "8606a02d490a3dcae248da5a33991f13c9976f45c6463b3868c0fb5bb6c405d4",
+      "sourceStartFrame": 55583,
+      "sourceEndFrame": 89999
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "ffc6db7866082cf342a09a0a6ec02f86fd76991379b37fd38da5e7476c630aad",
+    "reference": {
+      "name": "sherpa-onnx/voices/yao.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/yao.wav",
+      "bytes": 255404,
+      "sha256": "7f3c9cbc4148f7ecede12fb3661c1993e3483df95b788551458a998215d387e7"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Yao-Bantu.htm",
+        "sha256": "92d1736f531d0ee5a88daf4632d7f8202f5e7eb98ebf067e1e680e53747801ae",
+        "use": "Ngunga2008Mozambique counting table,complete4/5/9only. Facts,not source book/audio."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Yao2008Mozambique table only. Complete4/5/9;bound1-3and6-8excluded. Not Tanzania table or a fabricated noun-class prefix.",
+  "qualificationSHA256": "22b61ce3bd438f9dfe3cda372ad9b6eea0ef69a0d1d06cc50fc967bc27e71516",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    4,
+    5,
+    9
+  ],
+  "unqualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    7,
+    8
+  ]
+}

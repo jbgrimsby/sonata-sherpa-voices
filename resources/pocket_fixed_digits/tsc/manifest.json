@@ -1,0 +1,72 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-tsc",
+  "sample_rate": 24000,
+  "digits": {
+    "6": {
+      "word": "tsévù",
+      "bytes": 89608,
+      "sha256": "834baabd673ece6dc8b63b2ad5d922af72a6125666b23fe4213d0e26b5391db7",
+      "seconds": 0.9329583333333333,
+      "generatedSourceSHA256": "f440de941ea5d90d60c3794d77f33cc15324fea29fe261a20b0b87a21069e458",
+      "sourceStartFrame": 20112,
+      "sourceEndFrame": 41063
+    },
+    "7": {
+      "word": "nkómbò",
+      "bytes": 91244,
+      "sha256": "729cf7dc2aa2b1cbc5424e235bf25af6bfc42f054eb7777e12b8aa744d8b7dc6",
+      "seconds": 0.95,
+      "generatedSourceSHA256": "f440de941ea5d90d60c3794d77f33cc15324fea29fe261a20b0b87a21069e458",
+      "sourceStartFrame": 41063,
+      "sourceEndFrame": 62423
+    },
+    "8": {
+      "word": "nhúnɡù",
+      "bytes": 79436,
+      "sha256": "98d76e329569483486d6c02fdb6dbaced68e8fcb3f2708bc395f8a09f70a3326",
+      "seconds": 0.827,
+      "generatedSourceSHA256": "f440de941ea5d90d60c3794d77f33cc15324fea29fe261a20b0b87a21069e458",
+      "sourceStartFrame": 62423,
+      "sourceEndFrame": 80831
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "4dd98c30dbac5305df8f74de0645baaae521d1c211ab9102a3242a9ee7e09eba",
+    "reference": {
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/tso.wav",
+      "sha256": "9606e461176199b3dc57b5c388cf3074c3c4af7548abe5067b56fc6b04bf5f7a"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Tswa.htm",
+        "sha256": "6a457fd7066c35c471dd3e5f44ca048b0fbf2c78d3d34f7afa6109e83b517067",
+        "use": "Original Tswa decimal table,not its separate quinary table or Tsonga counts."
+      }
+    },
+    "conditioningISO": "tso",
+    "synthesisISO": "tsc"
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Tswa original decimal-table complete6-8only. Tswa selector and ordinary production frontend with Tswa words. Licensed Tsonga reference used only for a stable fixed counting voice;not Tsonga lexical substitution. Original Tswa reference,source banks and ordinary selected-bank speech unchanged.5/9remain acoustically uncertain;1-4are bound roots and0unsourced.",
+  "qualificationSHA256": "84c68baee63428e55b6d9759b74062b8aefbb46281e195faa2b40118a6f13fa6",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    6,
+    7,
+    8
+  ],
+  "unqualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    9
+  ]
+}
