@@ -1,0 +1,21 @@
+Flock Speech inference helpers, copyright 2026 Flock Speech, Apache-2.0.
+Source: https://github.com/flockspeech/flockspeech/tree/70f803ee581942985b9264112acf9e89decab332
+Original src/flockspeech/engine.py SHA256:
+97db459212c4f9dc90faffc4da59563b3f90cb07803928d1a2aaa5537a7a5e8f
+Original src/flockspeech/text.py SHA256:
+85f9b7c1933a0c80b5ce203aefd8aad2e65a52e01635f741ee25b472d24d9335
+
+Sonata changes: a four-entry bound on the ISTFT envelope cache, plus a separate
+adapter providing bounded allocation, cooperative cancellation, the existing
+shared eSpeak lease, model profiles and queue integration. Source line endings
+may be normalized by Git. The original LICENSE and NOTICE are retained here.
+Only inference/token helpers are bundled. No Junco or Goldfinch model weights,
+wheel, logos, artwork, Torch, or new runtime installation are included.
+Downloaded Junco weights/configuration carry their Apache-2.0 notice and the
+Vocos weights carry Charactr Inc.'s MIT notice in the installed model folder.
+
+The scoped Paradee IPA symbol aliases follow hexgrad/misaki (Apache-2.0):
+https://github.com/hexgrad/misaki/blob/d67010ea49951087bd93e86a24f48f877edb2425/misaki/espeak.py
+The same Apache-2.0 licence text is included in LICENSE. English Paradee keeps
+the existing MisakiSharp frontend and its original notices. eSpeak lifetime
+and pronunciation remain scoped to Sonata's existing GPL-covered facilities.

@@ -2,7 +2,7 @@
   "stage": "Unpackaged source after Sonata54/First292",
   "bounds": [
     1,
-    9999
+    999999999999
   ],
   "script": "Cyrl",
   "compositionSource": {
@@ -23,6 +23,13 @@
   "unicodePolicy": "Finite listed LatinI typographic palochka encoded Cyrillic smallӏU04CF,asacceptedLezgin digit data;no blanket source/OCRtransliteration.",
   "independentDigitTableUnchanged": true,
   "nativePronunciationAccepted": false,
-  "withheld": "10000+compound scale coefficient rules,otherdialects,signs,fractions,ordinals. Exact10000sourcefact is not enough to enable allhighernumbers.",
-  "dataPolicy": "Small factual mappings and independently authored rules only;no full dictionaries/books or prose bundled."
+  "withheld": "Selected ordinary1..999999999999 uses qualified native named scales and unchanged vigesimal lower groups; zero remains digit fallback, signs/cases/trillion/semantic grammar unowned.",
+  "dataPolicy": "Small factual mappings and independently authored rules only;no full dictionaries/books or prose bundled.",
+  "sonataLezginFamily20261105": {
+    "unsignedMin": 1,
+    "unsignedMax": 999999999999,
+    "facts": "lezgin-ordinary-whole-facts.json",
+    "scope": "Selected literary Lezgin named scales; old1..9999/vigesimal/teens retained. Exact-token final1/2 shortening before scale noun and million joins are declared productive inference; direct milliardni keeps d. No new zero/sign/case/semantic/native/model acceptance."
+  },
+  "stageQualification": "Historical lower-only source stage; current qualified named scales are described by sonataLezginFamily20261105 and lezgin-ordinary-whole-facts.json."
 }

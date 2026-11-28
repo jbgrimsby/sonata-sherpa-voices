@@ -1,0 +1,27 @@
+Sonata lightweight ONNX adapters
+
+Klein Flash inference contract: Klein ML and contributors, Apache-2.0.
+Model/export snapshot 0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c:
+https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash
+Sonata implements the published duration expansion, full 128-value style and
+encoder/decoder interface using its existing native Misaki and IPA frontends.
+
+Apptor German inference/filter contract: apptor and contributors, Apache-2.0.
+https://huggingface.co/apptor/apptor-tiny-tts/tree/0b6962273a1d6618f250cdbd621b56ba04b62cef
+Kernels and trailing-noise fade in apptor_engine.py adapt speak.py, SHA256
+6886c44044f34f14ff85ceacb9357668e8e7887f7698a230b76b014ffe462ac6.
+tiny-voca architecture/text frontend: n4ze3m and contributors, Apache-2.0.
+https://github.com/n4ze3m/tiny-voca
+
+Sonata modifications: bounded CPU runs and allocations, cooperative/native
+cancellation, shared graph ownership for Klein's language variants, verified
+upstream downloads, private frontend namespace, driver/manager integration.
+Apache-2.0 text: inflect-Apache-2.0.txt in this directory.
+
+This notice covers bundled adapter code, not a claim of independently cleared
+model-training or voice rights. Weights and Apptor's minimal frontend files are
+not bundled. User-initiated pinned publisher downloads include their original
+licences/cards. Model/data provenance and terms remain in catalog Details and
+the downloaded SONATA-SOURCE-NOTICES.txt. Apptor's Vocos weights are declared
+MIT; Qwen3-TTS synthetic voices Apache-2.0; Common Voice texts CC0. Klein's
+publisher declares Apache-2.0 with FineWeb/FineWeb-2 ODC-By data notices.

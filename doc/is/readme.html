@@ -25,16 +25,17 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
-<p id="translation-review-status">Yfirferð þýðinga: fyrri hollensk og tyrknesk framlög halda tilvísunum til yfirferðar móðurmálstalenda. Ný viðbót við skjöl fyrir 2026.3 er unnin með hjálpartólum og hefur ekki enn verið yfirfarin af móðurmálstalendum. Aðrar þýddar handbækur eru áfram betaþýðingar; enska handbókin gildir ef orðalag er ólíkt.</p>
-<p id="multilingual-update">Fjöltyngd uppfærsla: tamílskar/kannada-samsetningar, örugg tímaleg afhending og skýr enskur A-framburður. <a href="../en/multilingual-driver-update.html">Breytingar, þekjumörk og afturhvarf fjöltyngda rekilsins (enska)</a></p>
-<p id="silero-character-number-coverage">Stafa- og talnaþekja Silero: sumir óvenjulegir stafir nota heimildastuddar lýsingar í stað upprunalegra erlendra hljóða eða venjulegra stafanafna. Innfædd núllorð eru enn ósannprófuð fyrir síberíska tatörsku og tsakhur. Aðeins meðan gögnin vantar les uppsett ensk rödd eða tímabundið eSpeak tölur með núlli; textinn í kring og valin rödd varðveitast. Sannprófuð innfædd tölustafagögn hafa forgang. Sjálfvirkar tal- og auðkenningarprófanir eru ekki samþykki fyrir móðurmálsframburði.</p>
+
 
 <main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Notendaleiðbeining</h2>
 <p><strong>Tileinkað hinni látnu Raquel Vega. Þín er sárt saknað.</strong></p>
+<p><strong>Þróunarútgáfa:</strong> Þessi handbók lýsir samþykktum breytingum sem eru í undirbúningi fyrir 2026.4. Útgefin útgáfa er 2026.3; sumar aðgerðir hér að neðan eru ekki í henni. Sjá <a href="#whats-new-2026-4">Nýtt fyrir 2026.4</a> um muninn.</p>
+<p id="translation-review-status"><strong>Yfirferð þýðinga:</strong> Fyrri viðurkenningar fyrir yfirferð hollensku og tyrknesku af móðurmálshöfum haldast. Nýjustu skjalabreytingarnar eru þýddar og yfirfarnar af aðstoðarforriti, ekki móðurmálshöfum. Enski textinn er ráðandi ef orðalag er ólíkt.</p>
 <p>Velkomin á Sonata Sherpa Voices. Þessi viðbót gefur NVDA notendum fjölbreytt úrval röddar sem keyra á eigin tölvum, frá hrað röddum sem henta daglegu skjálesara notkun til hágæða röddum fyrir samfellda lesingu. Það gerir þér einnig kleift að búa til Pocket röddur úr upptökum eftir vali.</p>
 <p>Sonata inniheldur aðgengilegan fyrirmyndastjóra, Pocket röddastjóra, sjálfstæða hraða- og höggstjórn, sjálfkrafa tungumálsskiptingu og sérstakan talhjálpar sem er hannaður til að halda NVDA viðbrögð.</p>
+
 <p>Eftir að módel hefur verið hlaðið niður, er öll tala gerð á staðnum og þarf ekki að hafa internet tengingu. Net tenging þarf aðeins til að skoða módelkatalóginn, hlaða niður módel og forsýningar, fá Pocket röddir eða setja upp valfrjálsan AI endurreisnarefni.</p>
 <h2>Þörfin</h2>
 <ul>
@@ -45,6 +46,7 @@ li { margin: .3rem 0; }
 </ul>
 <p>Hraðari eða minni gerðir eru yfirleitt betri fyrir lyklaborðshæfingu, samræðubreytingu og annað gagnvirkt skjálesaraverk. Stærri gerðir hljóma kannski betur en geta tekið lengri tíma að byrja að tala, sérstaklega á eldri vinnubreytingi.</p>
 <p>Þessi viðbætur var þróað og prófað á eldri tölvu. Jafnvel á því kerfi voru stærri gerðir eins og Pocket nægilega viðbrögð til hversdagslegs notkunar NVDA. Framkvæmd er breytilegt eftir tölvu og rödd, svo prófaðu gerðir sem hafa áhuga á þér frekar en að gera ráð fyrir að stærri gerð verði of hæg.</p>
+<p id="cpu-runtime-compatibility">Phonon og Pocket Small/Very small velja sjálfkrafa fínstillt eða almennt x64 keyrsluumhverfi eftir örgjörvanum. Ekki þarf að sækja líkan eða klóna rödd aftur; hraðinn fer eftir tölvunni.</p>
 <h2>Að setja upp viðbætur</h2>
 <ol>
 <li>Opnuðu <code>.nvda-addon</code> pakka.</li>
@@ -68,9 +70,6 @@ li { margin: .3rem 0; }
 <li>Ef rödd breytingar krefjast endurbyrjunar, spyr Sonata hvort NVDA ætti að endurbyrja. Veldu já til að gera nýjar gerðir til boða strax.</li>
 </ol>
 <p>Í lista á fáanlegum módelum kemur fram hve mörg módel eru nú sýnd og heildarnúmerið í skráinni.</p>
-<section id="hosted-models"><h3>Silero-, Ito-, STEER-, SupraTTS- og AuroraTTS-líkön hýst sérstaklega</h3><p>Þessi líkön eru sett upp með venjulegum niðurhalsaðgerðum raddstjórans án Hugging Face-reiknings. Skráin notar útgáfumerktar líkanaskrár sem Sonata hýsir á GitHub og athugar safnið og hverja skrá. Vægi líkana eru sótt sérstaklega og fylgja aldrei viðbótinni.</p><p>STEER hefur 200 fastar enskar raddir, Ito aðskilin karl- og kvenlíkön, SupraTTS og AuroraTTS hvort sína föstu ensku rödd. Þessi líkön bjóða ekki raddklónun. Silero hefur aðskildar tungumálafærslur sem deila hljóðlíkansskrám eftir þörfum. Fyrirliggjandi inntaksvinnsla, afturköllun og valfrjáls varðveisla hlaðinna líkana gilda.</p><p>Líkön hafa sérstök leyfi. Skoðið Upplýsingar (Details) hvers líkans fyrir niðurhal eða notkun; niðurhalið inniheldur einnig viðeigandi tilkynningar.</p></section>
-<section id="phonon-31m"><h3>Phonon 31M English</h3><p>Phonon 31M English er í Phonon-fjölskyldunni. Opinbera Q8-líkanið og eina sjálfgefna rödd þess eru sótt beint úr opinbera gagnasafninu án reiknings, með sannprófun stærðar og gátsummu. Innbyggða Rust-keyrsluumhverfið streymir hljóði um fyrirliggjandi hjálparferli, textavinnslu, afturköllun og valfrjálsa varðveislu hlaðinna líkana Sonata. Þessi Windows-útgáfa krefst örgjörva af x86-64-v3/AVX2-gerð. Hún bætir hvorki við skýjaklónun né aðskildum aðgangstakmörkuðum 40M-líkönum og kemur ekki í stað Pocket-líkana eða bakenda.</p></section>
-<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>Noa Hebrew er undir VITS / Piper fyrir hebresku (Ísrael). Upprunalega hljóðlíkanið og samsvarandi renikud-framburðarframendi eru sótt úr opinberum gagnasöfnum án reiknings, með sannprófun stærðar og gátsummu. Þetta er viðbótarhebreskur rödd, ekki staðgengill SASPEECH; raddirnar halda ólíkum framburðarframendum. Noa notar fyrirliggjandi tölu- og stafavinnslu, vararödd fyrir innskotna ensku, afturköllun og valfrjálsa varðveislu hlaðinna líkana. Enski LJSpeech-talandi upprunalega líkansins er ekki í þessum hebreska prófíl. Gæði móðurmálsframburðar hafa ekki verið metin sjálfstætt.</p></section>
 <h3>Að finna fyrirmynd</h3>
 <p>Í flokknum Hægt að hlaða niður röddum eru þrjár leiðir til að þrengja upptalinn:</p>
 <ul>
@@ -99,6 +98,17 @@ li { margin: .3rem 0; }
 <li>Ýttu á Escape til að loka raddstjóranum.</li>
 </ul>
 <p>Setja upp eða afsetja verður sjálfgefið hnapp eftir valdu líkanum.</p>
+<h3 id="warm-model-retention">Halda líkönum tilbúnum til skipta</h3>
+<p>Varðveisla líkana í minni er valfrjáls og sjálfgefið óvirk. Hún heldur nýlega notuðum óvirkum líkönum hlaðnum og notar meira minni fyrir hraðari skipti.</p>
+<ol>
+<li>Opnaðu <strong>Sonata Sherpa Voice Manager</strong> úr Verkfæri-valmynd NVDA.</li>
+<li>Veldu <strong>Varðveita líkön í minni</strong> við hlið Loka. Í enska glugganum fer Alt+W á þennan hnapp.</li>
+<li>Merktu við <strong>Halda ónotuðum líkönum í minni fyrir hraðari skipti</strong>.</li>
+<li>Stilltu <strong>Fjölda óvirkra líkana til varðveislu</strong>. Upphafsgildi er 1; virka líkanið telst ekki með, þannig að 1 leyfir það virka og eitt óvirkt.</li>
+<li>Veldu Í lagi. Stillingin er vistuð og send hjálparferlinu; sé ekki hægt að beita henni strax tekur hún gildi við næstu hleðslu líkans.</li>
+</ol>
+<p>Fjöldinn getur verið 1–16. Eldri óvirk líkön eru losuð fyrst. Veldu eftir lausu minni; stærðir líkana eru mjög mismunandi. Stillingin setur ekki upp líkön, heldur ekki öllum uppsettum líkönum hlaðnum og breytir ekki Rödd, Afbrigði eða Mælanda.</p>
+<p id="same-voice-preparation">Þegar varðveisla er virk getur Sonata líka undirbúið næsta tungumálalíkan í biðröð og myndað einn væntanlegan talkafla meðan núverandi hljóð spilar. Sjá takmarkanir í <a href="#language-switching">Sjálfvirk tungumálaskipti</a>. Þegar slökkt er á varðveislu er ekki hægt að undirbúa annað líkan, en Sonata getur samt undirbúið næsta hluta í biðröðinni með sömu rödd. Þetta á bæði við um venjulegt tal og Lesa allt. Aðeins texti sem NVDA hefur þegar sent er notaður; því getur enn orðið töf við myndun fyrsta hlutans eða síðari framsagnar sem hefur ekki enn verið send. Aðeins einn hluti fram í tímann er undirbúinn og þegar hætt er við er hljóði hans hent án þess að færa lesstöðumerkin áfram.</p>
 <h2>Úttöku á talmynd</h2>
 <p>Þú getur fjarlægð módel úr báðum flokkum röddastjóra.</p>
 <p>Frá uppsettum röddum ýtirðu á Alt+V til að snúa aftur til uppsettar röddalista:</p>
@@ -125,20 +135,21 @@ li { margin: .3rem 0; }
 <li>Veldu <strong>Sonata Sherpa Voices</strong>.</li>
 <li>Veldu OK.</li>
 </ol>
-<p>Þú getur síðan valið módelinn og hátalarinn úr ræðu stillingum NVDA eða úr synthesizer stillingar hringinn.</p>
+<p>Þú getur síðan valið líkanið og mælandann í talstillingum NVDA eða í stillingahring talgervilsins.</p>
 <h2>Að skilja rödd, breytingar og talsmaður</h2>
 <p>Sonata hópar tengd settum módelum svo að stjórnun NVDA sé stjórnað.</p>
 <ul>
-<li><strong>Rödd</strong> velur fyrirmyndasamband, svo sem Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect eða Supertonic.</li>
+<li id="voice-selection"><strong>Rödd</strong> — Velur uppsettan raddhóp: fjölskyldu, tungumál, lesara eða kynslóð, eftir líkaninu.</li>
 <li><strong>Þættindi</strong> velur tiltekinn tungumál, sniðútgáfu, gæðastöðu, sniðtypi eða hljómgæðulausni innan þessarar fjölskyldunnar.</li>
 <li>Talandi (Speaker) velur eina af röddum valins afbrigðis. Fyrir Pocket nær það til uppsettra og klónaðra raddbanka.</li>
 </ul>
 <p>Nánar færslur eru háðar því sem þú hefur sett upp. Að breyta rödd getur breytt fyrirliggjandi útfærslum og að breyta útfærslum getur breytt fyrirliggjandi talsmönnum.</p>
-<p id="pocket-english-sizes">Pocket English er ein líkanauppsetning með Big, Small (6.9M) og Very small (1.9M), sem deila lista uppsettra talenda. Klónun notar kóðara Big einu sinni; Small og Very small reikna og skyndivista eigin skilyrðingargögn eftir þörfum. Minni afbrigðin krefjast x86-64-v3-örgjörva. Eldri banki með vistað ástand án endurheimtanlegrar ívafningar verður að endurgerast úr upprunalegu upptökunni áður en minni afbrigðin geta notað hann; Big styður áfram vistað ástand. Aðrar Pocket-færslur í skránni eru sérstakt raddval, ekki ensk afbrigði.</p>
+<p><strong>Pocket English</strong> býður upp á fimm afbrigði í einni líkanuppsetningu, sem deilir einum lista yfir uppsetta raddbanka. <strong>Big</strong> notar staðlaða apríl umbreytingu og upprunalega afkóðara. <strong>Big Fast</strong> notar fínstilltu apríl umbreytinguna okkar og upprunalega afkóðarann. <strong>Big Very Fast</strong> notar sömu fínstilltu umbreytingu með FastDec. <strong>Small</strong> (6,9M) og <strong>Very small</strong> (1,9M) eru einnig fáanlegar. Allir þrír Big valkostirnir nota apríl kynslóðina, ekki mismunandi ensku eftirlitsstöðvar. Núverandi Big Fast val halda þeirri auðkenni og upprunalega afkóðaranum; Very Fast er sérstakt val. Klónun keyrir einu sinni; smærri afbrigðin afla og vista samhæf raddgögn þegar þörf krefur. Innfæddur keyrslutími þeirra er valinn sjálfkrafa fyrir örgjörvann, heldur fínstilltu útgáfunni á hæfum tölvum og notar grunnlínu x64 útgáfu á eldri studdum örgjörvum. Eldri banka með vistað ástand án endurheimtanlegrar innfellingar verður að endurbyggja frá upprunalegri upptöku áður en smærri afbrigði geta notað hann; öll þrjú Big afbrigðin halda stuðningi við vistað ástand. Aðrar Pocket vörulistafærslur eru aðskildar raddvalkostir, ekki ensk afbrigði.</p>
+<p id="pocket-fastdec">Enska Big Very Fast, Small og Very small nota hraðvirkari FastDec hljóðafkóðarann. Small notar einnig innfædda Q8 nákvæmni til að draga úr minnisnotkun; Very small er áfram ókvantað. Big og Big Fast halda upprunalegum afkóðarum sínum. Tveir fínstilltu Big valkostirnir deila líkanargröfum sínum þar sem skráarkerfið styður harða tengla; annars eru staðreynd afrit notuð. Uppfærsla á viðbótinni setur upp eða endurheimtir nauðsynlegar afkóðaraskrár á staðnum: ekki þarf að hlaða niður eða búa til óbreyttar módelskrár, upptökur, raddbanka og vistuð val fyrir mismunandi afbrigði.</p>
 <p id="pocket-variant-bank-selection">Hvert enskt Pocket-afbrigði man eigin raddbanka í stillingaprófíl NVDA. Þetta er viljandi: banki getur verið áreiðanlegur með einu afbrigði en síður með öðru. Við fyrstu notkun án vistaðs vals erfist samhæfi bankinn sem nú er valinn; eftir það endurheimtir afbrigðið eigin vistaða banka þegar aftur er skipt. Breytið hverju vali með talandastýringunni; ekki þarf að klóna sömu rödd sérstaklega fyrir hverja líkanastærð.</p>
-<p id="pocket-small-reliability">Áreiðanleiki Small og Very small ræðst af raddbankanum, ekki aðeins líkanastærð. Sumir bankar virka vel; aðrir geta sleppt eða endurtekið orð, valdið óvæntum hreim eða óstöðugu tali. Góður árangur með Big tryggir ekki sama árangur með minni afbrigðum; lengd upptöku ein og sér spáir ekki fyrir um samhæfi. Hlustið á dæmigerðan lestur og leiðsögn með hverjum banka og afbrigði. Prófið annan banka eða Big ef minna afbrigði er óáreiðanlegt. Minni afbrigðin eru valfrjáls.</p>
+<p id="pocket-small-reliability"><strong>Áreiðanleiki Small og Very small:</strong> Niðurstöður ráðast af raddbankanum, ekki aðeins stærð. Sumir virka vel; aðrir geta sleppt eða endurtekið orð, gefið óvæntan hreim eða óstöðuga framsetningu. Banki sem virkar með Big tryggir ekki hið sama með minni afbrigðum og lengd upptöku ein og sér spáir ekki samhæfni. Hlustaðu á dæmigert lesefni og leiðsögn með hverjum banka og afbrigði. Sé lítið afbrigði óáreiðanlegt, prófaðu annan banka eða Big eða Big Fast. Minni afbrigðin eru áfram valfrjáls.</p>
 <p id="maintenance">Við uppsetningu eða uppfærslu viðbótar athugar Sonata breyttar útgáfur, nauðsynlegar íhlutaútgáfur og skylduskrár sem vantar í uppsett skráarlíkön. Nauðsynlegar uppfærslur birtast í venjulega raddstjóranum. Hafnaðar eða misheppnaðar uppfærslur bíða áfram; niðurhal merkir ekki ófullkomna uppsetningu sem uppfærða. Pocket-bankar og frumupptökur varðveitast; undirbúin skipti halda fyrra líkani til afturhvarfs. Nettenging og nægt laust pláss eru nauðsynleg. Endurræsið NVDA eftir uppfærslurnar.</p>
-<p id="retention">Uppsetning allra þriggja ensku stærðanna heldur þeim ekki öllum í minni. Fyrirliggjandi varðveislustilling stýrir fjölda óvirkra líkana sem haldast hlaðin. Fylgiskrár talandaskilyrðingar eru falin mynduð gögn, ekki aukatalendur; skipti, endurnefning eða eyðing banka ógildir eða fjarlægir afleiddar skrár. Upprunalegar WAV-upptökur eru aldrei talandafærslur.</p>
+<p>Að setja upp öll ensk afbrigði geymir ekki hvert afbrigði í minni. Núverandi varðveislustilling fyrir heitt líkan stjórnar hversu mörg óvirk gerðir eru áfram hlaðnar. Viðbótarskrár sem notaðar eru til að aðlaga raddbanka eru falin, sjálfkrafa mynduð gögn, ekki aukaraddir. Að skipta út, endurnefna eða eyða raddbanka ógildir eða fjarlægir þessar afleiddu skrár. Uppruna WAV upptökur birtast aldrei sem uppsettar raddir.</p>
 <p id="prepare">Með varðveislu líkana virka getur Sonata undirbúið næsta uppsetta tungumálalíkan úr tali sem NVDA hefur þegar sett í biðröð. Undirbúningur hefst eftir núverandi talmyndun meðan biðminnishljóð spilar, notar fyrirliggjandi varafjölda, breytir hvorki valinni rödd né talanda og sækir aldrei líkan. Stillingin er sjálfgefið óvirk. Skipti geta enn tafist ef næsta tungumál var ekki þekkt nógu snemma; afturköllun fleygir úreltri niðurstöðu, þótt innbyggða hleðslan geti þurft tíma til að ljúka.</p>
 <p id="lookahead">Fyrir hæfan næsta tungumálahluta getur Sonata einnig myndað tal meðan á þessari spilun stendur í stað þess að bíða eftir skiptum. Aðeins einn komandi hluti er myndaður fyrirfram; hann er hvorki spilaður né tilkynntur of snemma. Framtíðarhljóð hefur föst minnismörk og er fleygt við afturköllun. Stærri hlutar eða yfirfullt biðminni nota venjulega talmyndun eftir þörfum. Þetta getur minnkað myndunartöf við líkanaskipti, en fjarlægir ekki þögn í hljóðinu og tryggir ekki að sérhver næsti hluti verði tilbúinn.</p>
 <p id="indexes">Fyrsta staðsetningarmerki Lesa allt er tilkynnt þegar tal þess í biðröð byrjar; önnur merki nota núverandi spilunarmörk tals/líkana í stað þess að öll bíði loka fjöltyngdu rununnar. Þetta varðveitir viljandi textahópun og fyrirframmyndun. Merki innan eins sameinaðs talblokks bíða enn loka blokksins; þetta er ekki orð-fyrir-orð eða hljóðsýnisnákvæm rakning.</p>
@@ -155,7 +166,7 @@ li { margin: .3rem 0; }
 <li>Hægt er að stjórna útgáfu Sonata.</li>
 </ul>
 <p>Mjög há hlutfall getur dregið úr skýrum skilningi.</p>
-<h2>Sjálfvirk tungumálsskipting</h2>
+<h2 id="language-switching">Sjálfvirk tungumálaskipti</h2>
 <p>Sonata styður NVDA tungumál-breytingar fyrirskipanir í skjölum þegar NVDA <strong>Sjálfvirk tungumálsskipting</strong> valkostur er virkur.</p>
 <p>Fyrir hverja tungumálsskipti reynir Sonata eftirfarandi:</p>
 <ol>
@@ -165,8 +176,17 @@ li { margin: .3rem 0; }
 </ol>
 <p>Þegar skjalið snýr aftur til upprunalegu tungumálsins, snýr Sonata aftur til handtekna valið rödd. Þessar tímabundnar breytingar skipta ekki út rödd og Variant sem sýndar eru í Ræða stillingum.</p>
 <p>Tölvun er tilraunaleg vegna þess að framburður í öllum styðjuðum tungumálum hefur ekki verið metinn af höfundum viðbótarins. Akstjóri ætti að velja rétt tungumálsleið, en gæði og framburður fer samt eftir valiðum módeli.</p>
-<p>Valkosturinn NVDA <strong>Treystaðu málinu þegar þú vinnur með stafi og táknum</strong> Að slökkva henni á ekki að leiða Sonata til að missa tal.</p>
+<p>Skiptin fylgja tungumálaupplýsingum frá NVDA; þau greina ekki almennt öll tungumál í ómerktum texta. Rangar eða engar tungumálamerkingar geta valdið óvæntu vali. Framburður og raddgæði líkansins eru aðskilin frá skiptikerfinu; að samþykkja inntakstungumál tryggir ekki náttúrulegan framburð hvers orðs.</p>
 <p id="latin-fallback">Sum líkön geta ekki borið fram latneska stafi inni í texta eigin tungumáls. Á þessum takmörkuðu inntaksleiðum heldur Sonata innfædda textanum hjá sínu líkani og sendir latneska hluta til valinnar grunnraddar ef hún getur; annars hæfrar uppsettrar enskrar raddar, annarrar hæfrar uppsettrar raddar eða eSpeak NVDA. Þetta breytir ekki vistaðri rödd, sækir ekkert líkan og fjarlægir ekki fyrirframmyndun. Framburður ræðst áfram af líkaninu; samþykkt latneskt inntak tryggir ekki réttan enskan framburð.</p>
+<h3>Stafir, tölur og texti sem ekki er studdur</h3>
+<p>Sonata undirbýr studda stafi og tölur fyrir líkön sem þurfa töluð orð. Þekjan fer eftir tungumáli og segð; hún er ekki fullkomin fyrir alla Unicode-stafi, dagsetningar, gjaldmiðla eða talnasnið. Sumir óvenjulegir stafir hafa heimildastudd lýsandi heiti fremur en hefðbundin stafanöfn. Ráði núverandi vinnsluleið ekki við atriði getur uppsett vararödd eða tímabundið eSpeak lesið það og snúið aftur að völdu líkani.</p>
+<p>Í síberísk-tatarískri og tsakhur-vinnslu Silero eru innlend orð fyrir núll enn óstaðfest. Meðan gögn vantar notar tala með núlli uppsetta enska rödd eða tímabundið eSpeak; umlykjandi innlendur texti og vistað val haldast. Staðfest innlend tölustafagögn hafa forgang.</p>
+<p>ViFastTts heldur víetnömskum texta og talnaorðum í víetnamska framhlutanum. Greindir enskir kaflar utan hans nota fyrst uppsetta enska rödd, eða enskt eSpeak ef hentugt líkan vantar. Annar óstuddur texti notar núverandi endurheimtarleið fremur en að stöðva Lesa allt. Þetta lofar ekki fullkominni enskugreiningu eða þýðingu.</p>
+<h3>Africa TTS Big Fast</h3>
+<p id="africa-english-dictionary">Afríska líkanið notar einnig samsetta orðabók fyrir studd ensk orð og orðasambönd sem blandað er inn í afrískt tungumál. Þeir halda sig í valinni afrísku röddinni; engin ensk fyrirmynd er nauðsynleg. Óskráð orð halda venjulegum framburði. Samsvörun nær ekki yfir greinarmerki, nýjar línur eða aðskilda talþætti og tryggir ekki réttan framburð fyrir hvert nafn eða lánað orð.</p>
+<p id="africa-tts-workflow">Africa TTS Big Fast deilir einni gerð og kóðara í 92 afrískum tungumálaafbrigðum. Hver hefur sína upphafsrödd og raddsafn; veldu tungumálið í Pocket stjórnandanum fyrir klónun. Raddbankar fyrir Pocket English eru áfram aðskildir. Framburðar- og stöðvunarstillingar eru fyrirmyndarsértækar. Valin afbrigði nota meðfylgjandi raddupptökur fyrir annars óáreiðanlegar sjálfstæðar tölur, lesa tölustaf fyrir tölu og varðveita fremstu núll. Sum afbrigði eru aðeins með tölustöfum að hluta: ef einhver stafur er ekki tiltækur notar heila talan afturköllun frekar en að missa hluta af gildi sínu. Bókstafa- eða tölulestur sem vantar fylgir tengitungumáli NVDA, með samsvarandi uppsettri rödd eða tímabundið eSpeak. Ef nauðsynlegur lestur eða rödd er ekki tiltæk, reynir Sonata studda grunntungumálið og síðan ensku. Innfæddur lestur hefur forgang. Átta afbrigði búa einnig til afmörkuð innfædd talningarorð í venjulegum textagreinum. Venjulegt tal heldur valinni rödd þinni. Valin Hausa og Yoruba stafanöfn nota samnýttar upptökur eingöngu við bergmál eða stafsetningu, ekki fyrir venjuleg eins bókstafs orð. Þetta er ekki full þekja fyrir tölur eða stafróf. Fyrirmyndarskilmálar eru áfram í <strong>Upplýsingar</strong>.</p>
+<h3>Ghana Nano Twi</h3>
+<p><strong>Ghana Nano Twi</strong> er undir <strong>Matcha</strong> fyrir twi (Gana). Eitt niðurhal hefur fasta rödd með <strong>4 skrefa</strong> (sjálfgefnu) og hraðara <strong>2 skrefa</strong> afbrigði. Tölustafir eru lesnir hver fyrir sig á twi; þetta er ekki fullkomin málfræði talna, dagsetninga eða gjaldmiðla. Stakir innlendir stafir fá hljóðfræðilegan lestur fremur en staðfest hefðbundin stafanöfn. Skilmálar og tilkynningar eru í <strong>Upplýsingum</strong> og sóttri líkanamöppu.</p>
 <h2>Hægt er að nota vönduð rödd</h2>
 <p>Pocket Voice Manager birtist aðeins eftir að samhæfan PocketTTS líkan hefur verið sett upp og NVDA hefur kynnst af nýju.</p>
 <p>Til að opna hana:</p>
@@ -175,23 +195,41 @@ li { margin: .3rem 0; }
 <li>Opið Ákvæði, svo stillingar.</li>
 <li>Veldu <strong>Sonata Pocket Voice Manager</strong> úr flokklistanum.</li>
 </ol>
-<p>Flokkurinn inniheldur fjórar hnappur:</p>
+<p>Veldu uppsett Pocket-<strong>Tungumál</strong> til að vinna með. Flokkurinn hefur einnig fjóra hnappa:</p>
 <ul>
-<li><strong>Að bæta við rödd</strong> opnar matseðil til að taka upp sýnishorn, velja hljóð skrá eða endurbyggja rödd úr gögnum.</li>
-<li><strong>Fáðu rödd.</strong> sýnir fyrirsjá og setur upp niðurhalslega enska röddasjóði.</li>
-<li><strong>Stjórna uppsettum röddum</strong> sjá fyrirsjá, breyta nafni og eyða Pocket Voice.</li>
-<li><strong>Áherslur</strong> Stýrir Pocket kynslóð hegðun.</li>
+<li><strong>Að bæta við rödd</strong> opnar valmynd til að taka upp sýnishorn, velja hljóðskrá eða endurgera raddir úr möppu.</li>
+<li>Sækja raddir notar tungumálið sem þegar er valið í Pocket-stjóranum. Upptökur þekktra lesara eru flokkaðar saman; eina upptöku má velja beint en opna þarf grein lesara með margar upptökur. Notaðu Til baka og Næsta til að fletta. Óþekktir lesarar eru sérflokkur. Uppruni, leyfi og takmarkanir sjást í upplýsingum. Tungumál án uppsetts samhæfs líkans eru varðveitt í gögnunum en ekki sýnd. Forskoðun og uppsetning eru á upptökum, ekki lesaragreinum. Samsvarandi uppsett líkan er valið sjálfkrafa; enginn annar tungumála- eða líkanavalgluggi er til staðar.</li>
+<li><strong>Stjórna uppsettum röddum</strong> gerir þér kleift að forskoða, endurnefna og eyða Pocket-röddum.</li>
+<li><strong>Færibreytur</strong> stillir hvernig Pocket myndar tal.</li>
 </ul>
+<p>Veldu Forskoðun eða Alt+P: fyrst heyrist frumupptakan og síðan les Pocket sýnitexta á völdu tungumáli. Pocket undirbýr sig meðan frumupptakan spilast. Báðir hlutar spilast miðjaðir í báðum eyrum. Annað Alt+P stöðvar spilun og undirbúning; ef frumupptakan er stöðvuð byrjar Pocket ekki á eftir. Forskoðun vistar hvorki né setur upp rödd.</p>
+<p>Hnappurinn verður Stöðva forskoðun í báðum hlutum og heldur Alt+P. Sonata tilkynnir Frumupptaka og síðan Pocket-forskoðun. Mjög stutt frumupptaka getur klárast áður en undirbúningi lýkur. Forskoðun biður ekki um nafn. Staðfestu uppsetningargluggann til að búa til rödd; hætt við setur ekkert upp. Óbreytt kóðun forskoðunar er endurnýtt; endurheimt býr til nýja kóðun úr hreinsuðum uppruna. Frumskránni er ekki breytt.</p>
+<p>Veldu Setja upp til að vista. Í klónunarglugganum má breyta tillögu að nafni og velja hreinsun og endurheimt upptöku með gervigreind ef þarf. Forskoðun opnar ekki þann glugga. Uppsetning án forskoðunar er líka möguleg; lágar safnupptökur fá sömu öruggu hljóðstyrksaukningu. Frumskráin breytist ekki og uppsetning skiptir ekki um virka rödd.</p>
+<p id="african-reference-preparation">Áður en þú kóðar rödd fyrir afríska Pocket, klippir Sonata þögn aðeins í upphafi og lok, og heldur litlu öryggisbili í kringum tal. Þetta á við um upptökur, innflutta miðla og klónun vörulista, þar með talið eftir valfrjálsa endurheimt. Upprunalegar skrár og núverandi raddbankar sem notendur búa til eru óbreyttir. Viðbótaruppfærsla gerir aðeins við nákvæmlega gamla Dangme byrjunarröddina sem fylgir með. Það hleður ekki líkaninu niður aftur eða kemur aftur með byrjunarrödd sem þú eyddir.</p>
+<p id="pocket-reference-windows">Stjórnandinn notar sjálfkrafa styttri tilvísunarglugga fyrir gerðir sem höndla ekki langar tilvísanir á áreiðanlegan hátt. Enska heldur áfram að nota allt að 30 sekúndur. Aðrar gerðir kunna að nota 15, 6 eða 5 sekúndur; innflutningsglugginn sýnir mörkin fyrir valið líkan og upptaka hættir við þau mörk. Sami fyrirmyndarsérstakur gluggi á við um vörulistaupptökur og núverandi raddbanka. Frummiðlar og vistaðir bankar eru ekki styttir eða skipt út og þú þarft ekki að hlaða niður módelum eða klóna raddir þínar aftur.</p>
+<p id="local-audio-preparation">Notaðu upptöku af einum einstaklingi. WAV, FLAC, Ogg, MP3, M4A/AAC og studdar WebM/Opus-skrár með einni hljóðrás nota núverandi afkóðara. Engin heildarstærðarmörk eru á staðbundinni skrá: Sonata les afmarkað brot, ekki alla upptökuna í minni. Leitað er að hljóði í fyrstu 30 sekúndunum; þögn eða nærþögn fremst er klippt burt með stuttu svigrúmi fyrir hljóðið og síðan eru teknar allt að 30 sekúndur. Styttri mörk líkans gilda áfram. Hljóðlát brot eru mögnuð með styrkleikasvigrúmi, án yfirkeyrslu eða breytinga á innri þögnum. Upprunalega skráin breytist ekki. Windows-hljóðstuðning þarf fyrir MP3/M4A. Öryggismörk netniðurhals, heilleikaprófana og vinnslu haldast. Innflutningur möppu er áfram sérstakt fjöldainnflutningsferli fyrir WAV/FLAC/OGG. Skráin sækir valdar upptökur eftir þörfum, ekki allt safnið. Vistaðir bankar án frumhljóðs halda tilbúinni forskoðun og núverandi uppsetningarferli.</p>
+<p>Veldu upptöku af einni manneskju. Núverandi afkóðarar eru notaðir án þess að setja upp annað forrit. Pocket-stjórinn gefur tungumál og líkan; enska heldur Big Fast við klónun og forskoðun. Endurheimt má velja við uppsetningu eftir að frumupptakan hefur heyrst í öllum þremur einstaklingsferlunum. Vistaðir bankar án frumhljóðs halda myndaðri forskoðun og núverandi uppsetningu. Innflutningur möppu er áfram magnvinnsla, án gagnvirkrar forskoðunar hverrar skrár.</p>
+<p>Safnið getur haft mismunandi flutning sama lesara, þar á meðal birtan stíl. Upplýsingar sýna uppruna, skilmála og viðvaranir um stutt viðmið. Sækja má valdar athugaðar upptökur úr söfnum eða gagnasíðunum án alls gagnasafnsins. Sumar heimildir gefa ákveðinn stuttan bút; langir kaflar nota aðeins fyrstu 30 sekúndurnar eins og Upplýsingar segja. Frumskráin breytist ekki. Studdir Opus-bútar eru undirbúnir staðbundið með meðfylgjandi afkóðara. Valfrjálsar safnraddir koma ekki í stað fyrirliggjandi upphafsraddar.</p>
+<p>Flokkun notar birt nöfn, lesaramöppur, tengla á einstaka lesara og auðkenni heimilda. Númeruð sýni eða stílmerkt sýni þekkts lesara haldast saman; lík skírnarnöfn sanna ekki sömu manneskju. Sannað tvítekið hljóð birtist einu sinni; ólíkur flutningur helst aðgengilegur þótt orðin séu þau sömu. Uppruni og leyfi eru í Upplýsingum, ekki hverju trjáheiti. Óþekktir lesarar geta verið fleiri en ein manneskja. Tilfinninga- og stílmerkingar lýsa upptökunni, ekki tryggðri hegðun klóns. Hver síða sýnir 100 lesara eða upptökur; Til baka og Næsta við tréð segja hvort er flett. Fyrsta síðan velur fjölbreyttar birtar merkingar og hentugar lengdir þegar lýsigögn leyfa; það er ekki gæðamat. Sumar upptökur hafa aðeins vísitöluathugun þar til Forskoðun eða Uppsetning sannprófar upprunabæti og afkóðun. AAC/M4A er undirbúið staðbundið; sumar langar MP3-skrár nota takmarkað niðurhal upphafs, skýrt í Upplýsingum, ekki sannprófun allrar skrár. Forskoðun og uppsetning halda virkri rödd.</p>
+
 <p>Pocket rödd breytingar eru uppfreskaðar innan hlaupandi ökumann. Þú þarft yfirleitt ekki að endurbyrja NVDA eftir að hafa bætt við, sett upp, breytt nafni eða eytt Pocket rödd.</p>
+<p>Veldu <strong>Tungumál</strong> áður en þú bætir við eða stjórnar röddum. Samsvarandi uppsettur kóðari og safn veljast sjálfkrafa; enginn sérstakur líkanaveljari er. Hvert tungumál á eigið safn; ensku Big, Big Fast, Big Very Fast, Small og Very small deila einu. Ensk rödd búin til einu sinni er tiltæk í öllum fimm. Önnur tungumál nota eigin kóðara, svo vistuð raddástand ólíkra líkana eru ekki skiptanleg.</p>
+<p>Enski stjórnandinn notar Big Fast til klónunar og myndaðra forskoðana. Það breytir ekki afbrigði eða mælanda sem valinn er fyrir NVDA-tal.</p>
+<p><strong>Pocket Mandarin</strong> er sérstakt fjögurra laga líkan með eigin safni og klónunarkóðara. Það notar núverandi Pocket-stjórnanda án PyTorch. Latneskur texti notar venjulega varaleið fyrir tungumál. Stuttar setningar geta sleppt eða endurtekið orð; prófaðu dæmigert lesefni með völdum banka. Enska Pocket breytist ekki.</p>
+<p>Önnur sex laga Pocket-tungumál eru sérstök niðurhöl. <strong>Big</strong> er hefðbundin og <strong>Big Fast</strong> hraðbætt umbreyting þjálfunarútgáfu tungumálsins. Tiltæk val birtast í <strong>Afbrigði</strong> eftir uppsetningu; kóreska hefur nú bæði, baskneska aðeins Big. Báðar umbreytingar sömu útgáfu deila safni. Enska Big og Big Fast halda aprílkynslóðinni. Eins og minni ensk líkön geta sum tungumálalíkön sleppt eða endurtekið orð með ákveðnum bönkum; prófaðu annan banka áður en þú gerir ráð fyrir sömu hegðun umbreytinganna.</p>
+<p>Komi ný þjálfunarútgáfa í uppfærslu heldur Sonata eldri uppsettum bönkum aðskildum í stað þess að gera ráð fyrir samhæfni. Sæktu rödd eða klónaðu upptöku hennar með nýja kóðaranum. Uppfærslur sömu útgáfu varðveita banka og meðvitaðar eyðingar. <strong>Tungumál</strong> velur sjálfkrafa samhæfan uppsettan kóðara; þú velur ekki kóðaraskrá sjálfur.</p>
+<p>Persneska notar eigin stutta textabúta og stöðlun. Notaðu hreint tveggja til fimm sekúndna raddsýni; kóðarinn notar mest fyrstu fimm sekúndurnar og breytir ekki frumupptöku.</p>
+
+<p>Nýjar uppsetningar byrja með röddum fyrir tungumálið. Opinberlega niðurhalanlegar upptökur eru valkostir, ekki viðbótarbyrjunarraddir í pakkanum. Sé engin byrjunarrödd eftir sækir uppsetning eina staðfesta upptöku og býr til bankann. Upptökur sem Sonata inniheldur án opinbers niðurhals eru áfram meðfylgjandi. Uppfærslur varðveita raddir og endurheimta ekki byrjunarraddir sem þú eyddir. Enn má klóna eigin upptöku á öðru tungumáli; marklíkanið ræður geymslustað og tungumáli forskoðunar.</p>
 <h2>Að skapa klónaða Pocket rödd</h2>
 <p>Veldu <strong>Að bæta við rödd</strong>, svo velja <strong>Skráðu upp rödd.</strong>, <strong>Að bæta við úr hljóðskjala</strong>eða <strong>Að bæta við röddum úr skránni</strong>.</p>
 <h3>Skráðu upp rödd.</h3>
 <ol>
 <li>Veldu sjálfgefið mikrofon eða annað mikrofon úr listanum.</li>
-<li>Veldu <strong>Byrjaðu á upptöku</strong> og tala í allt að 30 sekúndur. <strong>Hættu að taka upp.</strong> þegar það er lokið; upptökin stöðvast einnig sjálfkrafa eftir 30 sekúndur.</li>
-<li>Veldu <strong>Fyrirsýning</strong> Samt Alt+P skipan verður <strong>Áhorf stoppa</strong> meðan á afspilunni stendur.</li>
+<li id="recording-limit">Notaðu <strong>Byrjaðu upptöku</strong> til að hefja og <strong>Hættu að taka upp</strong> til að ljúka. Upptaka stöðvast sjálfkrafa við tímamörkin sem birtast fyrir valið líkan.</li>
+<li>Veldu Forskoðun eða Alt+P: fyrst heyrist frumupptakan og síðan les Pocket sýnitexta á völdu tungumáli. Pocket undirbýr sig meðan frumupptakan spilast. Báðir hlutar spilast miðjaðir í báðum eyrum. Annað Alt+P stöðvar spilun og undirbúning; ef frumupptakan er stöðvuð byrjar Pocket ekki á eftir. Forskoðun vistar hvorki né setur upp rödd.</li>
 <li>Veldu Start recording (Hefja upptöku) aftur ef þarf, til að farga þessari upptökutilraun og byrja aftur frá núlli.</li>
-<li>Veldu <strong>Næsta</strong>. Redigeraðu fyrirhugað Windows notendaheiti ef þörf er á, veldu hvort þú vilt nota AI endurheimtu og veldu OK.</li>
+<li>Veldu <strong>Setja upp</strong>. Redigeraðu fyrirhugað Windows notendaheiti ef þörf er á, veldu hvort þú vilt nota AI endurheimtu og veldu OK.</li>
 </ol>
 <p>Upptaka og klónun fara fram á tölvunni. Sonata stillir styrk virks tals í átt að háværasta tali upptökunnar, varðveitir þögn og kemur í veg fyrir yfirkeyrslu. Forskoðun og klónun nota þetta styrkstillta hljóð, sem er varðveitt við hlið bankans sem <code>voice-name-source.wav</code>. Yfirgefnar eða endurræstar upptökutilraunir eru felldar brott. Taktu öryggisafrit af upprunalega WAV ásamt raddbankanum svo hægt sé að endurgera röddina eftir síðari breytingu á bankasniði.</p>
 <h3>Mikrófón og hávaða í herberginu</h3>
@@ -202,11 +240,14 @@ li { margin: .3rem 0; }
 </ul>
 <p>Hægt er að nota WAV-tölvuna sem var geymd í hávaðahúsi og sem var settur á sjálfvirkan.</p>
 <h3>Að bæta við úr hljóðskjala</h3>
-<p>Þú þarft að taka upp einn mann sem talar. WAV, FLAC og OGG skrár eru samþykktar af skráarinn.</p>
+<p id="local-audio-import">Veldu upptöku af einum einstaklingi. Hljóðvinnslan sem lýst er hér að ofan á einnig við hér; upprunalega skráin breytist ekki. Innflutningur möppu er áfram sérstakt fjöldainnflutningsferli.</p>
 <ol>
 <li>Opið <strong>Sonata Pocket Voice Manager</strong> í NVDA stillingar.</li>
+<li>Veldu uppsett <strong>Tungumál</strong> nýju raddarinnar áður en þú velur Bæta við rödd.</li>
 <li>Veldu <strong>Að bæta við rödd</strong>, þá <strong>Að bæta við úr hljóðskjala</strong>.</li>
-<li>Veldu hljóðmyndina.</li>
+<li>Veldu hljóðsýnishornið.</li>
+<li>Veldu Forskoðun eða Alt+P: fyrst heyrist frumupptakan og síðan les Pocket sýnitexta á völdu tungumáli. Pocket undirbýr sig meðan frumupptakan spilast. Báðir hlutar spilast miðjaðir í báðum eyrum. Annað Alt+P stöðvar spilun og undirbúning; ef frumupptakan er stöðvuð byrjar Pocket ekki á eftir. Forskoðun vistar hvorki né setur upp rödd.</li>
+<li>Veldu Setja upp til að halda áfram eða Hætta við án uppsetningar. Síðan birtist gluggi fyrir nafn og valfrjálsa endurheimt.</li>
 <li>Settu inn nafnið sem þú vilt nota fyrir röddina.</li>
 <li>Ákveða hvort þú velur <strong>Hreinsa og endurreisa upptöku með AI</strong>.</li>
 <li>Veldu OK og bíddu eftir að klónun er lokið.</li>
@@ -214,7 +255,7 @@ li { margin: .3rem 0; }
 </ol>
 <p>Nýr rödd birtist í talmannalista fyrir sett upp Pocket líkan.</p>
 <h3>Að bæta við röddum úr gögnum</h3>
-<p>Þetta flutningartæki endurbyggir marga Pocket banka eftir breytingu á bankamynd. Veldu eitt skrár sem inniheldur WAV, FLAC eða OGG upprunaupptökur. Undirtökur eru ekki skannað. Hvert skránafn án útbót hennar verður röddnafn.</p>
+<p>Flutningstólið endurbyggir marga Pocket-banka eftir breytingu á bankasniði. Veldu fyrst mark-<strong>Tungumál</strong> í stjórnandanum og síðan eina möppu með WAV-, FLAC- eða OGG-upptökum fyrir líkanið. Ekki er leitað í undirmöppum. Hvert skráarheiti án endingar verður raddarheiti.</p>
 <p>Skránisklónun notar ekki AI endurheimtu og breytir aldrei upptökunum. Röddir eru unnar eitt í einu. Samhæfandi sett banka er skipt út aðeins eftir að nýlega gerð banka samþykkir staðfestingu. Einn mistekinn upptökur stöðvar ekki restina af flokknum. Þú getur aflýst eftir að núverandi rödd er lokið, og endanleg samantekt skýrslur lokið, misteknar og skiptu röddum.</p>
 <h3>Að velja upptöku</h3>
 <p>Pocket getur gefið mjög mismunandi niðurstöður af mismunandi brotum af sama hátalaskipa.</p>
@@ -225,31 +266,33 @@ li { margin: .3rem 0; }
 <li>Fylgdu því ekki að taka í ljós orð, hljóð og mikið mál ef mögulegt er.</li>
 <li>Notaðu sýnishorn sem sýnir hvernig þú vilt tala.</li>
 <li>Skoðaðu lokið klón áður en þú treystir á það.</li>
-<li>Ef niðurstaðan hljómst, hika eða líkist ekki hátalaranum skaltu prófa annað brot og klóna það aftur.</li>
+<li>Ef niðurstaðan klippir af hljóðum, hikar eða líkist ekki mælandanum skaltu prófa annað brot og klóna aftur.</li>
 </ul>
 <p>Gefðu upprunalega upptökurnar á öruggan stað. Pocket rekur frá uppleitt röddasjóði, þannig að það þarf ekki upptökur uppruna fyrir hversdagslegt tala. Þú þarft að taka upptökurnar aftur ef þú vilt síðar byggja upp klóninn aftur.</p>
 <p>Aðeins klónaðu rödd sem þú hefur leyfi til að nota. Skoðaðu réttindi og samþykki kröfur sem gilda um upptöku og ætlaða notkun þína.</p>
 <h3>Bundið Jim Grimsby Jr. rödd</h3>
 <p>English Pocket líkanin inniheldur synthetic Jim Grimsby Jr. rödd sem var gerð úr upptöku sem var veitt af Jim Grimsby Jr. Það sýnir niðurstöðu innbyggð upptöku Sonata og ræðu-leveling vinnuflóð.</p>
 <p>Copyright 2026 Jim Grimsby Jr. Heimilt er að nota, afrita, endurdreifa og mynda tal með þessari gervirödd í öllum lögmætum tilgangi. Ekki má kynna myndað tal sem ósvikna upptöku af Jim Grimsby Jr.; notkun raddarinnar felur ekki í sér stuðning hans.</p>
-<h3>Valfrjáls endurnýjun AI</h3>
+<h3 id="restoration-onnx">Valfrjáls AI-endurheimt</h3>
 <p>Veldu <strong>Hreinsa og endurreisa upptöku með AI</strong> þegar hljóðhæðingurinn er blandaður í tónlist, hávaða fjölda fólks, umhverfisljósi, síflingu, hljóðviðbrot eða alvarlegum upptökuskemmdum. Endurreisnunarkerfið getur einangrað hljóðhæðingann og endurheimti upptökur sem venjuleg hljóðfarstig getur ekki lagað. Endurheimtarkerfið getur einangrað talandann og bjargað upptökum sem venjuleg hávaðaminnkun lagar ekki.</p>
-<p id="restoration-onnx">Fyrsta notkun, einnig eftir uppfærslu eldri endurheimtaruppsetningar, þarf um 1,5 GB af sannprófuðum ONNX-líkönum og tölulegum íhlutum. Sonata biður um leyfi fyrir niðurhal og endurnýtir eigið Python og ONNX Runtime; PyTorch er ekki sett upp. Misheppnað niðurhal skilur gömlu uppsetninguna óbreytta. Eftir að nýja umhverfið endurheimtir upptöku fjarlægir Sonata gamla Python, PyTorch og líkanauppsetninguna sem eingöngu var notuð til endurheimtar. Frumupptökur og raddbankar varðveitast. Endurheimt getur tekið mun lengri tíma en venjuleg klónun.</p>
+<p>Fyrsta notkun, einnig eftir uppfærslu eldri endurheimtaruppsetningar, þarf um 1,5 GB af sannprófuðum ONNX-líkönum og tölulegum íhlutum. Sonata biður um leyfi fyrir niðurhal og endurnýtir eigið Python og ONNX Runtime; PyTorch er ekki sett upp. Misheppnað niðurhal skilur gömlu uppsetninguna óbreytta. Eftir að nýja umhverfið endurheimtir upptöku fjarlægir Sonata gamla Python, PyTorch og líkanauppsetninguna sem eingöngu var notuð til endurheimtar. Frumupptökur og raddbankar varðveitast. Endurheimt getur tekið mun lengri tíma en venjuleg klónun.</p>
 <p>Endurreisnar upptökurnar eru vistaðar við hliðina á Pocket röddasjóði með <code>-resemble-enhanced.wav</code> í nafni hennar svo þú getir hlustað á hana beint.</p>
 <p>Á meðan þróun stóð, endurbæturinn endurheimti rödd Robert Browning frá upptöku frá 1888. Það einangraði einnig nothæfan rödd frá staðfestingu stöðinni blandað í tónlist og lifandi baseballmenningu. Að lokum fékk það nægilega röddarupplýsingar frá hávaða Apollo 11 tunglendingar sendingu til að búa til skýr, skiljanlegur PocketTTS rödd, þó að klóninn varðveitti útfærslu útvarpslíkan hljóð. Margir PocketTTS rödd klónir sem gerðar voru í þróun hefði ekki verið mögulegt án þess að endurnýjun skref.</p>
 <p>A.I. endurreisn er valfrjáls og hrein heimild ætti yfirleitt að klóna án þess. Niðurstöðurnir eru ennþá háðar upptöku, svo hlustaðu bæði á varðveitt endurstætt upptöku og tilbúin klóna. Sumir heimildir geta innihaldið ritgerðir eða geta ekki framleitt nothæfan rödd.</p>
 <h2>Fáðu niðurhal á Pocket röddum</h2>
 <ol>
 <li>Opið <strong>Sonata Pocket Voice Manager</strong>.</li>
-<li>Veldu <strong>Fáðu rödd.</strong>.</li>
-<li>Bíddu eftir að listinn er hlaðinn.</li>
-<li>Veldu röddina og þar kemur nafn hennar, heimild og leyfi.</li>
-<li>Veldu <strong>Fyrirsýning</strong> Ef ūú vilt heyra upptöku.</li>
-<li>Veldu <strong>Setja upp rödd</strong>, eða ýta á Enter til að búa til og setja upp Pocket röddasjóð.</li>
+<li>Veldu <strong>Fáðu raddir</strong>.</li>
+<li>Sækja raddir notar tungumálið sem þegar er valið í Pocket-stjóranum. Upptökur þekktra lesara eru flokkaðar saman; eina upptöku má velja beint en opna þarf grein lesara með margar upptökur. Notaðu Til baka og Næsta til að fletta. Óþekktir lesarar eru sérflokkur. Uppruni, leyfi og takmarkanir sjást í upplýsingum. Tungumál án uppsetts samhæfs líkans eru varðveitt í gögnunum en ekki sýnd.</li>
+<li>Veldu upptöku. Lestu <strong>Upplýsingar</strong> um heimild, tungumál, leyfi, höfunda og takmarkanir vinnslu eða tungumálagreiningar. Vélgreind tungumálamerking er ekki staðfest móðurmálsyfirferð.</li>
+<li>Samsvarandi uppsettur kóðari og safn veljast sjálfkrafa. Ensku afbrigðin deila safni.</li>
+<li>Veldu Forskoðun eða Alt+P: fyrst heyrist frumupptakan og síðan les Pocket sýnitexta á völdu tungumáli. Pocket undirbýr sig meðan frumupptakan spilast. Báðir hlutar spilast miðjaðir í báðum eyrum. Annað Alt+P stöðvar spilun og undirbúning; ef frumupptakan er stöðvuð byrjar Pocket ekki á eftir. Forskoðun vistar hvorki né setur upp rödd. Lágar safnupptökur eru hækkaðar heyranlega án bjögunar; upphaflegt niðurhal breytist ekki og klónun notar sama undirbúna hljóð. Ef fyrirfram reiknaður banki án frumhljóðs fylgir fæst aðeins mynduð forskoðun á tungumáli valins líkans.</li>
+<li>Veldu <strong>Setja upp rödd</strong>, eða ýta á Enter til að búa til og setja upp Pocket röddasjóð. Veldu Setja upp til að vista. Í klónunarglugganum má breyta tillögu að nafni og velja hreinsun og endurheimt upptöku með gervigreind ef þarf. Forskoðun opnar ekki þann glugga. Uppsetning án forskoðunar er líka möguleg; lágar safnupptökur fá sömu öruggu hljóðstyrksaukningu. Frumskráin breytist ekki og uppsetning skiptir ekki um virka rödd.</li>
 <li>Bíddu eftir að skilaboðin staðfesta að röddin er sett upp og tilbúin til að nota.</li>
 </ol>
-<p>Setja upp rödd (Install voice) er sjálfgefni hnappurinn í þessum glugga. Forskoðun (Preview) sækir og spilar upprunasýnið en setur röddina ekki upp.</p>
-<p>Leyfið getur verið mismunandi eftir því hvernig hægt er að hlaða niður rödd. Skoðaðu stöngunni Leyfið áður en þú notar eða deilir rödd.</p>
+<p>Setja upp rödd er sjálfgefni hnappurinn. Forskoðun setur ekki upp rödd. Fyrirframreiknaður banki fylgir aðeins samsvarandi líkani; frumupptaka er kóðuð með völdu líkani.</p>
+<p>Leyfi sóttra radda geta verið ólík. Lestu <strong>Upplýsingar</strong> fyrir notkun eða miðlun. Forskoðun setur ekkert upp og skiptir ekki talandi líkani.</p>
+<p>Alt+P er áfram virkt meðan hnappurinn heitir Stöðva forskoðun. Hvorki forskoðun né uppsetning skiptir um virka rödd. Nýi bankinn birtist í lesaralistanum án endurræsingar.</p>
 <h2>Stjórnun settra Pocket rödd</h2>
 <p>Opið <strong>Sonata Pocket Voice Manager</strong>, svo velja <strong>Stjórna uppsettum röddum</strong>.</p>
 <h3>Skoða rödd</h3>
@@ -275,7 +318,7 @@ li { margin: .3rem 0; }
 <p>Ef eytt rödd var virkt, velur Sonata aðra fáanlega Pocket rödd áður en hann fjarlægir hana svo að mál er ekki misst. Pocket þarf að halda að minnsta kosti einu rödd; setja inn aðra rödd áður en þú reynir að eyða síðasta.</p>
 <p>Eyðing fjarlægir myndaða raddbankann og tengdar skrár <code>-source.wav</code> og <code>-resemble-enhanced.wav</code>. Hún fjarlægir ekki sérstök öryggisafrit sem þú geymir annars staðar.</p>
 <h2>Hægt að nota vöxtum</h2>
-<p>Opið <strong>Sonata Pocket Voice Manager</strong> og velja <strong>Áherslur</strong>.</p>
+<p>Opnaðu <strong>Sonata Pocket Voice Manager</strong> og veldu <strong>Færibreytur</strong>.</p>
 <p>Í viðræðunni segir:</p>
 <ul>
 <li>Hitastig (Temperature), frá 0.0 til 2.0. Lægri gildi gefa yfirleitt samræmdara og fyrirsjáanlegra tal; 0.0 slekkur á tilviljun í sýnatöku. Sjálfgefið gildi er 0.1.</li>
@@ -307,6 +350,7 @@ li { margin: .3rem 0; }
 <li>Skoðaðu internetiđ.</li>
 <li>Veldu <strong>Uppfreskingarkatalóg</strong> Og reyna aftur.</li>
 <li>Gakktu úr skugga um að það sé nóg af plássi á diskinu.</li>
+<li>Við vottorðs- eða öruggstengingarvillur skaltu athuga Windows-uppfærslur, kerfisklukku og netstillingar. Sonata notar vottorðs- og hýsilnafnastaðfestingu Windows; ekki slökkva á vottorðsprófun. Vefvörn vírusvarna, HTTPS-skoðun eða VPN geta líka rofið niðurhal. Villa ein og sér segir ekki hvaða hluti lokaði tengingunni.</li>
 <li>Gerðu athugasemdir við alla villusögnina áður en þú lokir henni.</li>
 <li>Ef vandamálið heldur áfram skaltu vista NVDA log eftir að hafa endurskapað mistök.</li>
 </ul>
@@ -345,7 +389,16 @@ li { margin: .3rem 0; }
 <p>Til að klóna, hlaða niður, sjá fyrirsjá, nafna eða eyða Pocket röddum:</p>
 <p><strong>NVDA valmynd &gt; Ákvæði &gt; Stillingar &gt; Sonata Pocket Voice Manager</strong></p>
 <p>Jafnsflokkurinn er aðeins sýndur þegar samhæfanlegur Jafnsmynd er settur upp.</p>
+<section id="whats-new-2026-4">
+<h2>Nýtt fyrir 2026.4 (í þróun)</h2>
+<p class="new-model-families">Inflect v3; KittenTTS 2; Junco; Kitsune TTS V1; Tiny-Voca Luganda; Klein Flash; Apptor Tiny TTS.</p>
+<p><strong>Ný líkön og raddir:</strong> Ninada bætir við 22 farsímaröddum á 11 tungumálum. Einnig bætt við ViFastTts Vietnamese Small og BASE, EMA Lightning Turkish, Leokani ensku, Ghana Nano Twi og Arbo MCU ensku og indónesísku. Paradee 1.3 styður ensku, hindí, frönsku og spænsku með átta röddum. Fyrra val á enskum röddum helst óbreytt.</p>
+<p><strong>Pocket:</strong> Fleiri tungumálalíkön styðja klónun með samsvarandi byrjunarröddum og aðskildum söfnum. Sækja raddir flokkar upptökur eftir uppsettu tungumáli. Enska hefur Big, Big Fast, Big Very Fast, Small og Very small með sameiginlegu safni; hvert afbrigði man sinn banka. Kóreska hefur Big og Big Fast, mandarín eigin líkan og klónunarferli. Uppfærslur varðveita banka og meðvitaðar eyðingar.</p>
+<p><strong>Mikilvægar lagfæringar:</strong> Lagfærð er ekki-ensk Pocket-textavinnsla, val byrjunarradda og lágvær eistnesk byrjunarupptaka; bætt er fókus í skrá og tilkynning um uppsetningu. ViFastTts jafnar sig á óstuddum texta og notar uppsetta enska rödd þar sem við á í stað þess að stöðva lestur. Heimildastuddum stafalýsingum er fjölgað, skýr ensk live/lived-úttöl leiðrétt í sanoTTS og samhæfni SupraTTS við sameiginlega framburðarorðabók endurheimt. Tungumálaskipti, stöðvun og talmyndun fyrirfram eru áfram tiltæk.</p>
+<p id="latest-maintenance-fixes">Hægt er að ræsa forskoðun aftur án þess að velja upptökuna aftur; <strong>Settu upp</strong> stöðvar hana og opnar nafngjöf og valfrjálsa endurbót með gervigreind. <strong>Fáðu raddir</strong> leggur til þekkt nöfn og biður um staðfestingu á yfirskrift. Uppsetning heldur núverandi rödd; endurnefning/eyðing heldur staðsetningu í lista. Samhæft örgjörvaumhverfi er valið, staðbundin hljóðvinnsla er afmörkuð og afkóðun hefur afturköllun og tímamörk. Greinarmerki smálíkana, formerki/nákvæmni talna og villuviðvaranir við lokun hafa verið leiðrétt.</p>
+</section>
 <section id="whats-new-2026-3"><h2>Nýtt í 2026.3</h2><p id="whats-new-models">Nýjar líkanafjölskyldur og raddir: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS og AuroraTTS; Kokoro 7M English, Nabra Arabic og Noa Hebrew; fleiri sanoTTS-raddir og opinberlega hýst hindí- og indónesísk Pocket-líkön. Sjá upplýsingar hvers líkans um framboð, vélbúnaðarkröfur og leyfistakmarkanir.</p><p id="whats-new-features">Nýir eiginleikar: Pocket English býður þrjár stærðir með sameiginlegu raddbankasafni og sérvistuðum bankavölum. Valfrjáls varðveisla hlaðinna líkana og undirbúningur tungumáls/tals fyrirfram draga úr skiptipásum. Gervigreindarendurheimt þarf ekki lengur PyTorch. Nýjar Pocket-raddir birtast í raddhringnum án NVDA-endurræsingar; stutt innsláttar-/leiðsagnartal byrjar fyrr. Kaflarnir hér að ofan útskýra eiginleika og áreiðanleikamörk minni Pocket-líkana.</p><p id="whats-new-fixes">Mikilvægar lagfæringar: niðurhal líkana sem vantaði og tilkynningar um uppsetningu/uppfærslu lagaðar; Pocket-talandaskipti og endurnefning/eyðing radda leiðrétt; blandaður tungumálatexti, ósýnilegt snið og orðamörk í tungumálum án bila bætt. Talendurheimt og staðsetningartilkynningar Lesa allt eru bættar án þess að fjarlægja fyrirframmyndun. Niðurhal notar vottorða- og hýsilnafnastaðfestingu Windows.</p></section>
-<section id="release-project-information"><h2>Upplýsingar um verkefni</h2><p><strong>Höfundur og tengiliður: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Leyfi: </strong>Sonata Sherpa Voices er ókeypis hugbúnaður gefinn út undir GNU General Public License útgáfu 3 eða hvaða nýrri útgáfu sem er. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Inneign og leyfi</h2><p>Sonata Sherpa Voices tekur til eða byggir á vinnu frá eftirfarandi fólki og verkefnum. Framlög þeirra eru áfram undir viðkomandi leyfi.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Þýðingar</h2><p>Yfirferð þýðinga: fyrri hollensk og tyrknesk framlög halda tilvísunum til yfirferðar móðurmálstalenda. Ný viðbót við skjöl fyrir 2026.3 er unnin með hjálpartólum og hefur ekki enn verið yfirfarin af móðurmálstalendum. Aðrar þýddar handbækur eru áfram betaþýðingar; enska handbókin gildir ef orðalag er ólíkt.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
+<section id="release-project-information"><h2>Upplýsingar um verkefni</h2><p><strong>Höfundur og tengiliður: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Leyfi: </strong>Sonata Sherpa Voices er ókeypis hugbúnaður gefinn út undir GNU General Public License útgáfu 3 eða hvaða nýrri útgáfu sem er. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
+<p><a href="credits.html">Inneign og leyfi</a></p></main>
 </body>
 </html>

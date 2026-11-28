@@ -18,6 +18,13 @@ from urllib.parse import urlencode
 
 import numpy as np
 
+_ADDON_ROOT = Path(__file__).resolve().parents[2]
+
+try:
+    from .native_cpu import select_runtime
+except ImportError:
+    from native_cpu import select_runtime
+
 try:
     from . import pocket_variants as variants
 except ImportError:
@@ -111,14 +118,20 @@ class PocketTTSRust:
         self._lock = threading.RLock()
         self._auth = secrets.token_hex(32)
         self.last_stream_metrics = None
-        self._exe = Path(__file__).parent / "pocket_rust/pocket-tts.exe"
-        if not self._exe.is_file():
-            raise RuntimeError("The Pocket Rust backend is missing from this package")
+        directory = Path(__file__).parent / "pocket_rust"
+        self._exe = select_runtime(directory / "pocket-tts.exe", directory / "pocket-tts-generic.exe")
         config = json.loads((self.bundle_dir / "config.json").read_text(encoding="utf-8"))
         config["weights_path"] = str(self.bundle_dir / "model.safetensors")
         config["flow_lm"]["lookup_table"]["tokenizer_path"] = str(self.bundle_dir / "tokenizer.model")
         config["default_temperature"] = self.temperature
         config["default_eos_threshold"] = self.eos_threshold
+        fastdec_path = _ADDON_ROOT/'libs/sonata_pocket_fastdec.py'
+        spec = importlib.util.spec_from_file_location('_sonata_rust_fastdec', fastdec_path)
+        fastdec = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(fastdec)
+        config['fast_decoder'] = str(fastdec.asset(_ADDON_ROOT, 'rust'))
+        self._quantize = self.definition['bundle'] == variants.SMALL_VARIANTS['small']['bundle']
+        self.native_health = None
         self._config_path = self.bundle_dir / ".sonata-runtime-config.yaml"
         temporary = self._config_path.with_suffix(".tmp")
         temporary.write_text(json.dumps(config), encoding="utf-8")
@@ -161,8 +174,11 @@ class PocketTTSRust:
         # Native cache defaults to a hidden folder beside each derived bank.
         # Do not place every speaker's cache under whichever speaker loaded first.
         env.pop("POCKET_VOICE_CACHE_DIR", None)
+        for name in ('SONATA_FASTDEC_WEIGHTS','SONATA_FASTDEC_TRACE','SONATA_FASTDEC_LOAD_REPORT','SONATA_FASTDEC_PARITY'):
+            env.pop(name, None)
         args = [str(self._exe), "serve", "--quiet", "--config", str(self._config_path), "--host", "127.0.0.1",
                 "--port", str(self._port), "--default-voice", str(prepared.conditioning), "--allow-local-voices"]
+        args.append('--quantize' if self._quantize else '--no-quantize')
         try:
             self._log = tempfile.TemporaryFile(mode="w+b")
             self._process = subprocess.Popen(args, env=env, stdin=subprocess.DEVNULL,
@@ -179,8 +195,14 @@ class PocketTTSRust:
                 try:
                     connection.request("GET", "/health")
                     response = connection.getresponse()
-                    if response.status == 200 and json.loads(response.read()).get("status") == "healthy":
-                        return
+                    if response.status == 200:
+                        health = json.loads(response.read())
+                        if health.get('status') == 'healthy':
+                            if (health.get('decoder') != 'fastdec' or health.get('original_decoder_loaded') is not False
+                                    or health.get('quantized') is not self._quantize):
+                                raise RuntimeError('Pocket worker decoder/precision does not match the selected variant')
+                            self.native_health = health
+                            return
                 except (OSError, ValueError, http.client.HTTPException):
                     pass
                 finally:

@@ -1,0 +1,110 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-guw",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "phoneticCount": "oɖe",
+      "sourceRepresentation": "IPA",
+      "bytes": 69552,
+      "sha256": "9a1420767a25fbf350669f2e833d4df6b4de70cd5a1faa89d2c727128ec1a82e",
+      "seconds": 0.7240416666666667,
+      "generatedSourceSHA256": "5bbdb3cdb4399ed219257df6a35c2c2fbdf039ac620958cb74431b2c2e8dec2f",
+      "sourceStartFrame": 134399,
+      "sourceEndFrame": 150336
+    },
+    "2": {
+      "phoneticCount": "awe",
+      "sourceRepresentation": "IPA",
+      "bytes": 74348,
+      "sha256": "802e34ee85155166cbd9a52253d031b168271ebf82bce2e7f1e608f3c1fa5211",
+      "seconds": 0.774,
+      "generatedSourceSHA256": "8d6e5aa5887abee8c6afa814d23a13e865cc04e01a5a8aab44d0ed5df6ae30a8",
+      "sourceStartFrame": 13439,
+      "sourceEndFrame": 30575
+    },
+    "4": {
+      "phoneticCount": "ɛnɛn",
+      "sourceRepresentation": "IPA",
+      "bytes": 70124,
+      "sha256": "46433b8bdbe9c3e27f5971c5ddf706b4b166ad74b27f1101d2b7e4451cb6b71c",
+      "seconds": 0.73,
+      "generatedSourceSHA256": "8d6e5aa5887abee8c6afa814d23a13e865cc04e01a5a8aab44d0ed5df6ae30a8",
+      "sourceStartFrame": 30575,
+      "sourceEndFrame": 46655
+    },
+    "6": {
+      "phoneticCount": "t͡ʃiɖok͡po",
+      "sourceRepresentation": "IPA",
+      "bytes": 88748,
+      "sha256": "1c329a1e569bf514dc74e873c3c772d93d8f3cbc50f2a095a2347dda04b52cc7",
+      "seconds": 0.924,
+      "generatedSourceSHA256": "8d6e5aa5887abee8c6afa814d23a13e865cc04e01a5a8aab44d0ed5df6ae30a8",
+      "sourceStartFrame": 47039,
+      "sourceEndFrame": 67775
+    },
+    "7": {
+      "phoneticCount": "t͡ʃianwe",
+      "sourceRepresentation": "IPA",
+      "bytes": 93164,
+      "sha256": "69d81d85bc371219394bdeed26e379e83e031be393dc83aeb37a61a6c3c37ac8",
+      "seconds": 0.97,
+      "generatedSourceSHA256": "8d6e5aa5887abee8c6afa814d23a13e865cc04e01a5a8aab44d0ed5df6ae30a8",
+      "sourceStartFrame": 69119,
+      "sourceEndFrame": 90959
+    },
+    "8": {
+      "phoneticCount": "t͡ʃiantɔn",
+      "sourceRepresentation": "IPA",
+      "bytes": 71564,
+      "sha256": "c49c70e346703976c04e166487bb1ccd4c628322191e215094dd85cb81fd18ac",
+      "seconds": 0.745,
+      "generatedSourceSHA256": "8d6e5aa5887abee8c6afa814d23a13e865cc04e01a5a8aab44d0ed5df6ae30a8",
+      "sourceStartFrame": 98903,
+      "sourceEndFrame": 115343
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "6b6c6d255a05b8b07c6d5dcefecd3172005c78d222fb0b6f8c3683a780943863",
+    "reference": {
+      "name": "sherpa-onnx/voices/guw.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/guw.wav",
+      "bytes": 230204,
+      "sha256": "8e67e87377ab63379a4413ceaa41afcba95f0928ee350974e40d2df2979ab270"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Gun-Gbe.htm",
+        "sha256": "e4d7a14de8bf86fe5f6630a7f8da8d0eb790b5a0cf18a3fe1ec9bbdc8e60b598",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Explicit original first independent counting set and pinned Numeralbank facts. Source phonetics are not native orthographic words and are never inserted into ordinary text normalization.",
+  "qualificationSHA256": "b74f5c0a0ab39e8f22e86ad80cf5d5058dd1f3f353410dba6da8f43886ec0c5a",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    4,
+    6,
+    7,
+    8
+  ],
+  "unqualifiedValues": [
+    0,
+    3,
+    5,
+    9
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

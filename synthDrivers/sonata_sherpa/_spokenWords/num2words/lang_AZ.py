@@ -178,7 +178,8 @@ class Num2Word_AZ(Num2Word_Base):
                         words.insert(0, self.POWERS_OF_TEN[index])
                 if digit_int > 0:
                     # we say "min" not "bir min"
-                    if not (digit_int == 1 and index == 3):
+                    if not (digit_int == 1 and index == 3
+                            and all(d == '0' for d in reversed_str[index+1:index+3])):
                         words.insert(0, self.DIGITS[digit_int])
             elif remainder_to_3 == 1:
                 if digit_int != 0:

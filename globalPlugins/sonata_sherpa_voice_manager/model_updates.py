@@ -89,6 +89,18 @@ def catalog_update_available(catalog_item, installed_config, installed_root=None
         return True
     if installed_root is not None:
         file_root = Path(installed_root)
+        if catalog_item.get('kitten2_native'):
+            from sonata_kitten2 import assets,store_id
+            try:
+                expected=(file_root.parent/'_models'/store_id(catalog_item['id'])).resolve()
+                relative=installed_config.get('shared_model_path')
+                if (installed_config.get('engine')!='phoonnx' or installed_config.get('pipeline')!='kitten2_onnx'
+                        or installed_config.get('shared_model_id')!=store_id(catalog_item['id'])
+                        or not relative or (file_root/relative).resolve()!=expected):return True
+                for name,spec in assets(catalog_item['id']).items():
+                    path=expected/name
+                    if not path.is_file() or path.stat().st_size!=spec['size']:return True
+            except (KeyError,TypeError,ValueError,OSError):return True
         if catalog_item.get("silero_native"):
             # Silero profiles contain voice.json only. Required model assets
             # belong to the one declared shared store, not every language folder.
@@ -184,7 +196,8 @@ def preserve_pocket_user_files(source_directory, destination_directory):
     destination.mkdir(parents=True, exist_ok=True)
     copied = []
     for path in source.iterdir():
-        if not path.is_file() or path.suffix.casefold() not in {".npy", ".safetensors", ".wav"}:
+        if not path.is_file() or (path.suffix.casefold() not in {".npy", ".safetensors", ".wav"}
+                                  and not path.name.endswith('.pocket-voice.json')):
             continue
         target = destination / path.name
         shutil.copy2(path, target)

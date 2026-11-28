@@ -129,6 +129,8 @@ class Num2Word_FA(object):
                 res = yx
             else:
                 res = yx + farsiSeperator + res
+        if x:
+            raise OverflowError('Number exceeds retained Persian scale words')
         return res
 
     def fractional(self, number, level):

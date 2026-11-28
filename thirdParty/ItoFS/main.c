@@ -145,6 +145,7 @@ static int phonemes_to_ids_c(const char *ps, int *tok_buf, int max_tokens) {
 /* ------------------------------------------------------------------ */
 
 // Initialise espeak-ng once. Returns 0 on success, -1 on failure.
+#ifndef ITO_MANAGED_FRONTEND
 static int espeak_setup(void) {
     if (s_espeak_ready) return 0;
 
@@ -275,6 +276,7 @@ static int text_to_tokens_espeak(const char *text, int *tok_buf, int max_tokens,
 }
 
 /* ------------------------------------------------------------------ */
+#endif /* ITO_MANAGED_FRONTEND */
 /* WAV output                                                          */
 /* ------------------------------------------------------------------ */
 
@@ -509,6 +511,7 @@ static void print_usage(const char *prog) {
 static itofs_model_t s_model;
 static itofs_ctx_t s_ctx;
 
+#ifndef ITO_MANAGED_FRONTEND
 int main(int argc, char **argv) {
     int ret = 1;                 // Exit code: stays 1 until synthesis fully succeeds
     model_file_t model = {0};    // Raw model file
@@ -706,3 +709,4 @@ cleanup:
     if (s_espeak_ready) espeak_Terminate();
     return ret;
 }
+#endif /* ITO_MANAGED_FRONTEND */

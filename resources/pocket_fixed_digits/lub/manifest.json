@@ -1,0 +1,125 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-lub",
+  "sample_rate": 24000,
+  "digits": {
+    "1": {
+      "word": "kamo",
+      "bytes": 103720,
+      "sha256": "9e2c095514c9b8be3d305fa19de162c5f3af965b641b219db2a506b16077848d",
+      "seconds": 1.0799583333333334,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 146304,
+      "sourceEndFrame": 170783
+    },
+    "2": {
+      "word": "ibindi",
+      "bytes": 102380,
+      "sha256": "5492ee317ac0f71a8f8ea7fad428a16bf04103d4640d5b35cbe64310b0484c6d",
+      "seconds": 1.066,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 75143,
+      "sourceEndFrame": 99287
+    },
+    "3": {
+      "word": "isatu",
+      "bytes": 68008,
+      "sha256": "ced554fdc455b7ddb0487a6784f6eb3bb69d1d067480a91d3edd3642c7df9a02",
+      "seconds": 0.7079583333333334,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 15551
+    },
+    "4": {
+      "word": "ina",
+      "bytes": 59088,
+      "sha256": "905f7a3e55e716750bbf1504beed6c95a52b9b3453422893fc1c6b162725da3d",
+      "seconds": 0.6150416666666667,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 99287,
+      "sourceEndFrame": 112608
+    },
+    "5": {
+      "word": "itano",
+      "bytes": 118604,
+      "sha256": "4639f50a8df62ccfd1f5609c500e66d438e616611f9eaf3875217d8532fc48d2",
+      "seconds": 1.235,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 170783,
+      "sourceEndFrame": 198983
+    },
+    "6": {
+      "word": "isamba",
+      "bytes": 117548,
+      "sha256": "9176736c7b19dee46e57b4eeb34f046c2912bd427423ec5da484c6d1bfcf3dba",
+      "seconds": 1.224,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 15551,
+      "sourceEndFrame": 43487
+    },
+    "7": {
+      "word": "isambaibindi",
+      "bytes": 140588,
+      "sha256": "a1cf0827bc9dc4a4509126b779fa85d32a2f1b6529712b76ff76125f7c39c6c3",
+      "seconds": 1.464,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 112608,
+      "sourceEndFrame": 146304
+    },
+    "8": {
+      "word": "mwanda",
+      "bytes": 132432,
+      "sha256": "4493cb291e62bb1c112321d3918d7de88c9a322dcf0f2409ea110a43a7bd00ed",
+      "seconds": 1.3790416666666667,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 198983,
+      "sourceEndFrame": 230640
+    },
+    "9": {
+      "word": "kitema",
+      "bytes": 132428,
+      "sha256": "084eeaba75808208eadca231e758b271387ed7d6916b3ad68dcf1ce0c05adf08",
+      "seconds": 1.379,
+      "generatedSourceSHA256": "d90b9df6433561d9d9470d43757a239fcaeac2db87ceada75ce73202b5db251f",
+      "sourceStartFrame": 43487,
+      "sourceEndFrame": 75143
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "b0c8562c2ff8160b809d5a8c9fb6f6f5b65aed80e11330d56c11fda8e8cd0ba8",
+    "reference": {
+      "name": "sherpa-onnx/voices/lub.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/lub.wav",
+      "bytes": 187388,
+      "sha256": "8cdaafb5a8aa2cf4da34c95e53653625aa6725a743f713c2aece5ba9acf9d07c"
+    },
+    "lexemeSources": {
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "Explicit factual counting forms;CCBY4.0dataset,not source code or new zero."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "PinnedNumeralbank ISOlub Kiluba first coherent variant explicit complete counting forms;ibindi chosen,not mixed alternative inbindji. No bound-root hyphens or zero inference.",
+  "qualificationSHA256": "8f1f5d6996ae5fa862ab348dc90f006078f43fb16e21157d8b59ab8530081d21",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    1,
+    2,
+    3,
+    4,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "unqualifiedValues": [
+    0
+  ]
+}

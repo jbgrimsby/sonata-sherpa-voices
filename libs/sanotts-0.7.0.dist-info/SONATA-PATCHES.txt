@@ -1,0 +1,12 @@
+Sonata selective sanoTTS backports
+================================
+
+Upstream: https://github.com/Ampixa/sanoTTS
+Revision: ebba4cb50c6a647e82d1a07ecb0ca75f2d043d47
+Copyright (c) 2026 Ampixa. MIT licence: see LICENSE.MIT alongside this file.
+
+Selected numerical, random-noise and English unknown-word preparation changes
+are backported into this vendored runtime. The local Synthesizer API, acoustic
+frame handling and existing pronunciation corrections are preserved. This is
+not a complete upstream version upgrade. No eager English preparation, new
+persistent acoustic-weight cache or streaming API is enabled by these patches.

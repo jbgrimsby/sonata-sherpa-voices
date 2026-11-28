@@ -1,10 +1,11 @@
 # coding: utf-8
 """Minimal OptiSpeech ONNX inference for Sonata's persistent helper."""
 
-import ctypes
 import json
 import os
 from pathlib import Path
+
+from espeak_runtime import EspeakClient
 
 import numpy as np
 import onnxruntime as ort
@@ -48,69 +49,11 @@ class OptiSpeechEngine:
         )
 
     def _phonemize(self, text):
-        if not self.espeak_dll.is_file():
-            raise RuntimeError("NVDA's eSpeak engine is unavailable")
-        if not (self.espeak_data_parent / "espeak-ng-data").is_dir():
-            raise RuntimeError("The shared eSpeak language data is unavailable")
-        dll_directory = os.add_dll_directory(os.fspath(self.espeak_dll.parent))
-        library = ctypes.CDLL(os.fspath(self.espeak_dll))
-        library.espeak_Initialize.argtypes = (
-            ctypes.c_int,
-            ctypes.c_int,
-            ctypes.c_char_p,
-            ctypes.c_int,
-        )
-        library.espeak_Initialize.restype = ctypes.c_int
-        library.espeak_SetVoiceByName.argtypes = (ctypes.c_char_p,)
-        library.espeak_SetVoiceByName.restype = ctypes.c_int
-        library.espeak_TextToPhonemes.argtypes = (
-            ctypes.POINTER(ctypes.c_void_p),
-            ctypes.c_int,
-            ctypes.c_int,
-        )
-        library.espeak_TextToPhonemes.restype = ctypes.c_char_p
-        library.espeak_Terminate.argtypes = ()
-        library.espeak_Terminate.restype = ctypes.c_int
-        initialized = False
-        try:
-            sample_rate = library.espeak_Initialize(
-                _AUDIO_OUTPUT_SYNCHRONOUS,
-                300,
-                os.fsencode(self.espeak_data_parent),
-                _INITIALIZE_DONT_EXIT,
-            )
-            if sample_rate <= 0:
-                raise RuntimeError("eSpeak phonemizer initialization failed")
-            initialized = True
-            language = self.language.replace("_", "-").casefold()
-            voice_result = library.espeak_SetVoiceByName(language.encode("utf-8"))
-            if voice_result != 0 and "-" in language:
-                voice_result = library.espeak_SetVoiceByName(
-                    language.split("-", 1)[0].encode("utf-8")
-                )
-            if voice_result != 0:
-                raise RuntimeError("eSpeak could not select the OptiSpeech language")
-            encoded = str(text).encode("utf-8") + b"\0"
-            storage = ctypes.create_string_buffer(encoded)
-            pointer = ctypes.c_void_p(ctypes.addressof(storage))
-            parts = []
-            while pointer.value:
-                result = library.espeak_TextToPhonemes(
-                    ctypes.byref(pointer),
-                    _CHARS_UTF8,
-                    _PHONEMES_IPA,
-                )
-                if not result:
-                    break
-                part = result.decode("utf-8")
-                if not part:
-                    break
-                parts.append(part)
-            return " ".join(parts).strip()
-        finally:
-            if initialized:
-                library.espeak_Terminate()
-            dll_directory.close()
+        # A temporary client shares ownership with retained frontends, without
+        # terminating their DLL when this request finishes.
+        with EspeakClient(self.espeak_dll, self.espeak_data_parent,
+                          self.language, fallback=True) as client:
+            return " ".join(client.phonemes(text, _PHONEMES_IPA)).strip()
 
     def generate(self, text):
         phonemes = self._phonemize(text)

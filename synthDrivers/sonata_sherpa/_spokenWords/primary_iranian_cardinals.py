@@ -1,9 +1,9 @@
 """Bounded primary Iron Ossetian and Kurmanji rules, not related-language guesses.
 
 Exact source variants and exclusions: sourced-lexical-data/iranian-cardinal-facts.json.
-Positive Ossetian1..999 and Kurmanji1..999999. Independent accepted digit tables remain unchanged.
+Positive Ossetian1..999999999 and Kurmanji1..999999999. Independent accepted digit tables remain unchanged.
 """
-LIMITS = {'os': 1000, 'ku': 1000000}
+LIMITS = {'os': 1000000000, 'ku': 10**9}
 _UNITS = {
     'os': 'иу дыууӕ ӕртӕ цыппар фондз ӕхсӕз авд аст фӕраст'.split(),
     'ku': 'yek du sê çar pênc şeş hevt heyşt neh'.split(),
@@ -18,9 +18,25 @@ _TENS = {
 }
 
 
+def _kurmanji_millions(n):
+    """Selected native million head; preserve old low spelling and joins."""
+    coefficient, remainder = divmod(n, 10**6)
+    head = 'milyonek' if coefficient == 1 else cardinal(coefficient, 'ku') + ' milyon'
+    return head + (' û ' + cardinal(remainder, 'ku') if remainder else '')
+
+
 def cardinal(n, code):
     if code not in LIMITS or not isinstance(n, int) or isinstance(n, bool) or not 1 <= n < LIMITS[code]:
         raise ValueError('Outside primary positive Iranian cardinal range')
+    if code=='os' and n>=1000000:
+        q,r=divmod(n,1000000)
+        head=cardinal(q,code)+(' милуан'if q==1 else' милуаны')
+        return head+(' '+cardinal(r,code)if r else'')
+    if code=='os' and n>=1000:
+        q,r=divmod(n,1000)
+        head='мин'if q==1 else cardinal(q,code)+' мины'
+        return head+(' '+cardinal(r,code)if r else'')
+    if code=='ku' and n>=1000000:return _kurmanji_millions(n)
     if code=='ku' and n>=1000:
         q,r=divmod(n,1000)
         return ('hezar'if q==1 else cardinal(q,code)+' hezar')+(' û '+cardinal(r,code)if r else'')

@@ -1,0 +1,51 @@
+{
+  "language": "kv",
+  "catalogLanguage": "Komi-Zyrian(kpv),notKomi-Permyak/Yazva; no new locale alias",
+  "ordinaryUnsigned": [
+    0,
+    999999999999
+  ],
+  "exclusiveUpper": 1000000000000,
+  "sources": [
+    {
+      "url": "https://lhlib.ru/komi-zyryanskij-2-urok/",
+      "identity": "Tatyana Khatanzeyskaya,2016-11-05,Коми-зырянский:2урок. Native Komi self-identification,philologist/former schoolteacher in authored biography232..234; title/date30..38.",
+      "ownerRead": "Complete cardinal175..207: same low decade/hundred/thousand register, optionalӧтиthousand,baremillion and direct2/3/14million. Native author body independently read,not normativeinstitutionalgrammar/nativeaudio.",
+      "direct": "Native full simple/compound coefficients precede invariantмиллион; source also explicitly indicates further same-pattern examples."
+    },
+    {
+      "url": "https://raw.githubusercontent.com/giellalt/lang-kpv/10f9b3545db6f1766ca1598102d6c526a8c2538d/src/fst/transcriptions/transcriptor-numbers-digit2text.lexc",
+      "pin": "10f9b3545db6f1766ca1598102d6c526a8c2538d",
+      "identity": "Divvun/Giellatekno,University of Tromsø; actual language-kpv institutional computational primary,not a prose textbook.",
+      "ownerRead": "Header/file notice0..14 and complete root/GIGA/million/zero-gap23..161; lower thousand175..237 and low numeral243..311 independently visible. Literal spaces encoded in source; no graph/parser/state machinery copied.",
+      "direct": "Nativeмилярд for billion and descending zero-gap formal-space construction; directGIGAcoefficients1..9, optional explicitone. Million alternativeмилюн on multiplied path versusмиллион on single path retained as sourcevariant,not mandatory allomorph."
+    }
+  ],
+  "selectedRules": [
+    "Preserve all oldKV0..999999 and every old_GROUP/lowthousand/head/decade/hundred spelling. Existing native zero stays independentdigit-derived samevalue.",
+    "For nonzero billion/million coefficient1..999 use full old_GROUP(q,kv),q1barehead; select nativeteacherмиллион uniformly and computationalмилярд,not Russianмиллиард.",
+    "Append descending nonzero high groups with one SPACE; full old cardinal handles nonzero residualbelowmillion. Empty groups omitted before composer; no spoken zero fillers.",
+    "Formal space register chosen from institutional transcriptor; known historical proseда alternative not declared wrong or silently imported from Udmurt."
+  ],
+  "inference": "Generic coefficient10..999 beforeмилярд exceeds explicit one-digit GIGAbranch and is declared productive extension from nativefullcoefficient/invariant-scale rules and descending place-value pattern. General remainders/q1omission/mixedrank links are selectednormal-form inference,not all-register normative/pervalue quotation/nativeeditorial proof.",
+  "sourceAccess": "Own actual web text bodies read; no fresh rawprimary asset/hash/facsimile/audio or failedkomikyvnode33904retry. Existing rawFSTsourceSha256 remains prior provenance,not a new fetch/hash claim.",
+  "licensing": "Existing individual-file GPL3-or-later/GPL2-or-later notices and root-license distinction retained in uralicfacts. Only small factuallexemes/rules independently implemented; no FST sourcegraph/parser/library bundled and no rootlicense override asserted.",
+  "preserved": "Other Uralic UDM/MDF/MYV/MHR/MRJ helpers/tables/caps/branches and every old KV lower form; ordinary-signs/English/TOKEN/wrapper/digits/resources/budgets unchanged. First semantic quantity/currency/unit/clock/duration caps not imported or widened.",
+  "excluded": [
+    "Trillion and higher head",
+    "New unaryminus/signedzero/zero or scripts/aliases",
+    "Ordinal/decimal/case/calendar/currency/unit/percent/duration or other semantic cap grammar",
+    "Native/model/helper/audio/live/exactpackage/minimum-version acceptance"
+  ],
+  "derivedControls": {
+    "1000000": "миллион",
+    "2000000": "кык миллион",
+    "14000000": "дас нёль миллион",
+    "1000001": "миллион ӧти",
+    "21001001": "кызь ӧти миллион сюрс ӧти",
+    "1000000000": "милярд",
+    "1000000001": "милярд ӧти",
+    "1001000000": "милярд миллион",
+    "21000000000": "кызь ӧти милярд"
+  }
+}

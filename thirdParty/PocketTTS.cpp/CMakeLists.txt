@@ -22,8 +22,12 @@ if(NOT CMAKE_BUILD_TYPE)
     set(CMAKE_BUILD_TYPE Release)
 endif()
 
-set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR})
-set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR})
+if(NOT CMAKE_RUNTIME_OUTPUT_DIRECTORY)
+    set(CMAKE_RUNTIME_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR})
+endif()
+if(NOT CMAKE_LIBRARY_OUTPUT_DIRECTORY)
+    set(CMAKE_LIBRARY_OUTPUT_DIRECTORY ${CMAKE_SOURCE_DIR})
+endif()
 
 # =============================================================================
 # Dependencies
@@ -194,6 +198,20 @@ if(BUILD_SHARED_LIB)
                 COMMENT "Patching libonnxruntime SONAME dependency"
             )
         endif()
+    endif()
+endif()
+
+# Development-only text tests include the authoritative implementation. They
+# require no acoustic weights, inference, playback or changes to the OS locale.
+option(PTT_BUILD_TEXT_TESTS "Build native locale-independent text regression tests" OFF)
+if(PTT_BUILD_TEXT_TESTS)
+    add_executable(pocket-text-tests tests/text_locale.cpp)
+    target_compile_definitions(pocket-text-tests PRIVATE PTT_SHARED_LIB)
+    target_include_directories(pocket-text-tests PRIVATE
+        ${ONNXRUNTIME_INCLUDE_DIR} ${SENTENCEPIECE_INCLUDE_DIRS} ${dr_libs_SOURCE_DIR})
+    target_link_libraries(pocket-text-tests PRIVATE ${ONNXRUNTIME_LIB} sentencepiece-static)
+    if(CMAKE_SYSTEM_NAME STREQUAL "Windows")
+        target_link_libraries(pocket-text-tests PRIVATE ws2_32)
     endif()
 endif()
 

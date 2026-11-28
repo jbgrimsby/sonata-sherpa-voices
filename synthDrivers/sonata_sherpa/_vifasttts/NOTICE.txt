@@ -1,0 +1,16 @@
+ViFastTts Vietnamese frontend and NumPy DSP
+Copyright (c) 2026 ViFastTts contributors. MIT; full licence: LICENSE.
+Source: https://github.com/dvchd/ViFastTts
+Revision: c146d7b712000abac84acb0ec33ee0615d94d953
+UPSTREAM.json records exact original input hashes and the narrow adaptations.
+
+Only the pure Python Vietnamese syllable frontend/types, built-in technology
+reading overrides, and NumPy iSTFT/fade/mel sharpening are included. Imports use
+a private namespace. Untracked working-directory custom-reading files are not
+consumed. No training, export, demo server, Torch, model weights or recordings.
+
+GPL-3.0-or-later Sonata adapter by Jim Grimsby Jr. with ChatGPT assistance uses
+the existing serialized helper/ONNX Runtime. Root text processing remains in
+Sonata; Vietnamese syllable encoding must match the pinned graph vocabulary.
+Model terms and voice attribution are shown in catalog Details and downloaded
+MODEL-LICENSE.md/MODEL-CARD.md, not replaced by this code licence.

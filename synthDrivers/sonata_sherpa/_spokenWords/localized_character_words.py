@@ -29,6 +29,26 @@ def _primary_data():
         return {}
 
 
+@lru_cache(maxsize=1)
+def _supplemental_data():
+    """Pinned NVDA descriptions for previously unresolved alphabetic units."""
+    try:
+        data = json.loads(Path(__file__).with_name('supplemental-character-words.json').read_text(encoding='utf8'))
+        return data['locales'] if isinstance(data, dict) and data.get('schema') == 1 and isinstance(data.get('locales'), dict) else {}
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError):
+        return {}
+
+
+@lru_cache(maxsize=1)
+def _coverage_data():
+    """Reviewed explicit-character repairs; no installed dictionary reads."""
+    try:
+        data = json.loads(Path(__file__).with_name('coverage-character-words.json').read_text(encoding='utf8'))
+        return data['locales'] if isinstance(data, dict) and data.get('schema') == 1 and isinstance(data.get('locales'), dict) else {}
+    except (OSError, UnicodeError, ValueError, KeyError, TypeError):
+        return {}
+
+
 def _locale_candidates(language):
     locale = str(language or '').replace('-', '_')
     if not re.fullmatch(r'[A-Za-z]{2,3}(?:_[A-Za-z0-9]{2,8})*', locale):
@@ -42,7 +62,7 @@ def maximum_unit_length(language):
     """Bound matching to explicit bundled units, including native multigraphs."""
     maximum = 1
     for candidate in _locale_candidates(language):
-        for source in (_data, _primary_data):
+        for source in (_data, _primary_data, _supplemental_data, _coverage_data):
             entries = source().get(candidate, {})
             if not isinstance(entries, dict):continue
             for unit, record in entries.items():
@@ -58,7 +78,7 @@ def lookup(unit, language, app_dir=None):
     """app_dir is an ignored compatibility argument; no external path is read."""
     key = unicodedata.normalize('NFC', unit)
     for candidate in _locale_candidates(language):
-        for source in (_data, _primary_data):
+        for source in (_data, _primary_data, _supplemental_data, _coverage_data):
             entries = source().get(candidate, {})
             record = entries.get(key) if isinstance(entries, dict) else None
             if isinstance(record, dict) and isinstance(record.get('words'), str) and record['words'] and isinstance(record.get('kind'), str):

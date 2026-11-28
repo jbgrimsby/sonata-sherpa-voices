@@ -20,6 +20,78 @@ class PhoonnxEngine:
         self.aurora = None
         self.phonon = None
         self.noa = None
+        self.vifasttts = None
+        self.ema_lightning = None
+        self.leokani = None
+        self.ninada = None
+        self.kokoro_streaming = None
+        self.kitten2 = None
+        self.inflect = None
+        self.junco = None
+        self.tiny_voca = None
+        self.kitsune = None
+        self.klein = None
+        self.apptor = None
+        if self.config.get('pipeline') == 'klein_onnx':
+            from klein_engine import KleinEngine
+            self.klein = KleinEngine(config_path, espeak_data_parent=espeak_data_parent)
+            self.sample_rate = self.klein.sample_rate
+            return
+        if self.config.get('pipeline') == 'apptor_onnx':
+            from apptor_engine import ApptorEngine
+            self.apptor = ApptorEngine(config_path)
+            self.sample_rate = self.apptor.sample_rate
+            return
+        if self.config.get('pipeline') == 'kitsune_onnx':
+            from kitsune_engine import KitsuneEngine
+            self.kitsune = KitsuneEngine(config_path, espeak_data_parent=espeak_data_parent)
+            self.sample_rate = self.kitsune.sample_rate
+            return
+        if self.config.get('pipeline') == 'tiny_voca_onnx':
+            from tiny_voca_engine import TinyVocaEngine
+            self.tiny_voca = TinyVocaEngine(config_path)
+            self.sample_rate = self.tiny_voca.sample_rate
+            return
+        if self.config.get('pipeline') == 'junco_onnx':
+            from junco_engine import JuncoEngine
+            self.junco = JuncoEngine(config_path, espeak_data_parent=espeak_data_parent)
+            self.sample_rate = self.junco.sample_rate
+            return
+        if self.config.get('pipeline') == 'inflect_v3_onnx':
+            from inflect_engine import InflectEngine
+            self.inflect = InflectEngine(config_path)
+            self.sample_rate = self.inflect.sample_rate
+            return
+        if self.config.get('pipeline') == 'kitten2_onnx':
+            from kitten2_engine import Kitten2Engine
+            self.kitten2=Kitten2Engine(config_path,espeak_data_parent=espeak_data_parent)
+            self.sample_rate=self.kitten2.sample_rate
+            return
+        if self.config.get("pipeline") == "ninada_onnx":
+            from ninada_engine import NinadaEngine
+            self.ninada = NinadaEngine(config_path)
+            self.sample_rate = self.ninada.sample_rate
+            return
+        if self.config.get("pipeline") == "kokoro_streaming":
+            from kokoro_streaming_engine import KokoroStreamingEngine
+            self.kokoro_streaming = KokoroStreamingEngine(config_path)
+            self.sample_rate = self.kokoro_streaming.sample_rate
+            return
+        if self.config.get("pipeline") == "leokani_onnx":
+            from leokani_engine import LeokaniEngine
+            self.leokani = LeokaniEngine(config_path, espeak_data_parent=espeak_data_parent)
+            self.sample_rate = self.leokani.sample_rate
+            return
+        if self.config.get("pipeline") == "ema_lightning_onnx":
+            from ema_lightning_engine import EmaLightningEngine
+            self.ema_lightning = EmaLightningEngine(config_path)
+            self.sample_rate = self.ema_lightning.sample_rate
+            return
+        if self.config.get("pipeline") == "vifasttts_onnx":
+            from vifasttts_engine import ViFastTtsEngine
+            self.vifasttts = ViFastTtsEngine(config_path)
+            self.sample_rate = self.vifasttts.sample_rate
+            return
         if self.config.get("pipeline") == "piper_renikud":
             from piper_renikud_engine import NoaPiperEngine
             self.noa = NoaPiperEngine(config_path)
@@ -93,7 +165,43 @@ class PhoonnxEngine:
             )
         self.sample_rate = int(self.voice.config.sample_rate)
 
-    def stream(self, text, cancel_check=None, speaker=None):
+    def stream(self, text, cancel_check=None, speaker=None, *, playback_speed=1.0):
+        if self.klein is not None:
+            yield from self.klein.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.apptor is not None:
+            yield from self.apptor.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.kitsune is not None:
+            yield from self.kitsune.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.tiny_voca is not None:
+            yield from self.tiny_voca.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.junco is not None:
+            yield from self.junco.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.inflect is not None:
+            yield from self.inflect.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.kitten2 is not None:
+            yield from self.kitten2.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.ninada is not None:
+            yield from self.ninada.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.kokoro_streaming is not None:
+            yield from self.kokoro_streaming.stream(text, cancel_check, speaker=speaker, playback_speed=playback_speed)
+            return
+        if self.leokani is not None:
+            yield from self.leokani.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.ema_lightning is not None:
+            yield from self.ema_lightning.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.vifasttts is not None:
+            yield from self.vifasttts.stream(text, cancel_check, speaker=speaker)
+            return
         if self.noa is not None:
             yield from self.noa.stream(text, cancel_check, speaker=speaker)
             return
@@ -137,6 +245,42 @@ class PhoonnxEngine:
                 yield pcm
 
     def close(self):
+        if self.klein is not None:
+            self.klein.close()
+            self.klein = None
+        if self.apptor is not None:
+            self.apptor.close()
+            self.apptor = None
+        if self.kitsune is not None:
+            self.kitsune.close()
+            self.kitsune = None
+        if self.tiny_voca is not None:
+            self.tiny_voca.close()
+            self.tiny_voca = None
+        if self.junco is not None:
+            self.junco.close()
+            self.junco = None
+        if self.inflect is not None:
+            self.inflect.close()
+            self.inflect = None
+        if self.kitten2 is not None:
+            self.kitten2.close()
+            self.kitten2=None
+        if self.ninada is not None:
+            self.ninada.close()
+            self.ninada = None
+        if self.kokoro_streaming is not None:
+            self.kokoro_streaming.close()
+            self.kokoro_streaming = None
+        if self.leokani is not None:
+            self.leokani.close()
+            self.leokani = None
+        if self.ema_lightning is not None:
+            self.ema_lightning.close()
+            self.ema_lightning = None
+        if self.vifasttts is not None:
+            self.vifasttts.close()
+            self.vifasttts = None
         if self.noa is not None:
             self.noa.close()
             self.noa = None

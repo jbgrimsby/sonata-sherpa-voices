@@ -1,0 +1,130 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-bin",
+  "sample_rate": 24000,
+  "digits": {
+    "0": {
+      "word": "efu",
+      "bytes": 57932,
+      "sha256": "65c8075983cbf3c29ee511fb1b9ef8db9b2d85076fd8bb27e7ac866f5edbc854",
+      "seconds": 0.603,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 181247,
+      "sourceEndFrame": 194279
+    },
+    "1": {
+      "word": "owo",
+      "bytes": 136940,
+      "sha256": "af1c424c3abf3195280bd5d8be02845bf4f0d53b4c8fd9ee48de510d01504d49",
+      "seconds": 1.426,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 122183,
+      "sourceEndFrame": 154967
+    },
+    "2": {
+      "word": "eva",
+      "bytes": 82316,
+      "sha256": "42546d92d05d77f4c2d42dd0d8a1d60486bd7d729bfba008f634dae4a9c74081",
+      "seconds": 0.857,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 35399,
+      "sourceEndFrame": 54527
+    },
+    "3": {
+      "word": "eha",
+      "bytes": 122640,
+      "sha256": "40649a9dbdf8d0b50867bb95ddf0d2c4ca0670d8438861b5ad055b144eed7acf",
+      "seconds": 1.2770416666666666,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 218231,
+      "sourceEndFrame": 247440
+    },
+    "4": {
+      "word": "enẹ",
+      "bytes": 63788,
+      "sha256": "465529597cd02e84d98c8f1e418c84a6a02acade1b40dba77b1f6ec1d3018fa0",
+      "seconds": 0.664,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 54527,
+      "sourceEndFrame": 69023
+    },
+    "5": {
+      "word": "isẹn",
+      "bytes": 101612,
+      "sha256": "281d25a20859a856a10f728359a5f926d27936af7f2f6a2a649546195b11082a",
+      "seconds": 1.058,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 194279,
+      "sourceEndFrame": 218231
+    },
+    "7": {
+      "word": "ihinrọn",
+      "bytes": 113324,
+      "sha256": "e0f5fe893ab9df5b97545af710b05170ebb4e4d934d411b3c82217ccdbf497ed",
+      "seconds": 1.18,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 69023,
+      "sourceEndFrame": 95903
+    },
+    "8": {
+      "word": "ehẹnrẹn",
+      "bytes": 147400,
+      "sha256": "9c08bdd3f0d0620c18c19a54eefd439d8cf2cb9fba8135c84bc685e7555696d6",
+      "seconds": 1.5349583333333334,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 0,
+      "sourceEndFrame": 35399
+    },
+    "9": {
+      "word": "ihinrin",
+      "bytes": 110924,
+      "sha256": "20a81ab682697fa6248283d9a77bf81587eeba504091e59aaeaaab1a1d55ca71",
+      "seconds": 1.155,
+      "generatedSourceSHA256": "c4fdcdca1ec43794b132d33e1923d3b99192c4b545896fef86ce58e6e8505189",
+      "sourceStartFrame": 95903,
+      "sourceEndFrame": 122183
+    }
+  },
+  "purpose": "Shared partial native digit set. A field containing any unavailable value keeps existing whole-field fallback;no partial-number playback.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "6ecf43134299c540c0e99f5cbee1f56a435d9222a473d0dd90969820ae59735f",
+    "reference": {
+      "name": "sherpa-onnx/voices/bin.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/bin.wav",
+      "bytes": 225644,
+      "sha256": "63af7fb14f30eaa3f5685d3f9435bca31697437b1c1af0a6491a5504164499b2"
+    },
+    "lexemeSources": {
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "Explicit factual counting forms;CCBY4.0dataset,not source code or new zero."
+      },
+      "publisher": {
+        "url": "https://www.kasahorow.org/node/1382229/edo-bini-numbers-zero-to-20?u=bin",
+        "use": "Original Edo-Bini counting table;6excluded after failed contrast controls."
+      }
+    },
+    "clipConditioning": "First38Mimi frames of original licensed starter;full bank/live cap unchanged."
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Kasahorow2016/2026original Edo-Bini table explicitly gives0efu/1owo. Pinned Numeralbank source independently labels owo as counting-only1,so do not replace it by adjective okpa. Nasality/underdots retained;no Igbo alias or arbitrary vigesimal grammar.",
+  "qualificationSHA256": "236120b39f89c43d6e6e82b2a9b99c9735bb7409b453b239027d696e4aea66db",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    4,
+    5,
+    7,
+    8,
+    9
+  ],
+  "unqualifiedValues": [
+    6
+  ]
+}

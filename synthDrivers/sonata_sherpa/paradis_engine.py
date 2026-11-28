@@ -15,7 +15,7 @@ import numpy as np
 import onnxruntime as ort
 
 from _paradis.audio import PostProcessing, process_audio, soften_audio
-from _piper_frontends.phonemize_espeak import EspeakPhonemizer, ESPEAK_LOCK
+from _piper_frontends.phonemize_espeak import EspeakPhonemizer
 from piper_hebrew_engine import _session_options, text_chunks
 
 PUNCTUATION = re.compile(r'(\s*[;:,.!?¡¿—…"«»“”(){}\[\]]+\s*)+')
@@ -26,19 +26,22 @@ MAPPING = sorted({'a^ɪ':'I', 'a^ʊ':'W', 'd^z':'ʣ', 'd^ʒ':'ʤ', 'e^ɪ':'A',
 class FrenchFrontend:
     def __init__(self, parent):
         self.phonemizer = EspeakPhonemizer(Path(parent)/'espeak-ng-data')
-        dll = self.phonemizer._dll
-        dll.espeak_Info.argtypes = (ctypes.POINTER(ctypes.c_char_p),)
-        dll.espeak_Info.restype = ctypes.c_char_p
-        if dll.espeak_Info(None).decode().split()[0] != '1.52.0':
+        try:
+            with self.phonemizer.operation() as dll:
+                dll.espeak_Info.argtypes = (ctypes.POINTER(ctypes.c_char_p),)
+                dll.espeak_Info.restype = ctypes.c_char_p
+                if dll.espeak_Info(None).decode().split()[0] != '1.52.0':
+                    raise RuntimeError('Paradis requires the exported eSpeak1.52.0 frontend')
+        except BaseException:
             self.close()
-            raise RuntimeError('Paradis requires the exported eSpeak1.52.0 frontend')
+            raise
 
-    def _ipa(self, text):
+    def _ipa(self, text, dll):
         if not text.strip():
             return text
         storage = ctypes.create_string_buffer(text.encode('utf-8') + b'\0')
         pointer = ctypes.c_void_p(ctypes.addressof(storage))
-        fn = self.phonemizer._dll.espeak_TextToPhonemes
+        fn = dll.espeak_TextToPhonemes
         fn.argtypes = (ctypes.POINTER(ctypes.c_void_p), ctypes.c_int, ctypes.c_int)
         fn.restype = ctypes.c_char_p
         lines = []
@@ -54,16 +57,14 @@ class FrenchFrontend:
     def __call__(self, text):
         # Same quote/parenthesis and tied-IPA conversions as Misaki EspeakG2P.
         text = text.replace('«', '“').replace('»', '”').replace('(', '«').replace(')', '»')
-        with ESPEAK_LOCK:
-            # fr-fr is the public language code; eSpeak's voice identifier is roa/fr.
-            if self.phonemizer._dll.espeak_SetVoiceByName(b'roa/fr'):
-                raise RuntimeError('The French eSpeak voice is unavailable')
+        # fr-fr is the public code; eSpeak's voice identifier is roa/fr.
+        with self.phonemizer.operation('roa/fr') as dll:
             result = []
             position = 0
             for match in PUNCTUATION.finditer(text):
-                result.extend((self._ipa(text[position:match.start()]), match.group()))
+                result.extend((self._ipa(text[position:match.start()], dll), match.group()))
                 position = match.end()
-            result.append(self._ipa(text[position:]))
+            result.append(self._ipa(text[position:], dll))
         phones = ''.join(result).strip()
         for old, new in MAPPING:
             phones = phones.replace(old, new)

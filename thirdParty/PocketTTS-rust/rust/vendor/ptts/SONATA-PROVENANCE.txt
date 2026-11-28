@@ -1,0 +1,16 @@
+Sonata library-only xn-ptts snapshot
+=================================
+Source: https://github.com/gabrieldemarmiesse/xn-ptts
+Revision: 7efa26973f81bba42cf2ace8da2c1eb9b605d54d
+Package: ptts 0.4.0-rc.3
+Original licences: MIT OR Apache-2.0 (included in full).
+
+The src tree is copied from this exact existing Cargo checkout, not from the
+private assessment patch. Only src/tts_model.rs is adapted: an explicit optional
+Mimi decoder permits a replacement decoder without constructing or retaining
+the original model or its streaming state. The original path is still the
+default. A library-only Cargo.toml copies the pinned workspace dependency and
+feature declarations. Cargo.lock keeps all resolved versions unchanged.
+
+FastDec implementation source and licence are recorded separately in the
+parent FASTDEC-LICENSE.txt and the add-on resources/pocket_fastdec notices.

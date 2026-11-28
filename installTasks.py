@@ -53,3 +53,23 @@ def onInstall():
         log.exception("Could not migrate Sonata voices to shared eSpeak data")
     # Starter banks belong to a fresh model installation in the Voice Manager.
     # An add-on upgrade must not resurrect deliberately deleted banks/recordings.
+    try:
+        path = Path(__file__).resolve().parent/'libs/sonata_pocket_fastdec.py'
+        spec = importlib.util.spec_from_file_location('sonataFastdecInstall', path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        changed = module.migrate_installed(Path(__file__).resolve().parent, external, logger=log)
+        if changed:
+            log.info('Updated %s installed Pocket decoder components locally; model files reused', changed)
+    except Exception:
+        log.exception('Could not finish local Pocket decoder updates; normal model repair remains available')
+    try:
+        path=Path(__file__).resolve().parent/'libs/sonata_africa_starters.py'
+        spec=importlib.util.spec_from_file_location('sonataAfricaStarterInstall',path)
+        module=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        changed=module.migrate_installed(Path(__file__).resolve().parent,external,logger=log)
+        if changed:
+            log.info('Repaired %s supplied African starter banks locally; models and user banks preserved',changed)
+    except Exception:
+        log.exception('Could not finish supplied African starter repair; original files retained')

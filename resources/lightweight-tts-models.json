@@ -1,0 +1,167 @@
+{
+  "schema": 1,
+  "models": {
+    "klein-tts-x15-flash": {
+      "name": "Klein Flash",
+      "engine": "Klein",
+      "pipeline": "klein_onnx",
+      "revision": "klein-flash-0079c7ec-v1",
+      "upstream_revision": "0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c",
+      "url": "https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash/tree/0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c",
+      "languages": {
+        "en": {
+          "name": "English",
+          "tag": "en_US",
+          "tags": [
+            "en_US",
+            "en_GB"
+          ],
+          "speakers": {
+            "0": "Sarah",
+            "1": "Caleb",
+            "2": "Isabella"
+          }
+        },
+        "fr": {
+          "name": "French",
+          "tag": "fr_FR",
+          "tags": [
+            "fr_FR"
+          ],
+          "speakers": {
+            "3": "Camille"
+          }
+        },
+        "it": {
+          "name": "Italian",
+          "tag": "it_IT",
+          "tags": [
+            "it_IT"
+          ],
+          "speakers": {
+            "4": "Giulia"
+          }
+        }
+      },
+      "source": "Klein ML. Five fixed voices in English, French and Italian. Original pinned ONNX encoder/decoder and configuration download from the publisher only; no model weights are bundled or hosted by Sonata. Sonata uses its existing English Misaki and French/Italian eSpeak frontends.",
+      "license": "Publisher-declared Apache-2.0 weights/code. English pronunciation resources: Misaki, Apache-2.0. Training text: FineWeb/FineWeb-2, ODC-By 1.0 and CommonCrawl terms. The publisher describes synthetic training speech but does not identify its teacher checkpoint. These are upstream notices, not independent voice-rights clearance. Review MODEL_CARD.md, LICENSE and NOTICE-misaki.txt.",
+      "files": {
+        "encoder.onnx": {
+          "url": "https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash/resolve/0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c/onnx/encoder.onnx",
+          "size": 2767337,
+          "sha256": "ba890e7c04096ad9ff36a60dd233824e51872d7e20fd5e7ea9610198195b5bd1"
+        },
+        "decoder.onnx": {
+          "url": "https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash/resolve/0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c/onnx/decoder.onnx",
+          "size": 4355289,
+          "sha256": "37398bf67d766693802357a96b94c4e84d438fa254965dbeab121fd91a3f84b3"
+        },
+        "model.json": {
+          "url": "https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash/resolve/0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c/onnx/model.json",
+          "size": 14948,
+          "sha256": "3796686a773b38fd12d01c8a76127ab1619d232f6539eb5c45b1f14d1733d556"
+        },
+        "config.json": {
+          "url": "https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash/resolve/0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c/config.json",
+          "size": 2652,
+          "sha256": "c814e2c7fa80f4695eed53156f1c26d45e445a440b56188906bb04cd366b9dd4"
+        },
+        "MODEL_CARD.md": {
+          "url": "https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash/resolve/0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c/README.md",
+          "size": 14378,
+          "sha256": "e8b158167d34b44de5db60a64dffa078a5313cb868baa6f1cb54a1da972ff2be"
+        },
+        "LICENSE": {
+          "url": "https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash/resolve/0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c/LICENSE",
+          "size": 10280,
+          "sha256": "074e6e32c86a4c0ef8b3ed25b721ca23aca83df277cd88106ef7177c354615ff"
+        },
+        "NOTICE-misaki.txt": {
+          "url": "https://huggingface.co/klein-ml/Klein-TTS-X1.5-Flash/resolve/0079c7eca4f1adfd14dd02f0dd461a8d1a2cf44c/NOTICE-misaki.txt",
+          "size": 11357,
+          "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+        }
+      }
+    },
+    "apptor-tiny-tts-de": {
+      "name": "Apptor German",
+      "engine": "Apptor",
+      "pipeline": "apptor_onnx",
+      "revision": "apptor-de-0b696227-v1",
+      "upstream_revision": "0b6962273a1d6618f250cdbd621b56ba04b62cef",
+      "url": "https://huggingface.co/apptor/apptor-tiny-tts/tree/0b6962273a1d6618f250cdbd621b56ba04b62cef",
+      "languages": {
+        "de": {
+          "name": "German",
+          "tag": "de_DE",
+          "tags": [
+            "de_DE"
+          ],
+          "speakers": {
+            "0": "F2",
+            "1": "M2"
+          }
+        }
+      },
+      "source": "Apptor; based on Tiny-Voca by n4ze3m. Two German fixed voices, F2 and M2. The publisher reports Qwen3-TTS built-in synthetic voices and Common Voice German text. Includes the learned German G2P and default Vocos sound filter. Original pinned files download directly from the publisher; no weights or recordings are bundled by Sonata.",
+      "license": "Publisher-declared Apache-2.0 main/G2P weights and frontend code; Vocos filter weights MIT. Qwen3-TTS training-speech generator: Apache-2.0; Common Voice German training text: CC0. Training G2P targets were produced by eSpeak NG (GPL-3.0); eSpeak is not used by this model's runtime frontend. num2words: LGPL-2.1, already bundled with Sonata. These are upstream notices, not independent rights clearance; review MODEL_CARD.md and LICENSE.",
+      "files": {
+        "model.onnx": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/apptor-tiny-tts-de.onnx",
+          "size": 21379442,
+          "sha256": "594d7536b0138957167bd2a6c9e1ca0301f726e981cab14296799444abdb5e46"
+        },
+        "model.json": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/apptor-tiny-tts-de.json",
+          "size": 943,
+          "sha256": "50835666366dafb41e8d865deba76405e76523623df85cf24329e5e7fb9401c8"
+        },
+        "g2p.onnx": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/apptor-g2p-de.onnx",
+          "size": 12364141,
+          "sha256": "d981694e7a03030b2169be46b2094775dde4ec5a3e9406c92a3fc8f1ed8bbec3"
+        },
+        "g2p.json": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/apptor-g2p-de.json",
+          "size": 3007,
+          "sha256": "82759d03b9ff4ae01112a470bb4b34960b3471187a3dd6060292c4fc232fd6d5"
+        },
+        "vocos.onnx": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/apptor-vocos-de.int8.onnx",
+          "size": 16655451,
+          "sha256": "417f2413163d666b23a89dd73b1829a34ac316fb524a02cc6a4120660a40e6eb"
+        },
+        "frontend/g2p_de.py": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/tinyvoca/g2p_de.py",
+          "size": 16903,
+          "sha256": "7188ece7d76e677d0997b2708438365c269c1e5b77059312dc14ddf6873670c5"
+        },
+        "frontend/text.py": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/tinyvoca/text.py",
+          "size": 12370,
+          "sha256": "78ba66575ea8f0e76bb6f1249125acd4d05e8583fa6d2c737b0a3ace02048a46"
+        },
+        "frontend/normalize_de.py": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/tinyvoca/normalize_de.py",
+          "size": 3503,
+          "sha256": "4fba797ee06ac685b946c5abfe5997f132c6db5401eb1871927a2f798e1068ec"
+        },
+        "frontend/math_de.py": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/tinyvoca/math_de.py",
+          "size": 10428,
+          "sha256": "48e461cc0b660d7ecfbc9e132911f925687ddd4b19e906cd7ab855a68e1390cc"
+        },
+        "MODEL_CARD.md": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/README.md",
+          "size": 5708,
+          "sha256": "580e88c51e95b7f62c7e947fff0f97f6fc571f3fe6dfc4c4dd26d912920ac086"
+        },
+        "LICENSE": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts/resolve/0b6962273a1d6618f250cdbd621b56ba04b62cef/LICENSE",
+          "size": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        }
+      }
+    }
+  }
+}

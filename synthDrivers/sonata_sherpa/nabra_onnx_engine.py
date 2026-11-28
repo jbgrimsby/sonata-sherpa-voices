@@ -2,12 +2,13 @@
 
 """ONNX inference and Arabic text preparation for Nabra models."""
 
-import ctypes
 import json
 import os
 import re
 import zipfile
 from pathlib import Path
+
+from espeak_runtime import EspeakClient
 
 import numpy as np
 import onnxruntime as ort
@@ -64,28 +65,7 @@ class NabraOnnxEngine:
         self._style_input = "ref_s" if "ref_s" in input_names else "style"
         self._diacritizer = None
 
-        self._dll_directory = os.add_dll_directory(os.fspath(Path(espeak_dll).parent))
-        self._espeak = ctypes.CDLL(os.fspath(espeak_dll))
-        self._espeak.espeak_Initialize.argtypes = (ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_int)
-        self._espeak.espeak_Initialize.restype = ctypes.c_int
-        self._espeak.espeak_SetVoiceByName.argtypes = (ctypes.c_char_p,)
-        self._espeak.espeak_SetVoiceByName.restype = ctypes.c_int
-        self._espeak.espeak_TextToPhonemes.argtypes = (
-            ctypes.POINTER(ctypes.c_void_p), ctypes.c_int, ctypes.c_int
-        )
-        self._espeak.espeak_TextToPhonemes.restype = ctypes.c_char_p
-        self._espeak.espeak_Terminate.argtypes = ()
-        self._espeak.espeak_Terminate.restype = ctypes.c_int
-        rate = self._espeak.espeak_Initialize(
-            _AUDIO_OUTPUT_SYNCHRONOUS,
-            300,
-            os.fsencode(espeak_data_parent),
-            _INITIALIZE_DONT_EXIT,
-        )
-        if rate <= 0:
-            raise RuntimeError(f"eSpeak initialization failed with code {rate}")
-        if self._espeak.espeak_SetVoiceByName(b"ar") != 0:
-            raise RuntimeError("eSpeak has no Arabic voice")
+        self._espeak = EspeakClient(espeak_dll, espeak_data_parent, "ar")
 
     @staticmethod
     def _load_voice(path):
@@ -122,16 +102,10 @@ class NabraOnnxEngine:
         return vocab
 
     def close(self):
-        espeak = getattr(self, "_espeak", None)
-        if espeak is not None:
-            try:
-                espeak.espeak_Terminate()
-            finally:
-                self._espeak = None
-        directory = getattr(self, "_dll_directory", None)
-        if directory is not None:
-            directory.close()
-            self._dll_directory = None
+        client = getattr(self, "_espeak", None)
+        if client is not None:
+            client.close()
+            self._espeak = None
 
     def _vocalize(self, text):
         from text2tashkeel import Diacritizer
@@ -143,17 +117,9 @@ class NabraOnnxEngine:
         return self._diacritizer.diacritize(" ".join(text.split()))
 
     def _phonemize(self, text):
-        encoded = self._vocalize(text).encode("utf-8", errors="ignore") + b"\0"
-        buffer = ctypes.create_string_buffer(encoded)
-        pointer = ctypes.c_void_p(ctypes.addressof(buffer))
-        parts = []
-        while pointer.value:
-            result = self._espeak.espeak_TextToPhonemes(
-                ctypes.byref(pointer), _CHARS_UTF8, _IPA | _SEPARATOR
-            )
-            if not result:
-                break
-            parts.append(result.decode("utf-8").replace("|", ""))
+        parts = [part.replace("|", "") for part in self._espeak.phonemes(
+            self._vocalize(text), _IPA | _SEPARATOR, errors="ignore"
+        )]
         phonemes = " ".join(part.strip() for part in parts if part.strip())
         phonemes = _SYLLABLE_DOT.sub("", phonemes)
         for marker in ("̪", "ˤ", "[", "]", "{", "}"):

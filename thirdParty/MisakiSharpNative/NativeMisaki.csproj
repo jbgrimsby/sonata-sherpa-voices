@@ -12,8 +12,11 @@
     <EventSourceSupport>false</EventSourceSupport>
     <DebuggerSupport>false</DebuggerSupport>
     <AssemblyName>sonata-misaki</AssemblyName>
+    <MisakiProject Condition="'$(MisakiProject)' == ''">..\MisakiSharp\MisakiSharp.csproj</MisakiProject>
+    <DebugType>none</DebugType>
+    <DebugSymbols>false</DebugSymbols>
   </PropertyGroup>
   <ItemGroup>
-    <ProjectReference Include="..\MisakiSharp\MisakiSharp.csproj" />
+    <ProjectReference Include="$(MisakiProject)" />
   </ItemGroup>
 </Project>

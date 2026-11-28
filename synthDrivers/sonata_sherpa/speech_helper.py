@@ -6,6 +6,7 @@ and sends signed 16-bit mono PCM back to the NVDA-side client.
 import asyncio
 from collections import OrderedDict
 import importlib.util
+import hashlib
 import json
 import os
 import re
@@ -88,6 +89,40 @@ text_sanitization_module = _load_module(
 
 _BOUNDARY_RE = re.compile(r"(?<=[.!?…;:,])\s+")
 from text_boundaries import safe_cut, TextBoundaryError
+import fixed_digit_clips
+import fixed_letter_clips
+
+# Match the retained Rust splitter's upstream abbreviation set. This guard is
+# Small-only: once a title is split by the helper, Rust cannot recover its name.
+_POCKET_TITLES = frozenset(("Mr.", "Mrs.", "Ms.", "Dr.", "Prof.", "Rev.", "vs.", "e.g.", "i.e."))
+_POCKET_TITLE_CONTEXT = max(map(len, _POCKET_TITLES)) + 1
+
+
+def _small_pocket_clauses(text):
+    start = 0
+    for boundary in _BOUNDARY_RE.finditer(text):
+        # A bounded suffix also proves the title is a whole word; do not
+        # repeatedly scan the full prefix of a long Say All request.
+        prefix = text[max(0, boundary.start() - _POCKET_TITLE_CONTEXT):boundary.start()].rsplit(None, 1)
+        if prefix and prefix[-1] in _POCKET_TITLES:
+            continue
+        yield text[start:boundary.start()]
+        start = boundary.end()
+    yield text[start:]
+
+
+def _pocket_title_safe_cut(text, maximum):
+    cut = safe_cut(text, maximum)
+    while True:
+        prefix = text[:cut].rstrip()
+        last_word = prefix.rsplit(None, 1)[-1] if prefix else ""
+        if last_word not in _POCKET_TITLES:
+            return cut
+        # Move the cut before the title, never beyond the inference budget.
+        title_start = len(prefix) - len(last_word)
+        if not text[:title_start].strip():
+            raise TextBoundaryError("Title and following word exceed the Pocket chunk budget")
+        cut = title_start
 
 
 def _sanitize_model_message(message):
@@ -107,16 +142,17 @@ def _sanitize_model_message(message):
     return cleaned
 
 
-def _split_pocket_text(text, target=180, maximum=220):
+def _split_pocket_text(text, target=180, maximum=220, protect_titles=False):
     text = " ".join(str(text).split())
     if not text:
         return []
     if len(text) <= maximum:
         return [text]
     spans = []
-    for span in _BOUNDARY_RE.split(text):
+    clauses = _small_pocket_clauses(text) if protect_titles else _BOUNDARY_RE.split(text)
+    for span in clauses:
         while len(span) > maximum:
-            cut = safe_cut(span, maximum)
+            cut = _pocket_title_safe_cut(span, maximum) if protect_titles else safe_cut(span, maximum)
             spans.append(span[:cut].strip())
             span = span[cut:].strip()
         if span:
@@ -401,11 +437,19 @@ class ModelHost:
 
     def _model_key(self, command, message):
         if command == "load_pocket":
+            if str(message.get('bundle','')).startswith('africa-tts-'):
+                from sonata_africa import language
+                language(message['bundle'])  # validate before sharing anything
+                settings=message.get('parameters',{})
+                fingerprint=json.dumps({k:settings.get(k) for k in ('temperature','lsd_steps','eos_threshold')},sort_keys=True)
+                return 'pocket-africa:'+os.path.normcase(os.path.realpath(message['model_dir']))+':'+fingerprint
             return "pocket:" + str(message["voice_id"])
         return command + ":" + os.path.normcase(os.path.abspath(message["config_path"]))
 
     def _switch_cached_model(self, command, message, loader):
         if self._model_key(command, message) == self.current_model_key and self.current_model_result is not None:
+            if command=='load_pocket' and str(message.get('bundle','')).startswith('africa-tts-'):
+                return self._activate_africa_language(message)
             return self.current_model_result
         with self.prepare_lock:
             inflight = self.prepare_inflight
@@ -422,6 +466,8 @@ class ModelHost:
     def _switch_cached_model_locked(self, command, message, loader):
         key = self._model_key(command, message)
         if key == self.current_model_key and self.current_model_result is not None:
+            if command=='load_pocket' and str(message.get('bundle','')).startswith('africa-tts-'):
+                return self._activate_africa_language(message)
             return self.current_model_result
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
@@ -452,6 +498,8 @@ class ModelHost:
                 self.sample_rate = int(info.audio.sample_rate)
             if command == "load_pocket" and self.pocket_banks != {int(k): v for k, v in message["banks"].items()}:
                 self.current_model_result = self.update_pocket_voices(message)
+            if command=='load_pocket' and str(message.get('bundle','')).startswith('africa-tts-'):
+                self.current_model_result=self._activate_africa_language(message)
             self._trim_model_cache()
             return self.current_model_result
         try:
@@ -977,18 +1025,19 @@ class ModelHost:
             self._release_matcha_fused()
             config_path = Path(message["config_path"])
             config = json.loads(config_path.read_text(encoding="utf-8"))
-            self.kokoro_misaki = kokoro_misaki_module.KokoroMisakiEngine(config_path)
+            self.kokoro_misaki = kokoro_misaki_module.KokoroMisakiEngine(
+                config_path,message.get('espeak_dll'),message.get('espeak_data_parent'))
             self.pocket = None
             self.pocket_active_voice = None
             self.tiny = self.optispeech = self.glowtts = self.fastpitch = None
             self.engine = "kokoro_misaki"
             self.sample_rate = self.kokoro_misaki.sample_rate
-            self.options.update({"speaker": 0})
+            self.options.update({"speaker": min(self.kokoro_misaki.speakers)})
             return {
                 "voice_id": config.get("id", config_path.parent.name),
                 "supports_streaming_output": False,
                 "sample_rate": self.sample_rate,
-                "speakers": {0: config.get("speaker_name", "Default speaker")},
+                "speakers": dict(self.kokoro_misaki.speakers),
                 "options": dict(self.options),
             }
 
@@ -1036,11 +1085,24 @@ class ModelHost:
             self.options.update({"speaker": int(config.get("default_speaker", 0))})
             return {
                 "voice_id": config.get("id", config_path.parent.name),
-                "supports_streaming_output": config.get("pipeline") == "phonon_native",
+                "supports_streaming_output": config.get("pipeline") in {"phonon_native", "kokoro_streaming"},
                 "sample_rate": self.sample_rate,
                 "speakers": {int(k):v for k,v in config.get("speakers", {"0":"Default speaker"}).items()},
                 "options": dict(self.options),
             }
+
+    def _activate_africa_language(self,message):
+        # Only actual activation changes pronunciation/banks. prepare_model's
+        # same-model hint remains a no-op while current speech is playing.
+        if not self.stop_generation(wait=True):
+            raise RuntimeError('The previous Sonata utterance is still stopping')
+        with self.model_lock:
+            if self.engine!='pocket' or not getattr(self.pocket,'_africa_languages',()):
+                raise ValueError('Africa model identity mismatch')
+            self.pocket.set_africa_language(message['bundle'])
+            self.current_model_result=self.update_pocket_voices(message)
+            self.current_model_result['shared_model_reused']=True
+            return self.current_model_result
 
     def load_pocket(self, message):
         if not self.stop_generation(wait=True):
@@ -1066,10 +1128,10 @@ class ModelHost:
                     "lsd_steps": int(parameters["lsd_steps"]),
                     "eos_threshold": float(parameters["eos_threshold"]),
                 }
-                # Bundle-based Pocket models use the C++ runtime exclusively.
-                # A hidden Python fallback can mask a damaged DLL and silently
-                # restore the slower, behaviorally different inference path.
-                self.pocket = pocket_cpp_module.PocketTTSCpp(**pocket_arguments)
+                # Standard Pocket graphs stay on C++; the explicitly identified
+                # four-layer Mandarin contract has its own ONNX adapter. Never
+                # hide a damaged DLL behind a different inference fallback.
+                self.pocket = pocket_cpp_module.create_pocket_engine(**pocket_arguments)
             else:
                 # Existing test106 English installations use the original
                 # flat ONNX export. Keep them usable until the user installs
@@ -1198,6 +1260,7 @@ class ModelHost:
         captured_pcm = bytearray()
         event = "error"
         fallback_engine = None
+        self.fixed_digit_metrics = None
         input_chars = len(message.get("text", "")) if isinstance(message.get("text", ""), str) else 0
 
         def emit_audio(pcm):
@@ -1247,11 +1310,43 @@ class ModelHost:
                 chunk_count = self._synthesize_kokoro_misaki(message, emit_audio)
             elif self.engine == "phoonnx":
                 chunk_count = 0
-                for pcm in self.phoonnx.stream(message["text"], self.cancel_event.is_set, speaker=self.options.get("speaker", 0)):
-                    if self.cancel_event.is_set():
-                        break
-                    emit_audio(pcm)
-                    chunk_count += 1
+                if self.phoonnx.config.get("pipeline") == "kokoro_streaming":
+                    accelerated = float(message.get("playback_speed", 1.0)) > 1.0
+                    reserve = []; reserve_bytes = 0
+                    for text in _split_sherpa_text(message["text"]):
+                        if self.cancel_event.is_set():break
+                        for pcm in self.phoonnx.stream(text, self.cancel_event.is_set,
+                                speaker=self.options.get("speaker", 3), playback_speed=message.get("playback_speed", 1.0)):
+                            if self.cancel_event.is_set():break
+                            if accelerated:
+                                reserve_bytes += len(pcm)
+                                if reserve_bytes > 8*1024*1024:
+                                    raise TextBoundaryError("Kokoro fast-playback reserve budget exceeded")
+                                reserve.append(pcm)
+                            else:emit_audio(pcm)
+                            chunk_count += 1
+                    if accelerated and not self.cancel_event.is_set():
+                        emit_audio(b"".join(reserve))
+                    if message.get("silence_ms") and not self.cancel_event.is_set():
+                        emit_audio(bytes(int(self.sample_rate*message["silence_ms"]/1000)*2))
+                else:
+                    pipeline=self.phoonnx.config.get('pipeline')
+                    if pipeline in ('klein_onnx','apptor_onnx'):
+                        # Reuse the established word-safe splitter to stay
+                        # within these new graphs' 512-token training window.
+                        # Their bounded native cancellation permits a longer
+                        # natural phrase than Junco's existing short window.
+                        texts=_split_sherpa_text(message['text'],first_target=180,
+                            first_maximum=220,later_target=180,later_maximum=220)
+                    else:
+                        texts=(_split_sherpa_text(message['text']) if pipeline=='junco_onnx' else (message['text'],))
+                    for text in texts:
+                        if self.cancel_event.is_set():break
+                        for pcm in self.phoonnx.stream(text, self.cancel_event.is_set, speaker=self.options.get("speaker", 0)):
+                            if self.cancel_event.is_set():
+                                break
+                            emit_audio(pcm)
+                            chunk_count += 1
             elif self.engine == "ito":
                 chunk_count = self._synthesize_ito(message, emit_audio)
             else:
@@ -1319,6 +1414,9 @@ class ModelHost:
                     f"lookaheadWaitMs={lookahead_wait_ms} continuousAhead=True "
                     f"cancelStopMs={cancel_stop_ms}"
                     f"{pocket_details}"
+                    + (f" {'fixedLetters' if self.fixed_digit_metrics.get('kind')=='letters' else 'fixedDigit'}={self.fixed_digit_metrics['digit']}"
+                       f" {'fixedLetterSHA256' if self.fixed_digit_metrics.get('kind')=='letters' else 'fixedDigitSHA256'}={self.fixed_digit_metrics['sha256']}"
+                       if self.fixed_digit_metrics else "")
                 ),
             })
             self._write_test_capture(
@@ -1618,12 +1716,14 @@ class ModelHost:
 
     def _synthesize_kokoro_misaki(self, message, emit_audio):
         generated = 0
+        selected = message.get("speaker")
+        speaker = int(self.options.get("speaker", 0) if selected is None else selected)
         for text in _split_sherpa_text(message["text"]):
             if self.cancel_event.is_set():
                 break
             rate = float(message.get("rate", 50))
             speed = 0.5 + rate / 100.0 if rate <= 50 else 1.0 + (rate - 50.0) / 50.0
-            pcm = self.kokoro_misaki.generate(text, speed=speed)
+            pcm = self.kokoro_misaki.generate(text, speed=speed, speaker=speaker)
             if self.cancel_event.is_set():
                 break
             emit_audio(pcm)
@@ -1637,6 +1737,22 @@ class ModelHost:
         import numpy as np
         self.pocket_switch_metrics = None
         params = message.get("parameters") or {}
+        if message.get('fixed_digit') is not None:
+            return self._synthesize_fixed_digit(message, emit_audio)
+        if getattr(self.pocket,'_africa_languages',()):
+            from sonata_africa import PREFIX
+            africa_code=str(params.get('africa_language',''))
+            self.pocket.set_africa_language(PREFIX+africa_code)
+            self.pocket.validate_text(message['text'])
+            if params.get('africa_bank'):
+                bank=Path(params['africa_bank']).resolve()
+                library=(self.pocket.bundle_dir.parent/'languages'/africa_code/'voices').resolve()
+                if not bank.is_relative_to(library) or bank.suffix.lower() not in ('.npy','.safetensors') or not bank.is_file():
+                    raise ValueError('Africa speech bank does not belong to the requested language')
+                speaker=int(message.get('speaker',0))
+                if self.pocket_banks.get(speaker)!=str(bank):
+                    self.pocket_banks={speaker:str(bank)}
+                    self.pocket_active_speaker=None
         requested_speaker = message.get("speaker")
         if requested_speaker is not None:
             requested_speaker = int(requested_speaker)
@@ -1665,10 +1781,11 @@ class ModelHost:
         self.pocket_metrics = None
         if isinstance(self.pocket, pocket_rust_module.PocketTTSRust):
             # Distilled small models can reach EOS early on long clauses.
-            # Keep punctuation/word order; Rust also enforces its exact token cap.
+            # Keep punctuation/word order, including titles; Rust refines these
+            # clauses with its actual tokenizer and configured token budget.
             chunks = []
-            for clause in re.split(r"(?<=[.!?…;:,])\s+", message["text"]):
-                chunks.extend(_split_pocket_text(clause, target=90, maximum=120))
+            for clause in _small_pocket_clauses(message["text"]):
+                chunks.extend(_split_pocket_text(clause, target=90, maximum=120, protect_titles=True))
         else:
             chunks = _split_pocket_text(message["text"])
         for text in chunks:
@@ -1679,7 +1796,8 @@ class ModelHost:
             # never overwrite or retain a value different from the user's
             # configured threshold after this one character has finished.
             self.pocket.eos_threshold = (
-                -2.0 if len(text.strip()) == 1 else configured_eos_threshold
+                getattr(self.pocket, 'fixed_eos_threshold',
+                        -2.0 if len(text.strip()) == 1 else configured_eos_threshold)
             )
             try:
                 stream_options = {
@@ -1706,6 +1824,44 @@ class ModelHost:
         if silence_ms and not self.cancel_event.is_set():
             emit_audio(bytes(int(24000 * silence_ms / 1000.0) * 2))
         return len(chunks)
+
+    def _synthesize_fixed_digit(self, message, emit_audio):
+        """Use ordinary request/PCM/end/cancel ownership, never another player."""
+        import numpy as np
+        params = message.get('parameters') or {}
+        letter_request=isinstance(message['fixed_digit'],dict) and message['fixed_digit'].get('kind')=='letter_names'
+        validator=fixed_letter_clips.validate_token if letter_request else fixed_digit_clips.validate_token
+        value = validator(message['fixed_digit'], message['text'], params.get('africa_language'),
+                          bool(getattr(self.pocket, '_africa_languages', ())))
+        self.pocket_metrics = None
+        if letter_request:
+            library={unit:fixed_letter_clips.load_pcm(params['africa_language'],unit) for unit in set(value)}
+            parts=[library[unit] for unit in value]
+        elif type(value) is int:
+            parts = [fixed_digit_clips.load_pcm(value)]
+        else:
+            # Validate/read every distinct clip before emitting any audio. A
+            # missing late digit must not produce a misleading partial number.
+            library = {v: fixed_digit_clips.load_digit_pcm(params['africa_language'], v) for v in set(value)}
+            parts = [library[v] for v in value]
+        digest = parts[0][1] if len(parts) == 1 else hashlib.sha256(''.join(p[1] for p in parts).encode('ascii')).hexdigest()
+        self.fixed_digit_metrics = dict(digit=value if type(value) is int else ''.join(map(str,value)), sha256=digest,
+                                       kind='letters' if letter_request else 'digits')
+        gain = max(0.0, min(2.0, float(message.get('volume', 100)) / 100.0))
+        count = 0
+        for pcm, _ in parts:
+            if gain != 1.0:
+                samples = np.frombuffer(pcm, dtype='<i2').astype('float64') * gain
+                pcm = np.clip(np.rint(samples), -32768, 32767).astype('<i2').tobytes()
+            for offset in range(0, len(pcm), 960): #20ms; bounded cancellation points.
+                if self.cancel_event.is_set():
+                    return count
+                emit_audio(pcm[offset:offset + 960])
+                count += 1
+        silence_ms = int(message.get('silence_ms') or 0)
+        if silence_ms and not self.cancel_event.is_set():
+            emit_audio(bytes(int(24000 * silence_ms / 1000.0) * 2))
+        return count
 
     def handle(self, message):
         command = message.get("command")
@@ -1794,7 +1950,8 @@ class ModelHost:
         event_listener = Listener(self.event_pipe, family="AF_PIPE", authkey=self.authkey)
         self.command = command_listener.accept()
         self.events = event_listener.accept()
-        self.send({"event": "ready"})
+        from speech_runtime import runtime_info
+        self.send({"event": "ready", "runtime": runtime_info})
         try:
             while True:
                 try:

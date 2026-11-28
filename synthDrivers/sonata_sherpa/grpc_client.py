@@ -58,8 +58,9 @@ except ImportError:
 
 BASE = Path(__file__).resolve().parent
 ADDON_ROOT = BASE.parents[1]
-PYTHONW = ADDON_ROOT / "speechRuntime" / "pythonw.exe"
-HELPER = BASE / "speech_helper.py"
+# Hidden console Python provides a reliable stderr handle for early failures.
+PYTHONW = ADDON_ROOT / "speechRuntime" / "python.exe"
+HELPER = BASE / "speech_helper_bootstrap.py"
 
 _lock = threading.RLock()
 _send_lock = threading.Lock()
@@ -78,12 +79,17 @@ _active_load = None
 _active_voice_info = None
 _helper_generation = 0
 _model_generation = -1
+_runtime_info = None
 _current_speech_id = None
 _opts = SimpleNamespace(speaker=0, length_scale=1.0, noise_scale=0.667, noise_w=0.8)
 
 
 class SpeechRequestError(RuntimeError):
     """A terminal per-request failure; subsequent queued tasks may continue."""
+
+
+class UnsupportedCharacterInputError(SpeechRequestError):
+    """The shared spelling layer has no verified name for a character unit."""
 
 
 class EspeakRequestError(SpeechRequestError):
@@ -100,6 +106,10 @@ class SileroRequestError(SpeechRequestError):
 
 class HelperDisconnectedError(RuntimeError):
     """A transport failure; the next utterance restores its selected model."""
+
+
+class HelperShuttingDownError(RuntimeError):
+    """Expected cancellation while the application/session is ending."""
 
 
 class UnsupportedSileroInputError(SileroRequestError):
@@ -141,6 +151,37 @@ def invalidate_preparation():
 
 _shutdown = False
 
+
+def _windows_session_ending():
+    if os.name != "nt":
+        return False
+    import ctypes
+    # SM_SHUTTINGDOWN is nonzero only while this Windows session is ending.
+    return bool(ctypes.windll.user32.GetSystemMetrics(0x2000))
+
+
+def _application_exiting():
+    if sys.is_finalizing():
+        return True
+    # Optional, read-only NVDA flag: do not import core during early startup,
+    # bind GUI callbacks or mistake routine driver/profile teardown for exit.
+    if getattr(sys.modules.get("core"), "_hasShutdownBeenTriggered", False) is True:
+        return True
+    try:
+        return _windows_session_ending()
+    except (ImportError, AttributeError, OSError):
+        # A missing probe must not silently hide real loader/model failures.
+        return False
+
+
+def shutdown_requested():
+    return _shutdown or _application_exiting()
+
+
+def _raise_if_shutting_down():
+    if shutdown_requested():
+        raise HelperShuttingDownError("Sonata speech is stopping for shutdown")
+
 def _future(value=None, error=None):
     result = Future()
     result.set_exception(error) if error else result.set_result(value)
@@ -158,13 +199,102 @@ def _send(message):
             raise RuntimeError("Sonata speech helper is not connected")
         _command.send(message)
 
-def _connect(address, authkey, deadline):
-    while time.monotonic() < deadline:
+class _StartupDiagnostics:
+    """Drain stderr continuously, keeping only a bounded tail and no IPC secret."""
+    def __init__(self, process, authkey):
+        self.process = process
+        self.secret = authkey.hex()
+        self.tail = bytearray()
+        self.lock = threading.Lock()
+        self.thread = threading.Thread(target=self._read, name="SonataHelperStderr", daemon=True)
+        self.thread.start()
+
+    def _read(self):
         try:
-            return Client(address, family="AF_PIPE", authkey=authkey)
+            while True:
+                chunk = self.process.stderr.read(4096)
+                if not chunk:
+                    break
+                with self.lock:
+                    self.tail.extend(chunk)
+                    del self.tail[:-16384]
+        except (OSError, ValueError):
+            pass
+        finally:
+            self.process.stderr.close()
+
+    def details(self):
+        with self.lock:
+            return bytes(self.tail).decode("utf-8", errors="replace").replace(self.secret, "[redacted]")
+
+    def failure(self, reason):
+        code = self.process.poll()
+        if code is not None:
+            self.thread.join(timeout=0.25)
+            reason += " (exit code " + str(code) + ")"
+        detail = self.details().strip()
+        return RuntimeError(reason + ("\nHelper startup diagnostics:\n" + detail if detail else ""))
+
+
+def _connect(address, authkey, deadline, process=None, diagnostics=None):
+    while time.monotonic() < deadline:
+        _raise_if_shutting_down()
+        if process is not None and process.poll() is not None:
+            raise diagnostics.failure("Sonata speech helper exited before connecting")
+        try:
+            connect = lambda: Client(address, family="AF_PIPE", authkey=authkey)
+            if process is None:
+                return connect()
+            return _startup_call(connect, deadline, process, diagnostics)
         except (FileNotFoundError, ConnectionRefusedError, OSError):
             time.sleep(0.05)
+    if diagnostics is not None:
+        raise diagnostics.failure("Timed out connecting to the Sonata speech helper")
     raise RuntimeError("Timed out connecting to the Sonata speech helper")
+
+
+def _startup_call(call, deadline, process, diagnostics):
+    """Bound pipe authentication and ready-message reads, not merely pipe lookup."""
+    result = queue.Queue()
+    abandoned = threading.Event()
+    delivery_lock = threading.Lock()
+    def work():
+        try:
+            value = call()
+            with delivery_lock:
+                if abandoned.is_set():
+                    if hasattr(value, "close"):
+                        value.close()
+                    return
+                result.put((True, value))
+        except Exception as error:
+            result.put((False, error))
+    thread = threading.Thread(target=work, name="SonataHelperHandshake", daemon=True)
+    thread.start()
+    try:
+        while True:
+            _raise_if_shutting_down()
+            remaining = deadline - time.monotonic()
+            if remaining <= 0:
+                raise diagnostics.failure("Timed out starting the Sonata speech helper")
+            try:
+                ok, value = result.get(timeout=min(0.05, remaining))
+            except queue.Empty:
+                if process.poll() is not None:
+                    raise diagnostics.failure("Sonata speech helper exited during startup")
+                continue
+            if not ok:
+                raise value
+            return value
+    finally:
+        # The failed child's termination in _start releases any blocked pipe I/O.
+        with delivery_lock:
+            abandoned.set()
+            while not result.empty():
+                ok, value = result.get_nowait()
+                if ok and hasattr(value, "close"):
+                    value.close()
+        thread.join(timeout=0.05)
 
 def _put_stream(stream, item):
     if stream is None:
@@ -197,6 +327,9 @@ def _reader_main(generation):
                               else TextBoundaryRequestError if message.get("error_code") == "text_boundary_error"
                               else RuntimeError)
                 error = error_type(message.get("error", "Sonata helper error"))
+                remote_traceback = message.get("traceback")
+                if isinstance(remote_traceback, str) and remote_traceback:
+                    error.add_note("Sonata helper traceback:\n" + remote_traceback[-16384:])
                 if isinstance(error, SpeechRequestError):
                     error.partial_audio = bool(message.get("partial_audio"))
                     error.unsupported_codepoints = tuple(code for code in message.get("unsupported_codepoints", ()) if isinstance(code, int) and 0 <= code <= 0x10FFFF)
@@ -235,7 +368,9 @@ def _reader_main(generation):
         # The replacement process starts with no model.  Invalidate the cache
         # before making the new connection visible to synthesis callers.
         _model_generation = -1
-        error = HelperDisconnectedError("Sonata speech helper stopped unexpectedly")
+        error = (HelperShuttingDownError("Sonata speech is stopping for shutdown")
+                 if shutdown_requested() else
+                 HelperDisconnectedError("Sonata speech helper stopped unexpectedly"))
         for target in list(_pending.values()):
             target.put((False, error))
         for stream in list(_streams.values()):
@@ -249,7 +384,14 @@ def _reader_main(generation):
         # generations and permanently strand the driver on a dead connection.
 
 def _start():
-    global _process, _command, _events, _reader, _helper_generation
+    global _process, _command, _events, _reader, _helper_generation, _runtime_info
+    _raise_if_shutting_down()
+    # Only inspect files in NVDA. Loading their native code belongs to the child.
+    if __package__:
+        from .speech_runtime import verify
+    else:  # Standalone developer harness; no NVDA package imported.
+        from speech_runtime import verify
+    verify(ADDON_ROOT / "speechRuntime")
     if not PYTHONW.is_file():
         raise RuntimeError("The Sonata speech helper runtime is missing")
     token = uuid.uuid4().hex
@@ -262,17 +404,43 @@ def _start():
     helper_env = os.environ.copy()
     helper_env["PYTHONUTF8"] = "1"
     helper_env["PYTHONIOENCODING"] = "utf-8"
-    _process = subprocess.Popen(
+    _raise_if_shutting_down()
+    process = subprocess.Popen(
         [os.fspath(PYTHONW), os.fspath(HELPER), command_pipe, event_pipe, authkey.hex()],
         cwd=os.fspath(BASE), startupinfo=startup, creationflags=subprocess.CREATE_NO_WINDOW,
-        env=helper_env,
+        env=helper_env, stdout=subprocess.DEVNULL, stderr=subprocess.PIPE, bufsize=0,
     )
-    deadline = time.monotonic() + 15
-    _command = _connect(command_pipe, authkey, deadline)
-    _events = _connect(event_pipe, authkey, deadline)
-    ready = _events.recv()
-    if ready.get("event") != "ready":
-        raise RuntimeError("Sonata speech helper did not become ready")
+    diagnostics = None
+    command = events = None
+    try:
+        diagnostics = _StartupDiagnostics(process, authkey)
+        deadline = time.monotonic() + 15
+        command = _connect(command_pipe, authkey, deadline, process, diagnostics)
+        events = _connect(event_pipe, authkey, deadline, process, diagnostics)
+        ready = _startup_call(events.recv, deadline, process, diagnostics)
+        if ready.get("event") != "ready" or not ready.get("runtime", {}).get("private"):
+            raise diagnostics.failure("Sonata speech helper did not verify its private runtime")
+        _raise_if_shutting_down()
+    except Exception as error:
+        for connection in (command, events):
+            if connection is not None:
+                connection.close()
+        if process.poll() is None:
+            process.kill()
+        try:
+            process.wait(timeout=2)
+        except (OSError, subprocess.TimeoutExpired):
+            pass
+        if diagnostics is None and process.stderr is not None:
+            process.stderr.close()
+        if shutdown_requested():
+            raise HelperShuttingDownError("Sonata speech is stopping for shutdown") from None
+        if diagnostics is not None and isinstance(error, (EOFError, OSError)):
+            raise diagnostics.failure("Sonata speech helper startup connection failed") from error
+        raise
+    # Publish only a completely ready process/connection pair.
+    _process, _command, _events = process, command, events
+    _runtime_info = ready["runtime"]
     _helper_generation += 1
     generation = _helper_generation
     _reader = threading.Thread(
@@ -285,18 +453,28 @@ def _start():
 
 def _ensure_started():
     with _lock:
+        _raise_if_shutting_down()
         if _process is not None and _process.poll() is None and _command is not None:
             return
         _start()
 
-def _request(command, timeout=30, **values):
-    _ensure_started()
+def _request(command, timeout=30, _allow_shutdown=False, **values):
+    if _allow_shutdown:
+        # Graceful teardown may use the EXISTING connection, never launch a
+        # replacement helper merely to shut it down.
+        if command != "shutdown" or _process is None or _command is None:
+            raise HelperShuttingDownError("No connected helper to shut down")
+    else:
+        _ensure_started()
     request_id = _next_id()
     waiter = queue.Queue()
     _pending[request_id] = waiter
     try:
         _send({"command": command, "request_id": request_id, **values})
-        ok, result = waiter.get(timeout=timeout)
+        try:
+            ok, result = waiter.get(timeout=timeout)
+        except queue.Empty as error:
+            raise RuntimeError("Sonata helper request timed out: " + command) from error
         if not ok:
             raise result
         return result
@@ -305,8 +483,12 @@ def _request(command, timeout=30, **values):
 
 def _arm_hard_cancel(speech_id):
     """Restart only when a cancelled inference ignored its token completely."""
+    if shutdown_requested():
+        return
     def hard_cancel_if_stuck():
         time.sleep(5.0)
+        if shutdown_requested():
+            return
         with _lock:
             stuck = speech_id in _inflight_speech
             process = _process
@@ -335,6 +517,8 @@ def _ensure_model_ready():
 
 def initialize():
     global _shutdown
+    if _application_exiting():
+        return _future(error=HelperShuttingDownError("Sonata speech is stopping for shutdown"))
     _shutdown = False
     try:
         _ensure_started()
@@ -405,6 +589,9 @@ def ensure_voice(config_path, _prepare=False, _hint_epoch=None):
             elif engine == "fastpitch":
                 command = "load_fastpitch"
             elif engine == "kokoro_misaki":
+                import globalVars
+                parent=Path(globalVars.appDir)/'synthDrivers'
+                values.update(espeak_dll=os.fspath(parent/'espeak.dll'),espeak_data_parent=os.fspath(parent))
                 command = "load_kokoro_misaki"
             elif engine == "silero":
                 command = "load_silero"
@@ -489,6 +676,12 @@ def load_pocket_voice(voice_id, model_dir, tokenizer_path, banks, speakers, para
     if _prepare and (_command is None or hint_epoch != _preparation_epoch or not _model_retention_values()[0]):
         return _future(False)
     active_key = "pocket:" + voice_id
+    bank_values = {int(k): os.fspath(v) for k, v in banks.items()}
+    speaker_values = {int(k): v for k, v in speakers.items()}
+    def bank_map_current():
+        return bool(_active_load and _active_load[0] == "load_pocket"
+            and _active_load[1].get("banks") == bank_values
+            and _active_load[1].get("speakers") == speaker_values)
     if (
         active_key == _active_config_path
         and _active_voice_info is not None
@@ -496,6 +689,7 @@ def load_pocket_voice(voice_id, model_dir, tokenizer_path, banks, speakers, para
         and _process.poll() is None
         and _command is not None
         and _model_generation == _helper_generation
+        and (_prepare or bank_map_current())
     ):
         return _future(False if _prepare else _active_voice_info)
     try:
@@ -506,7 +700,12 @@ def load_pocket_voice(voice_id, model_dir, tokenizer_path, banks, speakers, para
                 and _active_voice_info is not None
                 and _model_generation == _helper_generation
             ):
-                return _future(False if _prepare else _active_voice_info)
+                if _prepare or bank_map_current():
+                    return _future(False if _prepare else _active_voice_info)
+                # A normal speech reload may see an installed bank before the
+                # manager's completion callback. Its remapped numeric speaker
+                # must never be sent against the helper's older bank table.
+                return update_pocket_voices(voice_id, banks, speakers, speaker)
             values = {
                 "voice_id": voice_id, "model_dir": os.fspath(model_dir),
                 "tokenizer_path": os.fspath(tokenizer_path),
@@ -599,6 +798,7 @@ async def speak(
     speaker=None,
     pocket_low_latency=False,
     character_mode=False,
+    fixed_digit=None,
 ):
     global _current_speech_id
     # A helper may have been replaced after the voice object's load call.
@@ -630,6 +830,7 @@ async def speak(
             "speaker": speaker,
             "pocket_low_latency": bool(pocket_low_latency),
             "character_mode": bool(character_mode),
+            **({"fixed_digit": dict(fixed_digit)} if fixed_digit is not None else {}),
         })
     except Exception:
         with _lock:
@@ -757,7 +958,7 @@ def terminate():
     process = _process
     if process is not None and process.poll() is None and _command is not None:
         try:
-            _request("shutdown", timeout=2)
+            _request("shutdown", timeout=2, _allow_shutdown=True)
         except Exception:
             pass
     if process is not None and process.poll() is None:

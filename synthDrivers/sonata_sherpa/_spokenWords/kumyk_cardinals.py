@@ -17,9 +17,19 @@ def _group(n):
     if tens:parts.append(_TENS[tens-1])
     if units:parts.append(_UNITS[units])
     return ' '.join(parts)
+def _kumyk_named_scales(n):
+    parts=[]
+    for scale,head in ((10**9,'миллиард'),(10**6,'миллион')):
+        coefficient,n=divmod(n,scale)
+        if coefficient:parts.append(_group(coefficient)+' '+head)
+    if n:parts.append(cardinal(n))
+    return ' '.join(parts)
+
 def cardinal(n):
-    if not isinstance(n,int) or isinstance(n,bool) or not 0<=n<1000000:
+    if not isinstance(n,int) or isinstance(n,bool) or not 0<=n<10**12:
         raise ValueError('Outside sourced Kumyk unsigned cardinal range')
+    if n==1000000:return 'миллион'
+    if n>1000000:return _kumyk_named_scales(n)
     if not n:return _UNITS[0]
     thousands,rest=divmod(n,1000)
     parts=[]

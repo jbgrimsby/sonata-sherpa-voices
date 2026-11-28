@@ -19,6 +19,7 @@ _DTYPES = {
 }
 _KVC_MAGIC = 0x3143564B
 _ORT_FLOAT16 = 10
+_ORT_FLOAT32 = 1
 _ORT_INT64 = 7
 
 
@@ -86,6 +87,24 @@ def _mapped_states(tensors, model_path):
         offset = np.asarray(offsets[layer], dtype=np.int64).reshape(1)
         if cache.ndim != 5 or cache.shape[0] != 2 or cache.shape[1] != 1:
             raise ValueError(f"Pocket voice layer {layer} has an unsupported cache shape")
+        expected_type, expected_shape = expected[layer * 3]
+        if expected_type == "tensor(float)" and len(expected_shape) == 5:
+            # Kevin's reference-style graphs keep combined FP32 K/V plus an
+            # empty current_end state. The optimized graph splits K/V into two
+            # FP16 states. Preserve original values and target layout exactly.
+            if (tuple(cache.shape[:2]) != tuple(expected_shape[:2]) or
+                    tuple(cache.shape[3:]) != tuple(expected_shape[3:]) or
+                    cache.shape[2] > int(expected_shape[2])):
+                raise ValueError("The Pocket voice state does not match the model cache dimensions")
+            if expected[layer*3+1] != ("tensor(float)", (0,)) or expected[layer*3+2] != ("tensor(int64)", (1,)):
+                raise ValueError("The Pocket voice state does not match the standard model layout")
+            if not 0 <= int(offset[0]) <= cache.shape[2]:
+                raise ValueError("The Pocket voice state has an invalid cache offset")
+            value = np.ascontiguousarray(cache, dtype="<f4")
+            states.extend(((value.shape, _ORT_FLOAT32, value.tobytes()),
+                           ((0,), _ORT_FLOAT32, b""),
+                           (offset.shape, _ORT_INT64, offset.astype("<i8").tobytes())))
+            continue
         for side in range(2):
             index = layer * 3 + side
             expected_type, expected_shape = expected[index]
@@ -104,9 +123,38 @@ def _mapped_states(tensors, model_path):
     return states
 
 
-def convert_safetensors_voice(source_path, model_path, destination_path):
+def bounded_conditioning_states(tensors, max_tokens):
+    """Retain a causal prompt prefix and matching offsets, not generated audio.
+
+Earlier KV entries cannot depend on later prompt frames. Keep original tensor
+data untouched and let the ordinary model-layout validator check the result.
+"""
+    if not isinstance(max_tokens, int) or max_tokens < 1:
+        raise ValueError('Invalid Pocket conditioning prefix')
+    result = dict(tensors)
+    for name, cache in tensors.items():
+        match = _CACHE_KEY.match(name)
+        if not match:
+            continue
+        offset_name = next((key for key in tensors if _OFFSET_KEY.match(key) and
+                            _OFFSET_KEY.match(key).group(1) == match.group(1)), None)
+        if offset_name is None or cache.ndim != 5:
+            raise ValueError('Incomplete Pocket conditioning state')
+        offset = np.asarray(tensors[offset_name]).reshape(-1)
+        if offset.size != 1 or not 0 <= int(offset[0]) <= cache.shape[2]:
+            raise ValueError('Invalid Pocket conditioning offset')
+        count = min(int(offset[0]), max_tokens)
+        result[name] = cache[:, :, :count].copy()
+        result[offset_name] = np.array([count], dtype=np.int64)
+    return result
+
+
+def convert_safetensors_voice(source_path, model_path, destination_path, *, max_tokens=None):
     """Convert one compatible saved Pocket voice state to a native KVC1 cache."""
-    states = _mapped_states(_read_safetensors(source_path), model_path)
+    tensors = _read_safetensors(source_path)
+    if max_tokens is not None:
+        tensors = bounded_conditioning_states(tensors, max_tokens)
+    states = _mapped_states(tensors, model_path)
     blob = bytearray(struct.pack("<ii", 1, len(states)))
     for shape, tensor_type, payload in states:
         blob.extend(struct.pack("<i", len(shape)))
@@ -150,14 +198,18 @@ def validate_native_cache(path, model_path):
         position += 12
         if byte_count < 0 or position + byte_count > len(payload):
             return False
-        required_type = _ORT_FLOAT16 if expected_type == "tensor(float16)" else _ORT_INT64
+        dtype = {"tensor(float16)": (_ORT_FLOAT16, 2),
+                 "tensor(float)": (_ORT_FLOAT32, 4), "tensor(int64)": (_ORT_INT64, 8)}.get(expected_type)
+        if dtype is None:
+            return False
+        required_type, item_bytes = dtype
         if tensor_type != required_type or len(shape) != len(expected_shape):
             return False
-        if tuple(shape[2:]) != tuple(expected_shape[2:]):
+        sequence_axis = 2 if len(shape) == 5 else 1 if len(shape) == 4 else None
+        if any(d < 0 or (d > int(e) if i == sequence_axis else d != int(e))
+               for i, (d, e) in enumerate(zip(shape, expected_shape))):
             return False
-        if len(shape) > 1 and int(shape[1]) > int(expected_shape[1]):
-            return False
-        expected_bytes = int(np.prod(shape)) * (2 if tensor_type == _ORT_FLOAT16 else 8)
+        expected_bytes = int(np.prod(shape)) * item_bytes
         if byte_count != expected_bytes:
             return False
         position += byte_count

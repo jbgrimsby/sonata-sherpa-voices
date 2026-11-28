@@ -1,0 +1,15 @@
+Kitsune TTS reduced symbol order and comma-padding inference contract
+Upstream author: Heitorkk2 and Kitsune-TTS contributors
+Source: https://github.com/Heitorkk2/Kitsune-TTS
+Pinned revision: 0385453ed5d189f4662eb519d048b7f68af4d30c
+Original files: kitsune/data/symbols.py and kitsune/api.py
+License: GPL-3.0-only; full GNU GPL version 3 text in ../../LICENSE.txt.
+The original upstream license is also retained with each downloaded model.
+
+Sonata adaptation (27 November 2026): uses the fixed graph symbol/input contract
+with Sonata's existing eSpeak lease and number/character preparation. Adds
+checked profile paths and graph signatures, bounded tokens/output/inference,
+native-run cancellation, atomic verified upstream downloads and normal helper
+integration. No upstream installer, PyTorch API, weights or source recordings
+are bundled. Model-specific notices belong in Voice Manager Details and in
+the separately downloaded model folder, not in the user guide.

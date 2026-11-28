@@ -166,7 +166,12 @@ class Num2Word_Base(object):
             out = []
             left, right = val[:2]
             if isinstance(left, tuple) and isinstance(right, tuple):
-                out.append(self.merge(left, right))
+                merged = self.merge(left, right)
+                if merged is None:
+                    # Sonata/First: a provider with no applicable rule must
+                    # fail, not turn None into an empty, non-progressing loop.
+                    raise ValueError('No merge rule for number components')
+                out.append(merged)
                 if val[2:]:
                     out.append(val[2:])
             else:

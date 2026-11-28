@@ -1,0 +1,71 @@
+{
+  "language": "tyv",
+  "ordinaryUnsigned": [
+    1,
+    999999999999
+  ],
+  "exclusiveUpper": 1000000000000,
+  "primarySources": [
+    {
+      "author": "高島尚生 (Takashima Hisao)",
+      "title": "基礎トゥヴァ語文法, Tuvan Language Training Text1,2008",
+      "institution": "Tokyo University of Foreign Studies, Research Institute for Languages and Cultures of Asia and Africa",
+      "url": "https://www.aa.tufs.ac.jp/wp-content/uploads/2024/02/2008tuvan1.pdf",
+      "locator": "§12.1.1 printed87–88/PDF87–88; web3001–3068; title/preface0–45",
+      "read": "Actual original institutional PDF extracted body; no local file/download/hash or pixel claim. Preface credits O.V.Dambar with checking and adding examples.",
+      "facts": "Table explicitly assigns million and сая to10^6, миллиард to10^9; gives one/ten/hundred coefficients at both scales. Native compound-thousand coefficients32,46,635,892 show ordinary coefficient-before-scale construction. Following nouns may optionally pluralize in general prose; bare scale table itself selects invariant head.",
+      "shortDirectForms": [
+        "бир сая",
+        "он сая",
+        "чүс сая",
+        "бир миллиард"
+      ],
+      "inferenceBoundary": "Generalizing these scale table patterns to arbitrary existing1..999 coefficients and nonzero lower ranks is declared productive family inference, not individual million-remainder quotation."
+    },
+    {
+      "authors": "K.B.Dorzhu,N.D.Suvandii,A.B.Khertek,B.Ch.Oorzhak,Ch.A.Saryglar,M.V.Bavuu-Syuryun",
+      "title": "Тыва дыл.5класс,2nd edition,Kyzyl2016,ISBN9785904864620",
+      "url": "https://www.scribd.com/document/1023486583/Tuvinskiy-yazyk-5-kl-2016",
+      "locator": "§58 printed210–213, HTML6838–6933; title/imprint41–84",
+      "read": "Actual public extracted authored textbook, Tuva education ministry recommendation; legacyfont extraction uses slash/equal/ё for some letters, not copied into runtime.",
+      "facts": "Direct сая=1000000; structural classification includes scale as ordinary numeral stem and ordered word-combinations. Compound examples125/990/2014 and exercise constructing combinations from numeral stems including сая support ordinary productive assembly. Tүмэн alternative10k exists but do not replace old он муң."
+    },
+    {
+      "author": "A.Khertek",
+      "title": "Бир сая орус-тыва эжеш домактар, Шын81,25October2023",
+      "url": "https://shyn.ru/medeeler/bir-saya-orus-tyva-ezhesh-domaktar/",
+      "locator": "actual HTML140–154",
+      "read": "Native publisher full body directly read",
+      "fact": "Independent present-day бир сая use in report about Tuvan translation corpus; confirms q1 word boundary and selected native head, not a mathematical remainder anchor."
+    }
+  ],
+  "ownerQualification": "Owner independently read original institutional identity/preface and complete numeral12.1.1, authored2016 title/credit and relevant numeral58, native Shyn full body/byline. Web extracted bodies, no new facsimile/raw-source hash claim.",
+  "construction": {
+    "proposedRange": "positive1..999999999999 (below1e12), satisfying999999999 target; owner may choose bounded target scope without changing linguistic rule",
+    "selectedMillion": "сая, one ordinary teaching/native-publisher form. миллион is explicitly equivalent alternative but no new style toggle needed. Preserve old lower numbers; no existing million output to overwrite.",
+    "groups": "Descending10^9 миллиард,10^6 сая, then existing sub-million routine. For every nonzero new scale group, existing ordinary C(q) then one space then scale head, q1..999 including explicit бир. Do not use Russian coefficient-dependent plural suffixes; native source table has invariant head.",
+    "joining": "One space between nonempty magnitude groups; no conjunction/and suffix. Omit groups with zero coefficient. Remainder uses existing lower provider unchanged, including its бир муң and bare чүс selections.",
+    "directVsDerived": "Heads and q1/10/100 coefficients directly sourced. General q1..999 multiply+descending remainder/zero omission inferred from taught compound formation plus informative higher-thousand coefficients; no Turkic-neighbor borrowing or English-group assumption.",
+    "representativeReasonedBoundaries": {
+      "1000000": "бир сая",
+      "2000000": "ийи сая",
+      "10000000": "он сая",
+      "100000000": "чүс сая",
+      "1000001": "бир сая бир",
+      "1001000": "бир сая бир муң",
+      "1000000000": "бир миллиард",
+      "1001000000": "бир миллиард бир сая",
+      "999999999": "existing C(999)+сая + existing C(999999)"
+    },
+    "exceptions": "No allomorph/head plural indicated for bare counting coefficients; numeral1 alternatives бирээ/чаңгыс are not selected. Avoid adopting түмэн or Russian loan вариант merely because taught. Maintain noun-case and ordinal suffixes outside basic count."
+  },
+  "inference": "Heads and q1/10/100 coefficients directly sourced. General q1..999 multiply+descending remainder/zero omission inferred from taught compound formation plus informative higher-thousand coefficients; no Turkic-neighbor borrowing or English-group assumption.",
+  "preserved": "Entire old lower provider, explicit бир муң and bare чүс, tens/units/digits/script tags/zero/sign/clock and semantic policies; no shared _group or other language branch changes.",
+  "excluded": [
+    "Trillion and larger",
+    "New zero, minus or signed-zero grammar",
+    "New structured date/time/currency/percent/unit/duration/ordinal semantics or First semantic quantity caps",
+    "Native-speaker, model, helper, live or package acceptance"
+  ],
+  "sourcePacketSHA256": "8e66176f772acf0d3c9b0caebabc1db9b81f47e32214edfdb24dd4bdd4168559"
+}

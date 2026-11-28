@@ -1,0 +1,22 @@
+KittenTTS2 Tiny adapter
+Upstream: KittenML/KittenTTS, KittenML and contributors.
+Revision: e344006520a67c09c97998f95b8eee262cdf2cb1
+Source: kittenml/kittentts2_tiny/model.py and frontend/phonemize_v1.py,
+frontend/phonemize_v2.py, frontend/espeak.py (the latter credits Misaki).
+License: Apache-2.0; full text is in kitten2-Apache-2.0.txt.
+
+Sonata's GPL-3.0-or-later adapter ports the original token framing, length-
+indexed voice styles, end-duration trimming, fades and pronunciation folds.
+It adds verified profile/graph contracts, shared weakly owned sessions,
+bounded planning, native cancellation and the existing helper lifecycle.
+It does not bundle Kitten acoustic weights or speaker vectors.
+
+English reuses the already bundled Ampixa/sanoTTS NumPy pronunciation port,
+Misaki dictionaries and PeterReid neural fallback; see their existing notices.
+The checkpoint's converted CMU name dictionary is downloaded on demand;
+the original CMU dictionary notice accompanies each English model profile.
+
+The Japanese Cutlet/number-converter port and original MIT/Apache notices are
+under libs/_sonata_kitten2_ja. Its original word data, Fugashi/MeCab, jaconv
+and UniDic-lite are verified on-demand downloads carrying their own notices.
+No Torch, spaCy or runtime package installation is required by the add-on.

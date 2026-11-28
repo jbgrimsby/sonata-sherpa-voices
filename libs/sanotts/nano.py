@@ -118,25 +118,85 @@ def silu(x: np.ndarray) -> np.ndarray:
     utterance, and a library that cries wolf teaches its callers to ignore
     warnings. Branching on the sign keeps both exponentials bounded.
     """
-    out = np.empty_like(x)
-    pos = x >= 0
-    out[pos] = x[pos] / (1.0 + np.exp(-x[pos]))
-    e = np.exp(x[~pos])
-    out[~pos] = x[~pos] * e / (1.0 + e)
-    return out
+    # One exp over exp(-|x|) is the same per-element arithmetic as the two
+    # masked branches (x / (1 + exp(-x)) for x >= 0, x e / (1 + e) with
+    # e = exp(x) below), without the boolean gathers and scatters.
+    e = np.exp(-np.abs(x))
+    denom = e + 1.0
+    return np.where(x >= 0, x / denom, x * e / denom)
 
 
 def gelu(x: np.ndarray) -> np.ndarray:
     """Exact erf GELU -- what nn.GELU() computes by default, NOT the tanh
     approximation. numpy has no erf, and pulling in scipy for one function
-    would add a heavy dependency to a package that advertises numpy only, so
-    the identity erf(z) = 2*Phi(z*sqrt(2)) - 1 is not available either. A
-    vectorised math.erf is fast enough: the decoder calls it 4 times over
-    [144, T], which is milliseconds."""
-    return (0.5 * x * (1.0 + _ERF(x.astype(np.float64) / math.sqrt(2.0)))).astype(np.float32)
+    would add a heavy dependency to a package that advertises numpy only.
+
+    The erf is `_erf` below, which agrees with math.erf to float64 rounding.
+    It replaced a np.vectorize(math.erf) that called back into Python once per
+    element and was ~90% of the decoder's time."""
+    return (0.5 * x * (1.0 + _erf(x.astype(np.float64) / math.sqrt(2.0)))).astype(np.float32)
 
 
-_ERF = np.vectorize(math.erf, otypes=[np.float64])
+# erf through a table and a short Taylor series, in float64.
+#
+# The table holds erf and its derivative at every multiple of 1/1024 on
+# [0, 6]; math.erf(6.0) is already exactly 1.0, so larger |x| clamp there. A
+# point is taken from its nearest knot x0, so |t| = |x - x0| <= 2**-11, and
+# expanded through the fifth-order Taylor term. Every derivative of erf is a
+# polynomial in x0 times D = 2/sqrt(pi) * exp(-x0**2), and the first omitted
+# term is below 1e-20, far under float64 rounding. The measured agreement with
+# math.erf is checked in tests/test_nano_stream.py.
+_ERF_STEP = 1.0 / 1024.0
+_ERF_KNOTS = 6 * 1024
+_ERF_X0 = np.arange(_ERF_KNOTS + 1, dtype=np.float64) * _ERF_STEP
+_ERF_TABLE = np.array([math.erf(v) for v in _ERF_X0.tolist()], dtype=np.float64)
+_ERF_DERIV = (2.0 / math.sqrt(math.pi)) * np.exp(-_ERF_X0 * _ERF_X0)
+
+
+def _erf(x: np.ndarray) -> np.ndarray:
+    """float64 erf, elementwise. NaN in, NaN out; +-inf go to +-1."""
+    x = np.asarray(x, dtype=np.float64)
+    a = np.abs(x)
+    nan = np.isnan(a)
+    has_nan = bool(nan.any())
+    if has_nan:
+        a[nan] = 0.0
+    np.minimum(a, _ERF_KNOTS * _ERF_STEP, out=a)
+    k = np.rint(a * (1.0 / _ERF_STEP)).astype(np.intp)
+    x0 = _ERF_X0[k]
+    t = a - x0
+    x2 = x0 * x0
+    # erf(x0 + t) = erf(x0) + D * (t + c2 t^2 + c3 t^3 + c4 t^4 + c5 t^5).
+    # The 2nd..5th derivatives are D times -2x, 4x^2 - 2, 12x - 8x^3 and
+    # 16x^4 - 48x^2 + 12; each c_n is that polynomial over n!. The in-place
+    # steps below are these same operations in the same order.
+    c3 = 4.0 * x2
+    c3 -= 2.0
+    c3 /= 6.0
+    c4 = 8.0 * x0
+    c4 *= x2
+    np.subtract(12.0 * x0, c4, out=c4)
+    c4 /= 24.0
+    c5 = 16.0 * x2
+    c5 *= x2
+    c5 -= 48.0 * x2
+    c5 += 12.0
+    c5 /= 120.0
+    poly = t * c5          # t * c5
+    poly += c4             # c4 + t*c5
+    poly *= t
+    poly += c3
+    poly *= t
+    np.subtract(poly, x0, out=poly)   # c2 + (...) with c2 = -x0
+    poly *= t
+    poly += 1.0
+    poly *= t
+    poly *= _ERF_DERIV[k]
+    poly += _ERF_TABLE[k]
+    out = np.copysign(poly, x, out=poly)
+    if has_nan:
+        out[nan] = np.nan
+    return out
 
 
 def conv1d(x: np.ndarray, w: np.ndarray, b: np.ndarray, kernel: int) -> np.ndarray:
@@ -148,10 +208,19 @@ def conv1d(x: np.ndarray, w: np.ndarray, b: np.ndarray, kernel: int) -> np.ndarr
     """
     c_in, t = x.shape
     pad = kernel // 2
-    xp = np.pad(x, ((0, 0), (pad, pad)))
-    gathered = np.empty((c_in * kernel, t), dtype=np.float32)
+    # Row k of each input channel is x shifted by k - pad, zero outside it:
+    # the same matrix np.pad + slicing built, written directly.
+    gathered = np.zeros((c_in * kernel, t), dtype=np.float32)
     for k in range(kernel):
-        gathered[k::kernel] = xp[:, k : k + t]
+        shift = k - pad
+        if abs(shift) >= t:
+            continue                     # this tap only ever sees padding
+        if shift < 0:
+            gathered[k::kernel, -shift:] = x[:, : t + shift]
+        elif shift > 0:
+            gathered[k::kernel, : t - shift] = x[:, shift:]
+        else:
+            gathered[k::kernel] = x
     return (w @ gathered + b[:, None]).astype(np.float32)
 
 
@@ -179,9 +248,16 @@ LAYER_NORM_EPS = 1e-6
 def layer_norm(x: np.ndarray, w: np.ndarray, b: np.ndarray,
                eps: float = LAYER_NORM_EPS) -> np.ndarray:
     """Over the channel axis of [C, T], as torch does on channel-last."""
-    mu = x.mean(axis=0, keepdims=True)
-    var = x.var(axis=0, keepdims=True)
-    return ((x - mu) / np.sqrt(var + eps) * w[:, None] + b[:, None]).astype(np.float32)
+    # x.mean / x.var as numpy's _mean/_var compute them (add.reduce, then
+    # true_divide by an intp count with unsafe casting), minus their wrapper
+    # overhead; bit-identical, checked in tests/test_nano_stream.py.
+    count = np.intp(x.shape[0])
+    mu = np.add.reduce(x, axis=0, keepdims=True)
+    np.true_divide(mu, count, out=mu, casting="unsafe")
+    dev = x - mu
+    var = np.add.reduce(np.multiply(dev, dev), axis=0, keepdims=True)
+    np.true_divide(var, count, out=var, casting="unsafe")
+    return (dev / np.sqrt(var + eps) * w[:, None] + b[:, None]).astype(np.float32)
 
 
 # ---- stages -------------------------------------------------------------
@@ -302,7 +378,8 @@ def decoder_forward(w: NanoWeights, mel: np.ndarray, noise: np.ndarray) -> np.nd
         dw_b = w.dec_f32(f"B{b}_DW_B", dim)
         # depthwise: one kernel per channel, groups == dim
         pad = dk // 2
-        xp = np.pad(x, ((0, 0), (pad, pad)))
+        xp = np.zeros((x.shape[0], x.shape[1] + 2 * pad), dtype=x.dtype)
+        xp[:, pad : pad + x.shape[1]] = x
         h = np.zeros_like(x)
         for k in range(dk):
             h += dw_w[:, k : k + 1] * xp[:, k : k + x.shape[1]]

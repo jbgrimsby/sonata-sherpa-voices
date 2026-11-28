@@ -19,9 +19,13 @@ LANGUAGE_GROUP_NAMES = {
     "tr": "Turkish", "uk": "Ukrainian", "ur": "Urdu", "vi": "Vietnamese",
     "et": "Estonian", "hr": "Croatian",
     "cy": "Welsh",
+    "tw": "Twi",
 }
 
 _SILERO_LANGUAGES = Path(__file__).resolve().parents[2] / "resources" / "silero-languages.json"
+_AFRICA_LANGUAGES = Path(__file__).resolve().parents[2] / 'resources' / 'africa_tts.json'
+for _row in json.loads(_AFRICA_LANGUAGES.read_text(encoding='utf8'))['languages'].values():
+    LANGUAGE_GROUP_NAMES.setdefault(_row['language'],_row['name'])
 LANGUAGE_GROUP_NAMES.update({
     code: name for code, name in json.loads(_SILERO_LANGUAGES.read_text(encoding="utf-8")).values()
 })

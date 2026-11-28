@@ -457,7 +457,7 @@ class RbnfRuleSet:
 
     def find_rule(
         self,
-        number: float,
+        number: Union[int, float, Decimal],
         tolerance: float = DEFAULT_TOLERANCE,
         rulesets: Optional[Dict[str, "RbnfRuleSet"]] = None,
     ) -> Optional[RbnfRule]:
@@ -473,7 +473,12 @@ class RbnfRuleSet:
         if isinf(number):
             return self.find_special_rule(RbnfSpecialRule.INFINITY, rulesets)
 
-        if abs(number - round(number)) > DEFAULT_TOLERANCE:
+        # The caller's exact Decimal must not be rounded to a nearby integer
+        # by float conversion/tolerance. Preserve the existing float policy.
+        fractional = (number != number.to_integral_value()
+                      if isinstance(number, Decimal)
+                      else abs(number - round(number)) > DEFAULT_TOLERANCE)
+        if fractional:
             return self.special_rules.get(RbnfSpecialRule.IMPROPER_FRACTION)
 
         # Numeric rules
@@ -714,21 +719,27 @@ class RbnfEngine:
             raise RulesetNotFoundError(f"No ruleset: {ruleset_name}")
 
         rule = ruleset.find_rule(
-            float(number), tolerance=tolerance, rulesets=self.rulesets
+            number if isinstance(number, Decimal) else float(number),
+            tolerance=tolerance, rulesets=self.rulesets
         )
         if rule is None:
             raise NoRuleForNumberError(f"No rule for {number} in {ruleset_name}")
 
         q: int = 0
-        r: int = 0
+        r: Union[int, float, Decimal] = 0
         r_digits: Optional[str] = None
 
         if isinstance(rule.value, RbnfSpecialRule):
             if rule.value == RbnfSpecialRule.NEGATIVE_NUMBER:
-                r = int(-number)
+                # RBNF's negative substitution receives the absolute value,
+                # not its truncated integer. copy_abs avoids Decimal context
+                # rounding of an authored tail longer than 28 digits.
+                if isinf(number):
+                    raise OverflowError('Negative infinity is not supported')
+                r = number.copy_abs() if isinstance(number, Decimal) else -number
             elif rule.value == RbnfSpecialRule.IMPROPER_FRACTION:
                 dec_num = Decimal(str(number))
-                q_str, r_digits = str(dec_num).split(".", maxsplit=1)
+                q_str, r_digits = format(dec_num, 'f').split(".", maxsplit=1)
                 q = int(q_str)
             elif rule.value in {RbnfSpecialRule.NOT_A_NUMBER, RbnfSpecialRule.INFINITY}:
                 # Should just be text substitutions

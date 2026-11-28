@@ -21,7 +21,11 @@ from languageHandler import normalizeLanguage
 from . import _spokenWords
 from . import grpc_client
 from . import rate_processing
+from . import fixed_digit_clips
+from . import fixed_letter_clips
+from . import african_numbers
 from .const import *
+from .voice_grouping import INFLECT_V3_FAMILY, INFLECT_V3_MODELS, voice_display_name
 
 _ADDON_ROOT = Path(__file__).resolve().parents[2]
 _LIBS_DIR = _ADDON_ROOT / "libs"
@@ -61,6 +65,12 @@ def _load_pocket_parameters(bundle=None):
     if not bundle:
         return dict(_POCKET_LEGACY_PARAMETER_DEFAULTS)
     values = dict(_POCKET_PARAMETER_DEFAULTS)
+    if bundle:
+        from sonata_pocket_languages import DATA as pocket_languages_data
+        values.update(pocket_languages_data.get('model_defaults',{}).get(bundle,{}))
+        if str(bundle).startswith('africa-tts-'):
+            from sonata_africa import defaults
+            values.update(defaults(bundle))
     if bundle in {"english_7m_2026-10", "english_2m_2026-10"}:
         values.update(temperature=0.3, eos_threshold=-1.0)
     try:
@@ -138,18 +148,40 @@ def _voice_family_metadata(metadata, key, name, language):
     catalog_id = str(metadata.get("catalog_id", key))
     display_language = str(metadata.get("display_language", language))
     quality = str(metadata.get("quality", "Default"))
+    name = voice_display_name(catalog_id, name)
+    if metadata.get('pipeline') == 'klein_onnx':
+        return catalog_id, 'Klein Flash', metadata['lightweight_language'], display_language
+    if catalog_id in INFLECT_V3_MODELS:
+        variant = INFLECT_V3_MODELS[catalog_id]
+        return INFLECT_V3_FAMILY, 'Inflect v3', variant, variant.title()
+    if catalog_id == "kokoro-paradee-8m-en-int8":
+        if metadata.get('paradee_language'):
+            language_id=metadata['paradee_language']
+            return catalog_id,'Paradee 8M',('8m-int8-fixed-voice-native-misaki' if language_id=='en' else language_id),display_language
+        # Human-readable quality/version text must not invalidate existing NVDA
+        # profiles when the one installed Paradee model gains more speakers.
+        return catalog_id, name, "8m-int8-fixed-voice-native-misaki", quality
+    if metadata.get("pipeline") == "vifasttts_onnx" and catalog_id == "vifasttts-ngochuyen-base-vi":
+        # Add an independently installed model to the existing Small family.
+        # Small's family ID and generic small-fp32 Variant key stay unchanged.
+        return "vifasttts-ngochuyen-small-vi", "ViFastTts Ngọc Huyền", "base-fp32", quality
     if metadata.get("pipeline") == "paradis_onnx":
         precision = str(metadata["model_variant_id"])
         return catalog_id, name, precision, precision.upper()
 
     if metadata.get("engine") == "pocket_native":
+        if metadata.get('pocket_family')=='africa':
+            return catalog_id,'Africa TTS Big Fast',str(metadata['africa_language']),display_language
+        if metadata.get("pocket_route"):
+            route = metadata["pocket_route"]
+            return catalog_id, name, route, {"standard": "Big", "fast": "Big Fast"}[route]
         bundle = str(metadata.get("pocket_bundle") or "")
         if bundle == "english_2026-04" or metadata.get("pocket_size"):
             size = metadata.get("pocket_size", "big")
-            label = {"big": "Big", "small": "Small", "very-small": "Very small"}[size]
+            label = {"big-standard": "Big", "big": "Big Fast", "big-very-fast": "Big Very Fast", "small": "Small", "very-small": "Very small"}[size]
             return "pocket-tts-native", "Pocket English", size, label
         # Each other catalog entry is its own model, not an English variant.
-        return catalog_id, name, "default", "Default"
+        return catalog_id, name, "default", "Big"
 
     if metadata.get("engine") == "silero":
         model = str(metadata.get("shared_model_id") or catalog_id)
@@ -193,6 +225,11 @@ def _voice_family_metadata(metadata, key, name, language):
     if kokoro:
         version = kokoro.group(1).rsplit("-v", 1)[1].replace("_", ".")
         return kokoro.group(1), f"Kokoro {version} Full", kokoro.group(2), display_language
+
+    kitten2=re.fullmatch(r"kitten2-(pico|nano|mini)-([a-z]{2})",catalog_id)
+    if kitten2:
+        size,language=kitten2.groups()
+        return "kitten2-"+language,"Kitten 2 "+display_language,size,size.title()
 
     kitten = re.match(
         r"^kitten-(nano|micro|mini)-([a-z]{2})-v(\d+)_(\d+)(?:-(fp16|fp32|int8))?$",
@@ -323,14 +360,20 @@ class SilenceProvider(AudioProvider):
 class SpeechProvider(AudioProvider):
     """A pending request to speak some text."""
 
-    __slots__ = ["text", "speech_options", "pocket_low_latency"]
+    __slots__ = ["text", "speech_options", "pocket_low_latency", "fixed_digit"]
 
-    def __init__(self, text, speech_options, pocket_low_latency=False):
+    def __init__(self, text, speech_options, pocket_low_latency=False, fixed_digit=None):
         self.text = text
         self.speech_options = speech_options
         self.pocket_low_latency = bool(pocket_low_latency)
+        self.fixed_digit = fixed_digit
 
     async def generate_audio(self):
+        if self.fixed_digit is not None:
+            return await self.speech_options.speak_text(
+                self.text, pocket_low_latency=self.pocket_low_latency,
+                fixed_digit=dict(self.fixed_digit),
+            )
         return await self.speech_options.speak_text(
             self.text,
             pocket_low_latency=self.pocket_low_latency,
@@ -342,6 +385,7 @@ class EspeakFallbackVoice:
 
     sample_rate = 22050
     properties = {"engine": "espeak"}
+    _language_catalog = {}
 
     def __init__(self, language, fallback_voice):
         self.language = normalizeLanguage(str(language)) or str(language)
@@ -361,6 +405,34 @@ class EspeakFallbackVoice:
             (nvda_synth_dir / "espeak.dll").is_file()
             and (nvda_synth_dir / "espeak-ng-data").is_dir()
         )
+
+    @classmethod
+    def supports_language(cls, language):
+        """Read the paired installed data once;never initialize NVDA's synth.
+
+        A DLL/data-directory check alone cannot establish voice availability.
+        Dialects may fall back to their explicitly declared base language.
+        """
+        tag=str(language or '').replace('_','-').casefold()
+        if not re.fullmatch(r'[a-z]{2,3}(?:-[a-z0-9]{2,8})*',tag):return False
+        root=Path(globalVars.appDir)/'synthDrivers/espeak-ng-data/lang'
+        key=str(root)
+        if key not in cls._language_catalog:
+            codes=set();size=0;count=0
+            try:
+                for path in root.rglob('*'):
+                    if not path.is_file() or path.is_symlink():continue
+                    count+=1;size+=path.stat().st_size
+                    if count>512 or path.stat().st_size>16384 or size>1024*1024:
+                        codes.clear();break
+                    for line in path.read_text(encoding='utf8').splitlines():
+                        parts=line.split()
+                        if len(parts)>=2 and parts[0]=='language':codes.add(parts[1].casefold())
+            except (OSError,UnicodeError):codes.clear()
+            if len(cls._language_catalog)>=2:cls._language_catalog.clear()
+            cls._language_catalog[key]=frozenset(codes)
+        codes=cls._language_catalog[key]
+        return tag in codes or tag.split('-',1)[0] in codes
 
     async def synthesize(
         self,
@@ -468,6 +540,13 @@ class SonataVoice:
             metadata = getattr(self, "metadata", {})
             self.sample_rate = int(metadata.get("sample_rate", 24000))
 
+            # A bank addition/removal can change every later numeric ID. Keep
+            # the selected bank's discovery key BEFORE replacing either map:
+            # ordinary speech may reload here before manager refresh runs.
+            old_id = getattr(self, "_selected_speaker", None)
+            old_bank = getattr(self, "_pocket_bank_paths", {}).get(old_id)
+            old_name = getattr(self, "speakers", {}).get(old_id)
+
             # Pocket voice banks are user data, not a fixed model speaker table.
             # Scan the banks actually present each time the voice is loaded.  This
             # accepts banks installed with Sonata and banks made by the standalone
@@ -485,8 +564,14 @@ class SonataVoice:
             self.speaker_names = list(self.speakers.values())
             self.is_multi_speaker = True
             self.default_speaker = 0
-            if not hasattr(self, "_selected_speaker") or self._selected_speaker not in self.speakers:
-                self._selected_speaker = self.default_speaker
+            if old_bank is not None:
+                self._selected_speaker = next((i for i, path in self._pocket_bank_paths.items()
+                    if path.stem.casefold() == old_bank.stem.casefold()), self.default_speaker)
+            elif old_name is not None:
+                self._selected_speaker = next((i for i, name in self.speakers.items()
+                    if name == old_name), self.default_speaker)
+            else:
+                self._selected_speaker = old_id if old_id in self.speakers else self.default_speaker
             model_dir = self.location / metadata.get("model_dir", "onnx")
             tokenizer = self.location / metadata.get("tokenizer", "tokenizer.model")
             voice_info = grpc_client.load_pocket_voice(
@@ -558,7 +643,9 @@ class SonataVoice:
             for path in excluded_paths
         }
         metadata = getattr(self, "metadata", {})
-        package_voices_dir = self.location / "voices"
+        package_voices_dir = self.location / metadata.get('voice_bank_dir', 'voices')
+        if not package_voices_dir.resolve().is_relative_to(Path(self.location).resolve()):
+            raise ValueError('Pocket voice library escapes its installed model')
         bundle_voices_dir = self.location / metadata.get("model_dir", "onnx") / "voices"
         legacy_user_voices_dir = Path(globalVars.appArgs.configPath) / "pocket_tts" / "voices"
         discovered = {}
@@ -699,6 +786,7 @@ class SonataVoice:
         sentence_silence_ms,
         speaker=None,
         pocket_low_latency=False,
+        fixed_digit=None,
     ):
         if (len(text) < 10) and (set(text.strip()).issubset(IGNORED_PUNCS)):
             return
@@ -721,6 +809,8 @@ class SonataVoice:
         parameters = None
         if self.properties.get("engine") == "pocket_native":
             parameters = _load_pocket_parameters(getattr(self, "metadata", {}).get("pocket_bundle"))
+            if getattr(self,'metadata',{}).get('pocket_family')=='africa':
+                parameters['africa_bank']=os.fspath(self._pocket_bank_paths[selected_speaker])
         elif self.properties.get("engine") == "supertonic":
             parameters = {"lang": str(getattr(self, "metadata", {}).get("lang") or self.language).replace("_", "-").split("-", 1)[0].casefold()}
         stream = grpc_client.speak(
@@ -740,6 +830,7 @@ class SonataVoice:
                 else None
             ),
             pocket_low_latency=pocket_low_latency,
+            **({"fixed_digit": fixed_digit} if fixed_digit is not None else {}),
         )
         async for ret in stream:
             yield ret.wav_samples
@@ -777,7 +868,7 @@ class SpeechOptions:
     def copy(self):
         return copy.copy(self)
 
-    async def speak_text(self, text, pocket_low_latency=False):
+    async def speak_text(self, text, pocket_low_latency=False, fixed_digit=None):
         arguments = (
             text,
             self.rate,
@@ -790,6 +881,7 @@ class SpeechOptions:
                 *arguments,
                 speaker=self._speaker,
                 pocket_low_latency=pocket_low_latency,
+                **({"fixed_digit": fixed_digit} if fixed_digit is not None else {}),
             )
         return self.voice.synthesize(*arguments)
 
@@ -914,7 +1006,7 @@ class SonataTextToSpeechSystem:
                 FALLBACK_SPEAKER_NAME,
             ]
 
-    def create_speech_provider(self, text, voice=None, pocket_low_latency=False):
+    def create_speech_provider(self, text, voice=None, pocket_low_latency=False, character_mode=False):
         options = self.speech_options.copy()
         if voice is not None:
             # Do not load or persist a temporary automatic-language voice here.
@@ -925,11 +1017,17 @@ class SonataTextToSpeechSystem:
         # frontends may retain a dash for prosody even at symbol level NONE;
         # naming it here would override that choice in Pocket and other engines.
         # The strict Silero boundary retains its separately validated protection.
-        text = _spokenWords.basic(
-            text, options.voice.language,
-            name_symbols=getattr(options.voice, "properties", {}).get("engine") == "silero",
-        )
-        return SpeechProvider(text, options, pocket_low_latency=pocket_low_latency)
+        metadata=getattr(options.voice, "metadata", {})
+        fixed_digit = (fixed_letter_clips.request_token(text,metadata,character_mode=character_mode)
+                       or fixed_digit_clips.request_token(text,metadata))
+        if fixed_digit is None:
+            text = african_numbers.prepare(text, getattr(options.voice, "metadata", {}))
+            text = _spokenWords.basic(
+                text, options.voice.language,
+                name_symbols=getattr(options.voice, "properties", {}).get("engine") == "silero",
+            )
+        return SpeechProvider(text, options, pocket_low_latency=pocket_low_latency,
+                              fixed_digit=fixed_digit)
 
     def create_break_provider(self, time_ms, voice=None):
         voice = voice or self.speech_options.voice
@@ -980,6 +1078,17 @@ class SonataTextToSpeechSystem:
                         ))
                     continue
                 model_variants = metadata.get("variants")
+                extra = metadata.get('pocket_english_extra_variants', {})
+                if (metadata.get('engine') == 'pocket_native' and metadata.get('pocket_bundle') == 'english_2026-04'
+                        and isinstance(model_variants, dict) and isinstance(extra, dict)
+                        and isinstance(extra.get('big-very-fast'), dict)):
+                    # Additive metadata stays invisible to older drivers on rollback.
+                    expanded = {}
+                    for key, value in model_variants.items():
+                        expanded[key] = value
+                        if key == 'big':
+                            expanded['big-very-fast'] = extra['big-very-fast']
+                    model_variants = expanded
                 variants = model_variants or metadata.get("vocoder_variants")
                 if isinstance(variants, dict) and variants:
                     for variant_id, variant in variants.items():
@@ -990,7 +1099,7 @@ class SonataTextToSpeechSystem:
                             directory,
                             config_name=config_name,
                             voice_key=(
-                                directory.name if metadata.get("english_sizes") and variant_id == "big" else f"{directory.name}--variant-{variant_id}"
+                                directory.name if (metadata.get("english_sizes") and variant_id == "big") or variant_id == metadata.get("pocket_primary_route") or variant_id == metadata.get('primary_variant') else f"{directory.name}--variant-{variant_id}"
                                 if model_variants
                                 else f"{directory.name}--vocoder-{variant_id}"
                             ),

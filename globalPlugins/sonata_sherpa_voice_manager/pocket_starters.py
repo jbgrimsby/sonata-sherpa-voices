@@ -1,12 +1,24 @@
 """Install the explicitly approved starter library without replacing user banks.
 
-Only real NumPy embeddings are installed as speakers. Reference recordings and
-saved conditioning states are not substitutes for those embeddings.
+Only real embeddings and model-specific saved states are installed as speakers.
+Reference recordings are inputs to the target encoder, never selectable banks.
 """
 import hashlib
 import json
 from pathlib import Path
 import shutil
+import importlib.util
+import sys
+
+_language_path = Path(__file__).resolve().parents[2] / 'libs/sonata_pocket_languages.py'
+languages = sys.modules.get('_sonata_pocket_languages')
+if languages is None:
+    _spec = importlib.util.spec_from_file_location('_sonata_pocket_languages', _language_path)
+    languages = importlib.util.module_from_spec(_spec)
+    sys.modules[_spec.name] = languages
+    _spec.loader.exec_module(languages)
+elif Path(languages.__file__).resolve() != _language_path.resolve():
+    raise ImportError('A different Sonata language module is loaded; restart required')
 
 REVISION = 1
 UPSTREAM_NAMES = frozenset("alba anna azelma bill_boerst caro_davy charles cosette eponine estelle eve fantine george giovanni jane javert jean juergen lola marius mary michael paul peter_yearsley rafael stuart_bell vera".split())
@@ -35,6 +47,8 @@ def inventory(addon, english):
         if manifest.get("revision") != REVISION or len(upstream) != 26 or {r["name"] for r in upstream} != UPSTREAM_NAMES:
             raise ValueError("The complete 26-voice Pocket starter library is required")
         for row in upstream:
+            if languages.offered_in_source_catalog(row):
+                continue
             expected_file = row["name"] + (".safetensors" if row["name"] == "rafael" else ".npy")
             if row["file"] != expected_file:
                 raise ValueError("Invalid Pocket starter bank filename")
@@ -57,7 +71,7 @@ def inventory(addon, english):
     return rows
 
 
-def install(addon, staging, english, fresh=True):
+def install(addon, staging, english, fresh=True, bundle=None, opener=None, encoder_factory=None):
     addon, staging = Path(addon), Path(staging)
     voices = staging / "voices"
     voices.mkdir(parents=True, exist_ok=True)
@@ -65,7 +79,32 @@ def install(addon, staging, english, fresh=True):
         # Defaults are not mandatory user data. In particular, an update must
         # not recreate any voice the user deliberately removed.
         return sorted(p for p in voices.iterdir() if p.is_file() and p.suffix.casefold() in {'.npy', '.safetensors'})
+    if not bundle and not english:
+        raise ValueError('An explicit Pocket language/model is required for starter voices')
+    if bundle and not english:
+        items = languages.starter_assets(bundle)
+        engine = None
+        try:
+            for item in items:
+                if item['kind'] == 'recording' and engine is None:
+                    if encoder_factory is None:
+                        raise ValueError('The selected language requires its native cloning encoder')
+                    engine = encoder_factory()
+                suffix = '.safetensors' if item['kind'] == 'state' else '.npy'
+                languages.install_bank(item, voices / (item['name'] + suffix), bundle, opener, engine)
+        finally:
+            if engine is not None:
+                engine.close()
+        (staging / 'starter-bank-manifest.json').write_text(json.dumps(
+            {'revision': 3, 'bundle': bundle, 'voices': items}, ensure_ascii=False, indent=2), encoding='utf-8')
+        (staging / 'POCKET-STARTER-NOTICES.txt').write_text('\n\n'.join(
+            f"{item['name']}\n{item['source']}\n{item['license']}\n{item['url']}"
+            + ('\nSynthetic demonstration, not the original human prompt.' if item.get('synthetic') else '')
+            for item in items) + '\n', encoding='utf-8')
+        return sorted(p for p in voices.iterdir() if p.suffix in {'.npy', '.safetensors'})
     banks = inventory(addon, english)
+    if bundle and english:
+        banks = [bank for bank in banks if bank.stem not in languages.DATA['foreign_english_banks']]
     existing = {p.stem.casefold(): p for p in voices.iterdir() if p.is_file() and p.suffix.casefold() in {".npy", ".safetensors"}}
     for bank in banks:
         prior = existing.get(bank.stem.casefold())
@@ -86,6 +125,10 @@ def install(addon, staging, english, fresh=True):
         target = voices / name
         if not target.exists():
             shutil.copy2(bank, target)
+            if bundle:
+                manifest = json.loads((addon / 'resources/pocket_starters/manifest.json').read_text(encoding='utf-8'))
+                item = next((dict(v, reference_language='en') for v in manifest['voices'] if v['name'] == bank.stem), {'reference_language': 'en'})
+                languages.write_metadata(target, bundle, item)
         existing[target.stem.casefold()] = target
         source = bank.with_name(bank.stem + "-source.wav")
         if source.is_file() and not (voices / source.name).exists():

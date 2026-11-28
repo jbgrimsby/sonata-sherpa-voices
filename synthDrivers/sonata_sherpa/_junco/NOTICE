@@ -1,0 +1,21 @@
+Flock Speech (flockspeech)
+Copyright 2026 Flock Speech
+
+Licensed under the Apache License, Version 2.0 (see LICENSE). This covers the package code, the voice weights
+(src/flockspeech/models/junco/*.onnx, src/flockspeech/models/goldfinch/*.onnx) and their configuration files.
+
+The Flock Speech name, logo and voice artwork (assets/) are not covered by the Apache License. You may use them to
+refer to this project, but not to suggest endorsement or to brand other products.
+
+Third-party components:
+
+- Vocos vocoder (src/flockspeech/models/vocoder.onnx): converted from charactr/vocos-mel-24khz,
+  Copyright (c) 2023 Charactr Inc., MIT License (see src/flockspeech/models/LICENSE-vocos).
+- Junco training data: LJ Speech Dataset (Keith Ito and Linda Johnson), public domain.
+- Goldfinch training data: DisfluencySpeech (amaai-lab/DisfluencySpeech), Apache License 2.0. Its texts are taken
+  from Switchboard corpus transcripts; the Switchboard corpus is distributed by the Linguistic Data Consortium.
+
+Dependencies installed by pip, not included in this package:
+
+- phonemizer (GPL-3.0) and espeak-ng (GPL-3.0, shipped by espeakng-loader) turn text into phonemes.
+- onnxruntime (MIT) and numpy (BSD-3-Clause).

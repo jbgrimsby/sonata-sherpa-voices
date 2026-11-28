@@ -33,7 +33,7 @@ def catalog_entry():
                 url='https://huggingface.co/gradium/phonon-31m-en',
                 required_components={'phonon_native':1},
                 required_files={name:size for name,(size,_) in ASSETS.items()})
-    data['quality']='31M Q8 native streaming; x86-64-v3/AVX2-class CPU; one default voice'
+    data['quality']='31M Q8 native streaming; automatic compatible x64 runtime selection; one default voice'
     return data
 
 

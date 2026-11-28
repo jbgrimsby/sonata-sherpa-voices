@@ -78,6 +78,8 @@
 #include <unordered_map>
 #include <vector>
 
+#include "pocket_tts_ascii.hpp"
+
 namespace pocket_tts {
 
 #include "pocket_tts_custom_attention.hpp"
@@ -171,7 +173,12 @@ struct Config {
     int lsd_steps = 1, num_threads = 0, first_chunk_frames = 1, max_chunk_frames = 15;
     int eos_extra_frames = -1;  // -1 = auto-calculate from text length
     bool append_terminal_punctuation = true;
+    bool pad_short_text = true;
+    int short_text_eos_frames = 5, long_text_eos_frames = 3;
     bool verbose = false;
+    // Explicit opt-in for models trained on caller-supplied IPA. Existing text
+    // preparation remains the default; never infer this from a language name.
+    bool verbatim_text = false;
     bool voice_cache = true;
 };
 
@@ -263,9 +270,9 @@ static std::vector<std::string> split_sentences(const std::string& text) {
     auto is_abbreviation = [](const std::string& s, size_t dot_pos) -> bool {
         if (dot_pos < 2) return false;
         size_t start = dot_pos;
-        while (start > 0 && std::isalpha((unsigned char)s[start - 1])) start--;
+        while (start > 0 && ascii_is_alpha((unsigned char)s[start - 1])) start--;
         std::string word = s.substr(start, dot_pos - start);
-        for (auto& c : word) c = std::tolower((unsigned char)c);
+        for (auto& c : word) c = ascii_to_lower((unsigned char)c);
         return word == "mr" || word == "mrs" || word == "ms" || word == "dr" || 
                word == "st" || word == "jr" || word == "sr" || word == "vs" ||
                word == "etc" || word == "inc" || word == "ltd" || word == "prof" ||
@@ -306,7 +313,7 @@ static int count_words(const std::string& text) {
     int count = 0;
     bool in_word = false;
     for (char c : text) {
-        if (std::isspace((unsigned char)c)) { in_word = false; }
+        if (ascii_is_space((unsigned char)c)) { in_word = false; }
         else if (!in_word) { in_word = true; count++; }
     }
     return count;
@@ -315,7 +322,15 @@ static int count_words(const std::string& text) {
 // Prepare text for synthesis and compute frames_after_eos.
 // Returns {prepared_text, eos_extra_frames}.
 static std::pair<std::string, int> prepare_text(const std::string& raw, int cfg_eos_extra,
-                                                bool append_terminal_punctuation) {
+                                                bool append_terminal_punctuation,
+                                                bool pad_short_text = true,
+                                                int short_eos_frames = 5, int long_eos_frames = 3,
+                                                bool verbatim_text = false) {
+    if (verbatim_text) {
+        // IPA punctuation, casing, combining marks and whitespace belong to
+        // the model's frontend/tokenizer. Do not rewrite or pad them here.
+        return {raw, cfg_eos_extra >= 0 ? cfg_eos_extra : 3};
+    }
     std::string text = raw;
     
     // Strip characters the model can't speak
@@ -354,21 +369,35 @@ static std::pair<std::string, int> prepare_text(const std::string& raw, int cfg_
     for (auto& c : text) { if (c == '\n' || c == '\r') c = ' '; }
     
     int nwords = count_words(text);
-    int eos_extra = cfg_eos_extra >= 0 ? cfg_eos_extra : ((nwords <= 4) ? 5 : 3);
+    int eos_extra = cfg_eos_extra >= 0 ? cfg_eos_extra : ((nwords <= 4) ? short_eos_frames : long_eos_frames);
     
     // Capitalize first letter
-    if (!text.empty() && std::islower((unsigned char)text[0]))
-        text[0] = std::toupper((unsigned char)text[0]);
+    if (!text.empty() && ascii_is_lower((unsigned char)text[0]))
+        text[0] = ascii_to_upper((unsigned char)text[0]);
     
     // Ensure ends with punctuation
-    if (append_terminal_punctuation && !text.empty() && std::isalnum((unsigned char)text.back()))
+    if (append_terminal_punctuation && !text.empty() && ascii_is_alnum((unsigned char)text.back()))
         text += '.';
     
     // Pad short text — model doesn't perform well with very few tokens
-    if (nwords < 5)
+    if (pad_short_text && nwords < 5)
         text = "        " + text;  // 8 spaces, matching Python
     
     return {text, eos_extra};
+}
+
+static std::string prepare_tokenizer_input(const std::string& text, bool verbatim_text = false) {
+    if (verbatim_text) {
+        if (text.empty()) throw std::runtime_error("Empty text");
+        return text;
+    }
+    size_t start = text.find_first_not_of(" \t\n\r");
+    size_t end = text.find_last_not_of(" \t\n\r");
+    if (start == std::string::npos) throw std::runtime_error("Empty text");
+    std::string result = text.substr(start, end - start + 1);
+    if (ascii_is_alnum((unsigned char)result.back())) result += ".";
+    if (ascii_is_lower((unsigned char)result[0])) result[0] = ascii_to_upper((unsigned char)result[0]);
+    return result;
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -1011,7 +1040,7 @@ struct StateBufferIO {
         int current_buf;
     };
     
-    Snapshot take_snapshot() const {
+    Snapshot take_snapshot(bool compact_prefix = true) const {
         Snapshot snap;
         int b = in_buf();
         size_t n = names.size();
@@ -1023,7 +1052,7 @@ struct StateBufferIO {
         struct SliceInfo { int seq_dim; int64_t used; };
         std::vector<SliceInfo> slices(n, {-1, -1});
         
-        for (size_t i = 0; i < n; ++i) {
+        for (size_t i = 0; compact_prefix && i < n; ++i) {
             int fb = data_buf(i, b);
             bool is_f32 = types[i] == ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT && f32[fb][i].size() >= 10000;
             bool is_f16 = types[i] == ONNX_TENSOR_ELEMENT_DATA_TYPE_FLOAT16 && f16[0][i].size() >= 10000;
@@ -1368,6 +1397,7 @@ class StatefulRunner {
     std::vector<size_t> delta_step_state_;
     bool delta_kv_outputs_ = false;
     bool single_buffer_large_f32_cache_ = false;
+    bool compact_snapshots_ = true;
 
     void discover_delta_kv_states() {
         delta_kv_state_.assign(state_.names.size(), false);
@@ -1464,7 +1494,8 @@ public:
     
     using Snapshot = StateBufferIO::Snapshot;
     using DiskSnapshot = StateBufferIO::DiskSnapshot;
-    Snapshot take_snapshot() const { return state_.take_snapshot(); }
+    Snapshot take_snapshot() const { return state_.take_snapshot(compact_snapshots_); }
+    void set_snapshot_compaction(bool enabled) { compact_snapshots_ = enabled; }
     void restore_snapshot(const Snapshot& snap) { state_.restore_snapshot(snap); }
     void restore_from_disk(const DiskSnapshot& ds) { state_.restore_from_disk(ds); }
     DiskSnapshot snapshot_to_disk(const Snapshot& snap) const { return state_.snapshot_to_disk(snap); }
@@ -1761,7 +1792,7 @@ public:
         size_t dot = path.rfind('.');
         if (dot != std::string::npos) {
             ext = path.substr(dot);
-            for (auto& c : ext) c = std::tolower((unsigned char)c);
+            for (auto& c : ext) c = ascii_to_lower((unsigned char)c);
         }
         
         float* raw = nullptr;
@@ -1892,6 +1923,19 @@ public:
     void stream(const std::string& text, const Tensor& voice, StreamCallback cb,
                 int max_frames = 500, CancelCheck cancel_check = {},
                 bool preserve_voice_path = false, const std::string& cache_path = {});
+    void set_text_options(bool pad_short, int short_eos, int long_eos) {
+        if (short_eos < 0 || short_eos > 10 || long_eos < 0 || long_eos > 10)
+            throw std::invalid_argument("Invalid Pocket text options");
+        cfg_.pad_short_text = pad_short;
+        cfg_.short_text_eos_frames = short_eos;
+        cfg_.long_text_eos_frames = long_eos;
+    }
+    void set_verbatim_text(bool enabled) { cfg_.verbatim_text = enabled; }
+    void set_snapshot_compaction(bool enabled) {
+        if (!voice_kv_cache_.empty())
+            throw std::logic_error("Set snapshot layout before preparing or generating voices");
+        main_runner_->set_snapshot_compaction(enabled);
+    }
     void set_generation_options(float temperature, int lsd_steps, float eos_threshold, int eos_extra_frames,
                                 int first_chunk_frames, int max_chunk_frames,
                                 bool append_terminal_punctuation) {
@@ -1963,13 +2007,7 @@ private:
     
     TensorI64 tokenize(const std::string& text) {
         auto _ = g_prof.time("tokenize");
-        std::string t = text;
-        size_t s = t.find_first_not_of(" \t\n\r");
-        size_t e = t.find_last_not_of(" \t\n\r");
-        if (s == std::string::npos) throw std::runtime_error("Empty text");
-        t = t.substr(s, e - s + 1);
-        if (std::isalnum((unsigned char)t.back())) t += ".";
-        if (!t.empty() && std::islower((unsigned char)t[0])) t[0] = std::toupper((unsigned char)t[0]);
+        std::string t = prepare_tokenizer_input(text, cfg_.verbatim_text);
         
         auto ids = tok_->encode(t);
         if (cfg_.verbose) std::cerr << "  Tokens: " << ids.size() << " from " << t.size() << " chars\n";
@@ -1991,7 +2029,8 @@ private:
                 remaining.erase(0, start);
 
                 auto [prepared, ignored_eos] = prepare_text(
-                    remaining, cfg_.eos_extra_frames, cfg_.append_terminal_punctuation);
+                    remaining, cfg_.eos_extra_frames, cfg_.append_terminal_punctuation,
+                    cfg_.pad_short_text, cfg_.short_text_eos_frames, cfg_.long_text_eos_frames, cfg_.verbatim_text);
                 (void)ignored_eos;
                 if (prepared.empty() || tok_->encode(prepared).size() <= max_tokens) {
                     result.push_back(remaining);
@@ -2006,10 +2045,11 @@ private:
                 size_t punctuation_cut = std::string::npos;
                 size_t whitespace_cut = std::string::npos;
                 for (size_t i = 1; i < remaining.size(); ++i) {
-                    if (!std::isspace((unsigned char)remaining[i])) continue;
+                    if (!ascii_is_space((unsigned char)remaining[i])) continue;
                     std::string candidate = remaining.substr(0, i);
                     auto [candidate_prepared, candidate_eos] =
-                        prepare_text(candidate, cfg_.eos_extra_frames, cfg_.append_terminal_punctuation);
+                        prepare_text(candidate, cfg_.eos_extra_frames, cfg_.append_terminal_punctuation,
+                                cfg_.pad_short_text, cfg_.short_text_eos_frames, cfg_.long_text_eos_frames, cfg_.verbatim_text);
                     (void)candidate_eos;
                     if (tok_->encode(candidate_prepared).size() > max_tokens) break;
                     whitespace_cut = i;
@@ -2035,7 +2075,8 @@ private:
                         }
                         std::string candidate = remaining.substr(0, cut);
                         auto [candidate_prepared, candidate_eos] =
-                            prepare_text(candidate, cfg_.eos_extra_frames, cfg_.append_terminal_punctuation);
+                            prepare_text(candidate, cfg_.eos_extra_frames, cfg_.append_terminal_punctuation,
+                                cfg_.pad_short_text, cfg_.short_text_eos_frames, cfg_.long_text_eos_frames, cfg_.verbatim_text);
                         (void)candidate_eos;
                         if (tok_->encode(candidate_prepared).size() <= max_tokens) break;
                     }
@@ -2476,7 +2517,8 @@ void PocketTTS::stream(const std::string& text, const Tensor& voice, StreamCallb
     
     for (size_t si = 0; si < sentences.size(); ++si) {
         auto [prepared, eos_extra] = prepare_text(
-            sentences[si], cfg_.eos_extra_frames, cfg_.append_terminal_punctuation);
+            sentences[si], cfg_.eos_extra_frames, cfg_.append_terminal_punctuation,
+            cfg_.pad_short_text, cfg_.short_text_eos_frames, cfg_.long_text_eos_frames, cfg_.verbatim_text);
         if (prepared.empty()) continue;
         auto tokens = tokenize(prepared);
         // Match Pocket TTS' native runaway guard: estimate at three text
@@ -2616,7 +2658,7 @@ struct HttpRequest {
             if (header_end != std::string::npos) {
                 // Case-insensitive search for Content-Length header
                 std::string lower_data = data.substr(0, header_end);
-                for (auto& c : lower_data) c = std::tolower((unsigned char)c);
+                for (auto& c : lower_data) c = ascii_to_lower((unsigned char)c);
                 size_t cl_pos = lower_data.find("content-length:");
                 
                 if (cl_pos != std::string::npos) {
@@ -3138,6 +3180,30 @@ struct ptt_stream_ctx {
     bool done = false;
     std::atomic<bool> aborted{false};
 };
+
+int ptt_set_text_options(void* handle, int pad_short, int short_eos, int long_eos) {
+    if (!handle || (pad_short != 0 && pad_short != 1)) return -1;
+    try {
+        static_cast<pocket_tts::PocketTTS*>(handle)->set_text_options(pad_short != 0, short_eos, long_eos);
+        return 0;
+    } catch (...) { return -1; }
+}
+
+int ptt_set_verbatim_text(void* handle, int enabled) {
+    if (!handle || (enabled != 0 && enabled != 1)) return -1;
+    try {
+        static_cast<pocket_tts::PocketTTS*>(handle)->set_verbatim_text(enabled != 0);
+        return 0;
+    } catch (...) { return -1; }
+}
+
+int ptt_set_snapshot_compaction(void* handle, int enabled) {
+    if (!handle || (enabled != 0 && enabled != 1)) return -1;
+    try {
+        static_cast<pocket_tts::PocketTTS*>(handle)->set_snapshot_compaction(enabled != 0);
+        return 0;
+    } catch (...) { return -1; }
+}
 
 int ptt_set_generation_options(void* handle, float temperature, int lsd_steps, float eos_threshold,
                                int eos_extra_frames, int first_chunk_frames,

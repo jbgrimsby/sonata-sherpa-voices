@@ -4,12 +4,14 @@ from pathlib import Path
 import wx, gui, globalPluginHandler, addonHandler, core, globalVars, config, ui
 from nvwave import WavePlayer
 from logHandler import log
-from .catalog import load_catalog, SHERPA_ESPEAK_DATA_URL, NATIVE_MODELS, piper_preview_url, network
+from .catalog import load_catalog, SHERPA_ESPEAK_DATA_URL, NATIVE_MODELS, piper_preview_url, network, voice_display_name
 from .language_catalog import families_for_language, language_groups
 from . import shared_espeak
 from .model_updates import catalog_update_available, preserve_pocket_user_files, pending_model_updates, promote_model_staging, remove_model_tree, finish_model_update, remove_model_backups
 from . import pocket_sizes
 from . import pocket_starters
+from . import pocket_routes
+from . import africa_tts
 from . import piper_assets
 addonHandler.initTranslation()
 ADDON=Path(__file__).resolve().parents[2]
@@ -78,9 +80,9 @@ def _downloadPiperFile(url,target,expected=None):
 def _rawPiperFrontend(v,modelConfig):
  """Never silently feed a non-eSpeak model to the eSpeak frontend."""
  frontend=str(modelConfig.get('phoneme_type') or 'espeak').casefold()
- if frontend not in ('espeak','hebrew','japanese','thai','lithuanian','text'):
+ if frontend not in ('espeak','hebrew','japanese','thai','lithuanian','text','pinyin'):
   raise RuntimeError('Unsupported Piper phoneme frontend: '+frontend)
- if frontend in ('japanese','thai','lithuanian','text') and v.get('phoneme_frontend') != frontend:
+ if frontend in ('japanese','thai','lithuanian','text','pinyin') and v.get('phoneme_frontend') != frontend:
   raise RuntimeError('This Piper model requires an explicit matching frontend installation')
  if frontend == 'hebrew' and not v.get('hebrew_frontend'):
   raise RuntimeError('This Piper model requires an explicit Hebrew frontend installation')
@@ -126,7 +128,7 @@ def readInstalledVoices():
     quality='Coqui FP32'
    result.append({
     'folder':folder,'config':config,'id':config.get('catalog_id') or config.get('id') or folder.name,
-    'name':config.get('name') or folder.name,'engine':engineLabel,
+    'name':voice_display_name(catalogId,config.get('name') or folder.name),'engine':engineLabel,
     'language':language,'quality':quality,'speakers':max(1,len(speakers)),
    })
  return sorted(result,key=lambda v:(str(v['name']).lower(),str(v['engine']).lower()))
@@ -146,7 +148,7 @@ def _voiceIdentity(value):
 
 def showDetails(item,title=None):
  if title is None: title=_('Model details')
- hidden={'url','model_url','config_url','speaker_names','extra_files','reference_voices','folder','config'}
+ hidden={'url','model_url','config_url','speaker_names','extra_files','reference_voices','folder','config','mandarin_4l'}
  # Installed entries retain their full profile under config; expose its terms
  # as well as the downloadable catalog's terms without showing raw config data.
  item=dict(item)
@@ -215,6 +217,7 @@ class WarmModelRetentionDialog(wx.Dialog):
   self.Bind(wx.EVT_BUTTON,self.onCancel,id=wx.ID_CANCEL)
   self.Bind(wx.EVT_CLOSE,self.onClose)
   self.onToggle(None); self.CentreOnParent()
+  self.enabled.SetFocus()
  def onToggle(self,event):
   self.count.Enable(self.enabled.IsChecked())
  def onOk(self,event):
@@ -617,6 +620,36 @@ class VoiceManager(wx.Dialog):
   self._success(v)
  def _install(self,v,dlg):
   try:
+   if v.get('kokoro_streaming_native'):
+    from .kokoro_streaming_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('leokani_native'):
+    from .leokani_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('ghana_twi_native'):
+    from .ghana_twi_install import install
+    install(v,VOICES,SHARED,_downloadPiperFile,_safeExtractTar,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('arbo_mcu_native'):
+    from .arbo_mcu_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Installing model...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('ema_lightning_native'):
+    from .ema_lightning_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('vifasttts_native'):
+    from .vifasttts_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
    if v.get('noa_native'):
     from .noa_install import install
     install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
@@ -639,13 +672,42 @@ class VoiceManager(wx.Dialog):
     self._installSilero(v,dlg)
     return
    if v.get('native_pocket'):
+    if v.get('africa_tts'):
+     self._installAfricaTTS(v,dlg)
+     return
     self._installNativePocket(v,dlg)
+    return
+   if v.get('lightweight_native'):
+    from .lightweight_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('kitsune_native'):
+    from .kitsune_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('tiny_voca_native'):
+    from .tiny_voca_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('compact_tts_native'):
+    from .compact_tts_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
     return
    if v.get('kokoro_misaki_native'):
     self._installKokoroMisaki(v,dlg)
     return
    if v.get('tinytts_native'):
     self._installTinyTTS(v,dlg)
+    return
+   if v.get('kitten2_native'):
+    from .kitten2_install import install
+    install(v,VOICES,MODELS,SHARED,_downloadPiperFile,
+      lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
     return
    if v.get('sanotts_native'):
     self._installSanoTTS(v,dlg)
@@ -856,6 +918,13 @@ class VoiceManager(wx.Dialog):
        raise ValueError('Unsupported Supra model configuration')
       data.update(engine='phoonnx',pipeline='supra_onnx',sample_rate=24000,model='duration.onnx',
         supra_files={a['path']:a['sha256'] for a in v['files'] if a['path'] in SUPRA_PENDING['required_files']},components={'supra_onnx':1})
+     elif v.get('ninada_hosted'):
+      data.update(engine='phoonnx',pipeline='ninada_onnx',sample_rate=24000,
+        model='encoder.onnx',ninada_files=v['files'])
+      data['speakers']={'0':v['name']}
+     elif v.get('inflect_v3_hosted'):
+      from .inflect_install import configure as configure_inflect
+      data.update(configure_inflect(v,staging))
      elif v.get('aurora_hosted'):
       metadata=json.loads((staging/'bundle.json').read_text('utf-8'))
       if metadata['config']['sr']!=22050 or len(metadata['symbols'])!=79:
@@ -1067,11 +1136,11 @@ class VoiceManager(wx.Dialog):
     if not isinstance(ids,list) or len(ids)!=1:
      raise RuntimeError('The Piper configuration contains an unsupported phoneme mapping')
     tokenId=int(ids[0])
-    if tokenId < 0 or tokenId in usedIds:
+    if tokenId < 0 or (tokenId in usedIds and frontend != 'pinyin'):
      raise RuntimeError('The Piper configuration contains duplicate phoneme IDs')
     usedIds.add(tokenId); tokenRows.append((tokenId,token))
    tokenRows.sort()
-   if [row[0] for row in tokenRows] != list(range(len(tokenRows))):
+   if sorted(usedIds) != list(range(len(usedIds))):
     raise RuntimeError('The Piper phoneme IDs are not contiguous')
    (staging/'tokens.txt').write_text(
     ''.join(f'{token} {tokenId}\n' for tokenId,token in tokenRows),
@@ -1079,7 +1148,7 @@ class VoiceManager(wx.Dialog):
    )
    if v.get('model_card_url'):
     _downloadPiperFile(v['model_card_url'],staging/'MODEL_CARD',v.get('model_card_sha256'))
-   if frontend in ('japanese','thai','lithuanian','text') or (frontend=='espeak' and any(len(token)>1 for token in phonemes)):
+   if frontend in ('japanese','thai','lithuanian','text','pinyin') or (frontend=='espeak' and any(len(token)>1 for token in phonemes)):
     frontendPath,frontendHash=(piper_assets.install_frontend(ADDON,SHARED,frontend,_downloadPiperFile)
                                if frontend not in ('espeak','text') else (None,None))
     sampleRate=int((piperConfig.get('audio') or {}).get('sample_rate') or 0)
@@ -1192,20 +1261,46 @@ class VoiceManager(wx.Dialog):
   modelDir=staging/'onnx'; voicesDir=staging/'voices'
   modelDir.mkdir(parents=True); voicesDir.mkdir(parents=True)
   try:
-   if not upgrading:pocket_starters.inventory(ADDON,bool(v.get('english_sizes')))
-   repo=v['repo_url'].rstrip('/')
-   files=list(v.get('model_files') or [])
-   total=max(1,len(files))
-   for i,remote in enumerate(files):
-    wx.CallAfter(dlg.Update,int(i*80/total),_('Downloading {name}...').format(name=Path(remote).name))
-    target=modelDir/Path(remote).name
-    req=urllib.request.Request(f'{repo}/{remote}',headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
-    with network.urlopen(req,timeout=180) as src, open(target,'wb') as out:
-     shutil.copyfileobj(src,out,1024*1024)
+   folders={}
+   localDecoder=pocket_sizes.fastdec(ADDON) if v.get('english_sizes') else None
+   if v.get('mandarin_4l'):
+    for asset in v['mandarin_4l']['files']:
+     _downloadPiperFile(asset['url'],modelDir/asset['name'],asset['sha256'])
+     if (modelDir/asset['name']).stat().st_size!=asset['bytes']:
+      raise ValueError('Mandarin model asset size mismatch')
+    (modelDir/'bundle.json').write_text(json.dumps(v['mandarin_4l']['bundle'],ensure_ascii=False,indent=2),encoding='utf-8')
+   elif v.get('pocket_routes'):
+    folders=pocket_routes.install(staging,v['pocket_routes'],_downloadPiperFile)
+    primary='fast' if 'fast' in folders else 'standard'
+    modelDir=staging/folders[primary]
+   else:
+    repo=v['repo_url'].rstrip('/')
+    files=list(v.get('model_files') or [])
+    total=max(1,len(files))
+    for i,remote in enumerate(files):
+     wx.CallAfter(dlg.Update,int(i*80/total),_('Downloading {name}...').format(name=Path(remote).name))
+     target=modelDir/Path(remote).name
+     if localDecoder and localDecoder.reuse_file(previous,'onnx/'+Path(remote).name,target,
+       v.get('model_files_sha256',{}).get(Path(remote).name)):
+      continue
+     req=urllib.request.Request(f'{repo}/{remote}',headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
+     with network.urlopen(req,timeout=180) as src, open(target,'wb') as out:
+      shutil.copyfileobj(src,out,1024*1024)
+   if localDecoder:
+    localDecoder.copy_decoder(ADDON,modelDir,'cpp_original')
    preserve_pocket_user_files(dest/'voices',voicesDir)
    if v.get('upgrade_source_folder'):
     preserve_pocket_user_files(Path(v['upgrade_source_folder'])/'voices',voicesDir)
-   banks=pocket_starters.install(ADDON,staging,bool(v.get('english_sizes')),fresh=not upgrading)
+   def createEncoder():
+    # Only raw reference starters need inference. Keep ordinary manager import
+    # and saved-state installation free of NumPy/ONNX initialization.
+    synthPath=str(ADDON/'synthDrivers'); libsPath=str(ADDON/'libs')
+    for path in (synthPath,libsPath):
+     if path not in sys.path:sys.path.insert(0,path)
+    from sonata_sherpa.pocket_cpp_engine import create_pocket_engine
+    return create_pocket_engine(models_dir=modelDir,tokenizer_path=modelDir/'tokenizer.model',language=v['pocket_bundle'])
+   banks=pocket_starters.install(ADDON,staging,bool(v.get('english_sizes')),fresh=not upgrading,
+    bundle=v.get('pocket_bundle'),opener=network.urlopen,encoder_factory=createEncoder)
    if not banks:raise RuntimeError('The existing Pocket installation has no usable voice banks; no deleted starter voices were restored')
    if upgrading:
     for previousRoot in previous:
@@ -1221,13 +1316,41 @@ class VoiceManager(wx.Dialog):
     'components':{} if upgrading else {'pocket_starters':pocket_starters.REVISION},
     'license':v.get('license',''),'source':v.get('source',''),
    }
+   if v.get('mandarin_4l'):
+    config['latin_input_supported']=False
    if v.get('english_sizes'):
     wx.CallAfter(dlg.Update,90,_('Downloading Small and Very small Pocket models...'))
-    config=pocket_sizes.install_sizes(ADDON,staging,config,_downloadPiperFile)
+    config=pocket_sizes.install_sizes(ADDON,staging,config,_downloadPiperFile,standard=v.get('big_standard'),reuse_roots=previous)
+   elif folders:
+    config=pocket_routes.profiles(staging,config,folders,v['pocket_routes'])
+    if isinstance(v.get('latin_input_supported'),bool):
+     config['latin_input_supported']=v['latin_input_supported']
+     # Sibling profiles carry the same model-specific input declaration.
+     for entry in config['variants'].values():
+      sibling=staging/entry['config']
+      if sibling.is_file():
+       metadata=json.loads(sibling.read_text(encoding='utf-8'))
+       metadata['latin_input_supported']=v['latin_input_supported']
+       sibling.write_text(json.dumps(metadata,ensure_ascii=False,indent=2),encoding='utf-8')
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
    promote_model_staging(staging,dest,v.get('upgrade_source_folder'))
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
+   raise
+  wx.CallAfter(dlg.Update,100,_('PocketTTS installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+
+ def _installAfricaTTS(self,v,dlg):
+  VOICES.mkdir(parents=True,exist_ok=True)
+  dest=VOICES/('catalog-'+v['id'].replace('/','_'))
+  staging=dest.with_name(dest.name+'-installing')
+  if staging.exists():
+   raise RuntimeError('An Africa model installation is already pending')
+  try:
+   africa_tts.install(staging,dest,v,_downloadPiperFile)
+   promote_model_staging(staging,dest)
+  except Exception:
+   if staging.exists():shutil.rmtree(staging)
    raise
   wx.CallAfter(dlg.Update,100,_('PocketTTS installed'))
   wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
@@ -1610,6 +1733,11 @@ class VoiceManager(wx.Dialog):
    vocab=sourceConfig.get('vocab') or {}
    if not isinstance(vocab,dict) or not vocab:
     raise RuntimeError('The downloaded Kokoro configuration has no vocabulary')
+   names=v.get('speaker_names') or ['af_msa']
+   accents=v.get('speaker_accents') or ['us']*len(names)
+   if (len(accents)!=len(names) or any(accent not in {'us','gb'} for accent in accents)
+       or (v.get('voice_input') and sourceConfig.get('voices')!=names)):
+    raise RuntimeError('The downloaded Kokoro voice order does not match the catalog')
    tokens=''.join(f'{token} {value}\n' for token,value in vocab.items())
    (staging/'tokens.txt').write_text(tokens,encoding='utf-8')
    config={
@@ -1618,7 +1746,9 @@ class VoiceManager(wx.Dialog):
     'language':'en_US','lang':'en-us','quality':v.get('quality','7M FP32 native Misaki'),
     'model':'model.onnx','tokens':'tokens.txt','fixed_voice':bool(v.get('fixed_voice')),
     'phonemizer':'sonata-misaki.dll','sample_rate':24000,
-    'speakers':{'0':(v.get('speaker_names') or ['af_msa'])[0]},'default_speaker':0,
+    'speakers':{str(i):name for i,name in enumerate(names)},'default_speaker':0,
+    'voice_input':bool(v.get('voice_input')),
+    'speaker_accents':{str(i):accent for i,accent in enumerate(accents)},
     'model_revision':v.get('model_revision'),
     'license':v.get('license',''),'source':v.get('source',''),
    }

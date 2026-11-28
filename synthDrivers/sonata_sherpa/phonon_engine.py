@@ -8,6 +8,8 @@ import threading
 
 import numpy as np
 
+from native_cpu import select_runtime
+
 from phonon_profile import profile,verify
 from piper_hebrew_engine import text_chunks
 
@@ -39,7 +41,7 @@ class PhononEngine:
         directory=Path(__file__).with_name('_phonon')
         self._dll_dir=os.add_dll_directory(str(directory))
         try:
-            self._dll=ctypes.CDLL(str(directory/'ptts_ffi.dll'))
+            self._dll=ctypes.CDLL(str(select_runtime(directory/'ptts_ffi.dll', directory/'ptts_ffi_generic.dll')))
             self._dll.ptts_new.argtypes=[ctypes.c_char_p,ctypes.c_uint32,ctypes.c_char_p]
             self._dll.ptts_new.restype=ctypes.c_void_p
             self._dll.ptts_free.argtypes=[ctypes.c_void_p];self._dll.ptts_free.restype=None

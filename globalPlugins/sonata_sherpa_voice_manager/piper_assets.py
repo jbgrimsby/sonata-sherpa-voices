@@ -8,6 +8,7 @@ import json
 from pathlib import Path, PurePosixPath
 import shutil
 import threading
+import tarfile
 import zipfile
 
 _LOCK = threading.RLock()
@@ -28,12 +29,13 @@ def _relative(name):
 def install_frontend(addon, shared, language, download):
     manifest = json.loads((Path(addon)/"resources/piper-frontends.json").read_text(encoding="utf-8"))
     entries = manifest["frontends"][language]
-    destination = Path(shared)/"piper-frontends"/manifest["revision"]/language
+    revision = manifest.get("frontend_revisions", {}).get(language, manifest["revision"])
+    destination = Path(shared)/"piper-frontends"/revision/language
     marker = destination/"frontend-files.json"
     with _LOCK:
         if marker.is_file():
             saved = json.loads(marker.read_text(encoding="utf-8"))
-            if saved.get("revision") == manifest["revision"] and saved.get("language") == language and all(
+            if saved.get("revision") == revision and saved.get("language") == language and all(
                 (destination/_relative(name)).is_file() and _hash(destination/name) == digest for name,digest in saved.get("files", {}).items()
             ) and saved.get("files"):
                 return destination, _hash(marker)
@@ -48,7 +50,29 @@ def install_frontend(addon, shared, language, download):
                 download(entry["url"], archive, entry["sha256"])
                 if archive.stat().st_size != entry["bytes"]:
                     raise ValueError("Piper frontend asset size mismatch")
-                if entry.get("wheel"):
+                if entry.get("archive") == 'tar.gz':
+                    with tarfile.open(archive, 'r:gz') as bundle:
+                        members = entry['members']
+                        selected = [member for member in bundle.getmembers() if member.name in members]
+                        if (len(selected) != len(members) or len({m.name for m in selected}) != len(members)
+                                or any(not m.isfile() for m in selected)
+                                or sum(m.size for m in selected) != entry['unpacked_bytes']):
+                            raise ValueError('Piper frontend archive inventory mismatch')
+                        for member in selected:
+                            spec = members[member.name]
+                            relative = _relative(spec['target'])
+                            target = staging/relative
+                            if target.exists():
+                                raise ValueError('Piper frontend assets overlap')
+                            target.parent.mkdir(parents=True, exist_ok=True)
+                            with bundle.extractfile(member) as source, target.open('wb') as output:
+                                shutil.copyfileobj(source, output, 1024*1024)
+                            digest = _hash(target)
+                            if digest != spec['sha256']:
+                                raise ValueError('Piper frontend member checksum mismatch')
+                            files[relative.as_posix()] = digest
+                    archive.unlink()
+                elif entry.get("wheel"):
                     with zipfile.ZipFile(archive) as wheel:
                         names = entry.get("members") or {name: {"target": "runtime/"+name} for name in wheel.namelist() if not name.endswith("/")}
                         for member, spec in names.items():
@@ -70,7 +94,7 @@ def install_frontend(addon, shared, language, download):
                     target.parent.mkdir(parents=True, exist_ok=True)
                     archive.replace(target)
                     files[relative.as_posix()] = entry["sha256"]
-            (staging/"frontend-files.json").write_text(json.dumps({"revision": manifest["revision"], "language": language, "files": files}, sort_keys=True, indent=2), encoding="utf-8")
+            (staging/"frontend-files.json").write_text(json.dumps({"revision": revision, "language": language, "files": files}, sort_keys=True, indent=2), encoding="utf-8")
             destination.parent.mkdir(parents=True, exist_ok=True)
             # A damaged shared installation is retained for diagnosis, not
             # silently recursively deleted while another profile may use it.

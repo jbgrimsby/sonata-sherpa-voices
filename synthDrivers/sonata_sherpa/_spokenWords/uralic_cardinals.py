@@ -8,7 +8,7 @@ from pathlib import Path
 
 _DIGITS = json.loads(Path(__file__).with_name("digit-only.json").read_text(encoding="utf-8"))
 ENABLED = frozenset({"kv", "udm", "mhr", "mrj", "mdf", "myv"})
-LIMITS = {"kv": 10**6, "udm": 10**6, "mhr": 10**15, "mrj": 10**15, "mdf": 10**6, "myv": 10**4}
+LIMITS = {"kv": 10**12, "udm": 10**12, "mhr": 10**15, "mrj": 10**15, "mdf": 10**9, "myv": 10**9}
 _TENS = {
     "kv": "дас кызь комын нелямын ветымын квайтымын сизимдас кӧкъямысдас ӧкмысдас".split(),
     "udm": "дас кызь куамын ньыльдон витьтон куатьтон сизьымдон тямыстон укмыстон".split(),
@@ -33,10 +33,68 @@ def _group(n, language):
     return " ".join(parts)
 
 
+def _udm_higher(number):
+    """Selected ordinary Udmurt scales; old lower groups stay unchanged."""
+    parts = []
+    for scale, head in ((10**9, 'миллиард'), (10**6, 'миллион')):
+        coefficient, number = divmod(number, scale)
+        if coefficient:
+            parts.append(head if coefficient == 1 else _group(coefficient, 'udm') + ' ' + head)
+    if number:
+        parts.append(cardinal(number, 'udm'))
+    return ' '.join(parts)
+
+
+def _moksha_millions(number):
+    """Bare counting coefficient agreement; keep every old lower branch."""
+    coefficient, remainder = divmod(number, 10**6)
+    head = 'миллион' if coefficient == 1 else (
+        _mordvin_group(coefficient, 'mdf', higher=True) +
+        (' миллиотт' if coefficient <= 10 else ' миллион'))
+    return head + (' ' + cardinal(remainder, 'mdf') if remainder else '')
+
+
+def _erzya_higher(number):
+    """Selected optional thousand form and permitted plural million noun."""
+    if number >= 10**6:
+        coefficient, remainder = divmod(number, 10**6)
+        head = ('миллион' if coefficient == 1 else
+                _mordvin_group(coefficient, 'myv') + ' миллионт')
+        # Reuse the full cardinal, including its retained exact 10,000 form.
+        return head + (' ' + cardinal(remainder, 'myv') if remainder else '')
+    coefficient, remainder = divmod(number, 1000)
+    head = _mordvin_group(coefficient, 'myv') + ' тёжень'
+    return head + (' ' + _mordvin_group(remainder, 'myv') if remainder else '')
+
+
+def _komi_higher(number):
+    """Selected formal space register; preserve every old lower Komi form."""
+    parts = []
+    for scale, head in ((10**9, 'милярд'), (10**6, 'миллион')):
+        coefficient, number = divmod(number, scale)
+        if coefficient:
+            parts.append(head if coefficient == 1 else _group(coefficient, 'kv') + ' ' + head)
+    if number:
+        parts.append(cardinal(number, 'kv'))
+    return ' '.join(parts)
+
+
 def cardinal(number, language):
+    if language=='myv' and isinstance(number,int) and not isinstance(number,bool) and number==10000:
+        return 'кемень тёженть'
+    if language=='mdf' and isinstance(number,int) and not isinstance(number,bool) and number in (1000000,2000000):
+        return {1000000:'миллион',2000000:'кафта миллиотт'}[number]
     if (not isinstance(number, int) or isinstance(number, bool)
             or language not in LIMITS or not 0 <= number < LIMITS[language]):
         raise ValueError("Outside independently sourced Uralic cardinal scope")
+    if language == 'kv' and number >= 1000000:
+        return _komi_higher(number)
+    if language == 'myv' and number >= 10000:
+        return _erzya_higher(number)
+    if language == 'mdf' and number >= 1000000:
+        return _moksha_millions(number)
+    if language == 'udm' and number >= 1000000:
+        return _udm_higher(number)
     if language in _MARI:
         if number >= 1000000:return _mari_higher(number, language)
         if number < 1000:

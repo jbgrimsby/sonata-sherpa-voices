@@ -5,6 +5,7 @@ mod audio;
 mod config;
 mod defaults;
 mod download;
+mod fastdec;
 mod logging;
 mod model;
 mod rng;

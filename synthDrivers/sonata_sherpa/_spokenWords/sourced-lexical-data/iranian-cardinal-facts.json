@@ -1,5 +1,5 @@
 {
-  "scope": "Positive Ossetian1..999 decimal and Kurmanji1..999999; independent zero/sign/fraction policies unchanged. Authored productive rules, no neighboring-language substitution.",
+  "scope": "Positive Ossetian1..999999999 decimal and Kurmanji1..999999999; independent zero/sign/fraction policies unchanged. Authored productive rules, no neighboring-language substitution.",
   "os": {
     "author": "V.I. Abaev",
     "title": "Grammatical sketch of Ossetian, revised 1970 edition, morphology, printed573-574, PDF12-13",
@@ -7,17 +7,48 @@
     "sha256": "80cd7a70cb0ad656e299356b848031aadb362956cd4815cd9a4c6f5996da50f6",
     "script": "Cyrl",
     "variety": "Iron, decimal system. Source explicitly contrasts vigesimal everyday count with decimal educational/literary count; no Digor inference.",
-    "rule": "Explicit1..20 table and all decimal tens; units follow tens, worked21/22. Lexical teens retained, no inferred morphological concatenation. Hundred/thousand composition withheld pending worked cross-boundary anchors.",
+    "rule": "Explicit1..20 table and all decimal tens; units follow tens, worked21/22. Lexical teens retained, no inferred morphological concatenation. Later hundred/thousand gates recorded separately;selected low variants unchanged.",
     "unicodePolicy": "Printed native ae glyph represented by Cyrillic ӕ U+04D5, as in accepted native digit data; no runtime blanket transliteration.",
     "digitPolicy": "Accepted independent digit table unchanged. Primary nine фӕраст and lexical teen spellings not silently forced to historical digit spelling.",
     "bounds": [
       1,
-      999
+      999999999
     ],
+    "thousandExtension20261104": {
+      "scope": "Only1000мин and1001..1999мин SPACE unchangedC(n-1000);selectedIron decimal,no2000+coefficients/new semanticfields.",
+      "sourceURL": "https://ru.djvu.online/file/mUWM8NJ5pToq5",
+      "identity": "1963Grammar of OssetianVolI,NorthOssetianResearchInstitute,editedG.S.Akhvlediani;preface attributesnumeralsectionN.Kh.Kulaev. Personally read identity/editor/imprint/authors/Ironliterary context.",
+      "headLocator": "§134HTML7646..7660simpleмин;current reproduction header145,packet144notrepeatedasfreshlyverified. Decimaleducational/vigesimaleveryday contrast;oldӕрзӕnotselected.",
+      "compositionLocator": "§138printed152HTML8000..8010explicitgeneral descendingrankrule/direct1957withoptional(иу)beforeмин. Selectwithoutoptionalone,notuniversaloneomissionrule.",
+      "arithmeticCorroboration": "§153HTML8847..8850 neutral3648/2=1824 beginsмин аст сæдæ;boundaryonly,notinflecteddivisor/nounstripping.",
+      "variantPolicy": "PreserveeveryselectedC1..999.1824usesalternate20дыууын;1957hasфараст/фæндзай versus selectedфӕраст/фындзай. Do notcopytails orrepairOCRinto goldens;independent digit9фараст unchanged. No Digor/vigesimaltailmix.",
+      "directVsDerived": "1000directhead;1957/1824directthousandboundaryexamplesonly.999productive tailphrases,not999literalquotes.",
+      "packetSHA256": "2e617d9508b17ee66974bc06e0a536d7d2c7fc9001ba0be65b0be2060c5fb167",
+      "qualification": "Authored primary text via publicHTML,notnewfacsimile/rawbookhash/nativeacousticapproval. Existingfiniteæ→ӕ policyunchanged;headneedsnone.",
+      "remaining": "2000+coefficientмины,zero/sign/fraction/case/ordinal/date/time/unit/currency separate.",
+      "nativeAccepted": false
+    },
     "extension": {
       "source": "https://ru.djvu.online/file/mUWM8NJ5pToq5",
       "pages": "1963grammar§136printed147;§138printed151",
       "rule": "Decimal descending hundreds,tens,units separated by spaces without conjunction;explicit153 and1957;hundreds coefficient+сæдæ separately written. Cyrillicӕ normalization retained. Thousand inflection remains outside this extension."
+    },
+    "ordinaryPlaceValueFamily20261104": {
+      "range": [
+        1,
+        999999999
+      ],
+      "sourceURL": "https://ru.djvu.online/file/mUWM8NJ5pToq5",
+      "ownerRead": "1963grammar§134/7651–7658 educational decimal versus everyday vigesimal;§138/7986–8010 coefficient/place-value rules and worked19,655,375;8015–8048 separate substantive/noun/case contexts;§153/8839–8850 nominative dividend3648 and answer1824.",
+      "ordinaryRule": "For thousand coefficient1 use мин,2..999 use C(q) мины; million1 uses иу милуан,2..999 use C(q) милуаны. Descending nonzero million/thousand/remainder blocks, one space, no conjunction. Reuse all selected low1..999 forms.",
+      "explicit": "10kдӕс мины,20kссӕдз мины,1mиу милуан,2mдыууӕ милуаны,10mдӕс милуаны; worked655thousand coefficient and full descending groups.",
+      "inferred": "Compound coefficients including21/101 follow full numeric coefficient, not final-digit Russian agreement. Zero groups omitted, wholezero not newly admitted.1-thousand preserves old omission of optional иу. Ordinary rules/examples license the family, not999million literal quotes.",
+      "heldout": "Separate §1533648/2=1824 confirms three-thousand мины versus one-thousand мин before lower groups; no divisor/case ending stripped.1824has alternate20дыууын: retain old ссӕдз.",
+      "discrepancy": "§138numericlabel19655375 and Ossetian words say655thousand; Russian gloss says355thousand. Do not copy wrong gloss or call whole selected output a verbatim source quote. Retain selected фындзай/фӕраст and U04D5ӕ, not OCR/optional variant rewrites.",
+      "register": "One defensible Iron educational decimal standalone form, not universal all-register/Digor/noun agreement. Modern indexed contextual bareмин variants are not silently combined; failed alternate source not retried.",
+      "nativeAccepted": false,
+      "packetSHA256": "7726728508bd026fe043b232bff1349c47a7775259f868597af710096e5f2715",
+      "preserve": "Every old1..1999, Kurmanji, digit table and caller semantic caps unchanged. No billion/wholezero/sign/fraction/ordinal/time/date/currency/unit/percent authority."
     }
   },
   "ku": {
@@ -27,16 +58,22 @@
     "sha256": "e79df62c00e49e4542701be1706bb446c65630750bb1e8f040012ce21ba1d58a",
     "script": "Latn",
     "variety": "Kurmanji only, not Sorani or Cyrillic Kurdish.",
-    "rule": "Explicit units, all lexical teens and tens, tens û units with worked21..24. Select first cited90 nod, not alternate newdeh. Hundred/thousand cross-boundary conjunction rule not yet verified, so withheld.",
+    "rule": "Explicit units, all lexical teens and tens, tens û units with worked21..24. Select first cited90 nod, not alternate newdeh. Subsequent hundred/thousand cross-boundary rules are qualified in the extension below; existing positive range1..999999 preserves these low variants.",
     "digitPolicy": "Accepted independent digits unchanged, including7heft/8heşt; primary cardinal variant7hevt/8heyşt explicitly retained.",
     "bounds": [
       1,
-      999999
+      999999999
     ],
     "extension": {
       "source": "https://www.kurdipedia.org/files/books/2013/92279.PDF#page=32",
       "pages": "Thackston§9printed21–23",
       "rule": "Explicit100..900,101/102,thousands,1950/2450examples;compound groups joinedû. Select hezar without optional yek at1000. Existing1..99 source spelling variants preserved."
+    },
+    "sonataKurmanjiFamily20261105": {
+      "unsignedMin": 1,
+      "unsignedMax": 999999999,
+      "facts": "kurmanji-ordinary-million-facts.json",
+      "scope": "Own Tan numeral body/direct1.9m and Thackston full cardinal section; fused q1 and existing lower forms. Productive coefficients/remainders, not per-value quotations/native/model acceptance."
     }
   },
   "copyrightPolicy": "Only small factual mappings and independently authored composition stored. Whole grammars and private research/audio stay outside source and packages.",

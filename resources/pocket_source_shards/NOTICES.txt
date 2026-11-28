@@ -1,0 +1,56 @@
+OPTIONAL POCKET RECORDING SOURCE DATA
+
+These independently compressed provider/language parts are recording locators,
+not bundled audio, speaker banks, transcripts or model weights. Each part is
+identified by size, count and SHA256 in manifest.json. Its manifest profile and
+individual records carry the applicable source, attribution, licence, original
+source/revision and specific conditions. The manager exposes these in Details
+and retains them in installed-bank metadata. Do not remove those notices.
+
+Sonata's changes: select and normalize source metadata, omit transcript text and
+contact details, preserve anonymous speaker identifiers and source provenance,
+deduplicate evidenced aliases, and add bounded original-download recipes.
+These changes are not a publisher endorsement, a blanket personality/privacy
+waiver or an independent native-speaker/clone-quality certification.
+
+Indexed metadata is distinct from the smaller individually pre-audited catalog.
+Source/index validation does not mean every waveform was downloaded in advance.
+Original-file integrity and audio decoding are checked on Preview or Install;
+the displayed verification tier identifies whether the publisher supplied an
+audio hash, Git blob, ZIP CRC or only an original public HTTPS source.
+
+Long original LibriVox MP3 chapters can use a separately labelled bounded
+opening-range recipe: at most 1 MiB is downloaded and at most 30 seconds is
+prepared. The publisher SHA1 and total size identify the COMPLETE original in
+its metadata. A range download does NOT verify that complete-file SHA1; its
+own SHA256 is measured separately. Preserve this distinction in Details and
+saved-bank metadata. The excerpt may include an introduction or other readers.
+
+Provider data remains separately licensed. In particular:
+
+- AISHELL-3, EMNS and Waxal chatbot audio use Apache License 2.0. The full
+  licence is included in Apache-2.0.txt. Preserve each profile's author/source
+  notices. Waxal metadata is separately CC BY-SA 4.0; its adapted metadata
+  parts remain under that licence, not Apache merely because the audio is.
+- CREMA-D database data is ODbL 1.0; individual contents are DbCL 1.0. The
+  separate CREMA-D part is a machine-readable modified database, not a
+  relicensing of Sonata or other providers. Retain acknowledgement for public
+  Produced Works and applicable sharealike/source-offer duties for publicly
+  used Derivative Databases. Original database and licence links are in its
+  profile. Terms: https://opendatacommons.org/licenses/odbl/1-0/ and
+  https://opendatacommons.org/licenses/dbcl/1-0/ .
+- ParCzech4Speech source-span metadata is CC BY 4.0, precut audio CC BY 2.0,
+  and original AudioPSP audio CC0. These scopes are not interchangeable.
+- Other CC BY/CC BY-SA/CC0 parts retain the exact version and attribution in
+  their profiles. Adapted ShareAlike metadata parts keep that source licence.
+  Tatoeba audio uses each contributor's specified audio licence; no sentence
+  text is redistributed under an assumed audio licence.
+- LibriVox original recordings are public domain in the USA. Other
+  jurisdictions require their own rights assessment; no identity endorsement
+  or universal voice-use permission is asserted.
+- Kathbath's dataset waiver does not separately waive underlying read-text
+  rights. No transcripts are included. Mucky's disclosure/anti-deception and
+  Neyshekar's anonymous-speaker conditions remain in their profiles.
+
+No whole-corpus copyright or licence is replaced by this notice. Consult the
+source-specific Details and linked publisher terms before use or redistribution.

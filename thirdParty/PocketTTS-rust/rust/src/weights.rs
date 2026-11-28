@@ -220,7 +220,7 @@ pub struct Weights {
 }
 
 /// Memory-maps the checkpoint files.
-pub fn load(files: &WeightFiles) -> Result<Weights> {
+pub fn load(files: &WeightFiles, skip_decoder: bool) -> Result<Weights> {
     // The Mimi file's tensors replace the bundle's: xn-ptts loads the files in order, a later
     // tensor of the same name replacing an earlier one, and those only the bundle has are left
     // out.
@@ -267,6 +267,18 @@ pub fn load(files: &WeightFiles) -> Result<Weights> {
     let mut paths = vec![first.clone()];
     paths.extend(files.mimi.clone());
     let key_map = move |name: &str| -> Option<String> {
+        if skip_decoder
+            && [
+                "mimi.decoder.",
+                "mimi.decoder_transformer.",
+                "mimi.upsample.",
+                "mimi.quantizer.output_proj.",
+            ]
+            .iter()
+            .any(|prefix| name.starts_with(prefix))
+        {
+            return None;
+        }
         if name.starts_with("mimi.") {
             if mimi_keys.as_ref().is_some_and(|keys| !keys.contains(name)) {
                 return None;

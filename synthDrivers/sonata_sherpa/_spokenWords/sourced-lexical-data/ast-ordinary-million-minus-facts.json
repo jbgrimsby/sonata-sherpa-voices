@@ -1,0 +1,52 @@
+{
+  "language": "ast",
+  "scope": {
+    "ordinaryUnsigned": [
+      0,
+      999999999999
+    ],
+    "ordinaryNegativeMagnitude": [
+      1,
+      999999999999
+    ],
+    "exclusiveUpper": 1000000000000,
+    "firstSemanticQuantityUpperUnchanged": 999999,
+    "sonataSemanticPipelineImported": false
+  },
+  "primarySources": [
+    {
+      "url": "https://alladixital.org/wp-content/uploads/2022/08/Gramatica-de-la-Llingua-Asturiana.pdf",
+      "identity": "Academia de la Llingua Asturiana, Gramática, third edition, Uviéu 2001, ISBN84-8168-310-8",
+      "ownerRead": "Title/imprint; complete cardinal discussion printed127–129 and collective-numeral section printed138. Text extraction only, no facsimile or raw-asset hash claim.",
+      "directEvidence": [
+        "un or unu as nucleus; un before masculine noun",
+        "ventiún; trenta y un; cientu un; mil un",
+        "un millón; dos millones; un billón at 10^12 (outside this admitted range)"
+      ]
+    },
+    {
+      "url": "https://help.libreoffice.org/latest/ast/text/smath/01/03090100.html",
+      "identity": "The Document Foundation official Asturian Math help, observed26.8",
+      "ownerRead": "Unary/binary explanation and actual localized signu menos one-placeholder -<?>; separate two-placeholder subtraction. Mixed English help portions not used as native proof.",
+      "directEvidence": [
+        "Asturian menos names the unary minus operator"
+      ],
+      "inference": "menos plus the independently supported positive magnitude is an ordinary compositional reading, not a literal fully spoken -21 quote."
+    }
+  ],
+  "rules": [
+    "Split into a six-digit coefficient and a remainder below one million.",
+    "Exactly coefficient1 uses un millón; other coefficients use the unchanged old Asturian cardinal followed by millones.",
+    "Nonzero remainder uses the unchanged old standalone cardinal, including unu for remainder1; omit zero remainders.",
+    "One billion is mil millones, not billón. No modulo10-one apocope or global suffix rewrite.",
+    "Native menos prefix uses the existing conservative shared unary-position rules; no tokenizer or sign-algorithm rewrite."
+  ],
+  "selectedOldStyle": "Retain all old low-number/group functions, spellings, digits and zero. Official un-or-unu nucleus option supports retaining unu in standalone/remainder position. This fact file describes Asturian only; the separately tracked Aragonese family has its own evidence.",
+  "inferences": "Recursive higher coefficients, held-out combinations and prefix-positive composition are productive rule applications, not per-value primary quotations or native editorial approval.",
+  "excluded": [
+    "10^12 and above",
+    "New decimal, signed-zero, arithmetic or identifier grammar",
+    "New date/time/duration/currency/unit/percent bounds",
+    "Native editorial, acoustic and installed NVDA acceptance"
+  ]
+}

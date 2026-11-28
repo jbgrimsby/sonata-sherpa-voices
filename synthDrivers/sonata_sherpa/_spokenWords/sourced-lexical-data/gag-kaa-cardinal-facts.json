@@ -3,7 +3,7 @@
   "gag": {
     "range": {
       "unsignedMin": 1,
-      "unsignedMax": 999999,
+      "unsignedMax": 999999999,
       "script": "cyrl"
     },
     "sources": [
@@ -34,7 +34,17 @@
       "100000": "ÿз бин"
     },
     "zeroPolicy": "No newzero enabled. Existing validatedLatin digitfallbacknol and existing helpermapping unchanged;1973зеру lead not adopted withoutscan verification.",
-    "excluded": "Million scale differs between source rowsмиллион/милион;conservativeimplementationstopsbelowmillion. No ordinal/sign/decimal forms."
+    "excluded": "Billion, new zero/sign/decimal/case/semantic fields remain unowned. Earlier million spelling hold resolved by qualified uniform double-l selection; see gagauz-ordinary-million-facts.json.",
+    "ordinaryMillion20261105": {
+      "unsignedMin": 1,
+      "unsignedMax": 999999999,
+      "facts": {
+        "av": "avar-ordinary-million-facts.json",
+        "gag": "gagauz-ordinary-million-facts.json"
+      },
+      "scope": "Own Avar rule plus independently reviewed sealed Gagauz uptake. Preserve old AV1..9999/exact10k/million, GAG belowmillion, AGX/KAA and all digits/scripts/signs/semantic policies. Productive inference, not pervalue/native/model proof."
+    },
+    "currentScope": "Selected ordinary1..999999999 is source-qualified; earlier lower-range subrecords are historical. Zero/sign/billion/case/semantic grammar remain separate."
   },
   "kaa": {
     "range": {

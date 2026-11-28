@@ -1,0 +1,18 @@
+Japanese adapter source: misaki0.9.4, hexgrad and contributors, Apache-2.0.
+Downloaded official wheel SHA256: 90e2eeb169786c014c429e5058d2ea6bcd02d651f2a24450ba6c9ffc0f8da15a
+cutlet.py adapts polm/cutlet by Paul O'Leary McCann under MIT.
+num2kana.py adapts Greatdane/Convert-Numbers-to-Japanese by David Wilson under MIT.
+Full original licence texts accompany these files.
+Sonata change: replace only the redundant post-NFKC mojimoji width calls
+with their three remaining punctuation mappings. Other conversion/table/
+tokenization/number logic is unchanged. Load the SAME original word data
+from the verified on-demand file instead of a bundled importlib resource.
+Pass that same verified dictionary explicitly to Fugashi so temporary path
+leases can be released/reacquired without changing tokenization or data.
+Original ja_words.txt SHA256: a93a8e8aee24db307a32becb8bf01c4c2908ecf37e6c91f7a705fafdfeba67ff
+No Torch, spaCy, OpenJTalk
+or substitute G2P. Fugashi, jaconv and UniDic-lite are downloaded on demand
+with their own original notices, not bundled into this add-on.
+Original UTF8 source hashes:
+cutlet.py 7695fc7d853ae4e99679dff4ca0c8404d4804a6fb1059a9d6ad02baeabc4d4de
+num2kana.py 26ca4b39ac7165104e53971bd2459df6466ff8140e1dac836a3bf1f9e811e2d2

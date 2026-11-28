@@ -174,6 +174,9 @@ impl MimiConfig {
 #[derive(Debug, Clone, Deserialize)]
 #[serde(deny_unknown_fields)]
 pub struct Config {
+    /// Optional local FastDec weights,selected by Sonata for its English sizes.
+    #[serde(default)]
+    pub fast_decoder: Option<String>,
     pub flow_lm: FlowLMConfig,
     pub mimi: MimiConfig,
     #[serde(default)]

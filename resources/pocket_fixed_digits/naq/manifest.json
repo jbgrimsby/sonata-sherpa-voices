@@ -1,0 +1,80 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-naq",
+  "sample_rate": 24000,
+  "digits": {
+    "4": {
+      "phoneticCount": "haka",
+      "sourceRepresentation": "IPA",
+      "bytes": 83080,
+      "sha256": "c83d79cc7f037ef59203a5738ae1837a4f0e452e11cd58d118a338cfa192e346",
+      "seconds": 0.8649583333333334,
+      "generatedSourceSHA256": "f0097806b73d17ff4e63bb8c2ce6d9698c497eaca6fc960d5e1db86fd4bc8556",
+      "sourceStartFrame": 56280,
+      "sourceEndFrame": 75599
+    },
+    "5": {
+      "phoneticCount": "koro",
+      "sourceRepresentation": "IPA",
+      "bytes": 85008,
+      "sha256": "e31034d8079452c0296d0cc7cb7237b8f73f173e0225208bb255e15728c80811",
+      "seconds": 0.8850416666666666,
+      "generatedSourceSHA256": "f0097806b73d17ff4e63bb8c2ce6d9698c497eaca6fc960d5e1db86fd4bc8556",
+      "sourceStartFrame": 36479,
+      "sourceEndFrame": 56280
+    },
+    "7": {
+      "phoneticCount": "huu",
+      "sourceRepresentation": "IPA",
+      "bytes": 66284,
+      "sha256": "cf093d64f916571fb5d11390efafd720bf30669f7094318e9dc18ff5f14ccd1a",
+      "seconds": 0.69,
+      "generatedSourceSHA256": "6865b14fcac380ec4a3dd4f59f50a54dffe6b978c226822333b11265a4e1ee18",
+      "sourceStartFrame": 34559,
+      "sourceEndFrame": 49679
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "cc307ef3710de3edee77d935f20d5a5cfb2dd2081ec5e534c2d36d3cd798892b",
+    "reference": {
+      "name": "sherpa-onnx/voices/naq.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/naq.wav",
+      "bytes": 196412,
+      "sha256": "8d1fbac925849267d8d153b559b04781c2e3a80857ea5a72bce46a9a9398bb8e"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Nama.htm",
+        "sha256": "12a8d7eafc53e98611997e703cb298e4b254c3c229642e2e7579c0bc7c1c6954",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "Nama1999complete non-click4/5/7/9only. Click-valued counts held pending native frontend/recognition qualification;no click stripped or replaced.",
+  "qualificationSHA256": "22b61ce3bd438f9dfe3cda372ad9b6eea0ef69a0d1d06cc50fc967bc27e71516",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    4,
+    5,
+    7
+  ],
+  "unqualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    6,
+    8,
+    9
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

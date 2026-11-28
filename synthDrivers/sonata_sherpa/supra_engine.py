@@ -10,7 +10,8 @@ from piper_hebrew_engine import text_chunks
 
 DATA_HASHES = {
     'oov_bart_en_us.npz': 'f14370fca67996500724d2ecfb73c5ef170ff3bbc5814d613943f75730270ff2',
-    'us_gold.json': 'a13911134e702c8fd1d79ea47cdc64f146aec1deabf4638a9a8cdd71da5b87a3',
+    # Shared sanoTTS dictionary includes the reviewed upstream "lived" entry.
+    'us_gold.json': 'd36a8527899db66d8b76cd6e15d539c3bc132a20aa19ccb8684f843d80adf75d',
     'us_silver.json': 'a7d8629ff02614cd37837f44c41f0085f55bed4f0eb2c169964f0077bb102d6b',
 }
 

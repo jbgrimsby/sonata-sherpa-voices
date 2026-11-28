@@ -183,6 +183,7 @@ pub struct TtsModel<Q: CpuBackend> {
     pub config: Config,
     pub origin: Origin,
     model: TTSModel<Q>,
+    fast_decoder: Option<crate::fastdec::FastDecoder>,
     encoder: Option<MimiEnc<Q>>,
     tokenizer: Arc<Tokenizer>,
     text_options: TextOptions,
@@ -206,6 +207,13 @@ pub struct ResolvedVoice {
 }
 
 impl<Q: CpuBackend> TtsModel<Q> {
+    /// Non-sensitive diagnostics for the local worker's existing health check.
+    pub fn runtime_health(&self) -> serde_json::Value {
+        serde_json::json!({"status":"healthy",
+            "decoder":if self.fast_decoder.is_some(){"fastdec"}else{"mimi"},
+            "original_decoder_loaded":self.model.mimi.is_some(),
+            "quantized":std::any::type_name::<Q>().contains("Q80F32")})
+    }
     /// Port of `TTSModel.load_model`, for the config already read.
     pub fn load(config: Config, origin: Origin, options: &LoadOptions) -> Result<Self> {
         let mut weight_files = WeightFiles::default();
@@ -263,7 +271,13 @@ impl<Q: CpuBackend> TtsModel<Q> {
         let eos_threshold = options
             .eos_threshold
             .unwrap_or(config.default_eos_threshold);
-        let ptts_config = config.to_ptts(decode_steps, eos_threshold)?;
+        let mut ptts_config = config.to_ptts(decode_steps, eos_threshold)?;
+        let fast_decoder = config
+            .fast_decoder
+            .as_deref()
+            .map(|path| crate::fastdec::FastDecoder::load(Path::new(path)))
+            .transpose()?;
+        ptts_config.skip_decoder = fast_decoder.is_some();
         let tokenizer_file =
             crate::download::download_if_necessary(&config.flow_lm.lookup_table.tokenizer_path)?;
         let mut identity_paths: Vec<&Path> = [
@@ -295,7 +309,7 @@ impl<Q: CpuBackend> TtsModel<Q> {
             )
             .as_bytes(),
         );
-        let weights = crate::weights::load(&weight_files)?;
+        let weights = crate::weights::load(&weight_files, ptts_config.skip_decoder)?;
         let model = TTSModel::<Q>::load(
             &weights.vb,
             Box::new(SharedTokenizer(tokenizer.clone())),
@@ -329,6 +343,7 @@ impl<Q: CpuBackend> TtsModel<Q> {
             config,
             origin,
             model,
+            fast_decoder,
             encoder,
             tokenizer,
             has_voice_cloning,
@@ -950,7 +965,12 @@ impl<Q: CpuBackend> TtsModel<Q> {
             crate::startup_trace::mark(&trace, "decoder_observed_stop");
             return Ok(0);
         }
-        let mut mimi_state = self.model.init_mimi_state(1)?;
+        let mut fast_state = crate::fastdec::State::new();
+        let mut mimi_state = if self.fast_decoder.is_none() {
+            Some(self.model.init_mimi_state(1)?)
+        } else {
+            None
+        };
         crate::startup_trace::mark(&trace, "decoder_state_ready");
         // A fresh Mimi decoder state puts a small step in its first samples, heard as a click at
         // the start of every chunk: fade the first 5 ms in.
@@ -976,7 +996,12 @@ impl<Q: CpuBackend> TtsModel<Q> {
                     t.value("first_batch_frames", latents.len() as f64);
                 }
             }
-            let audio = self.model.decode_latent(&batch, &mut mimi_state)?;
+            let audio = match &self.fast_decoder {
+                Some(decoder) => decoder.decode(&batch.to()?, &mut fast_state)?,
+                None => self
+                    .model
+                    .decode_latent(&batch, mimi_state.as_mut().unwrap())?,
+            };
             if let Some(t) = &trace {
                 t.stamp("active_decode_end");
             }

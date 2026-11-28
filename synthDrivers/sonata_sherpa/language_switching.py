@@ -60,7 +60,13 @@ def select_voice_for_language(voices, base_voice, requested_language):
     # user's Variant selection on every NVDA LangChangeCommand.
     same_family.insert(0, base_voice)
     other_voices = [voice for voice in voices if voice not in same_family]
-    for candidates in (same_family, other_voices):
+    # New multi-language Kitten size profiles opt in. Keep the selected size
+    # across languages rather than silently picking alphabetically-first Mini.
+    # Existing families without this declaration retain their exact ordering.
+    group=getattr(base_voice,'metadata',{}).get('language_switch_group')
+    same_model=[voice for voice in other_voices if group and
+                getattr(voice,'metadata',{}).get('language_switch_group')==group]
+    for candidates in (same_family, same_model, other_voices):
         best_voice = None
         best_score = 0
         for voice in candidates:

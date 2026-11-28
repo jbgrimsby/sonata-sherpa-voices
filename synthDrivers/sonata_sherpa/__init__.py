@@ -38,9 +38,13 @@ from . import _spokenWords
 from ._spokenWords.uniseg.graphemecluster import grapheme_clusters
 from . import text_sanitization
 from . import script_routing
+from . import fixed_digit_clips
+from . import fixed_letter_clips
+from . import text_processing
 from ._config import SonataConfig
 from .helpers import update_displaied_params_on_voice_change
 from .language_switching import select_default_voice_for_family, select_voice_for_language
+from .voice_grouping import legacy_inflect_voice, saved_variant_id, saved_variant_speaker
 from .aio import (
     ASYNCIO_EVENT_LOOP,
     CancelledError,
@@ -208,7 +212,14 @@ class SpeechTask:
             fed_bytes += len(processed)
             await run_in_executor(feed_func, processed)
 
-        allow_ahead = self.next_speech is not None and grpc_client._model_retention_values()[0]
+        retain_models = grpc_client._model_retention_values()[0]
+        following_voice = (self.next_speech.task.speech_options.voice
+                           if self.next_speech is not None else None)
+        # Preparing the SAME model needs no retained-model slot. Only use text
+        # already submitted in this batch; never borrow NVDA's pending queue.
+        allow_ahead = (following_voice is not None
+                       and following_voice.properties.get("engine") != "espeak"
+                       and (getattr(following_voice, "key", None) == voice.key or retain_models))
         if self.ahead_audio is not None:
             speech_stream = self.ahead_audio.stream()
         elif allow_ahead or speech_ahead.busy():
@@ -217,7 +228,7 @@ class SpeechTask:
             speech_stream = await self.task.generate_audio()
         feed_func = self.player.feed
         producer = None
-        if self.next_voice is not None and grpc_client._model_retention_values()[0]:
+        if allow_ahead or (self.next_voice is not None and retain_models):
             # Native WavePlayer.feed applies backpressure. Waiting until its last
             # feed returns misses the playback window. Drain already-generated
             # request PCM independently, then hint only after audio_end. This
@@ -235,7 +246,13 @@ class SpeechTask:
                     buffered_seconds = generated_bytes / (2 * voice.sample_rate * plan.sonic_speed) - (perf_counter() - first_feed_at if first_feed_at else 0)
                     if buffered_seconds >= .5:
                         try:
-                            if self.next_speech is None or not self.next_speech.start_ahead(hint_epoch):
+                            if allow_ahead:
+                                # AheadAudio owns at most this one successor;
+                                # it does not recursively prepare a third task.
+                                started = self.next_speech.start_ahead(hint_epoch)
+                                if not started and self.next_voice is not None and retain_models:
+                                    await run_in_executor(self.next_voice.prepare, hint_epoch)
+                            elif self.next_voice is not None:
                                 await run_in_executor(self.next_voice.prepare, hint_epoch)
                         except Exception:
                             log.debugWarning("Sonata reserve-model preparation was skipped", exc_info=True)
@@ -436,11 +453,15 @@ def create_wave_player(sample_rate):
 
 
 def _report_unsupported_silero_segment(error):
+    if grpc_client.shutdown_requested():
+        return
     # Do not synthesize the warning through the same rejecting voice. Keep an
     # accessible braille notification, audible cue and visible warning log,
     # without opening a dialog or moving focus. Never log the user's full text.
     message = (_("Sonata's speech helper stopped. Later segments will restore the selected voice and continue.")
                if isinstance(error, grpc_client.HelperDisconnectedError) else
+               _("Sonata has no verified spoken name for this character. Later speech continues; details are in the NVDA log.")
+               if isinstance(error, grpc_client.UnsupportedCharacterInputError) else
                _("Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log.")
                if isinstance(error, grpc_client.EspeakRequestError) else
                _("Sonata skipped an unsupported Silero speech segment. Later segments continue; details are in the NVDA log.")
@@ -448,6 +469,8 @@ def _report_unsupported_silero_segment(error):
                _("Sonata could not complete a Silero speech segment. Later segments continue; details are in the NVDA log."))
     log.warning("%s %s", message, error)
     def notify():
+        if grpc_client.shutdown_requested():
+            return
         import braille
         import tones
         try:
@@ -470,7 +493,7 @@ def _speech_text_segments(text_list, engine):
 
 
 async def _reject_unsupported_spelling(codepoints):
-    raise grpc_client.UnsupportedSileroInputError("Conventional letter names unavailable: " + codepoints)
+    raise grpc_client.UnsupportedCharacterInputError("Verified character words unavailable: " + codepoints)
 
 
 async def _process_speech_sequence(speech_seq):
@@ -485,22 +508,32 @@ async def _process_speech_sequence(speech_seq):
         if not primary.task.text.strip():
             continue
         voice = primary.task.speech_options.voice
+        # Same-voice successors were formerly skipped here. Keep their source
+        # boundaries/options intact and link the immediate spoken task only.
+        if hasattr(primary, "next_speech"):
+            primary.next_speech = following_task
         if following is not None and getattr(following, "key", None) != getattr(voice, "key", None):
             upcoming = following
-            if hasattr(primary, "next_speech"):
-                primary.next_speech = following_task
         if upcoming is not None and getattr(upcoming, "prepare", None) is not None:
             primary.next_voice = upcoming
         following = voice
         following_task = primary
     try:
         for callable in speech_seq:
+            if grpc_client.shutdown_requested():
+                break
             try:
                 await callable()
+            except grpc_client.HelperShuttingDownError:
+                break
             except (grpc_client.SpeechRequestError, grpc_client.HelperDisconnectedError) as error:
+                if grpc_client.shutdown_requested():
+                    break
                 _report_unsupported_silero_segment(error)
                 continue
             except Exception as e:
+                if grpc_client.shutdown_requested():
+                    break
                 if isinstance(e, CancelledError):
                     log.debug("Canceld speech task {callable}", exc_info=True)
                 else:
@@ -538,6 +571,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         SynthDriver.PitchSetting(),
     )
     supportedCommands = {
+        text_processing.TextContextCommandV1,
         CharacterModeCommand,
         IndexCommand,
         BreakCommand,
@@ -600,11 +634,13 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         saved_driver_config = None
         if config.conf["speech"].isSet(self.name):
             saved_driver_config = config.conf["speech"][self.name]
+        legacy_voice = None
         try:
             if saved_driver_config is None:
                 raise KeyError
             voice_key = saved_driver_config["voice"]
-            configured_voice = next(
+            legacy_voice = legacy_inflect_voice(self.voices, voice_key)
+            configured_voice = legacy_voice or next(
                 filter(
                     lambda voice: (
                         voice.key.startswith(voice_key)
@@ -622,13 +658,15 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             if configured_voice.family_key in SonataConfig
             else {}
         )
-        saved_variant = family_config.get("variant")
+        saved_variant = saved_variant_id(configured_voice.family_key,
+            legacy_voice.variant_key if legacy_voice is not None else family_config.get("variant"))
         if not any(voice.variant_key == saved_variant for voice in family_voices):
             saved_variant = (
                 saved_driver_config.get("variant")
                 if saved_driver_config is not None
                 else None
             )
+        saved_variant = saved_variant_id(configured_voice.family_key, saved_variant)
         configured_voice = select_default_voice_for_family(
             family_voices,
             saved_variant,
@@ -653,13 +691,40 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         self.availableVoices = self._get_valid_voices()
 
     def terminate(self):
+        api = getattr(self, "_speechTextProcessingApi", None)
+        if api is not None:
+            api.close()
         self.cancel()
         self.tts.shutdown()
         for player in self._players.values():
             player.close()
         self._players.clear()
 
+    def getSpeechTextProcessingApi(self, protocol_version: int = 1) -> text_processing.TextProcessingApiV1 | None:
+        """Opt-in discovery; old callers keep the unchanged model safety path."""
+        if type(protocol_version) is not int or protocol_version != text_processing.PROTOCOL_VERSION:
+            return None
+        api = getattr(self, "_speechTextProcessingApi", None)
+        if api is None:
+            api = self._speechTextProcessingApi = text_processing.TextProcessingApiV1(self)
+        return None if api._closed else api
+
     def speak(self, speechSequence):
+        api = getattr(self, "_speechTextProcessingApi", None)
+        if api is not None:
+            # Preparation ran before NVDA dictionaries. Consume once, but never
+            # bypass basic/model safety or alter routing/batching from metadata.
+            api.consume_dispatch(speechSequence)
+            # Direct callers may supply a single-pass iterable. Materialize it
+            # only after bound-list identity has been checked, before scanning
+            # for markers; do not exhaust it ahead of normal speech preparation.
+            if not isinstance(speechSequence, (list, tuple)):
+                speechSequence = list(speechSequence)
+            if any(type(item) is text_processing.TextContextCommandV1 for item in speechSequence):
+                # A direct synth caller may not traverse pre_synthSpeak. Treat
+                # unbound metadata as legacy text, not a synthesis boundary.
+                speechSequence = [item for item in speechSequence
+                                  if type(item) is not text_processing.TextContextCommandV1]
         with self.tts.create_synthesis_context():
             self._fast_prepare_and_run_speech_task(speechSequence)
 
@@ -677,6 +742,18 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         active_voice = base_voice
         character_mode = False
         latin_fallback = None
+        interface_language = languageHandler.getLanguage()
+        interface_fallbacks = {}
+
+        def interface_fallback(language, source_voice):
+            if language not in interface_fallbacks:
+                interface_fallbacks[language] = (
+                    EspeakFallbackVoice(language, source_voice)
+                    if EspeakFallbackVoice.is_available() and EspeakFallbackVoice.supports_language(language)
+                    else None
+                )
+            return interface_fallbacks[language]
+
         speechSequence = text_sanitization.repair_bidi_language_switching(
             speechSequence,
             LangChangeCommand,
@@ -688,7 +765,9 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             for text_index, text in enumerate(_speech_text_segments(text_list, active_voice.properties.get("engine", "vits"))):
                 task = SpeechTask(
                     self.tts.create_speech_provider(text, voice=active_voice,
-                                                    pocket_low_latency=pocket_low_latency),
+                        pocket_low_latency=pocket_low_latency,
+                        **({'character_mode':True} if fixed_letter_clips.request_token(
+                            text,getattr(active_voice,'metadata',{}),character_mode=character_mode_list[text_index]) else {})),
                     lambda voice=active_voice: self._get_player_for_voice(voice))
                 task = ConfiguredInputRecoveryTask(
                     task, original_text_list[text_index], active_voice.language,
@@ -772,7 +851,9 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             elif item_type is str:
                 original_voice = active_voice
                 for segment_voice, segment in script_routing.input_segments(
-                        item, original_voice, base_voice, getattr(self, "voices", ())):
+                        item, original_voice, base_voice, getattr(self, "voices", ()),
+                        character_mode=character_mode,interface_language=interface_language,
+                        fallback_voice_factory=interface_fallback):
                     if segment_voice is None:
                         if latin_fallback is None:
                             latin_fallback = EspeakFallbackVoice("en", original_voice)
@@ -781,7 +862,14 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                         flush_text()
                         active_voice = segment_voice
                     expanded = segment
-                    if character_mode:
+                    metadata=getattr(active_voice,'metadata',{})
+                    fixed_request = (fixed_letter_clips.request_token(segment,metadata,character_mode=character_mode)
+                                     or fixed_digit_clips.request_token(segment,metadata))
+                    if fixed_request is not None:
+                        # Keep original numeric identity before spelling and
+                        # batching can turn it into words or adjoining prose.
+                        flush_text()
+                    elif character_mode:
                         packet = _spokenWords.character_packet(segment, active_voice.language)
                         if any(words is None for _, words, _ in packet):
                             flush_text()
@@ -803,6 +891,8 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                     text_list.append(expanded)
                     original_text_list.append(segment)
                     character_mode_list.append(character_mode)
+                    if fixed_request is not None:
+                        flush_text()
                 if active_voice is not original_voice:
                     flush_text()
                     active_voice = original_voice
@@ -834,6 +924,9 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         ).result()
 
     def cancel(self, _invalidate_preparation=True):
+        api = getattr(self, "_speechTextProcessingApi", None)
+        if api is not None:
+            api.clear_dispatch()
         if _invalidate_preparation:
             grpc_client.invalidate_preparation()
         if self._current_task is not None:
@@ -980,7 +1073,11 @@ class SynthDriver(synthDriverHandler.SynthDriver):
 
     def _set_voice(self, value):
         # Accept old saved underlying model IDs during the test-build migration.
-        if value in self._voice_map:
+        legacy_voice = legacy_inflect_voice(self.voices, value)
+        if legacy_voice is not None:
+            old_value = legacy_voice.key
+            value = legacy_voice.family_key
+        elif value in self._voice_map:
             old_value = value
             value = self._voice_map[value].family_key
         else:
@@ -1021,6 +1118,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         return self.tts.speech_options.voice.variant_key
 
     def _set_variant(self, value):
+        value = saved_variant_id(self.__voice, value)
         family_voices = self._family_map.get(self.__voice, ())
         target = next(
             (voice for voice in family_voices if voice.variant_key == value),
@@ -1031,8 +1129,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         previous_speaker = self.tts.speech_options.voice.speaker
         self.tts.voice = target.key
         family_config = SonataConfig.setdefault(self.voice, {})
-        variant_config = SonataConfig[target.key] if target.key in SonataConfig else {}
-        saved_speaker = variant_config.get("speaker", family_config.get("speaker"))
+        saved_speaker = saved_variant_speaker(SonataConfig, target, family_config)
         if saved_speaker in target.speaker_names:
             self.tts.speaker = saved_speaker
         elif previous_speaker in target.speaker_names:
@@ -1068,7 +1165,8 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                     if display not in languages:
                         languages.append(display)
             display_name = representative.family_name
-            if representative.properties.get("engine") != "supertonic" and languages:
+            if (representative.properties.get("engine") != "supertonic"
+                    and getattr(representative,'metadata',{}).get('pocket_family')!='africa' and languages):
                 display_name += f" ({', '.join(languages)})"
             all_voices[family_key] = VoiceInfo(
                 family_key,

@@ -16,6 +16,25 @@
 # MA 02110-1301 USA
 
 
+from contextvars import ContextVar
+from functools import wraps
+
+
+_merge_count = ContextVar('tetum_number_merge_count', default=0)
+
+
+def _per_number(method):
+    """Keep merge context inside this call, including nested/error paths."""
+    @wraps(method)
+    def scoped(self, *args, **kwargs):
+        token = _merge_count.set(0)
+        try:
+            return method(self, *args, **kwargs)
+        finally:
+            _merge_count.reset(token)
+    return scoped
+
+
 from .currency import parse_currency_parts
 
 from .lang_EU import Num2Word_EU
@@ -44,7 +63,6 @@ class Num2Word_TET(Num2Word_EU):
         self.negword = "menus "
         self.pointword = "vírgula"
         self.exclude_title = ["resin", "vírgula", "menus"]
-        self.count = 0
 
         self.mid_numwords = [
             (1000, "rihun"), (100, "atus"), (90, "sianulu"),
@@ -82,13 +100,12 @@ class Num2Word_TET(Num2Word_EU):
                     zero_list = value_str[1:-1]
                     all_zero = all(element == '0' for element in zero_list)
                     if all_zero:
-                        if self.count >= 1:
-                            self.count += 0
+                        if _merge_count.get() >= 1:
                             return (
                                 "ho %s %s" % (ctext, ntext),
                                 cnum + nnum
                             )
-                        self.count += 1
+                        _merge_count.set(_merge_count.get() + 1)
                         return ("%s %s" % (ctext, ntext), cnum + nnum)
 
                 return ("%s resin %s" % (ctext, ntext), cnum + nnum)
@@ -129,12 +146,14 @@ class Num2Word_TET(Num2Word_EU):
 
         return result
 
+    @_per_number
     def to_cardinal(self, value):
         result = super().to_cardinal(value)
 
         results = self.remove_ho(result, value)
         return results
 
+    @_per_number
     def to_ordinal(self, value):
         self.verify_ordinal(value)
         out = ""

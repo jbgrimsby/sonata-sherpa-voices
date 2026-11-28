@@ -87,6 +87,9 @@ def read_catalog():
                   for item in payload['profiles']]
     else:
         result = payload
+    inflect = path.with_name('inflect-models.json')
+    if inflect.is_file():
+        result += json.loads(inflect.read_text(encoding='utf-8'))
     ids = set()
     for item in result:
         if (item['id'] in ids or not re.fullmatch('[a-z0-9][a-z0-9_-]{0,100}', item['id'])

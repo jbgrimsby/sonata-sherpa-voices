@@ -334,17 +334,8 @@ def _clean_engine_tail(pcm):
   # Supertonic emits roughly half a second of near-silence after every
   # inference call, including mechanical chunks. Remove only the confirmed
   # sub--55 dBFS tail; the requested punctuation pause is appended separately.
-  active=np.flatnonzero(np.abs(samples.astype(np.int32))>58)
-  if active.size:
-   end=min(samples.size,int(active[-1])+1)
-   samples=samples[:end].copy()
-   fade=min(samples.size,441)  # At most 10 ms at Supertonic's 44.1 kHz.
-   if fade:
-    samples[-fade:]=(
-     samples[-fade:].astype(np.float64)
-     * np.linspace(1.0,0.0,fade,endpoint=True)
-    ).astype('<i2')
-   return samples.tobytes()
+  from audio_edges import trim_quiet_tail
+  return trim_quiet_tail(pcm,44100)
  elif _active_engine=='kitten':
   # Kitten ends on a non-zero noisy waveform rather than settling to zero.
   # A short terminal fade removes the hiss/click without changing its timing.

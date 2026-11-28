@@ -1,0 +1,81 @@
+{
+  "language": "lez",
+  "ordinaryUnsigned": [
+    1,
+    999999999999
+  ],
+  "exclusiveUpper": 1000000000000,
+  "primarySources": [
+    {
+      "title": "Русско-лезгинский разговорник",
+      "author": "N.Sh. Abdulmutalibov",
+      "year": 2005,
+      "url": "https://www.lezgichal.ru/sites/default/files/media/Русско-лезгинский разговорник.pdf",
+      "locator": "printed17–18/PDF16–17 lines550–582; higher numeral table printed174 per retainedv4",
+      "short_examples": [
+        "кьве агъзур",
+        "цIуд агъзур",
+        "агъзурни кьуд вишни пудкъанни вад"
+      ],
+      "rule_paraphrase": "Vigesimal low blocks use ni and final-d assimilation; higher heads follow numeral coefficients. Only independent one/two are explicitly singled out for short forms before a counted noun; attributive numeral does not agree with counted noun in case/number."
+    },
+    {
+      "title": "Лезгинско-русский словарь v0.93",
+      "authors": "B. Talibov/M. Gadjiev; editor R. Gaidarov; electronic editing/additions Gabil Kelbikhan2004",
+      "url": "https://www.lezgichal.ru/sites/default/files/media/Лезгинско-русский словарь.pdf",
+      "locator": "PDF153/printed154, lines8759/8762",
+      "short_entries": [
+        "миллиард миллиард.",
+        "миллион миллион; миллиондин миллионный."
+      ],
+      "qualification": "Actual readable original electronic dictionary body, not claim original1966printed facsimile inspected. Heads are owned Lezgin lexical entries, not Russian wrapper."
+    },
+    {
+      "title": "Толковый словарь лезгинского языка, БЮДЖЕТ entry",
+      "url": "https://alpania-mez.ucoz.org/dir/lezginskie_slovari/tolkovyj_slovar_lezginskogo_jazyka_b/1-1-0-1059",
+      "locator": "line60 quoting ЛГ1999,1.IV",
+      "minimal_excerpt": "кьуд миллиардни кьве вишни цIемуьжуьд манат",
+      "qualification": "Readable dictionary reproduction with attributed native newspaper example; body establishes additive миллиардни preserving д. Not independently read original newspaper; its teen spelling is not imported over selected low lexicon."
+    }
+  ],
+  "ownerRead": "Actual Abdulmutalibov2005 title/full numeral550..584 and higher table6959..7031; edited dictionary identity/native entries8759/8762; attributed LG1999 budget quote in reproduced dictionary60. No original newspaper/rawprimary hash/facsimile claim or author contacts copied.",
+  "construction": {
+    "domain": "Positive integer1..999999999999, exclusive10**12, using billion/million/thousand/hundred and existing low blocks. At least999999999 target covered; no trillion head presumed.",
+    "multiplicative_block": "For each nonzero coefficientq1..999, render existing independent C(q), then convert only final exact whitespace-delimited token сад→са or кьвед→кьве when directly before scale noun. Other final-д is retained. Whole teen words remain selected unchanged under literal short-form rule; this is explicit productive inference, not direct21/22k quotations.",
+    "scale_heads": {
+      "100": "виш",
+      "1000": "агъзур",
+      "1000000": "миллион",
+      "1000000000": "миллиард"
+    },
+    "one_policy": "Keep existing bare виш/агъзур for q1, preserving old range. For new million/billion q1 choose explicit attributive са plus scale noun as one ordinary counted-scale form; no claim every optional omission variant ruled out.",
+    "additive_join": "Each nonterminal scale block whose lower whole remainder is nonzero takes linker ни on its SCALE HEAD, then SPACE plus next lower block. Terminal exact group takes no linker. Keep recursive low vigesimal links and existing hundred links.",
+    "linked_heads": {
+      "100": "вишни",
+      "1000": "агъзурни",
+      "1000000": "миллионни",
+      "1000000000": "миллиардни"
+    },
+    "link_exception": "Do NOT apply final-д→н globally to borrowed миллиард: native attributed budget context directly reads миллиардни. The grammar assimilation statement concerns its described low numeral patterns; it is not license to invent миллиарнни.",
+    "zero_groups": "Omit internal empty groups completely; link the prior nonzero scale to remaining nonzero lower value even across omitted million/thousand groups. Never speak zero padding. Standalone0 remains outside proposal.",
+    "coefficient_vs_tail": "Short1/2 only before an actual following count-scale noun. Independent final tail remains сад/кьвед, not globally shortened.",
+    "ordinary_derived_checks": [
+      "21000: къанни са агъзур",
+      "22000: къанни кьве агъзур",
+      "1000001: са миллионни сад",
+      "1000000001: са миллиардни сад",
+      "1001000000: са миллиардни са миллион"
+    ],
+    "checks_qualification": "These are declared rule-derived proposals, not quoted primary outputs, not executed runtime results. Native learning-channel1,234,567,890 quiz independently indexed same block order but is non-authoritative corroboration only and not required for admission."
+  },
+  "inference": "Compound coefficient final exact-token1/2 noun-facing shortening, explicitq1 high counted-scale register, millionни and arbitrary descending/zero-gap links are productive inference, not literal per-value witnesses. Million/billion magnitude follows the bilingual lexical gloss; billionни directly preserved from attributed native example. No global final-d assimilation.",
+  "preservation": "All old1..9999 remain byte-identical, including old teens/vigesimal/hundred/thousand functions and independent final1/2. New helper calls lower_group only for nonzero groups. Original v5 current_static falsely named an exact10000 runtime point: old provider/router both excluded it;10000 and10001 are new supported ordinary counts, not preserved points.",
+  "excluded": [
+    "Zero ordinary admission or changed independent digits",
+    "Minus/signedzero or new positive-fragment/token policy",
+    "Trillion and higher",
+    "New case/ordinal/date/clock/currency/unit/percent/duration grammar or First semantic caps",
+    "Native speaker/model/helper/audio/live/package acceptance"
+  ],
+  "sourcePacketSHA256": "72dd6875abc5ba2f4d2a915953b1b00d003041ccd9b58f8087cd841ef929591e"
+}

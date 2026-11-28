@@ -1,7 +1,42 @@
 {
   "schema": 1,
+  "november25ThaiCharacterNames": {
+    "language": "th",
+    "date": "2026-11-25",
+    "scope": "77 enumerated nondecimal Thai code points; the ten Thai digits retain the existing converter. Explicit character mode only; no ordinary word/line substitution or mixed-language routing change.",
+    "sourceTitle": "คอมพิวเตอร์กับภาษาไทย : การพัฒนามาตรฐานเบื้องต้นสำหรับเทคโนโลยีสารสนเทศของไทย",
+    "sourceOrganization": "National Electronics and Computer Technology Center (NECTEC), Thai API Consortium; author/editor Thaweesak Koanantakool",
+    "sourceURL": "https://www.thailibrary.in.th/wp-content/uploads/2021/10/20211006-computer-thai-htk.pdf",
+    "sourceSha256": "16a234dfe759dbc8c01178e231ed9b3d24da91b2ead6f2b7f7cf30f4e4c43a04",
+    "sourceLocation": "Thai API Consortium Part1, section4 Thai Character Names, PDF pages41-43 / printed43-45; references TIS620-2533",
+    "verification": "All three scanned table pages visually inspected, not OCR-derived. TIS620 bytes A1-DA/DF-FB identify Unicode Thai-block rows; ten decimal rows are not duplicated.",
+    "derivation": "Independently encoded conventional factual character/name associations, not the document's prose, table artwork, code, font or recordings. This does not relicense the publication. Project-authored compilation and pronunciation spellings use this component's GPL3-or-later terms, consistent with earlier primary associations.",
+    "nameFormatting": "Replace the source consonant-name hyphen with a space; retain the representative word, including obsolete letters. SourceName preserves the standard spelling when words uses an authored pronunciation spelling.",
+    "pronunciationSpelling": {
+      "sourcePrefix": "สระ",
+      "spokenPrefix": "สะหระ",
+      "reason": "Pinned TLTK reads the heteronym as sa2 (pool), including in สระอะ. Finite vowel-name rows use an authored phonetic spelling to emit sa2ra2, the vowel-name reading. Not an orthographic correction or prose replacement.",
+      "nativeAcousticReview": "Not performed; source inspection, generated phonemes and helper audio presence are separate evidence."
+    },
+    "units": "กขฃคฅฆงจฉชซฌญฎฏฐฑฒณดตถทธนบปผฝพฟภมยรฤลฦวศษสหฬอฮฯะัาำิีึืฺุู฿เแโใไๅๆ็่้๊๋์ํ๎๏๚๛"
+  },
   "created": "2026-10-18",
-  "scope": "104 bounded associations:8 conventional letter names,43 homophone/teaching examples,15 authored dictionary word examples,1 Lak sign description,34 source-backed derived Indic identification descriptions,2 sourced native-vowel sound readings,1 source-backed cross-orthography pedagogical example. No complete alphabet, verbatim standardized Indic names or native acoustic acceptance claim.",
+  "november2ThreeGaps": {
+    "date": "2026-11-02",
+    "scope": "Three finite factual character identifications added to the earlier104. Not a complete alphabet, traditional-letter-name claim or native acoustic approval. No generic compositional rule or prose substitution.",
+    "entries": [
+      {"language":"wo","unit":"ë","words":"ëllëg","kind":"primary_orthographic_example","conventionalLetterNameClaimed":false,"source":"senegalCE1","location":"PDF page70/printed70, line beginning Ca ëllëg sa; repeated page79","derivation":"Author-selected native orthographic example beginning with the exact character. Source attests the word, not an official alphabet-name association. No invented letter-as-in phrase, English/French substitute or conventional name."},
+      {"language":"vi","unit":"ắ","words":"ă sắc ắ","kind":"primary_derived_description","conventionalLetterNameClaimed":false,"source":"truongToneMarks","unicode":"U+1EAF = U+0103 plus U+0301; canonical NFD U+0061 U+0306 U+0301","derivation":"Finite authored identification: literal base vowel, attested Vietnamese tone name sắc, then the literal character. Not a guessed customary alphabet name or inferred NVDA dictionary entry."},
+      {"language":"vi","unit":"ấ","words":"â sắc ấ","kind":"primary_derived_description","conventionalLetterNameClaimed":false,"source":"truongToneMarks","unicode":"U+1EA5 = U+00E2 plus U+0301; canonical NFD U+0061 U+0302 U+0301","derivation":"Same finite base/tone/character identification; no change to existing Vietnamese bare-letter names or other tone descriptions."}
+    ],
+    "sources": {
+      "senegalCE1": {"url":"https://senprof.education.sn/PROGRAMME%20LECTURE%20POUR%20TOUS/documentation/CE1/Guides%20de%20l%27enseignant%20CE1/GE_CE1_Wolof_Complet.pdf","title":"Guide de l'enseignant(e) CE1 - Wolof, Lecture Pour Tous","publisher":"République du Sénégal, Ministère de l'Education nationale","year":2019,"attribution":"Ministère de l'Education nationale du Sénégal / programme Lecture Pour Tous, supported by USAID. No endorsement implied.","license":"CC BY 3.0 IGO, explicitly stated PDF page2","license_url":"https://creativecommons.org/licenses/by/3.0/igo/","retrieval":"Primary PDF text read through web tool, pages2/70/79. PDF screenshot reader failed; no visual-page certification. No complete raw-file hash claimed or full PDF bundled."},
+      "truongToneMarks": {"url":"https://vietnamesetypography.com/tone-marks/","title":"Vietnamese Typography, Tone Marks, Acute","author":"Donny Trương","retrieval":"Primary author text read November2: acute named dấu sắc; both ắ/ấ explicitly shown as combined-mark characters. Only factual identities and short Vietnamese tone name used; no paragraph/artwork/font copied or relicensed. Direct raw fetch returned403; no raw-file SHA256 claimed.","additional_identity_source":"https://www.unicode.org/charts/PDF/U1E00.pdf","identity_limit":"Unicode canonical identities independently checked with unicodedata.normalize; Unicode names are not used as Vietnamese spoken names."}
+    },
+    "withheld_source":"mnthanhdinh.dinhhoa.edu.vn/Article/News/bai-12-on-tap-phan-2.html showed a hostname-mismatch TLS error on direct fetch; no certificate bypass, downgrade or runtime dependency. Its indexed table was not used as authoritative source for the stored wording.",
+    "data_terms":"New descriptive wording is authored for Sonata under GPL3-or-later. The one-word Wolof teaching example preserves the cited CC BY3.0IGO source credit; no change to licences/notices of earlier entries. Data JSON is preferred editable form. All sources are build-time evidence only."
+  },
+  "scope": "107 bounded associations: the historical104 described below, plus the three November2 identifications documented in november2ThreeGaps. Earlier104:8 conventional letter names,43 homophone/teaching examples,15 authored dictionary word examples,1 Lak sign description,34 source-backed derived Indic identification descriptions,2 sourced native-vowel sound readings,1 source-backed cross-orthography pedagogical example. No complete alphabet, verbatim standardized Indic names or native acoustic acceptance claim.",
   "october26TsakhurSExample": {
     "language": "tkr", "unit": "с", "words": "са", "kind": "primary_derived_pedagogical_example", "notLetterName": true,
     "caseIds": ["remaining71-010", "remaining71-011"], "retrieved": "2026-10-26",

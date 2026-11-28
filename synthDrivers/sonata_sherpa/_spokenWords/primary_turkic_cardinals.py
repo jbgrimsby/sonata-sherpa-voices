@@ -2,7 +2,7 @@
 
 See sourced-lexical-data/primary-turkic-cardinal-facts.json for per-language
 sources, spelling choices and limits. These are not related-language guesses.
-Zero remains in the independently validated digit fallback.
+Zero remains in the independent digit fallback except selected ordinary Nogai.
 """
 
 _UNITS = {
@@ -27,6 +27,12 @@ _TENS = {
 _HUNDRED = {'nog': 'юз', 'kjh': 'чӱс', 'tyv': 'чүс', 'crh': 'yüz', 'sty': 'йөс', 'krc': 'жюз', 'sah': 'сүүс'}
 _THOUSAND = {'nog': 'мынъ', 'kjh': 'муӊ', 'tyv': 'муң', 'crh': 'biñ', 'sty': 'мың', 'krc': 'минг', 'sah': 'тыһыынча'}
 LIMITS = {code: 1000000 for code in _HUNDRED}
+LIMITS['krc'] = 10**12
+LIMITS['nog'] = 10**12
+LIMITS['kjh'] = 10**15
+LIMITS['tyv'] = 10**12
+LIMITS['sah'] = 10**9
+LIMITS['crh'] = LIMITS['sty'] = 10**12
 _KRC_TEENS = 'онбир онеки онюч онтёрт онбеш оналты онжети онсегиз онтогъуз'.split()
 
 
@@ -51,10 +57,87 @@ def _group(n, code):
     return ' '.join(parts)
 
 
+def _krc_named_scales(n):
+    parts = []
+    for scale, head in ((10**9, 'миллиард'), (10**6, 'миллион')):
+        coefficient, n = divmod(n, scale)
+        if coefficient:
+            parts.append(_group(coefficient, 'krc') + ' ' + head)
+    if n:
+        lower = cardinal(n, 'krc')
+        if 1000 <= n < 2000:
+            lower = 'бир ' + lower
+        parts.append(lower)
+    return ' бла '.join(parts)
+
+
+def _nogai_named_scales(n):
+    parts = []
+    for scale, head in ((10**9, 'миллиард'), (10**6, 'миллион'), (1000, _THOUSAND['nog'])):
+        coefficient, n = divmod(n, scale)
+        if coefficient:
+            parts.append(('' if coefficient == 1 else _group(coefficient, 'nog') + ' ') + head)
+    if n:
+        parts.append(_group(n, 'nog'))
+    return ' '.join(parts)
+
+
+def _khakas_named_scales(n):
+    parts = []
+    for scale, head in ((10**12, 'триллион'), (10**9, 'миллиард'), (10**6, 'миллион')):
+        coefficient, n = divmod(n, scale)
+        if coefficient:
+            parts.append(_group(coefficient, 'kjh') + ' ' + head)
+    if n:
+        parts.append(cardinal(n, 'kjh'))
+    return ' '.join(parts)
+
+
+def _tuvan_named_scales(n):
+    """Selected native million head; keep the old lower count intact."""
+    parts = []
+    for scale, head in ((10**9, 'миллиард'), (10**6, 'сая')):
+        coefficient, n = divmod(n, scale)
+        if coefficient:
+            parts.append(_group(coefficient, 'tyv') + ' ' + head)
+    if n:
+        parts.append(cardinal(n, 'tyv'))
+    return ' '.join(parts)
+
+
+def _sakha_millions(n):
+    """Selected bare-one million register; preserve all lower cardinal forms."""
+    coefficient, remainder = divmod(n, 10**6)
+    head = ('' if coefficient == 1 else _group(coefficient, 'sah') + ' ') + 'мөлүйүөн'
+    return head + (' ' + cardinal(remainder, 'sah') if remainder else '')
+
+
+def _crimean_siberian_scales(n, code):
+    """Selected own short coefficients, bare-one heads and spaced ranks."""
+    parts = []
+    for scale, head in ((10**9, 'milliard' if code == 'crh' else 'миллиард'),
+                        (10**6, 'million' if code == 'crh' else 'миллион'),
+                        (1000, _THOUSAND[code])):
+        coefficient, n = divmod(n, scale)
+        if coefficient:
+            parts.append(('' if coefficient == 1 else _group(coefficient, code) + ' ') + head)
+    if n:
+        parts.append(_group(n, code))
+    return ' '.join(parts)
+
+
 def cardinal(n, code):
     if (not isinstance(n, int) or isinstance(n, bool) or code not in LIMITS
-            or not 1 <= n < LIMITS[code]):
+            or not (1 <= n < LIMITS[code] or code == 'krc' and n == 1000000 or code == 'nog' and n == 0)):
         raise ValueError('Outside primary Turkic positive cardinal scope')
+    if code == 'nog' and n == 0:return 'ноль'
+    if code in ('crh', 'sty') and n >= 1000000:return _crimean_siberian_scales(n, code)
+    if code == 'sah' and n >= 1000000:return _sakha_millions(n)
+    if code == 'nog' and n >= 1000000:return _nogai_named_scales(n)
+    if code == 'kjh' and n >= 1000000:return _khakas_named_scales(n)
+    if code == 'tyv' and n >= 1000000:return _tuvan_named_scales(n)
+    if code == 'krc' and n == 1000000:return 'миллион'
+    if code == 'krc' and n > 1000000:return _krc_named_scales(n)
     thousands, rest = divmod(n, 1000)
     parts = []
     if thousands:

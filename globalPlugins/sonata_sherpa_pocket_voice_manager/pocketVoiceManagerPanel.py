@@ -11,6 +11,7 @@ import winsound
 import gc
 import getpass
 import wave
+import time
 import gui
 import config
 import globalVars
@@ -19,7 +20,7 @@ from nvwave import WavePlayer
 from logHandler import log
 from gui.settingsDialogs import SettingsPanel
 from . import restorationHelper
-from .pocketVoiceCatalog import load_english_voices, network
+from .pocketVoiceCatalog import load_installed_catalog, sources, languages, network
 
 # Locate Sonata's bundled dependencies relative to this file.  Keep this
 # module lightweight: NVDA must be able to import and register the settings
@@ -35,6 +36,7 @@ PocketTTSCpp = None
 removePocketSizeCompanions = None
 pocketFilesystemPath = None
 miniaudio = None
+auditionSupport = None
 
 def _loadPocketEngine():
     global np, PocketTTSCpp, removePocketSizeCompanions, pocketFilesystemPath
@@ -45,7 +47,7 @@ def _loadPocketEngine():
             sys.path.insert(0, _dir)
     try:
         import numpy as _np
-        from sonata_sherpa.pocket_cpp_engine import PocketTTSCpp as _PocketTTSCpp
+        from sonata_sherpa.pocket_cpp_engine import create_pocket_engine as _PocketTTSCpp
         from sonata_sherpa.pocket_variants import remove_companions, filesystem_path
         np = _np
         PocketTTSCpp = _PocketTTSCpp
@@ -62,8 +64,12 @@ def _loadRecordingSupport():
     global miniaudio
     if miniaudio is not None:
         return True
-    if AUDIO_LIB_DIR not in sys.path:
-        sys.path.insert(0, AUDIO_LIB_DIR)
+    # Recording previews must also work before cloning has initialized its
+    # paths: miniaudio needs our CFFI backend, and explicitly normalized source
+    # previews need our NumPy/soundfile. Still import nothing at panel startup.
+    for directory in (AUDIO_LIB_DIR, LIBS_DIR):
+        if directory not in sys.path:
+            sys.path.insert(0, directory)
     try:
         import miniaudio as _miniaudio
         miniaudio = _miniaudio
@@ -71,6 +77,113 @@ def _loadRecordingSupport():
     except Exception:
         log.exception("Pocket TTS: could not load microphone recording support")
         return False
+
+
+def _catalogRecordingItem(item):
+    """Audible Get Voices references, without changing catalog/original files."""
+    if item.get('kind', 'recording') != 'recording':
+        return item
+    # One fixed gain preserves the performance; leave louder references alone.
+    # Use the existing bounded normalizer for both Preview and direct Install.
+    return dict(item, normalize_peak=.95,
+        reference_duration_seconds=min(30, item.get('reference_duration_seconds', 30)))
+
+
+def _catalogVoiceDestination(target, item):
+    kind = item.get('kind', 'recording')
+    suffix = '.safetensors' if kind == 'state' else (os.path.splitext(item['file'])[1] if kind == 'bundled' else '.npy')
+    return os.path.join(target['root'], 'voices', sources.safe_name(item)+suffix)
+
+
+def _confirmPocketVoiceReplacement(destination, voice_name):
+    """Use the existing clone confirmation for catalog and local voices alike."""
+    try:state = languages.voice_bank_state(destination)
+    except OSError as error:
+        gui.messageBox(_("The voice operation failed.\n\n{error}").format(error=error),_("Error"))
+        return None
+    if any(value is not None for path, value in state.items()
+            if os.path.splitext(path)[1] in ('.npy', '.safetensors')):
+        if gui.messageBox(
+                _("A voice named '{name}' already exists. Replace it?").format(name=voice_name),
+                _("Replace voice"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) != wx.YES:
+            return None
+    return state
+
+
+def _commitPocketVoice(candidate, destination, engine, expected=None, cancel_check=None):
+    """Shared validated clone/catalog save, followed by exact-bank cache cleanup."""
+    state = languages.voice_bank_state(destination) if expected is None else expected
+    old_banks = [path for path, value in state.items() if value is not None
+        and os.path.splitext(path)[1] in ('.npy', '.safetensors')]
+    old_caches = []
+    if engine is not None:
+        for path in old_banks:
+            try:old_caches.append(engine.cache_path_for_voice(path))
+            except Exception:log.debugWarning('Pocket old voice cache could not be inspected',exc_info=True)
+    result = languages.commit_voice_bank(candidate, destination, expected, cancel_check)
+    for path in set(old_banks+[str(destination)]):
+        try:removePocketSizeCompanions(path)
+        except OSError:log.debugWarning('Pocket generated companion cleanup deferred',exc_info=True)
+    for path in old_caches:
+        try:path.unlink()
+        except FileNotFoundError:pass
+        except OSError:log.debugWarning('Pocket old voice-cache cleanup deferred',exc_info=True)
+    return result
+
+
+def _newAuditionSession(target, item, source=None, restore=None, cancel_check=None):
+    """Shared recording/import/catalog audition; no installed-bank side effects."""
+    global auditionSupport
+    if not _loadRecordingSupport():
+        raise RuntimeError('Audio decoding support could not be loaded')
+    if auditionSupport is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('_sonata_pocket_audition',
+            os.path.join(LIBS_DIR, 'sonata_pocket_audition.py'))
+        auditionSupport = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(auditionSupport)
+    chosen = dict(target)
+    parameters = _loadPocketParameters(chosen['bundle'])
+    def engine():
+        if not _loadPocketEngine():
+            raise RuntimeError('The Pocket cloning engine could not be loaded')
+        return PocketTTSCpp(models_dir=chosen['models_dir'], tokenizer_path=chosen['tokenizer'],
+            language=chosen['bundle'], precision='int8', **parameters)
+    return auditionSupport.Session(chosen, item, languages, engine, source=source,
+        opener=network.urlopen, restore=restore, cancel_check=cancel_check)
+
+
+def _announcePocketCue(message, finished, cancelled):
+    """Main-thread cue with an NVDA completion marker; never block the GUI."""
+    if cancelled():
+        finished.set()
+        return
+    try:
+        import speech
+        from speech.commands import CallbackCommand
+        if speech.getState().speechMode == speech.SpeechMode.talk:
+            speech.speak([message, CallbackCommand(finished.set, name='Sonata preview cue')],
+                priority=speech.Spri.NOW)
+        else:
+            # Respect silent/beep/on-demand modes; don't wait for a callback
+            # which NVDA deliberately will not send in these modes.
+            import ui
+            ui.message(message)
+            finished.set()
+    except Exception:
+        log.debugWarning('Pocket preview announcement could not be queued',exc_info=True)
+        finished.set()
+
+
+def _waitPocketCue(session, finished):
+    """Worker-only wait; a cancelled NVDA announcement cannot wedge preview."""
+    deadline = time.monotonic() + 10
+    while not finished.wait(.05):
+        session.check()
+        if time.monotonic() >= deadline:
+            log.debugWarning('Pocket cue completion unavailable; continuing preview')
+            break
+    session.check()
 
 addonHandler.initTranslation()
 
@@ -82,8 +195,12 @@ _POCKET_PARAMETER_DEFAULTS = {
 _POCKET_PARAMETER_DIR = os.path.join(globalVars.appArgs.configPath, "sonataSherpaVoices")
 _POCKET_PARAMETER_FILE = os.path.join(_POCKET_PARAMETER_DIR, "pocketParameters.json")
 
-def _loadPocketParameters():
+def _loadPocketParameters(bundle=None):
     values = dict(_POCKET_PARAMETER_DEFAULTS)
+    values.update(languages.DATA.get('model_defaults',{}).get(bundle,{}))
+    if str(bundle or '').startswith('africa-tts-'):
+        from sonata_africa import defaults
+        values.update({key:value for key,value in defaults(bundle).items() if key in _POCKET_PARAMETER_DEFAULTS})
     try:
         with open(_POCKET_PARAMETER_FILE, "r", encoding="utf-8") as stream:
             saved = json.load(stream)
@@ -197,7 +314,13 @@ class _NumericEdit(wx.TextCtrl):
 class PocketParametersDialog(wx.Dialog):
     def __init__(self, parent):
         super().__init__(parent, title=_("Pocket parameters"))
-        values = _loadPocketParameters()
+        bundle = getattr(parent, 'pocket_bundle', None)
+        self._defaults = dict(_POCKET_PARAMETER_DEFAULTS)
+        self._defaults.update(languages.DATA.get('model_defaults',{}).get(bundle,{}))
+        if str(bundle or '').startswith('africa-tts-'):
+            from sonata_africa import defaults
+            self._defaults.update({key:value for key,value in defaults(bundle).items() if key in _POCKET_PARAMETER_DEFAULTS})
+        values = _loadPocketParameters(bundle)
         main = wx.BoxSizer(wx.VERTICAL)
         grid = wx.FlexGridSizer(cols=2, hgap=10, vgap=8)
         grid.AddGrowableCol(1, 1)
@@ -205,7 +328,7 @@ class PocketParametersDialog(wx.Dialog):
         temperatureLabel = wx.StaticText(self, label=_("&Temperature:"))
         self.temperature = _NumericEdit(self, values["temperature"], 0.0, 2.0, increment=0.1, digits=1)
         self.temperature.SetName(_("Temperature"))
-        self.temperature.SetToolTip(_("Lower values are more deterministic. Default: 0.1."))
+        self.temperature.SetToolTip(_("Lower values are more deterministic. Default: {value}.").format(value=self._defaults['temperature']))
         grid.Add(temperatureLabel, 0, wx.ALIGN_CENTER_VERTICAL)
         grid.Add(self.temperature, 1, wx.EXPAND)
 
@@ -226,8 +349,8 @@ class PocketParametersDialog(wx.Dialog):
         self.CentreOnParent()
 
     def onRestoreDefaults(self, evt):
-        self.temperature.SetValue(_POCKET_PARAMETER_DEFAULTS["temperature"])
-        self.eosThreshold.SetValue(_POCKET_PARAMETER_DEFAULTS["eos_threshold"])
+        self.temperature.SetValue(self._defaults["temperature"])
+        self.eosThreshold.SetValue(self._defaults["eos_threshold"])
 
     def getValues(self):
         return {
@@ -236,21 +359,274 @@ class PocketParametersDialog(wx.Dialog):
         }
 
 
+class PocketVoiceAudition:
+    """One Preview action; no modal naming/restoration UI or adoption."""
+    def __init__(self, target, item, source, changed, finished, cleanupSource=False):
+        self.target = dict(target)
+        self._source = source
+        self._item = dict(item)
+        self._changed, self._finished = changed, finished
+        self._session = None
+        self._busy = False
+        self._restartPending = False
+        self._idleCallback = None
+        self._closing = False
+        self._cancel = threading.Event()
+        self._player = None
+        self._cleanupSource = cleanupSource
+
+    def _setAuditionStatus(self, message):
+        if not self._closing:
+            self._changed(self._busy, message)
+
+    @property
+    def playing(self):
+        # Ownership stays busy until generation has joined. The toggle reflects
+        # the user's playback request, not that background cleanup state.
+        return self._busy and (not self._cancel.is_set() or self._restartPending)
+
+    def _setPlaybackStatus(self, message):
+        if not self._cancel.is_set():
+            self._setAuditionStatus(message)
+
+    def start(self):
+        if self._closing or self._idleCallback is not None:
+            return
+        if self._busy:
+            if self._cancel.is_set() and not self._restartPending:
+                # Do not clear cancellation or reuse the encoder while the old
+                # worker still owns it. Honor Start once its final join completes.
+                self._restartPending = True
+                self._setAuditionStatus(_("Playing source, then Pocket preview..."))
+            else:
+                self.stop()
+            return
+        self._restartPending = False
+        self._cancel.clear()
+        self._busy=True
+        self._setAuditionStatus(_("Playing source, then Pocket preview..."))
+        try:
+            if self._session is None:
+                self._session = _newAuditionSession(self.target,self._item,self._source,
+                    cancel_check=self._cancel.is_set)
+            chunks=ManagePocketVoicesDialog._splitPreviewText(languages.preview_text(self.target['bundle'],self.target['language']))
+            self._sourceAnnounced = threading.Event()
+            _announcePocketCue(_("Source recording"),self._sourceAnnounced,self._cancel.is_set)
+        except Exception as error:
+            self._auditionFinished(error)
+            return
+        threading.Thread(target=self._auditionWorker,args=(self._session,chunks),
+            daemon=True,name='PocketVoiceAudition').start()
+
+    def _auditionWorker(self, session, chunks):
+        player = None
+        audio = None
+        error = None
+        try:
+            session.check()
+            source = session.source_pcm(miniaudio)
+            session.check()
+            player=WavePlayer(channels=2,samplesPerSec=24000,bitsPerSample=16,
+                outputDevice=config.conf['audio']['outputDevice'])
+            self._player=player
+            session.check()
+            audio = auditionSupport.Prefetch(session, chunks)
+            audio.start()
+            # Decode/condition/generate during the cue and the source, but only
+            # the consumer below may send Pocket PCM to the playback device.
+            _waitPocketCue(session,self._sourceAnnounced)
+            player.feed(source)
+            # Never PLAY generated Pocket audio until the source has finished.
+            player.sync()
+            session.check()
+            wx.CallAfter(self._setPlaybackStatus,_("Playing Pocket preview..."))
+            announced = threading.Event()
+            wx.CallAfter(_announcePocketCue,_("Pocket preview"),announced,self._cancel.is_set)
+            _waitPocketCue(session,announced)
+            for data in audio:
+                session.check()
+                player.feed(data)
+            if not self._cancel.is_set():player.idle()
+        except InterruptedError:
+            pass
+        except Exception as failure:
+            if not self._cancel.is_set():
+                log.exception('Pocket voice audition failed')
+                error=failure
+        finally:
+            try:
+                if player is not None:player.stop()
+            except Exception as failure:
+                log.exception('Pocket audition playback cleanup failed')
+                error=error or failure
+            try:
+                if hasattr(audio,'close'):audio.close()
+            except Exception as failure:
+                log.exception('Pocket audition generation cleanup failed')
+                error=error or failure
+            self._player=None
+            if self._closing:
+                session.close()
+                self._removeSource()
+            else:
+                wx.CallAfter(self._auditionFinished,error)
+
+    def _auditionFinished(self, error):
+        self._busy=False
+        if self._closing:
+            # Close can arrive after the worker queued this callback. It could
+            # not release a busy session then, so finish that ownership here.
+            if self._session is not None:self._session.close()
+            self._session=None
+            self._removeSource()
+            return
+        if error:
+            if self._session is not None:self._session.close()
+            self._session=None
+        if self._idleCallback is not None:
+            callback,self._idleCallback=self._idleCallback,None
+            self._restartPending=False
+            callback(error)
+            return
+        restart = self._restartPending and not error
+        self._restartPending = False
+        if restart:
+            self.start()
+            return
+        self._setAuditionStatus(_("Preview failed.") if error else
+            (_("Preview stopped.") if self._cancel.is_set() else _("Preview finished.")))
+        self._finished(error)
+
+    def takeSession(self):
+        if self._busy:raise RuntimeError('Preview is still running')
+        self._cleanupSource=False  # The explicit save worker now owns it.
+        session,self._session=self._session,None
+        return session
+
+    def afterStopped(self, callback):
+        """GUI continuation after generation joins; never wait on the GUI thread."""
+        if self._closing or self._idleCallback is not None:return False
+        if self._busy:
+            self._idleCallback=callback
+            self.stop()
+        else:
+            self.stop()
+            callback(None)
+        return True
+
+    def stop(self):
+        self._restartPending = False
+        self._cancel.set()
+        if self._player is not None:self._player.stop()
+        self._setAuditionStatus(_("Preview stopped."))
+
+    def close(self):
+        self._closing=True
+        self._idleCallback=None
+        self.stop()
+        if self._session is not None and not self._busy:
+            self._session.close()
+            self._session=None
+        if not self._busy:self._removeSource()
+
+    def _removeSource(self):
+        if self._cleanupSource and self._source:
+            try:os.remove(self._source)
+            except FileNotFoundError:pass
+            except OSError:log.debugWarning('Pocket recording temporary cleanup failed',exc_info=True)
+            self._cleanupSource=False
+
+
 class CreatePocketVoiceDialog(wx.Dialog):
-    def __init__(self, parent, suggestedName):
-        super().__init__(parent, title=_("Create Pocket TTS voice"))
-        main = wx.BoxSizer(wx.VERTICAL)
-        main.Add(wx.StaticText(self, label=_("&Voice name:")), 0, wx.ALL, 8)
-        self.nameEdit = wx.TextCtrl(self, value=suggestedName)
-        main.Add(self.nameEdit, 0, wx.EXPAND | wx.LEFT | wx.RIGHT | wx.BOTTOM, 8)
-        self.restoreCheck = wx.CheckBox(self, label=_("&Clean and restore recording with AI"))
+    """Explicit Install opens naming/restoration, never a preview action."""
+    def __init__(self, parent, suggestedName, focusOnOpen=True):
+        super().__init__(parent,title=_("Create Pocket voice"))
+        main=wx.BoxSizer(wx.VERTICAL)
+        main.Add(wx.StaticText(self,label=_("&Voice name:")),0,wx.ALL,8)
+        self.nameEdit=wx.TextCtrl(self,value=suggestedName)
+        main.Add(self.nameEdit,0,wx.EXPAND|wx.LEFT|wx.RIGHT|wx.BOTTOM,8)
+        self.restoreCheck=wx.CheckBox(self,label=_("&Clean and restore recording with AI"))
         self.restoreCheck.SetValue(False)
-        main.Add(self.restoreCheck, 0, wx.ALL, 8)
-        buttons = self.CreateButtonSizer(wx.OK | wx.CANCEL)
-        main.Add(buttons, 0, wx.EXPAND | wx.ALL, 8)
+        main.Add(self.restoreCheck,0,wx.ALL,8)
+        buttons=self.CreateButtonSizer(wx.OK|wx.CANCEL)
+        main.Add(buttons,0,wx.EXPAND|wx.ALL,8)
         self.SetSizerAndFit(main)
-        self.nameEdit.SetFocus()
+        self.Bind(wx.EVT_BUTTON,self._save,id=wx.ID_OK)
+        if focusOnOpen:self.nameEdit.SetFocus()
         self.CentreOnParent()
+
+    def _save(self, evt):
+        if not self.nameEdit.GetValue().strip():
+            gui.messageBox(_("Please enter a valid voice name."),_("Error"));return
+        self.EndModal(wx.ID_OK)
+
+
+class ImportPocketVoiceDialog(wx.Dialog):
+    """Audition a selected local file; Install continues to the clone dialog."""
+    def __init__(self,parent,source,focusOnOpen=True):
+        super().__init__(parent,title=_("Import Pocket voice"))
+        self.target=dict(parent.target)
+        self._closing=False
+        self._creationHandled=False
+        main=wx.BoxSizer(wx.VERTICAL)
+        main.Add(wx.StaticText(self,label=os.path.basename(source)),0,wx.ALL,8)
+        self.status=wx.StaticText(self,label=_("Preview plays the source, then Pocket. Uses up to {seconds} seconds.").format(
+            seconds=languages.reference_seconds(self.target['bundle'])))
+        main.Add(self.status,0,wx.ALL,8)
+        self.preview=wx.Button(self,label=_("&Preview"))
+        main.Add(self.preview,0,wx.ALL,8)
+        buttons=wx.StdDialogButtonSizer()
+        self.install=wx.Button(self,wx.ID_OK,label=_("&Install..."))
+        cancel=wx.Button(self,wx.ID_CANCEL)
+        buttons.AddButton(self.install);buttons.AddButton(cancel);buttons.Realize()
+        main.Add(buttons,0,wx.EXPAND|wx.ALL,8)
+        self.SetSizerAndFit(main)
+        self.audition=PocketVoiceAudition(self.target,
+            dict(name=os.path.basename(source),kind='recording',reference_language=self.target['language']),
+            source,self._changed,self._finished)
+        self.preview.Bind(wx.EVT_BUTTON,lambda evt:self.audition.start())
+        self.install.Bind(wx.EVT_BUTTON,self._install)
+        cancel.Bind(wx.EVT_BUTTON,self._close)
+        self.Bind(wx.EVT_CLOSE,self._close)
+        self.Bind(wx.EVT_WINDOW_DESTROY,self._destroyed)
+        if focusOnOpen:self.preview.SetFocus()
+        self.CentreOnParent()
+
+    def _changed(self,busy,message):
+        if self._closing or not self:return
+        self.status.SetLabel(message)
+        self.preview.SetLabel(_("&Preview stop") if self.audition.playing else _("&Preview"))
+        self.install.Enable(True)
+
+    def _finished(self,error):
+        if error and not self._closing and self:
+            gui.messageBox(_("The voice preview failed.\n\n{error}").format(error=error),_("Preview failed"))
+
+    def _install(self,evt):
+        if self._closing:return
+        preview,self.audition=self.audition,None
+        self._closing=True
+        self._creationHandled=True
+        source=preview._source
+        try:
+            self.GetParent()._requestVoiceCreation(source,
+                os.path.splitext(os.path.basename(source))[0],preview=preview)
+        except Exception:
+            preview.close()
+            raise
+        finally:self.EndModal(wx.ID_OK)
+
+    def _close(self,evt):
+        self._closing=True
+        if self.audition:self.audition.close()
+        if self.IsModal():self.EndModal(wx.ID_CANCEL)
+        else:self.Destroy()
+
+    def _destroyed(self,evt):
+        if evt.GetEventObject() is self:
+            self._closing=True
+            if self.audition:self.audition.close()
+        evt.Skip()
 
 
 class RecordPocketVoiceDialog(wx.Dialog):
@@ -262,8 +638,9 @@ class RecordPocketVoiceDialog(wx.Dialog):
     MAX_SECONDS = 30
     NORMALIZED_PEAK = 10 ** (-1.0 / 20.0)
 
-    def __init__(self, parent):
+    def __init__(self, parent, focusOnOpen=True):
         super().__init__(parent, title=_("Record a Pocket voice sample"), size=(520, 260))
+        self.MAX_SECONDS = languages.reference_seconds(parent.target['bundle'])
         self._devices = None
         self._captureDevices = []
         self._capture = None
@@ -274,6 +651,10 @@ class RecordPocketVoiceDialog(wx.Dialog):
         self._previewPlayer = None
         self._previewToken = 0
         self._closing = False
+        self._audition = None
+        self._auditionSource = None
+        self._sourceTransferred = False
+        self._creationHandled = False
 
         main = wx.BoxSizer(wx.VERTICAL)
         main.Add(wx.StaticText(self, label=_("&Microphone:")), 0, wx.ALL, 8)
@@ -290,7 +671,7 @@ class RecordPocketVoiceDialog(wx.Dialog):
         main.Add(actions, 0, wx.LEFT | wx.RIGHT, 3)
 
         buttons = wx.StdDialogButtonSizer()
-        self.next = wx.Button(self, wx.ID_OK, label=_("&Next"))
+        self.next = wx.Button(self, wx.ID_OK, label=_("&Install..."))
         cancel = wx.Button(self, wx.ID_CANCEL, label=_("Cancel"))
         buttons.AddButton(self.next)
         buttons.AddButton(cancel)
@@ -303,9 +684,10 @@ class RecordPocketVoiceDialog(wx.Dialog):
         self.Bind(wx.EVT_BUTTON, self.onNext, self.next)
         self.Bind(wx.EVT_BUTTON, self.onClose, cancel)
         self.Bind(wx.EVT_CLOSE, self.onClose)
+        self.Bind(wx.EVT_WINDOW_DESTROY,self._recordingDestroyed)
         self._loadMicrophones()
         self._updateButtons()
-        self.microphone.SetFocus()
+        if focusOnOpen:self.microphone.SetFocus()
         self.CentreOnParent()
 
     def _loadMicrophones(self):
@@ -329,11 +711,13 @@ class RecordPocketVoiceDialog(wx.Dialog):
 
     def _updateButtons(self):
         hasAudio = bool(self._recorded)
+        busy=bool(self._audition and self._audition._busy)
         self.record.SetLabel(_("&Stop recording") if self._recording else _("&Start recording"))
-        self.preview.SetLabel(_("&Preview stop") if self._previewPlayer else _("&Preview"))
+        self.record.Enable(not busy)
+        self.preview.SetLabel(_("&Preview stop") if self._audition and self._audition.playing else _("&Preview"))
         self.preview.Enable(hasAudio and not self._recording)
-        self.next.Enable(hasAudio and not self._recording and self._previewPlayer is None)
-        self.microphone.Enable(not self._recording and self._previewPlayer is None)
+        self.next.Enable(hasAudio and not self._recording)
+        self.microphone.Enable(not self._recording and not busy)
 
     def _captureGenerator(self):
         data = yield
@@ -349,10 +733,15 @@ class RecordPocketVoiceDialog(wx.Dialog):
             data = yield
 
     def onRecord(self, evt):
+        if self._audition and self._audition._busy:return
         if self._recording:
             self._finishRecording(False)
             return
         self._stopPreview()
+        if self._audition:self._audition.close()
+        self._audition=None
+        self._auditionSource=None
+        self._sourceTransferred=False
         self._recorded = bytearray()
         self._limitScheduled = False
         try:
@@ -452,64 +841,28 @@ class RecordPocketVoiceDialog(wx.Dialog):
         )
 
     def onPreview(self, evt):
-        if self._previewPlayer:
-            self._stopPreview()
-            return
         if not self._recorded:
             return
-        self._previewToken += 1
-        token = self._previewToken
-        try:
-            player = WavePlayer(
-                channels=self.CHANNELS,
-                samplesPerSec=self.SAMPLE_RATE,
-                bitsPerSample=self.BITS_PER_SAMPLE,
-                outputDevice=config.conf["audio"]["outputDevice"],
-            )
-            self._previewPlayer = player
-            data = bytes(self._recorded)
-            self._updateButtons()
-            threading.Thread(
-                target=self._previewWorker,
-                args=(player, data, token),
-                daemon=True,
-                name="PocketRecordedSamplePreview",
-            ).start()
-        except Exception as error:
-            self._previewPlayer = None
-            log.exception("Pocket TTS: recorded sample preview failed")
-            gui.messageBox(_("The recording preview failed.\n\n{error}").format(error=error), _("Preview failed"))
-            self._updateButtons()
+        if self._audition is None:
+            self._audition=PocketVoiceAudition(self.GetParent().target,
+                dict(name='Recording',kind='recording',reference_language=self.GetParent().target['language']),
+                self.saveRecording(),self._recordPreviewChanged,self._recordPreviewFinished,cleanupSource=True)
+        self._audition.start()
 
-    def _previewWorker(self, player, data, token):
-        try:
-            player.feed(data)
-            player.sync()
-        except Exception:
-            if token == self._previewToken and not self._closing:
-                log.exception("Pocket TTS: recorded sample preview failed")
-        finally:
-            if not self._closing:
-                wx.CallAfter(self._previewFinished, token)
+    def _recordPreviewChanged(self,busy,message):
+        if self._closing or not self:return
+        self.status.SetLabel(message);self._updateButtons()
 
-    def _previewFinished(self, token):
-        if token != self._previewToken or self._closing:
-            return
-        self._previewPlayer = None
-        self._updateButtons()
+    def _recordPreviewFinished(self,error):
+        if error and not self._closing and self:
+            gui.messageBox(_("The recording preview failed.\n\n{error}").format(error=error),_("Preview failed"))
 
     def _stopPreview(self):
-        self._previewToken += 1
-        player = self._previewPlayer
-        self._previewPlayer = None
-        if player:
-            try:
-                player.stop()
-            except Exception:
-                log.debugWarning("Pocket TTS: could not stop recording preview", exc_info=True)
+        if self._audition:self._audition.stop()
         self._updateButtons()
 
     def saveRecording(self):
+        if self._auditionSource:return self._auditionSource
         fd, path = tempfile.mkstemp(prefix="sonata-pocket-recording-", suffix=".wav")
         os.close(fd)
         with wave.open(path, "wb") as output:
@@ -517,13 +870,41 @@ class RecordPocketVoiceDialog(wx.Dialog):
             output.setsampwidth(self.BITS_PER_SAMPLE // 8)
             output.setframerate(self.SAMPLE_RATE)
             output.writeframes(bytes(self._recorded))
+        self._auditionSource=path
         return path
 
+    def takeSession(self):
+        self._sourceTransferred=True
+        return self._audition.takeSession() if self._audition else None
+
+    def _recordingDestroyed(self,evt):
+        if evt.GetEventObject() is self:
+            self._closing=True
+            if self._audition:self._audition.close()
+            if self._auditionSource and not self._sourceTransferred and not self._audition:
+                try:os.remove(self._auditionSource)
+                except OSError:pass
+        evt.Skip()
+
     def onNext(self, evt):
-        if not self._recorded:
+        if self._closing or not self._recorded or self._recording:
             return
         self._stopPreview()
-        self.EndModal(wx.ID_OK)
+        source=self.saveRecording()
+        preview,self._audition=self._audition,None
+        self._sourceTransferred=True
+        self._creationHandled=True
+        self._closing=True
+        try:
+            self.GetParent()._requestVoiceCreation(source,_detectedUserName(),
+                cleanupSource=True,preserveRecordedSource=True,preview=preview)
+        except Exception:
+            if preview:preview.close()
+            else:
+                try:os.remove(source)
+                except OSError:pass
+            raise
+        finally:self.EndModal(wx.ID_OK)
 
     def onClose(self, evt):
         if self._closing:
@@ -532,6 +913,7 @@ class RecordPocketVoiceDialog(wx.Dialog):
         self._recording = False
         self._closeCapture()
         self._stopPreview()
+        if self._audition:self._audition.close()
         if self.IsModal():
             self.EndModal(wx.ID_CANCEL)
         else:
@@ -542,21 +924,45 @@ class PocketVoiceManagerPanel(SettingsPanel):
     title = _("Sonata Pocket Voice Manager")
 
     def makeSettings(self, settingsSizer):
-        finder = getattr(type(self), "findPocketModel", None)
-        model = finder() if callable(finder) else None
-        if model is None:
+        finder = getattr(type(self), 'findPocketModels', None)
+        self._models = finder() if callable(finder) else []
+        if not self._models:
             raise RuntimeError("No installed Sonata Pocket model is available.")
-        model_root, model_dir, tokenizer_path = model
-        self.voices_dir = os.fspath(model_root / "voices")
-        self.onnx_dir = os.fspath(model_dir)
-        self.tokenizer_path = os.fspath(tokenizer_path)
-        os.makedirs(self.voices_dir, exist_ok=True)
         self._creationProgress = None
         self._batchProgress = None
         self._batchCancel = None
+        self._targetBusy = False
 
         intro = wx.StaticText(self, label=_("Create, download, and manage Pocket TTS voices."))
         settingsSizer.Add(intro, 0, wx.ALL, 10)
+        from gui.guiHelper import BoxSizerHelper
+        helper = BoxSizerHelper(self, sizer=settingsSizer)
+        self._languageLabels = {m['language']: m['language_name'] for m in self._models}
+        self._languageCodes = sorted(self._languageLabels, key=self._languageLabels.get)
+        self.languageChoice = helper.addLabeledControl(
+            _('&Language:'), wx.Choice,
+            choices=[_(self._languageLabels[code]) for code in self._languageCodes])
+        self.languageChoice.Bind(wx.EVT_CHOICE, self._onLanguageChanged)
+        chosen = self._models[0]
+        try:
+            import synthDriverHandler
+            synth = synthDriverHandler.getSynth()
+            active = synth.tts.speech_options.voice.location
+            chosen = next((m for m in self._models if m['root'] == active), chosen)
+        except (AttributeError, TypeError):
+            pass
+        try:
+            with open(os.path.join(_POCKET_PARAMETER_DIR, 'pocketVoiceManagerTarget.json'), encoding='utf-8') as stream:
+                saved = json.load(stream)['root']
+            savedTarget = next((m for m in self._models if os.path.normcase(str(m['root'])) == os.path.normcase(saved)), None)
+            if savedTarget:
+                # Remember the language, not an obsolete hidden model-choice.
+                # Prefer the active compatible root when one exists.
+                chosen = sources.choose_target(self._models, savedTarget['language'], chosen['root'])
+        except (OSError, ValueError, KeyError, TypeError):
+            pass
+        self.languageChoice.SetSelection(self._languageCodes.index(chosen['language']))
+        self._populateModels(chosen['root'])
 
         buttons = wx.BoxSizer(wx.HORIZONTAL)
         self.btnAdd = wx.Button(self, label=_("&Add voice..."))
@@ -570,6 +976,45 @@ class PocketVoiceManagerPanel(SettingsPanel):
         for button in (self.btnAdd, self.btnGet, self.btnManage, self.btnParameters):
             buttons.Add(button, 0, wx.ALL, 5)
         settingsSizer.Add(buttons, 0, wx.ALL, 5)
+
+    def _populateModels(self, preferred=None):
+        code = self._languageCodes[self.languageChoice.GetSelection()]
+        preferred = preferred or getattr(self, 'target', {}).get('root')
+        target = sources.choose_target(self._models, code, preferred)
+        if target is None:
+            raise RuntimeError('No installed Pocket encoder matches the selected language')
+        self._selectTarget(target)
+
+    def _selectTarget(self, target):
+        self.target = dict(target)
+        self.voices_dir = os.fspath(target['root'] / 'voices')
+        self.onnx_dir = os.fspath(target['models_dir'])
+        self.tokenizer_path = os.fspath(target['tokenizer'])
+        self.pocket_bundle = target['bundle']
+        self.preview_text = languages.preview_text(self.pocket_bundle, target['language'])
+        os.makedirs(self.voices_dir, exist_ok=True)
+
+    def _onLanguageChanged(self, evt):
+        if not self._targetBusy:
+            self._populateModels()
+            self._saveTarget()
+
+    def _saveTarget(self):
+        try:
+            os.makedirs(_POCKET_PARAMETER_DIR, exist_ok=True)
+            path = os.path.join(_POCKET_PARAMETER_DIR, 'pocketVoiceManagerTarget.json')
+            with open(path + '.tmp', 'w', encoding='utf-8') as stream:
+                json.dump({'root': str(self.target['root'])}, stream)
+            os.replace(path + '.tmp', path)
+        except OSError:
+            log.debugWarning('Pocket TTS: could not save manager target', exc_info=True)
+
+    def _setTargetBusy(self, busy):
+        self._targetBusy = bool(busy)
+        for name in ('languageChoice', 'btnGet', 'btnManage', 'btnParameters'):
+            control = getattr(self, name, None)
+            if control is not None:
+                control.Enable(not busy)
 
     def onGetVoices(self, evt):
         with GetPocketVoicesDialog(self) as dialog:
@@ -643,17 +1088,21 @@ class PocketVoiceManagerPanel(SettingsPanel):
             gui.messageBox(_("Microphone recording support could not be loaded."), _("Recording error"))
             return
         audio_src = None
+        audition = None
         try:
             with RecordPocketVoiceDialog(self) as recordDialog:
                 if recordDialog.ShowModal() != wx.ID_OK:
                     return
+                if recordDialog._creationHandled:return
                 audio_src = recordDialog.saveRecording()
+                audition = recordDialog.takeSession()
             suggestedName = _detectedUserName()
             self._requestVoiceCreation(
                 audio_src,
                 suggestedName,
                 cleanupSource=True,
                 preserveRecordedSource=True,
+                audition=audition,
             )
             audio_src = None
         finally:
@@ -672,7 +1121,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
             )
             return
 
-        wildcard = _("Audio files (*.wav;*.flac;*.ogg)|*.wav;*.flac;*.ogg|All files (*.*)|*.*")
+        wildcard = _("Audio files (*.wav;*.flac;*.ogg;*.mp3;*.m4a;*.webm)|*.wav;*.flac;*.ogg;*.mp3;*.m4a;*.webm|All files (*.*)|*.*")
         with wx.FileDialog(
             self,
             message=_("Select a voice sample"),
@@ -684,7 +1133,11 @@ class PocketVoiceManagerPanel(SettingsPanel):
             audio_src = fd.GetPath()
 
         suggested_name = os.path.splitext(os.path.basename(audio_src))[0]
-        self._requestVoiceCreation(audio_src, suggested_name, cleanupSource=False)
+        with ImportPocketVoiceDialog(self,audio_src) as previewDialog:
+            if previewDialog.ShowModal()!=wx.ID_OK:return
+            if previewDialog._creationHandled:return
+            audition=previewDialog.audition.takeSession()
+        self._requestVoiceCreation(audio_src, suggested_name, cleanupSource=False,audition=audition)
 
     def _requestVoiceCreation(
         self,
@@ -692,14 +1145,21 @@ class PocketVoiceManagerPanel(SettingsPanel):
         suggested_name,
         cleanupSource=False,
         preserveRecordedSource=False,
+        audition=None,
+        preview=None,
     ):
+        def discard():
+            if audition is not None:audition.close()
+            if preview is not None:preview.close()
+            # A recorder preview owns its temporary WAV until its generation
+            # thread joins. Never remove that source underneath the encoder.
+            if cleanupSource and preview is None:
+                try:os.remove(audio_src)
+                except OSError:pass
+        if preview is not None:preview.stop()
         with CreatePocketVoiceDialog(self, suggested_name) as createDialog:
             if createDialog.ShowModal() != wx.ID_OK:
-                if cleanupSource:
-                    try:
-                        os.remove(audio_src)
-                    except OSError:
-                        pass
+                discard()
                 return
             voice_name = createDialog.nameEdit.GetValue().strip()
             restore_requested = createDialog.restoreCheck.GetValue()
@@ -713,11 +1173,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
                 wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
             )
             if result != wx.YES:
-                if cleanupSource:
-                    try:
-                        os.remove(audio_src)
-                    except OSError:
-                        pass
+                discard()
                 return
 
         # Keep filenames predictable and prevent path traversal or accidental subdirectories.
@@ -725,29 +1181,17 @@ class PocketVoiceManagerPanel(SettingsPanel):
         voice_name = ''.join('_' if c in invalid_chars else c for c in voice_name).strip(' .')
         if not voice_name:
             gui.messageBox(_("Please enter a valid voice name."), _("Error"))
-            if cleanupSource:
-                try:
-                    os.remove(audio_src)
-                except OSError:
-                    pass
+            discard()
             return
 
         dest_path = os.path.join(self.voices_dir, f"{voice_name}.npy")
-        if os.path.exists(dest_path):
-            result = gui.messageBox(
-                _("A voice named '{name}' already exists. Replace it?").format(name=voice_name),
-                _("Replace voice"),
-                wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION,
-            )
-            if result != wx.YES:
-                if cleanupSource:
-                    try:
-                        os.remove(audio_src)
-                    except OSError:
-                        pass
-                return
+        replacement = _confirmPocketVoiceReplacement(dest_path, voice_name)
+        if replacement is None:
+            discard()
+            return
 
         self.btnAdd.Disable()
+        self._setTargetBusy(True)
         self.btnAdd.SetLabel(_("Creating voice…"))
         if restore_requested:
             self._showCreationProgress(
@@ -758,19 +1202,27 @@ class PocketVoiceManagerPanel(SettingsPanel):
             import ui
             ui.message(_("Creating voice clone."))
 
-        threading.Thread(
-            target=self._createVoiceWorker,
-            args=(
-                audio_src,
-                dest_path,
-                voice_name,
-                restore_requested,
-                cleanupSource,
-                preserveRecordedSource,
-            ),
-            name="PocketTTSVoiceCreator",
-            daemon=True,
-        ).start()
+        def begin(error):
+            if not self:
+                discard()
+                return
+            if error:
+                discard()
+                self._voiceCreationFinished(False,voice_name,str(error))
+                return
+            session=audition
+            if preview is not None:
+                session=preview.takeSession()
+                preview.close()
+            threading.Thread(target=self._createVoiceWorker,
+                args=(audio_src,dest_path,voice_name,restore_requested,cleanupSource,
+                    preserveRecordedSource,session,replacement),
+                name="PocketTTSVoiceCreator",daemon=True).start()
+        if preview is not None:
+            if not preview.afterStopped(begin):
+                discard()
+                self._voiceCreationFinished(False,voice_name,_("Preview stopped."))
+        else:begin(None)
 
     def _createVoiceWorker(
         self,
@@ -780,62 +1232,38 @@ class PocketVoiceManagerPanel(SettingsPanel):
         restore_requested,
         cleanupSource=False,
         preserveRecordedSource=False,
+        audition=None,
+        replacement=None,
     ):
         """Create and validate the embedding without blocking NVDA's GUI thread."""
         temp_path = dest_path + ".tmp.npy"
         source_temp_path = None
         restored_path = None
         try:
-            clone_source = audio_src
-            if restore_requested:
+            def restore(source):
                 if not restorationHelper.isInstalled():
-                    wx.CallAfter(self._setCreationStatus, _("Installing AI restoration…"))
                     restorationHelper.install(self._workerProgress)
-                wx.CallAfter(self._setCreationStatus, _("Restoring recording with AI…"))
-                restoration_outputs = restorationHelper.restore(audio_src, self._workerProgress)
-                restored_path = restoration_outputs["enhanced"]
-                clone_source = restored_path
-
-                # Preserve Resemble Enhance output for direct auditioning.
-                base_path = os.path.splitext(dest_path)[0]
-                preserved_restored = base_path + "-resemble-enhanced.wav"
-                shutil.copy2(restored_path, preserved_restored)
-
-                def _sha256(path):
-                    digest = hashlib.sha256()
-                    with open(path, "rb") as source:
-                        for block in iter(lambda: source.read(1024 * 1024), b""):
-                            digest.update(block)
-                    return digest.hexdigest()
-
-                log.info(
-                    "Pocket TTS Resemble Enhance pipeline: original=%r size=%d sha256=%s; "
-                    "enhanced=%r size=%d sha256=%s preserved=%r; encode_voice source=%r",
-                    audio_src, os.path.getsize(audio_src), _sha256(audio_src),
-                    restored_path, os.path.getsize(restored_path), _sha256(restored_path),
-                    preserved_restored, clone_source,
-                )
-                wx.CallAfter(self._setCreationStatus, _("Creating Pocket voice…"))
-            else:
-                log.info("Pocket TTS restoration handoff: AI restoration not requested; encode_voice source=%r", clone_source)
-
-            tts = PocketTTSCpp(
-                models_dir=self.onnx_dir,
-                tokenizer_path=self.tokenizer_path,
-                precision="int8",
-                lsd_steps=1,
-            )
-            log.info("Pocket TTS: calling encode_voice with source=%r", clone_source)
-            previousCache = None
-            if os.path.isfile(dest_path):
-                previousCache = tts.cache_path_for_voice(dest_path)
-            try:
-                embedding = tts.encode_voice(clone_source)
-            finally:
-                tts.close()
+                return restorationHelper.restore(source,self._workerProgress)['enhanced']
+            if audition is None:
+                audition=_newAuditionSession(self.target,
+                    dict(name=voice_name,kind='recording',reference_language=self.target['language']),
+                    audio_src,restore if restore_requested else None)
+            # A dialog-owned cancellation flag must not cancel the transferred
+            # session merely because its preview window has now been destroyed.
+            audition.cancel_check=None
+            audition.set_restoration(restore if restore_requested else None)
+            if audition.target['bundle']!=self.pocket_bundle or os.path.normcase(str(audition.target['root']))!=os.path.normcase(str(self.target['root'])):
+                raise ValueError('The audition belongs to another Pocket model')
+            embedding=audition.encode()
+            clone_source=str(audition.voice_wav)
+            tts=audition.engine
+            if restore_requested:
+                preserved_restored=os.path.splitext(dest_path)[0]+'-resemble-enhanced.wav'
+                shutil.copy2(clone_source,preserved_restored)
+            log.info('Pocket TTS: saving target-encoded audition; bundle=%s source=%r',self.pocket_bundle,clone_source)
             if not isinstance(embedding, np.ndarray):
                 raise ValueError("The voice encoder did not return a NumPy array.")
-            if embedding.size == 0 or not np.isfinite(embedding).all():
+            if embedding.ndim != 3 or embedding.shape[0] != 1 or embedding.shape[1] < 1 or embedding.shape[-1] != tts.conditioning_dim or not np.isfinite(embedding).all():
                 raise ValueError("The generated voice embedding is empty or contains invalid values.")
 
             np.save(temp_path, embedding)
@@ -852,13 +1280,8 @@ class PocketVoiceManagerPanel(SettingsPanel):
                         raise ValueError("The saved source recording contains no audio frames.")
                 os.replace(source_temp_path, source_path)
                 source_temp_path = None
-            os.replace(temp_path, dest_path)
-            removePocketSizeCompanions(dest_path)
-            if previousCache:
-                try:
-                    previousCache.unlink()
-                except FileNotFoundError:
-                    pass
+            languages.write_metadata(temp_path, self.pocket_bundle, {'target_language': self.target['language']})
+            _commitPocketVoice(temp_path, dest_path, tts, replacement)
             wx.CallAfter(self._voiceCreationFinished, True, voice_name, None)
         except Exception as e:
             log.exception(f"Pocket TTS: Voice creation failed: {e}")
@@ -874,6 +1297,9 @@ class PocketVoiceManagerPanel(SettingsPanel):
                 pass
             wx.CallAfter(self._voiceCreationFinished, False, voice_name, str(e))
         finally:
+            try:languages.metadata_path(temp_path).unlink(missing_ok=True)
+            except OSError:log.debugWarning('Pocket temporary metadata cleanup deferred',exc_info=True)
+            if audition is not None:audition.close()
             for path in (restored_path,):
                 if path:
                     try:
@@ -937,6 +1363,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
         if gui.messageBox(message, _("Add voices from directory"), wx.YES_NO | wx.NO_DEFAULT | wx.ICON_QUESTION) != wx.YES:
             return
         self.btnAdd.Disable()
+        self._setTargetBusy(True)
         self.btnAdd.SetLabel(_("Creating voices..."))
         self._batchCancel = threading.Event()
         self._batchProgress = wx.ProgressDialog(
@@ -959,6 +1386,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
         try:
             tts = PocketTTSCpp(
                 models_dir=self.onnx_dir,
+                language=self.pocket_bundle,
                 tokenizer_path=self.tokenizer_path,
                 precision="int8",
                 lsd_steps=1,
@@ -987,13 +1415,14 @@ class PocketVoiceManagerPanel(SettingsPanel):
                     embedding = tts.encode_voice(audio_src)
                     if not isinstance(embedding, np.ndarray):
                         raise ValueError("The voice encoder did not return a NumPy array.")
-                    if embedding.size == 0 or not np.isfinite(embedding).all():
+                    if embedding.ndim != 3 or embedding.shape[0] != 1 or embedding.shape[1] < 1 or embedding.shape[-1] != tts.conditioning_dim or not np.isfinite(embedding).all():
                         raise ValueError("The generated voice embedding is empty or contains invalid values.")
                     np.save(temp_path, embedding)
                     loaded = np.load(temp_path, allow_pickle=False)
                     if loaded.shape != embedding.shape or loaded.dtype != embedding.dtype:
                         raise ValueError("The saved voice embedding failed validation.")
                     os.replace(temp_path, dest_path)
+                    languages.write_metadata(dest_path, self.pocket_bundle, {'target_language': self.target['language']})
                     removePocketSizeCompanions(dest_path)
                     if previousCache:
                         try:
@@ -1044,6 +1473,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
                 acknowledged.set()
 
     def _directoryCreationFinished(self, completed, failed, duplicates, cancelled):
+        self._setTargetBusy(False)
         dialog = self._batchProgress
         self._batchProgress = None
         self._batchCancel = None
@@ -1105,6 +1535,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
 
     def _voiceCreationFinished(self, success, voice_name, error):
         """Update the accessible UI after the worker thread exits."""
+        self._setTargetBusy(False)
         self._closeCreationProgress()
         self.btnAdd.Enable()
         self.btnAdd.SetLabel(_("&Add voice..."))
@@ -1190,15 +1621,6 @@ class PocketVoiceManagerPanel(SettingsPanel):
         pass
 
 class ManagePocketVoicesDialog(wx.Dialog):
-    _PREVIEW_TEXT = (
-        "Hello. This is a preview of the selected Pocket TTS voice. "
-        "Friends, Romans, countrymen, lend me your ears. "
-        "I come to bury Caesar, not to praise him. "
-        "The evil that men do lives after them; the good is oft interred with their bones. "
-        "So let it be with Caesar. The noble Brutus hath told you Caesar was ambitious. "
-        "If it were so, it was a grievous fault, and grievously hath Caesar answered it."
-    )
-
     def __init__(self, panel):
         super().__init__(panel, title=_("Manage installed Pocket voices"), size=(520, 390))
         self.panel = panel
@@ -1245,13 +1667,18 @@ class ManagePocketVoicesDialog(wx.Dialog):
         ).start()
 
     def refresh(self, selectName=None):
+        previousIndex = self.voiceList.GetFirstSelected()
+        previousFiles = getattr(self, '_voiceFiles', ())
+        if selectName is None and 0 <= previousIndex < len(previousFiles):
+            selectName = previousFiles[previousIndex]
         voices = self.panel._get_installed_voices()
         self._voiceFiles = voices
         self.voiceList.DeleteAllItems()
         for index, filename in enumerate(voices):
             self.voiceList.InsertItem(index, os.path.splitext(filename)[0])
         if voices:
-            index = voices.index(selectName) if selectName in voices else 0
+            index = (voices.index(selectName) if selectName in voices else
+                min(max(previousIndex, 0), len(voices) - 1))
             self.voiceList.Select(index)
             self.voiceList.Focus(index)
             self.voiceList.EnsureVisible(index)
@@ -1263,16 +1690,19 @@ class ManagePocketVoicesDialog(wx.Dialog):
 
     def updateButtons(self):
         enabled = bool(self.selected())
-        self.preview.Enable(enabled)
+        self.preview.Enable(enabled and bool(self.panel.preview_text))
         self.rename.Enable(enabled and not self._previewActive)
         self.remove.Enable(enabled and not self._previewActive)
         self.preview.SetLabel(_("&Preview stop") if self._previewActive else _("&Preview"))
-        if enabled:
+        if enabled and self.panel.preview_text:
             self.preview.SetDefault()
 
     def onPreview(self, evt):
         if self._previewActive:
             self._stopPreview()
+            return
+        if not self.panel.preview_text:
+            gui.messageBox(_("No built-in preview text is available for this model's language. Cloning and voice management are still available."), _("Pocket voice preview"))
             return
         filename = self.selected()
         if not filename:
@@ -1297,9 +1727,10 @@ class ManagePocketVoicesDialog(wx.Dialog):
                 raise RuntimeError("The Pocket preview engine could not be loaded.")
             engine = PocketTTSCpp(
                 models_dir=self.panel.onnx_dir,
+                language=self.panel.pocket_bundle,
                 tokenizer_path=self.panel.tokenizer_path,
                 precision="int8",
-                **_loadPocketParameters(),
+                **_loadPocketParameters(self.panel.pocket_bundle),
             )
             if not self._closing:
                 self._previewEngine = engine
@@ -1361,7 +1792,7 @@ class ManagePocketVoicesDialog(wx.Dialog):
             )
             self._previewPlayer = player
             with self._previewEngineLock:
-                for text in self._splitPreviewText(self._PREVIEW_TEXT):
+                for text in self._splitPreviewText(self.panel.preview_text):
                     if cancel.is_set() or self._closing:
                         break
                     for audio in engine.stream(
@@ -1446,7 +1877,7 @@ class ManagePocketVoicesDialog(wx.Dialog):
 
     def _renameCompanionFiles(self, oldName, newName):
         failures = []
-        for suffix in ("-source.wav", "-resemble-enhanced.wav"):
+        for suffix in ("-source.wav", "-resemble-enhanced.wav", ".pocket-voice.json"):
             oldPath = os.path.join(self.panel.voices_dir, oldName + suffix)
             newPath = os.path.join(self.panel.voices_dir, newName + suffix)
             if not os.path.exists(oldPath) or os.path.abspath(oldPath) == os.path.abspath(newPath):
@@ -1460,7 +1891,7 @@ class ManagePocketVoicesDialog(wx.Dialog):
 
     def _removeCompanionFiles(self, name):
         failures = []
-        for suffix in ("-source.wav", "-resemble-enhanced.wav"):
+        for suffix in ("-source.wav", "-resemble-enhanced.wav", ".pocket-voice.json"):
             path = os.path.join(self.panel.voices_dir, name + suffix)
             if not os.path.exists(path):
                 continue
@@ -1606,17 +2037,48 @@ class ManagePocketVoicesDialog(wx.Dialog):
 
 class GetPocketVoicesDialog(wx.Dialog):
     def __init__(self, panel):
-        super().__init__(panel, title=_("Get Pocket voices"), size=(650, 460))
+        super().__init__(panel, title=_("Get Pocket voices"), size=(750, 650), style=wx.DEFAULT_DIALOG_STYLE | wx.RESIZE_BORDER)
         self.panel = panel
         self.catalog = []
         self.busy = False
+        self._statePreview = False
+        self._audition = None
+        self._auditionItem = None
+        self._installPending = False
+        # Closing this modal dialog must not retarget an in-flight download if
+        # the parent language/model selection is subsequently changed.
+        self.target = dict(panel.target)
+        self.targets = [dict(t) for t in panel._models
+            if sources.code(t['language']) == sources.code(self.target['language'])]
+        self._selectedTarget = None
+        self._voicesDir = os.path.join(self.target['root'], 'voices')
+        self._catalogToken = 0
+        self._catalogCancel = threading.Event()
+        self._catalogReadLock = threading.Lock()
+        self._catalogBranches = {}
+        self._catalogReaders = {}
+        self._catalogResetting = False
+        self._closing = False
+        self._cancel = threading.Event()
+        self._previewPlayer = None
         main = wx.BoxSizer(wx.VERTICAL)
         self.status = wx.StaticText(self, label=_("Loading available voices..."))
         main.Add(self.status, 0, wx.ALL, 8)
-        self.voiceList = wx.ListCtrl(self, style=wx.LC_REPORT | wx.LC_SINGLE_SEL)
-        for index, (label, width) in enumerate(((_("Voice"), 300), (_("Source"), 150), (_("License"), 110))):
-            self.voiceList.InsertColumn(index, label, width=width)
-        main.Add(self.voiceList, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+        main.Add(wx.StaticText(self, label=_("&Speakers:")), 0, wx.LEFT | wx.RIGHT | wx.TOP, 8)
+        speakerRow = wx.BoxSizer(wx.HORIZONTAL)
+        self.voiceList = wx.TreeCtrl(self, style=wx.TR_HAS_BUTTONS | wx.TR_LINES_AT_ROOT | wx.TR_SINGLE | wx.TR_HIDE_ROOT)
+        self.voiceList.SetName(_("Speakers"))
+        speakerRow.Add(self.voiceList, 1, wx.EXPAND)
+        paging = wx.BoxSizer(wx.VERTICAL)
+        self.previousPage = wx.Button(self, label=_("&Back: speakers"))
+        self.nextPage = wx.Button(self, label=_("&Next speakers"))
+        paging.Add(self.previousPage, 0, wx.ALL, 4)
+        paging.Add(self.nextPage, 0, wx.ALL, 4)
+        speakerRow.Add(paging, 0, wx.LEFT, 4)
+        main.Add(speakerRow, 1, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
+        main.Add(wx.StaticText(self, label=_("&Details:")), 0, wx.ALL, 8)
+        self.details = wx.TextCtrl(self, style=wx.TE_MULTILINE | wx.TE_READONLY, size=(-1, 130))
+        main.Add(self.details, 0, wx.EXPAND | wx.LEFT | wx.RIGHT, 8)
         buttons = wx.BoxSizer(wx.HORIZONTAL)
         self.preview = wx.Button(self, label=_("&Preview"))
         self.install = wx.Button(self, label=_("&Install voice"))
@@ -1627,109 +2089,593 @@ class GetPocketVoicesDialog(wx.Dialog):
         self.SetSizer(main)
         self.preview.Bind(wx.EVT_BUTTON, self.onPreview)
         self.install.Bind(wx.EVT_BUTTON, self.onInstall)
-        self.voiceList.Bind(wx.EVT_LIST_ITEM_SELECTED, lambda e: self.updateButtons())
-        self.voiceList.Bind(wx.EVT_LIST_ITEM_ACTIVATED, self.onInstall)
+        self.previousPage.Bind(wx.EVT_BUTTON, lambda evt: self._page(-1))
+        self.nextPage.Bind(wx.EVT_BUTTON, lambda evt: self._page(1))
+        self.voiceList.Bind(wx.EVT_TREE_SEL_CHANGED, self._selectionChanged)
+        self.voiceList.Bind(wx.EVT_TREE_ITEM_EXPANDING, self._expandCatalogLanguage)
+        self.voiceList.Bind(wx.EVT_TREE_ITEM_EXPANDED, self._catalogExpansionChanged)
+        self.voiceList.Bind(wx.EVT_TREE_ITEM_COLLAPSED, self._catalogExpansionChanged)
+        self.voiceList.Bind(wx.EVT_KEY_DOWN, self._catalogKeyDown)
+        self.voiceList.Bind(wx.EVT_TREE_ITEM_ACTIVATED, self.onInstall)
+        self.Bind(wx.EVT_CLOSE, self.onClose)
+        self.Bind(wx.EVT_BUTTON, self.onClose, id=wx.ID_CLOSE)
         self.updateButtons()
         self.CentreOnParent()
-        threading.Thread(target=self._loadCatalogWorker, daemon=True, name="PocketVoiceCatalog").start()
+        self._reloadCatalog()
+
+    def onClose(self, evt):
+        self._closing = True
+        self._cancel.set()
+        if self._audition:self._audition.close()
+        if getattr(self, '_catalogCancel', None) is not None:
+            self._catalogCancel.set()
+        for cancel in self._catalogReaders.values():
+            cancel.set()
+        self._catalogReaders.clear()
+        self._catalogBranches.clear()
+        if self._previewPlayer is not None:
+            self._previewPlayer.stop()
+        winsound.PlaySound(None, winsound.SND_PURGE)
+        if self.IsModal():
+            self.EndModal(wx.ID_CLOSE)
+        else:
+            self.Destroy()
+
+    def _reloadCatalog(self, evt=None):
+        self._catalogCancel.set()
+        for cancel in self._catalogReaders.values():
+            cancel.set()
+        self._catalogReaders.clear()
+        self._catalogBranches.clear()
+        self._catalogCancel = threading.Event()
+        self._catalogToken += 1
+        token = self._catalogToken
+        self.catalog = []
+        self._catalogResetting = True
+        try:
+            self.voiceList.DeleteAllItems()
+        finally:
+            self._catalogResetting = False
+        self.updateButtons()
+        threading.Thread(target=self._loadCatalogWorker, args=(token,), daemon=True, name="PocketVoiceCatalog").start()
 
     def selected(self):
-        index = self.voiceList.GetFirstSelected()
-        return self.catalog[index] if 0 <= index < len(self.catalog) else None
+        if not self or self._closing or getattr(self, '_catalogResetting', False) or not self.voiceList:
+            return None
+        node = self.voiceList.GetSelection()
+        item = self.voiceList.GetItemData(node) if node.IsOk() else None
+        return item if item and item.get('kind') in ('recording', 'state', 'bundled') else None
+
+    def _selectionChanged(self, evt):
+        if not self or self._closing or getattr(self, '_catalogResetting', False) or not self.voiceList:
+            return
+        item = self.selected()
+        self._selectedTarget = sources.choose_target(item.get('targets', ()), item['reference_language'], self.target['root']) if item else None
+        node = self.voiceList.GetSelection()
+        data = self.voiceList.GetItemData(node) if node.IsOk() else None
+        speaker = data.get('_catalogGroup', {}).get('_speaker') if data else None
+        if speaker:
+            details = '%s\n%s\n%s\n%s: %d' % (speaker['name'], speaker['source'], speaker['evidence'], _("Recordings"), speaker['recordings'])
+        else:
+            details = sources.details(item) if item else ''
+        self.details.ChangeValue(details)
+        self.updateButtons()
+
+    def _pagingState(self):
+        if getattr(self, '_catalogResetting', False):
+            return None
+        node = self.voiceList.GetSelection()
+        if node.IsOk():
+            state = self.voiceList.GetItemData(node)
+            if state and '_catalogGroup' in state and self.voiceList.IsExpanded(node):
+                return state
+            parent = self.voiceList.GetItemParent(node)
+            if parent.IsOk():
+                state = self.voiceList.GetItemData(parent)
+                if state and '_catalogGroup' in state:
+                    return state
+        root = self.voiceList.GetRootItem()
+        return self.voiceList.GetItemData(root) if root.IsOk() else None
+
+    def _updatePaging(self):
+        if not self or self._closing:
+            return
+        state = self._pagingState()
+        recordings = bool(state and state['_catalogGroup'].get('_speaker'))
+        self.previousPage.SetLabel(_("&Back: recordings") if recordings else _("&Back: speakers"))
+        self.nextPage.SetLabel(_("&Next recordings") if recordings else _("&Next speakers"))
+        if state and state['loading']:
+            # Do not disable the button the user just activated and let Windows
+            # move focus to Details. Reentry is rejected by _page while loading.
+            return
+        ready = bool(state and state.get('loaded') and not state['loading'])
+        self.previousPage.Enable(ready and state['start'] > 0)
+        self.nextPage.Enable(ready and state.get('more', False))
+
+    def _catalogExpansionChanged(self, evt):
+        evt.Skip()
+        wx.CallAfter(self._updatePaging)
+
+    def _page(self, direction):
+        state = self._pagingState()
+        if not state or state['loading'] or not state.get('loaded'):
+            return
+        start = state['start'] + direction * 100
+        if start < 0 or (direction > 0 and not state.get('more')):
+            return
+        node = state['node']
+        root = self.voiceList.GetRootItem()
+        # Remove selection before deleting its native item, without moving
+        # keyboard focus away from the actual Previous/Next button.
+        if node != root:
+            self.voiceList.SelectItem(node)
+        else:
+            self.voiceList.UnselectAll()
+        state['select_page'] = True
+        state['expand_after_load'] = node != root
+        self._startCatalogPage(node, state, start)
+
+    def _showCatalogLanguage(self, group):
+        if self._closing:
+            return
+        for cancel in self._catalogReaders.values():
+            cancel.set()
+        self._catalogReaders.clear()
+        self._catalogBranches.clear()
+        self._catalogToken += 1
+        self._catalogResetting = True
+        try:
+            self.voiceList.DeleteAllItems()
+            root = self.voiceList.AddRoot(_("Available voices"))
+        finally:
+            self._catalogResetting = False
+        state = dict(_catalogGroup=group, loading=False, nodes=[], start=0,
+            key=id(root), node=root)
+        self.voiceList.SetItemData(root, state)
+        self._catalogBranches[state['key']] = state
+        self.details.ChangeValue('')
+        self._selectedTarget = None
+        self._startCatalogPage(root, state, 0)
+
+    def _catalogKeyDown(self, evt):
+        # A Left Arrow during the asynchronous first expansion withdraws the
+        # expansion intent; completion must not reopen it behind the user.
+        if evt.GetKeyCode() == wx.WXK_LEFT:
+            node = self.voiceList.GetSelection()
+            state = self.voiceList.GetItemData(node) if node.IsOk() else None
+            if state and '_catalogGroup' in state:
+                state['expand_after_load'] = False
+        evt.Skip()
 
     def updateButtons(self):
-        enabled = self.selected() is not None and not self.busy
-        self.preview.Enable(enabled)
-        self.install.Enable(enabled)
+        item = self.selected()
+        selectable = item is not None and not item.get('unavailable_reason') and self._selectedTarget is not None
+        pending = getattr(self,'_installPending',False)
+        enabled = selectable and not self.busy and not pending
+        audition_busy = bool(self._audition and self._audition._busy)
+        previewing=bool((self._audition and self._audition._busy) or
+            (self.busy and getattr(self,'_statePreview',False)))
+        self.preview.Enable((enabled or previewing) and not pending)
+        playing=bool((self._audition and self._audition.playing) or
+            (self.busy and getattr(self,'_statePreview',False)))
+        self.preview.SetLabel(_("&Preview stop") if playing else _("&Preview"))
+        self.install.Enable(selectable and not pending and (not self.busy or
+            (audition_busy and item.get('kind','recording')=='recording')))
+        self._updatePaging()
+        # Keep the tree enabled so Windows cannot move focus to Details when
+        # Preview/Install becomes unavailable. Busy handlers prevent reentry;
+        # the running operation owns its independent target snapshot.
         if enabled:
             self.install.SetDefault()
 
-    def _loadCatalogWorker(self):
+    def _loadCatalogWorker(self, token):
         try:
-            catalog = load_english_voices()
-            wx.CallAfter(self._catalogLoaded, catalog, None)
+            catalog = load_installed_catalog(self.targets)
+            wx.CallAfter(self._catalogLoaded, token, catalog, None)
         except Exception as error:
             log.exception("Pocket TTS: could not load downloadable voice catalog")
-            wx.CallAfter(self._catalogLoaded, [], error)
+            wx.CallAfter(self._catalogLoaded, token, [], error)
 
-    def _catalogLoaded(self, catalog, error):
-        if not self:
+    def _catalogLoaded(self, token, catalog, error):
+        if not self or self._closing or token != self._catalogToken:
             return
-        self.catalog = catalog
-        self.voiceList.DeleteAllItems()
-        for item in catalog:
-            row = self.voiceList.InsertItem(self.voiceList.GetItemCount(), item["name"])
-            self.voiceList.SetItem(row, 1, item["source"])
-            self.voiceList.SetItem(row, 2, item["license"])
-        if catalog:
-            self.voiceList.Select(0)
-            self.status.SetLabel(_("{count} English voices available.").format(count=len(catalog)))
+        # The parent manager already chose the installed model/language. Do
+        # not expose a second selector or silently fall through to English.
+        self.catalog = [g for g in catalog if sources.code(g['language']) == sources.code(self.target['language'])]
+        if self.catalog:
+            self._showCatalogLanguage(self.catalog[0])
+            self.status.SetLabel(_("Choose a speaker. Expand a speaker for alternate recordings."))
         else:
             self.status.SetLabel(_("Available voices could not be loaded.") if error else _("No voices are available."))
         self.updateButtons()
 
+    def _expandCatalogLanguage(self, evt):
+        if not self or self._closing:
+            return
+        node = evt.GetItem()
+        data = self.voiceList.GetItemData(node)
+        if not data or '_catalogGroup' not in data or data.get('loaded'):
+            evt.Skip()
+            return
+        data['expand_after_load'] = True
+        if not data['loading']:
+            self._startCatalogPage(node, data, 0)
+        # MSW cannot expand a childless lazy item. Complete that SAME first
+        # request after population, rather than requiring a second Right Arrow.
+        evt.Veto()
+
+    def _startCatalogPage(self, node, data, start):
+        data['loading'] = True
+        data['loaded'] = False
+        key = data['key']
+        previous = self._catalogReaders.pop(key, None)
+        if previous is not None:
+            previous.set()
+        for child in data['nodes']:
+            self._discardCatalogBranch(child)
+            if child.IsOk():
+                self.voiceList.Delete(child)
+        data['nodes'] = []
+        data['start'] = start
+        self._updatePaging()
+        group = dict(data['_catalogGroup'], index_start=start, index_limit=501, _branchKey=key)
+        cancel = threading.Event()
+        self._catalogReaders[key] = cancel
+        # Language -> speaker -> recordings, each level populated on demand.
+        # One reader and one acknowledged batch keep the event queue bounded.
+        threading.Thread(target=self._readCatalogLanguage,
+            args=(self._catalogToken, node, group, cancel),
+            daemon=True, name='PocketLanguageRecordings').start()
+
+    def _discardCatalogBranch(self, node):
+        """Invalidate descendants BEFORE their native tree items are deleted."""
+        cancel = self._catalogReaders.pop(id(node), None)
+        if cancel is not None:
+            cancel.set()
+        state = self._catalogBranches.pop(id(node), None)
+        if state is not None:
+            for child in state['nodes']:
+                self._discardCatalogBranch(child)
+
+    def _readCatalogLanguage(self, token, node, group, cancel):
+        branch_key = group.get('_branchKey', id(node))
+        def check():
+            if cancel.is_set():
+                raise InterruptedError('Recording catalog closed')
+        def deliver(batch):
+            acknowledged = threading.Event()
+            def append_current():
+                if cancel.is_set():
+                    acknowledged.set()
+                else:
+                    self._appendCatalogBatch(token, node, batch, acknowledged, branch_key)
+            wx.CallAfter(append_current)
+            while not acknowledged.wait(.1):
+                check()
+        try:
+            with self._catalogReadLock:
+                check()
+                batch = []
+                count = 0
+                more = False
+                directory = sources.speaker_directory()
+                if group.get('_speaker'):
+                    stream = directory.group_recordings(group['_speaker'], group['language'],
+                        group['index_targets'], sources.source_shards(),
+                        start=group['index_start'], limit=101, check=check)
+                else:
+                    stream = directory.merged_groups(group['language'], group['items'],
+                        start=group['index_start'], limit=101, check=check)
+                for item in stream:
+                    if count == 100:
+                        more = True
+                        break
+                    if (not group.get('_speaker') and item.get('recordings') == 1
+                            and item.get('identity_status') != 'unidentified'):
+                        original = next(directory.group_recordings(item, group['language'],
+                            group['index_targets'], sources.source_shards(), limit=1, check=check))
+                        item = dict(original, _singleSpeaker=item['name'])
+                    elif group.get('_speaker'):
+                        item = dict(item, _catalogNumber=group['index_start']+count+1)
+                    batch.append(item)
+                    count += 1
+                    if len(batch) == 32:
+                        deliver(batch)
+                        batch = []
+                if batch:
+                    deliver(batch)
+                check()
+                def finish_current():
+                    if not cancel.is_set():
+                        self._finishCatalogPage(token, node, group.get('index_start', 0), more, branch_key)
+                wx.CallAfter(finish_current)
+        except InterruptedError:
+            pass
+        except Exception:
+            log.exception('Pocket TTS: indexed language recordings could not be loaded')
+            def fail_current():
+                if not cancel.is_set():
+                    self._catalogLanguageFailed(token, node, branch_key)
+            wx.CallAfter(fail_current)
+
+    def _appendCatalogBatch(self, token, node, batch, acknowledged, branch_key=None):
+        try:
+            branch_key = id(node) if branch_key is None else branch_key
+            if not self or self._closing or token != self._catalogToken or branch_key not in self._catalogBranches:
+                return
+            # Never select a leaf, move focus, retarget a model, or freeze the
+            # whole tree while adding records. Close/navigation remain live.
+            for item in batch:
+                state = self.voiceList.GetItemData(node)
+                parent_group = state['_catalogGroup']
+                branch = not parent_group.get('_speaker') and '_singleSpeaker' not in item
+                if branch:
+                    unknown = item['identity_status'] == 'unidentified'
+                    label = _("Unidentified speakers") if unknown else item['name']
+                    label += ' — ' + (_("1 recording") if item['recordings'] == 1 else
+                        _("{count} recordings").format(count=item['recordings']))
+                    data = {'_catalogGroup': dict(parent_group, _speaker=item), 'loading': False, 'nodes': [], 'start': 0}
+                else:
+                    label = item.get('_singleSpeaker')
+                    if not label:
+                        label = _("Recording {number}").format(number=item.get('_catalogNumber', 1))
+                        if item.get('recording_style'):
+                            label += ' — ' + item['recording_style']
+                        if item.get('duration_seconds'):
+                            label += ' — %.1f s' % item['duration_seconds']
+                    if sources.is_inferred(item):
+                        label += ' — ' + _('language unconfirmed')
+                    data = item
+                leaf = self.voiceList.AppendItem(node, label)
+                self.voiceList.SetItemData(leaf, data)
+                if branch:
+                    data['key'] = id(leaf)
+                    data['node'] = leaf
+                    self._catalogBranches[id(leaf)] = data
+                    self.voiceList.SetItemHasChildren(leaf, True)
+                if isinstance(state, dict):
+                    state['nodes'].append(leaf)
+        finally:
+            acknowledged.set()
+
+    def _finishCatalogPage(self, token, node, start, more, branch_key=None):
+        branch_key = id(node) if branch_key is None else branch_key
+        if not self or self._closing or token != self._catalogToken or branch_key not in self._catalogBranches:
+            return
+        state = self.voiceList.GetItemData(node)
+        state['loading'] = False
+        state['loaded'] = True
+        state['more'] = more
+        if state.pop('expand_after_load', False):
+            self.voiceList.Expand(node)
+        if state.pop('select_page', False) and state['nodes']:
+            self.voiceList.SelectItem(state['nodes'][0])
+        self._updatePaging()
+
+    def _catalogLanguageFailed(self, token, node, branch_key=None):
+        branch_key = id(node) if branch_key is None else branch_key
+        if self and not self._closing and token == self._catalogToken:
+            if branch_key in self._catalogBranches:
+                state = self.voiceList.GetItemData(node)
+                state['loading'] = False
+                self._updatePaging()
+            self.status.SetLabel(_("Available voices could not be loaded."))
+
     def _download(self, item, path):
-        req = urllib.request.Request(item["url"], headers={"User-Agent": "NVDA Sonata Sherpa Voices"})
-        with network.urlopen(req, timeout=60) as response, open(path, "wb") as target:
-            shutil.copyfileobj(response, target)
+        languages.download(item, path, network.urlopen, self._cancel.is_set)
 
     def onPreview(self, evt):
+        if getattr(self,'_installPending',False):return
+        if self._audition and self._audition._busy:
+            self._audition.start();return
+        if self.busy and getattr(self,'_statePreview',False):
+            self._cancel.set()
+            if self._previewPlayer is not None:self._previewPlayer.stop()
+            return
         item = self.selected()
         if not item:
             return
-        self._start(item, install=False)
+        self._start(item,install=False)
+
+    def _previewRecording(self,item):
+        if (self._audition and self._auditionItem==dict(item)
+                and self._audition.target==self.target):
+            self._audition.start()
+            return
+        if self._audition:self._audition.close()
+        self._auditionItem=dict(item)
+        self._audition=PocketVoiceAudition(self.target,item,None,self._previewChanged,self._previewFinished)
+        self._audition.start()
+
+    def _previewChanged(self,busy,message):
+        if self._closing or not self:return
+        self.busy=busy or getattr(self,'_installPending',False)
+        self.status.SetLabel(message)
+        self.updateButtons()
+
+    def _previewFinished(self,error):
+        if getattr(self,'_installPending',False):return
+        if error and not self._closing and self:
+            gui.messageBox(_("The voice preview failed.\n\n{error}").format(error=error),_("Preview failed"))
+
+    def _takeAudition(self,item,target):
+        audition=self._audition
+        if not audition:return None
+        self._audition=None
+        previous=self._auditionItem or {}
+        matches=(sources.source_key(previous)==sources.source_key(item) and
+            previous.get('id')==item.get('id') and previous.get('source_revision')==item.get('source_revision') and
+            audition.target['bundle']==target['bundle'] and
+            os.path.normcase(str(audition.target['root']))==os.path.normcase(str(target['root'])))
+        session=audition.takeSession() if matches else None
+        audition.close()
+        return session
 
     def onInstall(self, evt):
         item = self.selected()
-        if not item:
+        preview=getattr(self,'_audition',None)
+        preview_busy=bool(preview and preview._busy)
+        if (not item or self._selectedTarget is None or getattr(self,'_installPending',False)
+                or (self.busy and not preview_busy)):
             return
-        self._start(item, install=True)
+        if item.get('kind','recording')!='recording':
+            if self.busy:return
+            self._start(item,install=True);return
+        item = _catalogRecordingItem(item)
+        chosen=dict(self._selectedTarget)
+        self._installPending=True
+        self.updateButtons()
+        if preview is not None:preview.stop()
+        queued=False
+        try:
+            suggested_name = item['name']
+            speaker = item.get('speaker_name')
+            if (isinstance(speaker, str) and speaker.strip()
+                    and item.get('speaker_identity_status') not in (None, '', 'unidentified')):
+                suggested_name = speaker.strip()
+            with CreatePocketVoiceDialog(self,suggested_name) as dialog:
+                if dialog.ShowModal()!=wx.ID_OK:return
+                name=dialog.nameEdit.GetValue().strip()
+                restore=dialog.restoreCheck.GetValue()
+            install_item = dict(item, name=name)
+            replacement = _confirmPocketVoiceReplacement(_catalogVoiceDestination(chosen, install_item), name)
+            if replacement is None:return
+            if restore and not restorationHelper.isInstalled():
+                if gui.messageBox(_("AI speech restoration must be downloaded or upgraded before use. "
+                        "This installs checked ONNX model files and restoration components, without PyTorch. "
+                        "The download is about 1.5 GB. Your existing restoration is kept until the upgrade succeeds. Install it now?"),
+                        _("Install AI speech restoration"),wx.YES_NO|wx.NO_DEFAULT|wx.ICON_QUESTION)!=wx.YES:return
+            def begin(error):
+                if not self or getattr(self,'_closing',False):
+                    if preview is not None:preview.close()
+                    return
+                self._installPending=False
+                self.busy=False
+                audition=None
+                try:
+                    if error:raise error
+                    audition=self._takeAudition(item,chosen)
+                    if restore and audition is None:audition=_newAuditionSession(chosen,item)
+                    self._selectedTarget=chosen
+                    if not self._start(install_item,install=True,audition=audition,restore=restore,replacement=replacement):
+                        if audition is not None:audition.close()
+                except Exception as failure:
+                    if audition is not None:audition.close()
+                    gui.messageBox(_("The voice operation failed.\n\n{error}").format(error=failure),_("Error"))
+                finally:
+                    if not self.busy:self.updateButtons()
+            queued=True
+            if preview is not None:
+                if not preview.afterStopped(begin):queued=False
+            else:begin(None)
+        finally:
+            if not queued:
+                self._installPending=False
+                self.busy=bool(self._audition and self._audition._busy)
+                self.updateButtons()
 
-    def _start(self, item, install):
+    def _start(self, item, install, audition=None, restore=False, replacement=None):
         # List activation can still arrive while the buttons are disabled.
         if self.busy:
             return
+        if item.get('unavailable_reason'):
+            return
+        if self._selectedTarget is None:
+            return
+        item = _catalogRecordingItem(item)
+        # Snapshot the explicit compatible installed target before starting.
+        self.target = dict(self._selectedTarget)
+        if sources.code(item['reference_language']) != sources.code(self.target['language']):
+            return
+        if not install and item.get('kind','recording')=='recording':
+            self._previewRecording(item);return True
+        self._voicesDir = os.path.join(self.target['root'], 'voices')
+        if install and replacement is None:
+            replacement = _confirmPocketVoiceReplacement(_catalogVoiceDestination(self.target,item),sources.safe_name(item))
+            if replacement is None:return
         self.busy = True
+        self._statePreview = not install
+        self._cancel.clear()
         self.updateButtons()
         self.status.SetLabel(_("Installing voice...") if install else _("Downloading preview..."))
-        threading.Thread(target=self._worker, args=(item, install), daemon=True, name="PocketVoiceDownload").start()
+        threading.Thread(target=self._worker, args=(item, install, audition, restore, replacement), daemon=True, name="PocketVoiceDownload").start()
+        return True
 
-    def _worker(self, item, install):
+    def _worker(self, item, install, audition=None, restore=False, replacement=None):
+        engine = None
         try:
+            cancelled = self._cancel.is_set
+            if cancelled():
+                raise InterruptedError('Pocket voice operation cancelled')
             with tempfile.TemporaryDirectory(prefix="pocketVoice-") as tempDir:
-                wavPath = os.path.join(tempDir, "voice.wav")
-                self._download(item, wavPath)
-                if not install:
-                    winsound.PlaySound(wavPath, winsound.SND_FILENAME | winsound.SND_PURGE)
-                    wx.CallAfter(self._finished, None, False, item["name"])
-                    return
+                kind = item.get('kind', 'recording')
                 if not _loadPocketEngine():
                     raise RuntimeError("The Pocket cloning engine could not be loaded.")
-                invalid = '<>:"/\\|?*'
-                voiceName = ''.join('_' if c in invalid else c for c in item["name"]).strip(' .')
-                destPath = os.path.join(self.panel.voices_dir, voiceName + ".npy")
-                if os.path.exists(destPath):
+                voiceName = sources.safe_name(item)
+                suffix = '.safetensors' if kind == 'state' else (os.path.splitext(item['file'])[1] if kind == 'bundled' else '.npy')
+                destPath = os.path.join(self._voicesDir if install else tempDir, voiceName + suffix)
+                if replacement is None and any(os.path.exists(os.path.splitext(destPath)[0] + ext) for ext in ('.npy', '.safetensors')):
                     raise FileExistsError("A voice with this name is already installed.")
-                tts = PocketTTSCpp(models_dir=self.panel.onnx_dir, tokenizer_path=self.panel.tokenizer_path, precision="int8", **_loadPocketParameters())
-                try:
-                    embedding = tts.encode_voice(wavPath)
-                finally:
-                    tts.close()
-                if not isinstance(embedding, np.ndarray) or embedding.size == 0 or not np.isfinite(embedding).all():
-                    raise ValueError("The generated voice bank is invalid.")
-                tempBank = destPath + ".tmp.npy"
-                np.save(tempBank, embedding)
-                os.replace(tempBank, destPath)
-                wx.CallAfter(self._finished, None, True, voiceName)
+                if (kind == 'recording' or not install) and audition is None:
+                    engine = PocketTTSCpp(models_dir=self.target['models_dir'], tokenizer_path=self.target['tokenizer'], language=self.target['bundle'], precision="int8", **_loadPocketParameters(self.target['bundle']))
+                if cancelled():
+                    raise InterruptedError('Pocket voice operation cancelled')
+                prepared=None
+                if audition is not None:
+                    audition.cancel_check=cancelled
+                    if restore:audition.set_restoration(self._restoreCatalogSource)
+                    if os.path.normcase(str(audition.target['root']))!=os.path.normcase(str(self.target['root'])):
+                        raise ValueError('The audition belongs to another installed model')
+                    prepared=audition.installation_input()
+                    engine=audition.engine
+                languages.install_bank(dict(item, target_language=self.target['language']), destPath,
+                    self.target['bundle'], network.urlopen, engine, cancelled, prepared=prepared,
+                    commit=(lambda candidate,dest:_commitPocketVoice(candidate,dest,engine,replacement,cancelled)) if install else None)
+                if not install:
+                    # Saved states have no recording to play; audition them with
+                    # the actual selected language/model and its native text.
+                    player = WavePlayer(channels=2, samplesPerSec=24000, bitsPerSample=16,
+                                        outputDevice=config.conf['audio']['outputDevice'])
+                    self._previewPlayer = player
+                    try:
+                        for text in ManagePocketVoicesDialog._splitPreviewText(languages.preview_text(self.target['bundle'], self.target['language'])):
+                            if cancelled():
+                                break
+                            for audio in engine.stream(text=text, voice=destPath, target_buffer_sec=0.25,
+                                                       cancel_check=cancelled, playback_speed=1.0):
+                                if cancelled():
+                                    break
+                                mono=(np.clip(audio,-1.,1.)*32767).astype('<i2')
+                                player.feed(np.repeat(mono[:,None],2,axis=1).tobytes())
+                        if not cancelled():
+                            player.idle()
+                    finally:
+                        player.stop()
+                        self._previewPlayer = None
+                wx.CallAfter(self._finished, None, install, voiceName)
+        except InterruptedError:
+            wx.CallAfter(self._finished, None, False, item['name'])
         except Exception as error:
             log.exception("Pocket TTS downloadable voice operation failed")
             wx.CallAfter(self._finished, error, install, item["name"])
+        finally:
+            if audition is not None:
+                audition.close()
+            elif engine is not None:
+                engine.close()
+
+    def _restoreCatalogSource(self,source):
+        def progress(message):
+            if self._cancel.is_set():raise InterruptedError('Pocket voice operation cancelled')
+        if not restorationHelper.isInstalled():restorationHelper.install(progress)
+        return restorationHelper.restore(source,progress)['enhanced']
 
     def _finished(self, error, installed, name):
         self.busy = False
+        self._statePreview = False
         # Workers may complete after the user closes/destroys this dialog.
         # Refresh the installed bank independently of any now-deleted controls.
-        alive = bool(self)
+        alive = bool(self) and not getattr(self, '_closing', False)
         if alive:
             self.updateButtons()
         if error:
@@ -1741,7 +2687,7 @@ class GetPocketVoicesDialog(wx.Dialog):
                 self.status.SetLabel(_("Voice installed."))
             try:
                 _refreshActivePocketDriver(
-                    self.panel.voices_dir,
+                    self._voicesDir,
                 )
             except Exception:
                 log.exception("Pocket TTS: could not refresh voices after installation")
@@ -1752,6 +2698,8 @@ class GetPocketVoicesDialog(wx.Dialog):
                     )
                 return
             import ui
-            ui.message(_("Voice '{name}' was installed and is ready to use.").format(name=name))
+            # Use NVDA's own deferred, high-priority message API: normal speech
+            # can be cancelled by the speaker/settings/focus refresh above.
+            getattr(ui, 'delayedMessage', ui.message)(_("Voice '{name}' was installed and is ready to use.").format(name=name))
         elif alive:
             self.status.SetLabel(_("Preview finished."))

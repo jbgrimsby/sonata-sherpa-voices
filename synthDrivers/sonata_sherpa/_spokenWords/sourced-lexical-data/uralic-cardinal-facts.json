@@ -1,7 +1,34 @@
 {
+  "mdfFinitePoints20261104": {
+    "points": {
+      "1000000": "миллион",
+      "2000000": "кафта миллиотт"
+    },
+    "primaryURLs": [
+      "https://ru.scribd.com/document/455525395/russko-mokshanskij-slovar-poljakov-o-e-doc-pdf"
+    ],
+    "ownerPrimaryRead": true,
+    "selection": "O.E.Polyakov1993, Russian-Moksha phrasebook, second expanded edition, Saransk, ISBN5759508229, printed99-100/web4126-4127. Distinct plural миллиотт for2m, not a general uninflected-loan rule.",
+    "nativeAccepted": false,
+    "scope": "Exact positive bare cardinals ONLY; all old contiguous limits, digits and semantic bounds unchanged. No coefficient/remainder, negative/fraction/unit/currency/clock/calendar/ordinal promotion. Supersedes older broad holds only for these enumerated points.",
+    "unicodePolicy": "Only named finite casefold/sourceI-or1/palochka normalization; keep other letters, spaces and endings."
+  },
+  "myvFinitePoints20261104": {
+    "points": {
+      "10000": "кемень тёженть"
+    },
+    "primaryURLs": [
+      "https://mariuver.eu/wp-content/uploads/2022/10/Intr-Ersya-Course-rus.pdf"
+    ],
+    "ownerPrimaryRead": true,
+    "selection": "Niina Aasmae2015, Tartu/Paul Ariste Centre, ISBN9789985409046, printed39-40. Number entry and isolated pronunciation list repeat тёженть. Keep ending; no generic ending rule. Readable extraction, not fresh facsimile; failed glyph render not retried.",
+    "nativeAccepted": false,
+    "scope": "Exact positive bare cardinals ONLY; all old contiguous limits, digits and semantic bounds unchanged. No coefficient/remainder, negative/fraction/unit/currency/clock/calendar/ordinal promotion. Supersedes older broad holds only for these enumerated points.",
+    "unicodePolicy": "Only named finite casefold/sourceI-or1/palochka normalization; keep other letters, spaces and endings."
+  },
   "implementation": "Independently authored decimal decomposition;no FST source,state graph or parser copied/vendored. Small numeric lexemes and composition facts only. No broad assertion that root license overrides individual file notices.",
-  "range": "Unsigned kv/udm/mdf0..999999, myv0..9999, mhr/mrj0..999999999999999; Cyrillic only. Prior verified zero/digit tables retained; no signs, decimals or new advanced grammar.",
-  "kvScope": "Explicit catalogkv mapping to Komi-Zyrian(kpv),matching retained b_kpv voice and primary project README/manifest;no Komi-Permyak/Yazva claim.",
+  "range": "Unsigned kv/udm/mdf0..999999, myv0..999999999, mhr/mrj0..999999999999999; Cyrillic only. Prior verified zero/digit tables retained; no signs, decimals or new advanced grammar.",
+  "kvScope": "Current Komi-Zyrian ordinary0..999999999999, formal spaces and qualified native named scales; oldlower/zero preserved. Trillion/sign/case/semantic fields remain unowned. Retained kv catalog maps to Komi-Zyrian(kpv); no alias expansion or Komi-Permyak/Yazva claim.",
   "languages": {
     "kv": {
       "source": "https://github.com/giellalt/lang-kpv/blob/10f9b3545db6f1766ca1598102d6c526a8c2538d/src/fst/transcriptions/transcriptor-numbers-digit2text.lexc",
@@ -14,7 +41,7 @@
         "tens": "kv:70/80/90 append дас to unit stem,20..60 lexical tens;udm uses listed lexical tens.",
         "hundreds": "kv:hundred coefficient joined to сё;udm:coefficient separated from сю;one omitted.",
         "thousands": "сюрс,one omitted;higher coefficient uses ordinary cardinal group;space before remainder.",
-        "excluded": "Million/billion spellings or scales not enabled in this pass."
+        "excluded": "Trillion/new sign/zero/semantic grammar excluded. Million uniformly uses native teacher form; computational milyon/milyun variants remain provenance,not coefficient allomorphs."
       }
     },
     "udm": {
@@ -28,9 +55,9 @@
         "tens": "kv:70/80/90 append дас to unit stem,20..60 lexical tens;udm uses listed lexical tens.",
         "hundreds": "kv:hundred coefficient joined to сё;udm:coefficient separated from сю;one omitted.",
         "thousands": "сюрс,one omitted;higher coefficient uses ordinary cardinal group;space before remainder.",
-        "excluded": "Million/billion spellings or scales not enabled in this pass."
+        "excluded": "Trillion1e12+, signs/fractions/semanticnoun/case grammar not admitted by this ordinary family."
       },
-      "rangeReason": "0..999999: retained group composer;1962 Grammar sections64/72 inspected as OCR with lexical normalization limited to established thousand/one;2018 unfinished university teaching draft constituent-order rule. Million+ held.",
+      "rangeReason": "0..999999999999: old lower0..999999 retained; own million/billion ordinary coefficient/head/zero-gap composition follows udm-ordinary-whole-facts.json. Earlier narrower extension records remain historical.",
       "tenThousandsPrimaryExtension": {
         "directSource": "https://dict.fu-lab.ru/term?tid=138103",
         "original": "2008Udmurt-Russiandictionary,Kirillovaeditor,RASUdmurtInstitute",
@@ -74,6 +101,11 @@
         "algorithmOrLexemesChanged": false,
         "noNewDownloadAuthorization": true,
         "nativePronunciationAccepted": false
+      },
+      "wholeScales20261104": {
+        "unsignedMax": 999999999999,
+        "facts": "udm-ordinary-whole-facts.json",
+        "scope": "Own ordinary Cyrillic named-scale composition; bare q1 high heads inferred from own thousand/million policy. No new sign/semantic grammar or native acceptance."
       }
     },
     "mhr": {
@@ -397,7 +429,7 @@
       "sourceFileNotice": "!Distributed under the terms of the GNU General Public License version 2\n! or any later version.\n! Iterations are marked with the Cyrillic _х_",
       "rootLicenseObserved": "LGPL3 root LICENSE does not silently replace individual GPL file notices. FST code/graph is not bundled.",
       "zero": "Existing separately sourced digit table retained;no FST zero fabricated.",
-      "scope": "Unsigned0..9999;retained0..999 composition,independent and combining thousand forms fromAasmae2015 printed38-39;only one-digit thousand coefficients enabled;10000+held.",
+      "scope": "Current Erzya ordinary0..999999999, selected Aasmae2015 thousand alternative and permitted plural million noun; old0..10000 retained. See myv-ordinary-million-facts.json. Earlier thousand-extension subrecord is historical lower-range evidence, not the current cap.",
       "historicalLowerOnlyScope": "Bound below1000;ordinary untagged cardinal branches only. Preserve source-specific teen/twenty forms and hundred plural stems. Thousand/scale spacing and agreement remain unenabled research gaps;no deprecatedUse/NG forms copied.",
       "thousandsPrimaryExtension": {
         "language": "myv",
@@ -444,6 +476,12 @@
           0,
           9999
         ]
+      },
+      "sonataErzyaFamily20261105": {
+        "unsignedMin": 0,
+        "unsignedMax": 999999999,
+        "facts": "myv-ordinary-million-facts.json",
+        "scope": "Independent selective Erzya ordinary family; preserve old0..10000, including exact10k inside remainders. New thousand tails choose permitted tezyen, million q>1 allowed plural milliont. No signs/cases/semantic-cap/native/model acceptance."
       }
     }
   },
@@ -483,5 +521,22 @@
     ]
   },
   "primaryOverrideSummary": "Mhr:choose primary handbook independent1form,short coefficients and separated scale word;HillMari:primaryorthographyrules71/73joinedhundreds.905testedcase differences do not mean905independentbugs.",
-  "historicalRangeBeforeMariHigherScales": "Unsignedkv/mhr0..999999,udm0..999999,mrj0..999999,mdf0..999999,myv0..9999;Cyrillic only. Existing verifiedzero and explicit digit tables unchanged. No signs/decimals/ordinals added."
+  "historicalRangeBeforeMariHigherScales": "Unsignedkv/mhr0..999999,udm0..999999,mrj0..999999,mdf0..999999,myv0..9999;Cyrillic only. Existing verifiedzero and explicit digit tables unchanged. No signs/decimals/ordinals added.",
+  "komiOrdinary20261105": {
+    "bounds": {
+      "kv": [
+        0,
+        999999999999
+      ],
+      "xal": [
+        1,
+        999999999
+      ]
+    },
+    "facts": {
+      "kv": "komi-ordinary-whole-facts.json",
+      "xal": "kalmyk-ordinary-million-facts.json"
+    },
+    "scope": "Own Komi-Zyrian formal-space named scales plus independently qualified sealed Kalmyk practical million register. Preserve all old lower/digit/zero/sign/script/semantic policies. Productive inference,not pervalue/native/model proof."
+  }
 }

@@ -1,0 +1,35 @@
+{
+  "language": "mdf",
+  "ordinaryUnsigned": [
+    0,
+    999999999
+  ],
+  "exclusiveUpper": 1000000000,
+  "primarySources": [
+    {
+      "url": "https://ru.scribd.com/document/455525395/russko-mokshanskij-slovar-poljakov-o-e-doc-pdf",
+      "identity": "O.E.Polyakov, Russian-Moksha phrasebook, second expanded edition, Mordovian Book Publishing, Saransk1993, ISBN5-7595-0822-9",
+      "ownerRead": "Actual public authored title/imprint40..61 and complete cardinal inventory4054..4128, printed99–100. Parsed text, not new facsimile or raw-PDF checksum.",
+      "direct": "Bare million and two-million plural миллиотт; ten-thousand plural versus twenty/hundred-thousand singular. Preserve old selected stress-free lexical variants, not source OCR/pedagogical e/yo replacements."
+    },
+    {
+      "url": "https://kirj.ee/wp-content/plugins/kirj/pub/ling-2021-4-277-302_20260122182818.pdf",
+      "identity": "Irina Khomchenkova and Polina Pleshak, Russian Numerals in Moksha and Hill Mari, Linguistica Uralica57(4),2021,277–302, DOI10.3176/lu.2021.4.03, CC BY4.0",
+      "ownerRead": "Actual identity/imprint and section2.1.1 through printed282/PDF5; explicit10-and-smaller versus larger-than10 noun agreement285..300. General Moksha rule, not Russian last-digit agreement.",
+      "qualification": "Later summary below10 is imprecise; preceding inclusive10 and Polyakov ten-thousand plural corroboration determine threshold. Definiteness, possession and dependents can alter noun marking, outside bare counting."
+    }
+  ],
+  "construction": [
+    "Old exact1m and2m branches stay unchanged. Other values split into coefficient1..999 and remainder0..999999.",
+    "q1 bare миллион; q2..10 unchanged higher-scale group plus миллиотт; q11..999 unchanged higher-scale group plus миллион. No modulo10 Russian rule or Erzya transfer.",
+    "Append one space plus untouched old whole below-million cardinal for a nonzero remainder; skip zero groups, no conjunction.",
+    "Coefficient uses existing higher=True ninety вейхксогемонь; remainder retains old whole-cardinal context variants, including standalone90 вейксогемонь. No global respelling."
+  ],
+  "inference": "General default noun agreement applied to the directly attested million noun and productive coefficients; descending remainder/zero omission inferred from established hundred/thousand counting, not literal million-remainder quotations or native editorial approval.",
+  "excluded": [
+    ">=1e9: standalone milliard is attested but its plural morphology is not admitted.",
+    "No zero, negativezero, sign, decimal, identifier or arithmetic policy changes.",
+    "No date/time/currency/unit/percent/duration/ordinal or First semantic cap promotion.",
+    "No Giella FST/code import, native/model/helper/audio/live/package acceptance."
+  ]
+}

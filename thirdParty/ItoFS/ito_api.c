@@ -1,7 +1,6 @@
 #define _CRT_SECURE_NO_WARNINGS
-#define main itofs_runner_unused_main
+#define ITO_MANAGED_FRONTEND
 #include "main.c"
-#undef main
 
 #ifdef _WIN32
 #define ITO_API __declspec(dllexport)
@@ -18,15 +17,6 @@ typedef struct {
     int16_t *pcm;
     int pcm_capacity;
 } ito_handle_t;
-
-static char s_espeak_parent_storage[4096] = ".";
-
-ITO_API void ito_set_espeak_data_parent(const char *path) {
-    const char *source = (path && *path) ? path : ".";
-    strncpy(s_espeak_parent_storage, source, sizeof(s_espeak_parent_storage) - 1);
-    s_espeak_parent_storage[sizeof(s_espeak_parent_storage) - 1] = '\0';
-    s_espeak_data_parent = s_espeak_parent_storage;
-}
 
 ITO_API void *ito_create(const char *model_path, int chunk_frames, int activation_bits) {
     ito_handle_t *handle = (ito_handle_t *)calloc(1, sizeof(*handle));
@@ -76,11 +66,13 @@ ITO_API int ito_sample_rate(void *opaque) {
     return handle && handle->model.sr > 0 ? handle->model.sr : DEFAULT_SR;
 }
 
-ITO_API int ito_begin_text(void *opaque, const char *text, uint32_t seed) {
+/* Sonata owns the shared eSpeak frontend. Keep the model's original IPA/token
+ * mapping here, without importing, initializing or terminating another eSpeak. */
+ITO_API int ito_begin_phonemes(void *opaque, const char *phonemes, uint32_t seed) {
     ito_handle_t *handle = (ito_handle_t *)opaque;
     int tokens[MAX_TOKENS];
-    if (!handle || !text) return -1;
-    int count = text_to_tokens_espeak(text, tokens, MAX_TOKENS, 1);
+    if (!handle || !phonemes) return -1;
+    int count = phonemes_to_ids_c(phonemes, tokens, MAX_TOKENS);
     if (count <= 0 || count > MAX_TOKENS) return -2;
     return itofs_begin(&handle->context, tokens, count, 0, seed);
 }

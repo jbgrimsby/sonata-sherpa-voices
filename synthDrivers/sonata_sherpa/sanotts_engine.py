@@ -1,11 +1,12 @@
 """Small NumPy-only sanoTTS voice host for Sonata's helper process."""
 
-import ctypes
 import json
 import os
 from pathlib import Path
 import re
 import unicodedata
+
+from espeak_runtime import EspeakClient
 
 import numpy as np
 from sanotts import Synthesizer, frontend, piper_g2p
@@ -31,7 +32,6 @@ class SanoTTSEngine:
         )
         self.sample_rate = int(self._synth.sample_rate)
         self._espeak = None
-        self._dll_directory = None
 
         # English, Indonesian, Vietnamese, and Chinese have lightweight native
         # front ends. Other PiperLite voices use NVDA's existing eSpeak NG
@@ -46,64 +46,16 @@ class SanoTTSEngine:
                 self._initialize_espeak(espeak_dll, espeak_data_parent)
 
     def _initialize_espeak(self, dll_path, data_parent):
-        dll_path = Path(dll_path) if dll_path else None
-        data_parent = Path(data_parent) if data_parent else None
-        if dll_path is None or not dll_path.is_file():
-            raise RuntimeError("NVDA's eSpeak engine is unavailable")
-        if data_parent is None or not (data_parent / "espeak-ng-data").is_dir():
-            raise RuntimeError("NVDA's eSpeak language data is unavailable")
-        self._dll_directory = os.add_dll_directory(os.fspath(dll_path.parent))
-        library = ctypes.CDLL(os.fspath(dll_path))
-        library.espeak_Initialize.argtypes = (
-            ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_int
+        if dll_path is None or data_parent is None:
+            raise RuntimeError("The paired eSpeak DLL and language data are unavailable")
+        self._espeak = EspeakClient(
+            dll_path, data_parent, self._synth.phoneme_table.espeak_voice, fallback=True
         )
-        library.espeak_Initialize.restype = ctypes.c_int
-        library.espeak_SetVoiceByName.argtypes = (ctypes.c_char_p,)
-        library.espeak_SetVoiceByName.restype = ctypes.c_int
-        library.espeak_TextToPhonemes.argtypes = (
-            ctypes.POINTER(ctypes.c_void_p), ctypes.c_int, ctypes.c_int
-        )
-        library.espeak_TextToPhonemes.restype = ctypes.c_char_p
-        library.espeak_Terminate.argtypes = ()
-        library.espeak_Terminate.restype = ctypes.c_int
-        rate = library.espeak_Initialize(
-            _AUDIO_OUTPUT_SYNCHRONOUS,
-            300,
-            os.fsencode(data_parent),
-            _INITIALIZE_DONT_EXIT,
-        )
-        if rate <= 0:
-            self._dll_directory.close()
-            self._dll_directory = None
-            raise RuntimeError(f"eSpeak initialization failed with code {rate}")
-        voice = self._synth.phoneme_table.espeak_voice.replace("_", "-").casefold()
-        result = library.espeak_SetVoiceByName(voice.encode("utf-8"))
-        if result != 0 and "-" in voice:
-            result = library.espeak_SetVoiceByName(
-                voice.split("-", 1)[0].encode("utf-8")
-            )
-        if result != 0:
-            library.espeak_Terminate()
-            self._dll_directory.close()
-            self._dll_directory = None
-            raise RuntimeError(f"eSpeak has no voice for {voice}")
-        self._espeak = library
 
     def _phonemize_espeak_chunk(self, text):
-        encoded = str(text).strip().encode("utf-8") + b"\0"
-        storage = ctypes.create_string_buffer(encoded)
-        pointer = ctypes.c_void_p(ctypes.addressof(storage))
-        parts = []
-        while pointer.value:
-            result = self._espeak.espeak_TextToPhonemes(
-                ctypes.byref(pointer), _CHARS_UTF8, _PHONEMES_IPA_WITH_TIES
-            )
-            if not result:
-                break
-            part = result.decode("utf-8").rstrip()
-            if part:
-                parts.append(part)
-        return " ".join(parts)
+        return " ".join(part.rstrip() for part in self._espeak.phonemes(
+            str(text).strip(), _PHONEMES_IPA_WITH_TIES
+        ) if part.rstrip())
 
     def _native_espeak_ids(self, text):
         # phonemizer-fork hides punctuation from eSpeak and restores it after
@@ -141,12 +93,8 @@ class SanoTTSEngine:
         return (np.clip(audio, -1.0, 1.0) * 32767.0).astype("<i2").tobytes()
 
     def close(self):
-        if self._espeak is not None:
-            try:
-                self._espeak.espeak_Terminate()
-            finally:
-                self._espeak = None
-        if self._dll_directory is not None:
-            self._dll_directory.close()
-            self._dll_directory = None
+        client = getattr(self, "_espeak", None)
+        if client is not None:
+            client.close()
+            self._espeak = None
         self._synth = None

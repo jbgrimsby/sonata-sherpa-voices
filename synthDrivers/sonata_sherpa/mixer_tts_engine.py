@@ -4,9 +4,10 @@
 
 """Native helper engine for embedded-vocoder Mixer-TTS ONNX voices."""
 
-import ctypes
 import os
 from pathlib import Path
+
+from espeak_runtime import EspeakClient
 
 import numpy as np
 import onnxruntime as ort
@@ -51,53 +52,21 @@ class MixerTTSEngine:
         self.sample_rate = int(metadata.get("sample_rate") or config.get("sample_rate") or 22050)
         self.language = str(metadata.get("phonemizer_language") or config.get("lang") or "en-us")
 
-        self._dll_directory = os.add_dll_directory(os.fspath(Path(espeak_dll).parent))
-        self._espeak = ctypes.CDLL(os.fspath(espeak_dll))
-        self._espeak.espeak_Initialize.argtypes = (ctypes.c_int, ctypes.c_int, ctypes.c_char_p, ctypes.c_int)
-        self._espeak.espeak_Initialize.restype = ctypes.c_int
-        self._espeak.espeak_SetVoiceByName.argtypes = (ctypes.c_char_p,)
-        self._espeak.espeak_SetVoiceByName.restype = ctypes.c_int
-        self._espeak.espeak_TextToPhonemes.argtypes = (
-            ctypes.POINTER(ctypes.c_void_p), ctypes.c_int, ctypes.c_int
-        )
-        self._espeak.espeak_TextToPhonemes.restype = ctypes.c_char_p
-        self._espeak.espeak_Terminate.argtypes = ()
-        self._espeak.espeak_Terminate.restype = ctypes.c_int
-        rate = self._espeak.espeak_Initialize(
-            _AUDIO_OUTPUT_SYNCHRONOUS, 300, os.fsencode(espeak_data_parent), _INITIALIZE_DONT_EXIT
-        )
-        if rate <= 0:
-            raise RuntimeError(f"eSpeak initialization failed with code {rate}")
-        if self._espeak.espeak_SetVoiceByName(self.language.encode("utf-8")) != 0:
-            raise RuntimeError(f"eSpeak has no voice for {self.language}")
+        self._espeak = EspeakClient(espeak_dll, espeak_data_parent, self.language)
 
     def close(self):
         if self._split_engine is not None:
             self._split_engine = None
             return
-        espeak = getattr(self, "_espeak", None)
-        if espeak is not None:
-            try:
-                espeak.espeak_Terminate()
-            finally:
-                self._espeak = None
-        directory = getattr(self, "_dll_directory", None)
-        if directory is not None:
-            directory.close()
-            self._dll_directory = None
+        client = getattr(self, "_espeak", None)
+        if client is not None:
+            client.close()
+            self._espeak = None
 
     def _phonemize(self, text):
-        encoded = str(text).encode("utf-8", errors="ignore") + b"\0"
-        buffer = ctypes.create_string_buffer(encoded)
-        pointer = ctypes.c_void_p(ctypes.addressof(buffer))
-        parts = []
-        while pointer.value:
-            result = self._espeak.espeak_TextToPhonemes(
-                ctypes.byref(pointer), _CHARS_UTF8, _IPA | _SEPARATOR
-            )
-            if not result:
-                break
-            parts.append(result.decode("utf-8").replace("|", ""))
+        parts = [part.replace("|", "") for part in self._espeak.phonemes(
+            text, _IPA | _SEPARATOR, errors="ignore"
+        )]
         return " ".join(part.strip() for part in parts if part.strip())
 
     def generate(self, text, speaker=0):

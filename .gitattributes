@@ -1,15 +1,81 @@
 .gitignore export-ignore
+tests/test_same_voice_ahead.py export-ignore
+tools/prepare_kitten2_integration.py export-ignore
+tools/vendor_kitten2_japanese.py export-ignore
+tools/qa_kitten2_driver.py export-ignore
+tools/document_kitten2.py export-ignore
+tests/test_kitten2.py export-ignore
+tools/prepare_piper_kitten_20261114.py export-ignore
+tools/benchmark_kitten2_20261114.py export-ignore
+tools/kitten2_comparison_labels.ps1 export-ignore
+tools/make_kitten2_comparison.py export-ignore
+tools/verify_piper_repairs.py export-ignore
+tools/piper_repair_asr.py export-ignore
+tests/test_prepare_piper_kitten_20261114.py export-ignore
 # Preserve the pinned upstream wheel bytes, including its original line endings.
 libs/_sonata_truststore/** -text
+# Preserve the pinned Africa G2P upstream files byte for byte.
+libs/africa_g2p/** -text
+# Optional source parts and their verification manifest are byte-pinned data.
+resources/pocket_source_shards/*.gz -text
+resources/pocket_speaker_catalog/*.gz -text
+resources/pocket_fastdec/*.safetensors -text
+resources/pocket_fastdec/*.onnx -text
+resources/pocket_fixed_digits/**/*.wav -text
+resources/pocket_africa_starters/*.npy -text
+resources/africa_codeswitch/*.gz -text
+libs/_sonata_zstandard/*.pyd -text
+libs/_sonata_zstandard/LICENSE-*.txt -text whitespace=-trailing-space
+tools/prepare_pocket_zstd.py export-ignore
+tools/expand_pocket_catalog_20261113.py export-ignore
+tools/finalize_pocket_catalog_gaps_20261113.py export-ignore
+tools/pocket_parquet_original.py export-ignore
+tests/test_pocket_catalog_gap_tools.py export-ignore
+tests/test_pocket_zstd.py export-ignore
+tools/prepare_africa_codeswitch.py export-ignore
+tools/qa_africa_codeswitch.py export-ignore
+tests/test_africa_codeswitch.py export-ignore
+resources/pocket_fixed_digits/**/CC-BY*.txt -text whitespace=-trailing-space
+tools/qa_wolof_fixed_driver.py export-ignore
+tools/stage_wolof_digit_resources.py export-ignore
+resources/pocket_fastdec/MODEL-CARD.md -text whitespace=-trailing-space
+resources/pocket_fastdec/NOTICES.txt -text whitespace=-trailing-space
+thirdParty/PocketTTS-rust/rust/vendor/ptts/LICENSE-* -text whitespace=-trailing-space
+resources/pocket_speaker_catalog/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+resources/pocket_source_shards/manifest.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+# Preserve original upstream legal whitespace in the consolidated notices.
+resources/licenses/bundled-python-LICENSES.txt -text whitespace=-trailing-space
+# Preserve Microsoft's extracted licence text, including upstream whitespace.
+libs/sonata_licenses/msvc-runtime-2015-2022.txt -text whitespace=-trailing-space
 .gitattributes export-ignore
 AGENTS.md export-ignore
 RELEASE_NOTES.md export-ignore
 CHANGELOG.md export-ignore
 ROADMAP.md export-ignore
 build-release.ps1 export-ignore
+build-state.json export-ignore
 validate-package.ps1 export-ignore
 release-required-files.txt export-ignore
 validation-records export-ignore
+validation-records/ninada-20261110/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+validation-records/pocket-fastdec-20261110/*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
+tools/fastdec-native-assessment.patch -text whitespace=-trailing-space
+tools/export_fastdec_onnx.py export-ignore
+tools/benchmark_fastdec_big.py export-ignore
+tools/finish_fastdec_big.py export-ignore
+tools/fastdec_big_labels.ps1 export-ignore
+tools/export_small_hybrid_onnx.py export-ignore
+tools/benchmark_small_hybrid_onnx.py export-ignore
+tools/finish_small_hybrid_onnx.py export-ignore
+tools/small_hybrid_labels.ps1 export-ignore
+tools/fastdec_safe_quant.rs export-ignore
+tools/finish_fastdec_combined.py export-ignore
+tools/fastdec_combined_labels.ps1 export-ignore
+tools/fastdec-combined-runtime.patch export-ignore
+tools/fastdec-combined-ptts.patch export-ignore
+tools/fastdec-combined-runtime.patch -text whitespace=-trailing-space
+tools/fastdec-combined-ptts.patch -text whitespace=-trailing-space
+validation-records/pocket-fastdec-20261110/*.jsonl -text whitespace=trailing-space,space-before-tab,cr-at-eol
 validation-records/catalog-audit-20261023/boundary120-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 validation-records/catalog-audit-20261023/input121-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
 validation-records/catalog-audit-20261023/audit119-*.json -text whitespace=trailing-space,space-before-tab,cr-at-eol
@@ -22,6 +88,14 @@ synthDrivers/sonata_sherpa/_spokenWords/unicode_rbnf/rbnf/cv.xml text eol=lf
 # Release packages contain runtime and user documentation,not private developer evidence.
 tests export-ignore
 /tools export-ignore
+tools/stage_fastdec_standard.py export-ignore
+tools/finish_fastdec_standard.py export-ignore
+tools/stage_april_rust_q8.py export-ignore
+tools/benchmark_april_rust_q8.py export-ignore
+tools/finish_april_rust_q8.py export-ignore
+tools/april_rust_labels.ps1 export-ignore
+validation-records/pocket-fastdec-20261110/april-rust-*.json* export-ignore
+validation-records/pocket-fastdec-20261110/standard-*.json export-ignore
 /diagnostics export-ignore
 reference export-ignore
 doc/dev export-ignore
@@ -34,8 +108,15 @@ SANOTTS_RETEST_*.md export-ignore
 
 synthDrivers/sonata_sherpa/_spokenWords/unicode_rbnf/cldr-2026-ta/ta-upstream.xml text eol=lf
 
-# pocketVoices contains the four explicitly approved production starter banks.
-# Experimental banks/recordings must never be added to this release directory.
+# Public catalog duplicates are download-only. Existing gated originals and
+# non-catalog Sonata starters keep their approved bundled delivery.
+/resources/pocket_starters/*.npy export-ignore
+/resources/pocket_starters/cosette.npy -export-ignore
+/resources/pocket_starters/jean.npy -export-ignore
+/resources/pocket_starters/giovanni.npy -export-ignore
+/resources/pocket_starters/juergen.npy -export-ignore
+/resources/pocket_starters/lola.npy -export-ignore
+/resources/pocket_language_references/estelle.wav export-ignore
 thirdParty/PocketTTS-rust export-ignore
 thirdParty/SteerTTS export-ignore
 thirdParty/Phonon export-ignore

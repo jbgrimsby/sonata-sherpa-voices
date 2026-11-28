@@ -16,7 +16,7 @@ import numpy as np
 import onnxruntime as ort
 from unidecode import unidecode
 
-from _piper_frontends.phonemize_espeak import EspeakPhonemizer, ESPEAK_LOCK
+from _piper_frontends.phonemize_espeak import EspeakPhonemizer
 from piper_frontend_engine import _asset
 from piper_hebrew_engine import _session_options, text_chunks
 
@@ -64,10 +64,7 @@ class VaniqEngine:
         text = unidecode(text).lower()
         for pattern, replacement in ABBREVIATIONS:
             text = pattern.sub(replacement, text)
-        with ESPEAK_LOCK:
-            dll = self.phonemizer._dll
-            if dll.espeak_SetVoiceByName(b'en-us') != 0:
-                raise RuntimeError('Vaniq needs the en-us eSpeak voice')
+        with self.phonemizer.operation('en-us') as dll:
             function = dll.espeak_TextToPhonemes
             function.argtypes = (ctypes.POINTER(ctypes.c_void_p), ctypes.c_int, ctypes.c_int)
             function.restype = ctypes.c_char_p

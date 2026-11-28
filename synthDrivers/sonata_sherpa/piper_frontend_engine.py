@@ -46,7 +46,7 @@ class PiperFrontendEngine:
         model = _asset(root, config, "model")
         model_config = json.loads(_asset(root, config, "model_config").read_text(encoding="utf-8"))
         self.kind = model_config.get("phoneme_type")
-        if self.kind not in ("text", "espeak", "japanese", "thai", "lithuanian") or self.kind != config.get("phoneme_type"):
+        if self.kind not in ("text", "espeak", "japanese", "thai", "lithuanian", "pinyin") or self.kind != config.get("phoneme_type"):
             raise ValueError("Piper frontend does not match this voice")
         self.id_map = model_config["phoneme_id_map"]
         if any(self.id_map.get(k) != [v] for k,v in (("_",0),("^",1),("$",2))):
@@ -71,7 +71,13 @@ class PiperFrontendEngine:
                 raise ValueError("Unsafe Piper frontend manifest")
             _verified(assets/name, expected)
         with _FRONTEND_LOCK:
-            if self.kind == "japanese":
+            if self.kind == "pinyin":
+                runtime = str(assets/"runtime")
+                if runtime not in sys.path:
+                    sys.path.insert(0, runtime)
+                from _piper_frontends.phonemize_chinese import ChinesePhonemizer
+                self.phonemizer = ChinesePhonemizer(assets)
+            elif self.kind == "japanese":
                 from _piper_frontends.phonemize_japanese import JapanesePhonemizer
                 runtime = str(assets/"runtime")
                 if runtime not in sys.path:
@@ -127,7 +133,10 @@ class PiperFrontendEngine:
             if cancelled():
                 return
             with _FRONTEND_LOCK:
-                phoneme_chunks = self._phonemes(chunk)
+                phoneme_chunks = (self.phonemizer.phonemize(chunk, cancel_check=cancelled)
+                                  if self.kind == "pinyin" else self._phonemes(chunk))
+            if cancelled():
+                return
             if not phoneme_chunks and any(ch.isalpha() for ch in chunk):
                 raise ValueError("Piper frontend produced no phonemes for spoken text")
             for phonemes in phoneme_chunks:
@@ -135,7 +144,11 @@ class PiperFrontendEngine:
                     return
                 if any(p not in self.id_map for p in phonemes):
                     raise ValueError("Piper frontend emitted a phoneme outside its model vocabulary")
-                ids = phonemes_to_ids(phonemes, self.id_map)
+                if self.kind == "pinyin":
+                    from _piper_frontends.phonemize_chinese import phonemes_to_ids as chinese_ids
+                    ids = chinese_ids(phonemes, self.id_map)
+                else:
+                    ids = phonemes_to_ids(phonemes, self.id_map)
                 feed = {"input": np.asarray([ids], dtype=np.int64), "input_lengths": np.asarray([len(ids)], dtype=np.int64), "scales": self.scales}
                 if "sid" in self.input_names:
                     feed["sid"] = np.asarray([selected], dtype=np.int64)

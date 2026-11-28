@@ -96,6 +96,8 @@ class Num2Word_AM(lang_EU.Num2Word_EU):
             return '%s %s' % (ltext, rtext), lnum + rnum
         elif lnum >= 100 > rnum:
             return '%s %s' % (ltext, rtext), lnum + rnum
+        elif lnum > rnum >= 100:
+            return '%s %s' % (ltext, rtext), lnum + rnum
         elif rnum > lnum:
             return '%s %s' % (ltext, rtext), lnum * rnum
 

@@ -25,16 +25,17 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
-<p id="translation-review-status">Fordításellenőrzés: a korábbi holland és török hozzájárulások megőrzik az anyanyelvi ellenőrzésért járó elismerést. A 2026.3 dokumentáció új részei eszközös segítséggel készültek, anyanyelvi ellenőrzésük még nem történt meg. Más nem angol kézikönyvek továbbra is bétaverziós fordítások; eltéréskor az angol útmutató az irányadó.</p>
-<p id="multilingual-update">Többnyelvű frissítés: tamil/kannada összetételek, biztonságos időbeli átadás és kifejezett angol A-kiejtés. <a href="../en/multilingual-driver-update.html">Többnyelvű változások, lefedettségi korlátok és visszaállítás (angolul)</a></p>
-<p id="silero-character-number-coverage">A Silero karakter- és számlefedettsége: szokatlan betűknél forrásokkal alátámasztott leírások helyettesíthetik az eredeti idegen hangokat vagy szokásos betűneveket. A szibériai tatár és cahur anyanyelvi nulla szavai még nem ellenőrzöttek. Csak ezen adatok hiányában olvassa a nullát tartalmazó számot telepített angol hang vagy átmenetileg eSpeak; a környező anyanyelvi szöveg és kiválasztott hang megmarad. Az ellenőrzött anyanyelvi számjegyadatok elsőbbséget élveznek. Automatizált beszéd- és felismeréstesztek nem jelentenek anyanyelvi kiejtésjóváhagyást.</p>
+
 
 <main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>Felhasználói útmutató</h2>
 <p><strong>Az elhunyt Raquel Vega emlékére. Nagyon hiányzol.</strong></p>
+<p><strong>Fejlesztői kiadás:</strong> Ez az útmutató a 2026.4-hez készülő, elfogadott változásokat ismerteti. A közzétett verzió 2026.3; az alábbi funkciók egy része abban még nincs benne. Az eltérések: <a href="#whats-new-2026-4">Újdonságok a 2026.4-ben</a>.</p>
+<p id="translation-review-status"><strong>Fordításellenőrzés:</strong> A korábbi holland és török anyanyelvi ellenőrzés elismerése megmarad. Ezek a legújabb dokumentációs módosítások fordítást és ügynöki ellenőrzést kaptak, nem anyanyelvi ellenőrzést. Eltérés esetén az angol az irányadó.</p>
 <p>Üdvözöljük a Sonata Sherpa Voices-be. Ez a kiegészítő a NVDA felhasználóknak széles körű hangokat kínál, amelyek a saját számítógépükön futnak, a mindennapi képernyőolvasó használatához alkalmas gyors hangoktól a folyamatos olvasáshoz való magasabb minőségű hangokig.</p>
 <p>A Sonata tartalmaz egy hozzáférhető modellmenedzseret, egy Pocket hangmenedzseret, független sebesség- és hanghangellenőrzést, automatikus nyelvváltást és egy külön beszédsegítőt, amelyet a NVDA reakcióhoz képest terveztek.</p>
+
 <p>Miután egy modellt letöltöttek, minden beszédet helyileg generálnak, és nem igényel internetkapcsolatot.</p>
 <h2>Feltételek</h2>
 <ul>
@@ -45,6 +46,7 @@ li { margin: .3rem 0; }
 </ul>
 <p>A gyorsabb vagy kisebb modellek általában jobbak a billentyűzet ekójához, a párbeszéd-navigációhoz és más interaktív képernyőolvasó munkához. A nagyobb modellek jobban hangzik, de hosszabb ideig tartanak a beszédhez, különösen egy idősebb processzoron.</p>
 <p>Ez az add-on egy régebbi számítógépen fejlesztett és tesztelt. Még abban a rendszerben is a nagyobb modellek, mint a Pocket elég reagáltak a mindennapi NVDA használatra. A teljesítmény a számítógép és a hangtól függően változik, ezért próbálja ki azokat a modelleket, amelyek érdekelnek, ahelyett, hogy azt feltételezi, hogy egy nagyobb modell túl lassú lesz.</p>
+<p id="cpu-runtime-compatibility">A Phonon és a Pocket Small/Very small automatikusan a processzornak megfelelő optimalizált vagy alap x64 futtatókörnyezetet választja. Nem kell modellt újra letölteni vagy hangot újraklónozni; a sebesség a számítógéptől függ.</p>
 <h2>A kiegészítő telepítése</h2>
 <ol>
 <li>Nyisd ki! <code>.nvda-addon</code> csomag.</li>
@@ -67,10 +69,7 @@ li { margin: .3rem 0; }
 <li>Telepítse a kívánt további modelleket, majd válassza a Bezárás (Close) gombot.</li>
 <li>Ha a hangváltozások újraindításra szükségesek, a Sonata megkérdezi, hogy a NVDA-t újraindítanod kell-e. Válassza a Igenet, hogy az új modelleket azonnal elérhetővé tegye.</li>
 </ol>
-<p>A rendelkezésre álló modellek listája arról szól, hogy hány modell jelenik meg, és a katalógusban a teljes szám. Minden sor tartalmazza a modell nevét, a nyelvet, a modellcsaládot, a minőséget, a hangszórók számát és a telepítési állapotot.</p>
-<section id="hosted-models"><h3>Külön szolgáltatott Silero, Ito, STEER, SupraTTS és AuroraTTS modellek</h3><p>E modellek a hangkezelő szokásos letöltési funkcióival, Hugging Face-fiók nélkül telepíthetők. A katalógus a Sonata által GitHubon szolgáltatott verziózott modellfájlokat használja, és ellenőrzi az archívumot, valamint minden fájlt. A modellsúlyok külön töltődnek le, és soha nem részei a kiegészítőnek.</p><p>A STEER 200 rögzített angol hangot, az Ito külön férfi és női modelleket, a SupraTTS és az AuroraTTS egy-egy rögzített angol hangot kínál. Ezek nem biztosítanak hangklónozást. A Silero külön nyelvi bejegyzései szükség szerint közös akusztikai fájlokat használnak. A meglévő bemenetfeldolgozás, megszakítás és betöltött modellek választható memóriában tartása érvényes.</p><p>A modelleknek külön licenceik vannak. Letöltés vagy használat előtt ellenőrizze az egyes modellek Részleteit (Details); a letöltés a vonatkozó közleményeket is tartalmazza.</p></section>
-<section id="phonon-31m"><h3>Phonon 31M English</h3><p>A Phonon 31M English a Phonon családban érhető el. A nyilvános Q8 modell és egyetlen alapértelmezett hangja közvetlenül a hivatalos tárból töltődik le, fiók nélkül, méret- és ellenőrzőösszeg-vizsgálattal. A natív Rust-környezet a Sonata meglévő segédfolyamatán, szövegfeldolgozásán, megszakításán és választható modellmegtartásán keresztül továbbít hangot. Ez a Windows-változat x86-64-v3/AVX2 osztályú processzort igényel. Nem ad felhős klónozást vagy külön hozzáférés-korlátozott 40M modelleket, és nem helyettesíti a Pocket modelljeit vagy háttérrendszereit.</p></section>
-<section id="noa-hebrew"><h3>Noa Hebrew</h3><p>A Noa Hebrew a VITS / Piper alatt érhető el héberhez (Izrael). Az eredeti akusztikai modell és hozzá tartozó renikud kiejtési előfeldolgozó hivatalos tárakból töltődik le, fiók nélkül, méret- és ellenőrzőösszeg-vizsgálattal. Ez további héber hang, nem a SASPEECH helyettesítője; mindkettő megtartja eltérő kiejtési előfeldolgozóját. A Noa a meglévő szám- és karakterfeldolgozást, közbeékelt angol tartalékhangját, megszakítást és választható modellmegtartást használja. Az eredeti modell angol LJSpeech beszélője nem érhető el ebben a héber profilban. Az anyanyelvi kiejtés minőségét függetlenül még nem ellenőrizték.</p></section>
+<p>A rendelkezésre álló modellek listája arról szól, hogy hány modell jelenik meg, és a katalógusban a teljes szám. Minden sor tartalmazza a modell nevét, a nyelvet, a modellcsaládot, a minőséget, a beszélők számát és a telepítési állapotot.</p>
 <h3>A modell megtalálása</h3>
 <p>A letölthető hangok kategóriája három módja annak, hogy szűkítsük a katalógust:</p>
 <ul>
@@ -83,7 +82,7 @@ li { margin: .3rem 0; }
 <p>A támogatott Piper modellek online előzetes áttekintései rendelkezésre állnak.</p>
 <ol>
 <li>Válassza ki a Piper modellt.</li>
-<li>Ha több hangszóró van benne, válasszon hangszórót a hangszóró dobozból.</li>
+<li>Ha több beszélő van benne, válasszon beszélőt a Beszélő mezőből.</li>
 <li>Válassza ki <strong>Előzetes előnézet</strong>.</li>
 </ol>
 <p>A előképezés nem telepíti a modellt. Míg a előképezés játszik, ugyanaz a Alt+P parancs a előképezés megáll. Hallás közben más modellt választhat; nyomja meg egyszer a Alt+P-t, hogy megállítsa a jelenlegi előképezést, és ismét az új kiválasztás előképezéséhez. A gomb kikapcsolódik, amikor nem áll rendelkezésre kompatibilis előképezés.</p>
@@ -93,12 +92,23 @@ li { margin: .3rem 0; }
 <ul>
 <li>Használd a Tab és a Shift+Tab táblázatokat a vezérlések között. Használd a Control+Tab vagy a Control+Shift+Tab táblázatokat a beépített hangok és a letölthető hangok kategóriái között a párbeszéd bármely részéről.</li>
 <li>Használd a nyílkulcsokat a listákban és a kombinációs dobozokban.</li>
-<li>Használja az Alt plusz a bejelentett hozzáférési kulcsot, hogy elérje az olyan vezérlőprogramokat, mint a nyelv, a modellcsalád, a keresés, a frissítési katalógus, a telepítés, a le telepítés, a részletek, a hangszóró és a előnézet.</li>
+<li>Használja az Alt plusz a bejelentett hozzáférési kulcsot, hogy elérje az olyan vezérlőprogramokat, mint a nyelv, a modellcsalád, a keresés, a frissítési katalógus, a telepítés, a le telepítés, a részletek, a beszélő és a előnézet.</li>
 <li>Nyomja be a rendelkezésre álló modellre, hogy telepítse.</li>
 <li>Nyomja be a beépített modellre, hogy eltávolítsa.</li>
 <li>Az Escape billentyűvel zárja be a hangkezelőt.</li>
 </ul>
 <p>A telepítés vagy eltávolítás az alapértelmezett gomb a kiválasztott modell szerint.</p>
+<h3 id="warm-model-retention">Modellek készen tartása a váltáshoz</h3>
+<p>A modellek memóriában tartása opcionális, alapból ki van kapcsolva. A nemrég használt inaktív modelleket betöltve tartja, több memóriát használva a gyorsabb váltásért.</p>
+<ol>
+<li>Nyissa meg a <strong>Sonata Sherpa Voice Manager</strong> ablakot az NVDA Eszközök menüjéből.</li>
+<li>Válassza a <strong>Modellek memóriában tartása</strong> gombot a Bezárás mellett. Az angol párbeszédablakban Alt+W éri el.</li>
+<li>Jelölje be a <strong>Nem használt modellek memóriában tartása a gyorsabb váltáshoz</strong> lehetőséget.</li>
+<li>Állítsa be a <strong>Megtartandó inaktív modellek számát</strong>. Kezdetben 1; az aktív nem számít bele, így 1 az aktív mellett egy inaktívat enged.</li>
+<li>Válassza az OK-t. A beállítás mentődik és átkerül a segédfolyamatba; ha nem alkalmazható azonnal, a következő modellbetöltéskor lép életbe.</li>
+</ol>
+<p>A szám 1 és 16 közötti. Először a régebbi inaktív modellek szabadulnak fel. A rendelkezésre álló memóriához válasszon; a méretek nagyon eltérnek. Ez nem telepít modelleket, nem tartja mindet betöltve, és nem módosítja a Hang, Változat vagy Beszélő kiválasztását.</p>
+<p id="same-voice-preparation">Bekapcsolva a Sonata a sor következő nyelvi modelljét is előkészítheti, és a jelenlegi hang lejátszása alatt létrehozhat egy következő beszédszakaszt. A korlátokat az <a href="#language-switching">Automatikus nyelvváltás</a> rész ismerteti. A megőrzés kikapcsolása letiltja egy másik modell előkészítését, de a Sonata továbbra is előkészítheti a sor következő szakaszát ugyanazzal a hanggal. Ez a szokásos beszédre és a folyamatos felolvasásra is érvényes. Csak az NVDA által már átadott szöveg használható; az első szakasz vagy egy későbbi, még át nem adott közlés létrehozása ezért továbbra is késhet. Csak egy következő szakasz készül előre; megszakításkor a hangja elvész, az olvasási pozíció jelölői pedig nem lépnek előre.</p>
 <h2>A beszédmodell eltávolítása</h2>
 <p>A hangkezelő bármely kategóriájából eltávolíthat egy modellt.</p>
 <p>A telepített hangokból nyomja a Alt+V-t, hogy visszatérjen a telepített hangok listájához:</p>
@@ -125,20 +135,21 @@ li { margin: .3rem 0; }
 <li>Válassza ki <strong>Sonata Sherpa Voices</strong>.</li>
 <li>Válassza ki OK-t.</li>
 </ol>
-<p>Ezt követően a NVDA beszéd beállításaiból vagy a szintetizátor beállítási gyűrűjéből választhatja ki a modellt és a hangszórót.</p>
+<p>Ezt követően a NVDA beszéd beállításaiból vagy a szintetizátor beállítási gyűrűjéből választhatja ki a modellt és a beszélőt.</p>
 <h2>Felfogható a hang, a változat és a szóvivő</h2>
 <p>A NVDA vezérlésének kezelhetőségét lehetővé téve a Sonata csoportok kapcsolódó telepített modelljeit.</p>
 <ul>
-<li><strong>Hang</strong> kiválasztja egy modellcsaládot, mint például a Piper, Kokoro, Kitten, PocketTTS, Matcha, Melo, FastPitch, GlowTTS, Mixer-TTS, OptiSpeech, TinyTTS, Inflect vagy Supertonic.</li>
+<li id="voice-selection"><strong>Hang</strong> — Telepített hangcsoportot választ: a modelltől függően családot, nyelvet, felolvasót vagy generációt.</li>
 <li><strong>Változat</strong> kiválaszt egy adott nyelvet, modellverziót, minőségszintet, modelltípust vagy hangminőséget az adott családon belül.</li>
 <li>A Beszélő (Speaker) a kiválasztott változat egyik hangját választja ki. Pocket esetén ez a telepített és klónozott hangbankokat is tartalmazza.</li>
 </ul>
-<p>A pontos bejegyzések attól függnek, hogy mit telepítettek. A hangváltozás megváltoztathatja a rendelkezésre álló változatokat, a változatváltozás pedig megváltoztathatja a rendelkezésre álló hangszórókat.</p>
-<p id="pocket-english-sizes">A Pocket English egy modelltelepítés Big, Small (6.9M) és Very small (1.9M) változattal, közös telepített beszélőlistával. A klónozás egyszer használja a Big kódolóját; a Small és Very small szükség szerint előállítja és gyorsítótárazza saját kondicionáló adatait. A kisebb változatok x86-64-v3 processzort igényelnek. Visszaállítható beágyazás nélküli régi mentettállapot-bankot az eredeti felvételből újra kell építeni a kisebb változatokhoz; a Big továbbra is támogatja a mentett állapotot. Más Pocket katalógusbejegyzések külön hangválasztások, nem angol változatok.</p>
+<p>A pontos bejegyzések attól függnek, hogy mit telepítettek. A hangváltozás megváltoztathatja a rendelkezésre álló változatokat, a változatváltozás pedig megváltoztathatja a rendelkezésre álló beszélőket.</p>
+<p>A <strong>Pocket English</strong> öt változatot kínál egyetlen modell telepítésében, megosztva a telepített hangbankok listáját. A <strong>Big</strong> a szabvány áprilisi konverziót és az eredeti dekódert használja. A <strong>Big Fast</strong> az optimalizált áprilisi konverziónkat és az eredeti dekódert használja. A <strong>Big Very Fast</strong> ugyanazt az optimalizált konverziót használja a FastDec dekóderrel. A <strong>Small</strong> (6,9M) és a <strong>Very small</strong> (1,9M) is elérhető. Mindhárom Big választás az áprilisi generációt használja, nem pedig különböző angol ellenőrzőpontokat. A meglévő Big Fast kijelölések megtartják ezt az azonosságot és az eredeti dekódert; A Very Fast külön választás. A klónozás egyszer lefut; a kisebb változatok szükség esetén kompatibilis hangadatokat állítanak elő és gyorsítótáraznak. A natív futási idejük automatikusan kiválasztódik a processzor számára, megtartva az optimalizált verziót a megfelelő számítógépeken, és az alapvonal x64-es verzióját használva a régebbi támogatott processzorokon. A visszaállítható beágyazás nélküli örökölt mentett állapotú bankot az eredeti felvételről újra kell építeni, mielőtt a kisebb változatok használhatnák; mindhárom Big változat megtartja a mentett állapot támogatását. A többi Pocket katalógusbejegyzés külön hangválasztás, nem angol változat.</p>
+<p id="pocket-fastdec">Angol Big Very Fast, Small és Very small a gyorsabb FastDec audio dekódert használják. A Small a natív Q8 pontosságot is használja a memóriahasználat csökkentése érdekében; A Very small kvantálatlan marad. A Big és a Big Fast megtartja eredeti dekódereit. A két optimalizált Big opció megosztja a modellgrafikonjait, ahol a fájlrendszer támogatja a merev hivatkozásokat; egyébként helyi ellenőrzött másolatokat használnak. A kiegészítő frissítése telepíti vagy helyreállítja a szükséges dekóderfájlokat helyben: a változatlan modellfájlokat, felvételeket, hangbankokat és a mentett változatonkénti választásokat nem kell újra letölteni vagy létrehozni.</p>
 <p id="pocket-variant-bank-selection">Minden angol Pocket-változat saját hangbankját jegyzi meg az NVDA konfigurációs profiljában. Ez szándékos: ugyanaz a bank eltérően megbízható különböző változatokkal. Első használatkor mentett választás nélkül az aktuális kompatibilis bankot örökli; később visszatéréskor saját mentett bankját állítja vissza. A Beszélő vezérlővel módosítsa a választást; ugyanazt a hangot nem kell minden modellmérethez külön klónozni.</p>
-<p id="pocket-small-reliability">A Small és Very small megbízhatósága a hangbanktól függ, nem csak a modellmérettől. Egyes bankok jól működnek, mások szavakat hagyhatnak ki vagy ismételhetnek, váratlan akcentust vagy instabil beszédet okozhatnak. A Biggel működés nem garantálja a kisebb változatok eredményét; a felvételhossz önmagában nem jelzi a kompatibilitást. Hallgasson meg jellemző olvasást és navigációt minden bankkal és változattal. Megbízhatatlanság esetén próbáljon másik bankot vagy Biget. A kisebb változatok választhatók.</p>
+<p id="pocket-small-reliability"><strong>A Small és Very small megbízhatósága:</strong> A hangbanktól is függ, nem csak a mérettől. Egyes bankok jól működnek, mások szavakat hagyhatnak ki vagy ismételhetnek, váratlan akcentust vagy ingadozó beszédet adhatnak. A Biggel való működés nem garantálja ugyanezt a kicsikkel, és önmagában a felvételhossz nem jelzi a kompatibilitást. Hallgasson meg jellemző olvasást és navigációt mindegyik bankkal és változattal. Megbízhatatlanságnál próbáljon másik bankot vagy Biget, illetve Big Fastot. A kicsik továbbra is opcionálisak.</p>
 <p id="maintenance">Telepítéskor vagy frissítéskor a Sonata ellenőrzi a telepített katalógusmodellek módosult revízióit, szükséges összetevőverzióit és hiányzó kötelező fájljait. A szükséges frissítések a szokásos hangkezelőben jelennek meg. Az elutasított vagy sikertelen frissítések függőben maradnak; a letöltés nem tesz naprakésszé hiányos telepítést. A Pocket-bankok és forrásfelvételek megmaradnak; az előkészített cserék visszaállításhoz megtartják az előző modellt. Internet és elegendő szabad tárhely kell. A frissítések után indítsa újra az NVDA-t.</p>
-<p id="retention">Mindhárom angol méret telepítése nem tartja mindhármat memóriában. A meglévő modellmegtartási beállítás szabályozza a betöltve maradó inaktív modellek számát. A beszélőkondicionálás kísérőfájljai rejtett generált adatok, nem további beszélők; bank cseréje, átnevezése vagy törlése érvényteleníti vagy eltávolítja származtatott fájljait. A forrás-WAV-felvételek soha nem beszélőbejegyzések.</p>
+<p>Az összes angol változat telepítése nem tart meg minden változatot a memóriában. A meglévő melegmodell-megtartási beállítás szabályozza, hogy hány inaktív modell maradjon betöltve. A hangbank adaptálásához használt további fájlok rejtettek, automatikusan generált adatok, nem pedig extra hangok. A hangbank cseréje, átnevezése vagy törlése érvényteleníti vagy eltávolítja ezeket a származtatott fájlokat. A forrás WAV-felvételek soha nem jelennek meg telepített hangként.</p>
 <p id="prepare">Bekapcsolt modellmegtartásnál a Sonata az NVDA által már sorba állított beszédből előkészítheti a következő telepített nyelvi modellt. Ez a jelenlegi beszédgenerálás után, a pufferelt hang lejátszása közben indul, a meglévő tartalékszámot használja, nem változtatja a kiválasztott hangot vagy beszélőt, és soha nem tölt le modellt. A beállítás alapértelmezetten kikapcsolt. A váltás még késhet, ha a következő nyelv nem volt időben ismert; a megszakítás eldobja az elavult előkészítési eredményt, de a natív betöltőnek még időre lehet szüksége a befejezéshez.</p>
 <p id="lookahead">Alkalmas következő nyelvi szakasz beszédét a Sonata e lejátszás alatt is generálhatja a váltás megvárása helyett. Csak egy következő szakaszt generál előre; nem játssza le vagy jelenti be idő előtt. A jövőbeli hangnak rögzített memóriakorlátja van, megszakításkor eldobódik. Nagyobb szakaszok vagy túllépett pufferkorlát esetén szokásos igény szerinti generálás történik. Ez csökkentheti a váltás szintéziskésését, de nem távolítja el a hang meglévő csendjét és nem garantálja minden következő szakasz készenlétét.</p>
 <p id="indexes">A Folyamatos felolvasás kezdő pozíciójelzése a sorba állított beszéd kezdetén érkezik; más jelölők a meglévő beszéd-/modell-lejátszási határokat használják a teljes többnyelvű köteg végének megvárása helyett. Ez szándékosan megtartja a szövegcsoportosítást és előregenerálást. Egy összefűzött beszédblokkon belüli jelölők továbbra is a blokk végét várják; ez nem szavankénti vagy mintapontos követés.</p>
@@ -155,7 +166,7 @@ li { margin: .3rem 0; }
 <li>A hangsúly szabályozza a Sonata kimeneti szintjét.</li>
 </ul>
 <p>Ha a beszéd nehezen érthető, csökkentse az arányt, vagy kikapcsolja az arányt.</p>
-<h2>Automatikus nyelvváltás</h2>
+<h2 id="language-switching">Automatikus nyelvváltás</h2>
 <p>A Sonata támogatja a NVDA nyelvváltozási parancsokat a dokumentumokban, amikor a NVDA <strong>Automatikus nyelvváltás</strong> Az opció engedélyezett.</p>
 <p>Minden nyelvváltozás esetén a Sonata megpróbálja a következőket:</p>
 <ol>
@@ -165,8 +176,17 @@ li { margin: .3rem 0; }
 </ol>
 <p>Amikor a dokumentum visszatér az eredeti nyelvre, a Sonata visszatér a kézzel kiválasztott hanghoz. Ezek a ideiglenes módosítások nem helyettesítik a beszéd beállításokban megjelenített hangot és változatot.</p>
 <p>A nyelvváltás kísérleti, mivel a támogatott nyelvek előfordítását nem értékelte meg a kiegészítő szerzője. A sofőrnek a helyes nyelvi útvonalat kell kiválasztania, de a minőség és a kifordítás továbbra is a kiválasztott modelltől függ.</p>
-<p>A NVDA opció <strong>Bízz a hang nyelvén a karakterek és szimbólumok feldolgozásakor</strong> A Sonata-nak nem szabad a beszéd elvesztését okoznia.</p>
+<p>A váltás az NVDA nyelvi adatait követi; nem általános nyelvfelismerő jelöletlen szöveghez. Hibás vagy hiányzó jelölés váratlan választást okozhat. A modell kiejtése és hangminősége külön kérdés; a bemeneti nyelv elfogadása nem garantálja minden szó természetes hangzását.</p>
 <p id="latin-fallback">Egyes modellek nem tudják kimondani a saját nyelvi szövegükbe ágyazott latin betűket. E korlátozott bemeneteknél a Sonata az eredeti szöveget modelljénél hagyja, a latin szakaszokat a kiválasztott alaphangnak küldi, ha képes rá; különben alkalmas telepített angol hangnak, más alkalmas telepített hangnak vagy az NVDA eSpeakjének. Nem változtatja a mentett hangot, nem tölt le modellt és nem távolítja el az előregenerálást. A kiejtés modellfüggő; latin bemenet elfogadása nem garantál helyes angol kiejtést.</p>
+<h3>Betűk, számok és nem támogatott szöveg</h3>
+<p>A Sonata előkészíti a támogatott betűket és számokat a kimondott szavakat igénylő modelleknek. A lefedettség nyelv- és kifejezésfüggő; nem teljes minden Unicode-jelre, dátumra, pénznemre vagy számformátumra. Néhány szokatlan betű forrásokkal alátámasztott leíró olvasatot kap a hagyományos név helyett. Ha az aktuális útvonal nem kezel valamit, a meglévő telepített tartalékhang vagy az ideiglenes eSpeak felolvashatja, majd visszatérhet a kiválasztott modellhez.</p>
+<p>A Silero szibériai tatár és cahur útvonalán a helyi nulla szavak még nem ellenőrzöttek. Amíg hiányzik a bizonyíték, a nullát tartalmazó szám telepített angol hangot vagy ideiglenes eSpeaket használ; a környező helyi szöveg és mentett választás megmarad. Az ellenőrzött helyi számjegyadat elsőbbséget élvez.</p>
+<p>A ViFastTts a vietnámi szöveget és számszavakat a vietnámi feldolgozóban tartja. Az azon kívül felismert angol részek először telepített angol hangot, megfelelő modell híján angol eSpeaket használnak. Más nem támogatott szöveg a meglévő helyreállítási útvonalat használja a Folyamatos felolvasás leállítása helyett. Ez nem ígér tökéletes angolfelismerést vagy fordítást.</p>
+<h3>Africa TTS Big Fast</h3>
+<p id="africa-english-dictionary">Az afrikai modell egy mellékelt szótárat is használ az afrikai nyelvű szövegbe kevert támogatott angol szavakhoz és kifejezésekhez. Maradnak a kiválasztott afrikai hangon; nincs szükség angol modellre. A listázatlan szavak megtartják a normál nyelvi kiejtést. Az egyezés nem terjed ki az írásjelekre, az újsorokra vagy a különálló beszédrészletekre, és nem garantálja minden név vagy kölcsönszó helyes kiejtését.</p>
+<p id="africa-tts-workflow">A Africa TTS Big Fast egy modellt és kódolót használ 92 afrikai nyelvű változatban. Mindegyiknek saját kezdőhangja és hangkönyvtára van; klónozás előtt válassza ki a nyelvet a Pocket kezelőben. A Pocket English hangbankjai külön maradnak. A kiejtési és leállítási beállítások modellfüggőek. Egyes változatok a mellékelt indító hangfelvételeket használják az egyébként megbízhatatlan önálló számokhoz, számjegyenként olvasva és megőrizve a kezdő nullákat. Egyes változatok csak részleges számjegylefedettséggel rendelkeznek: ha valamelyik számjegy nem elérhető, az egész szám tartalékot használ, nem pedig értékének egy részét. A hiányzó betűk vagy számok a NVDA interfész nyelvét követik, megfelelő telepített hang vagy ideiglenes eSpeak használatával. Ha a szükséges olvasás vagy hang nem érhető el, a Sonata megpróbálja a támogatott alapnyelvet, majd az angolt. A natív olvasmányok élveznek elsőbbséget. Nyolc változat korlátos natív számlálószavakat is készít a közönséges szövegrészekben. A közönséges beszéd megtartja a kiválasztott hangot. A kiválasztott Hausa és Yoruba betűnevek csak a karakterek visszhangja vagy helyesírása során használják a megosztott felvételeket, a közönséges egybetűs szavakhoz nem. Ez nem teljes szám vagy ábécé lefedettség. A modell feltételei a <strong>Részletek</strong>-ben maradnak.</p>
+<h3>Ghana Nano Twi</h3>
+<p>A <strong>Ghana Nano Twi</strong> a <strong>Matcha</strong> alatt érhető el twihez (Ghána). Egy letöltés egy rögzített hangot ad <strong>4 lépéses</strong> (alapértelmezett) és gyorsabb <strong>2 lépéses</strong> változattal. A számjegyeket külön olvassa twiül; nem teljes szám-, dátum- vagy pénznemnyelvtan. Az önálló helyi betűk fonetikus olvasatot használnak ellenőrzött hagyományos betűnevek helyett. A feltételek és közlemények a <strong>Részletek</strong> alatt és a letöltött modellmappában vannak.</p>
 <h2>A zsebhallgató</h2>
 <p>A Pocket Voice Manager csak akkor jelenik meg, ha egy kompatibilis PocketTTS modellt telepítettek, és a NVDA újraindult.</p>
 <p>Hogy kinyissuk:</p>
@@ -175,23 +195,38 @@ li { margin: .3rem 0; }
 <li>Nyissa meg a beállítások, aztán a beállítások.</li>
 <li>Válassza ki <strong>Sonata Pocket Voice Manager</strong> a kategóriák listájából.</li>
 </ol>
-<p>A kategória négy gombot tartalmaz:</p>
+<p>Válassza ki a használni kívánt telepített Pocket-<strong>Nyelvet</strong>. A kategóriában négy gomb is van:</p>
 <ul>
-<li><strong>Hír hozzáadása</strong> kinyitja a menüt egy minta felvételéhez, egy hangfájl kiválasztásához vagy hangok újraépítéséhez egy katalógusból.</li>
-<li><strong>Hozzatok hangokat!</strong> Előtekintés és letölthető angol hangbankok telepítése.</li>
-<li><strong>A telepített hangok kezelése</strong> Előnézet, névváltoztatás, és törölje a Pocket hangokat.</li>
-<li><strong>Parametrek</strong> A Pocket generációs viselkedést módosítja.</li>
+<li>A(z) <strong>Hang hozzáadása</strong> menüt nyit minta rögzítéséhez, hangfájl kiválasztásához vagy hangok könyvtárból történő újralétrehozásához.</li>
+<li>A <strong>Hangokat kérni</strong> a Pocket-kezelőben már kiválasztott nyelv beszélőit mutatja. Egyetlen felvételű beszélő közvetlenül kiválasztható; több felvételnél bontsa ki. Előnézet és Telepítés a felvételeken érhető el, nem a beszélőágakon. A kompatibilis telepített modell automatikusan kiválasztódik, nincs második nyelv- vagy modellválasztó.</li>
+<li>A(z) <strong>Telepített hangok kezelése</strong> lehetővé teszi a Pocket-hangok előnézetét, átnevezését és törlését.</li>
+<li>A(z) <strong>Paraméterek</strong> a Pocket beszédelőállítását szabályozza.</li>
 </ul>
 <p>A Pocket hangváltozások frissülnek a futó vezérlőben. Általában nem kell újraindítani a NVDA-t a Pocket hang hozzáadása, telepítése, átnevezése vagy törlése után.</p>
+<p>Hozzáadás vagy kezelés előtt válasszon <strong>Nyelvet</strong>. A megfelelő telepített kódoló és könyvtár automatikusan kiválasztódik; nincs külön modellválasztó. Minden nyelv saját könyvtárat tart; az angol Big, Big Fast, Big Very Fast, Small és Very small közöset használ. Egy angol hang egyszeri létrehozása mind az ötnek elérhetővé teszi. Más nyelvek saját kódolót használnak, így különböző modellek mentett hangállapotai nem felcserélhetők.</p>
+<p>Az angol kezelő Big Fastot használ a klónozáshoz és előállított mintákhoz. Ez nem módosítja az NVDA beszédéhez kiválasztott változatot vagy beszélőt.</p>
+<p>A <strong>Pocket Mandarin</strong> külön négyrétegű modell saját könyvtárral és klónozási kódolóval. A meglévő Pocket-kezelőt használja PyTorch nélkül. Latin szövegnél a szokásos nyelvi tartalékútvonal működik. Rövid közlések szavakat hagyhatnak ki vagy ismételhetnek; próbáljon jellemző olvasást a választott bankkal. Az angol Pocket nem változik.</p>
+<p>A további hatrétegű Pocket-nyelvek külön letöltések. A <strong>Big</strong> a nyelvi ellenőrzőpont szokásos, a <strong>Big Fast</strong> az optimalizált átalakítása. Telepítés után a <strong>Változat</strong> mutatja a választékot; koreaihoz már mindkettő, baszkhoz csak Big van. Ugyanazon ellenőrzőpont két átalakítása közös könyvtárat használ. Az angol Big és Big Fast az áprilisi generációnál marad. Mint a kis angol modelleknél, egyes nyelvi ellenőrzőpontok bizonyos bankokkal kihagyhatnak vagy ismételhetnek; próbáljon másik bankot, mielőtt azonos viselkedést feltételez.</p>
+<p>Más ellenőrzőpontot bevezető frissítésnél a Sonata külön tartja a régi telepített bankjait, nem feltételez kompatibilitást. Töltsön le hangot vagy klónozza az eredeti felvételt az új kódolóval. Az azonos ellenőrzőpont frissítése megőrzi a bankokat és szándékos törléseket. A <strong>Nyelv</strong> automatikusan kompatibilis telepített kódolót választ; nem kell kódolófájlt keresnie.</p>
+<p>A perzsa saját rövid szövegrészeket és normalizálást használ. Tiszta, két-öt másodperces mintát használjon; a kódoló legfeljebb az első öt másodpercet veszi, az eredetit nem módosítja.</p>
+
+<p>Az új telepítések az adott nyelv kezdőhangjaival indulnak. A nyilvános katalógusfelvételek opcionálisak, nem további mellékelt kezdőhangok. Ha nincs kezdőhang, a telepítés letölt egy ellenőrzött felvételt és bankot készít. A már Sonatával szállított, nyilvánosan nem letölthető felvételek mellékelve maradnak. A frissítés megőrzi a hangokat és nem állítja vissza a törölt kezdőhangokat. Saját más nyelvű felvétel továbbra is klónozható; a célmodell szabja meg a tárolási helyet és a minta nyelvét.</p>
+
+<p><strong>Előnézet, majd telepítés:</strong> Rögzítés, fájlimport vagy katalógusfelvétel választása után nyomja meg az <strong>Előnézet</strong> gombot vagy az <strong>Alt+P</strong> billentyűt. A Sonata bejelenti a <strong>Forrásfelvételt</strong> és lejátssza, majd a <strong>Pocket-előnézet</strong> bejelentés után felolvassa a megfelelő nyelvű mintaszöveget. A Pocket a forrás közben készül a háttérben, csökkentve a várakozást; nagyon rövid forrás hamarabb véget érhet. Mindkét rész középen, mindkét fülben szól. A gomb <strong>Előnézet leállítása</strong> lesz, változatlan Alt+P-vel: újabb megnyomás leállítja a lejátszást és előkészítést. A forrás leállítása megakadályozza a Pocket megszólalását. Az előnézet nem nyit névadó párbeszédet és nem ment hangot. A(z) <strong>Telepítse</strong> gomb nyitja meg a klónozási párbeszédet. Ott módosíthatja a javasolt nevet, és szükség esetén bejelölheti a(z) <strong>Tisztítsa meg és állítsa vissza a felvételt mesterséges intelligencia segítségével</strong> jelölőnégyzetet. Megerősítve létrejön a hang; a Mégse nem telepít. A változatlan előnézeti kódolás újrahasználható; helyreállításkor a tisztított forrás új kódolást kap. Az eredeti fájl nem változik.</p>
+<p id="african-reference-preparation">Mielőtt egy hangot kódolna az afrikai Pocket-hez, a Sonata csak az elején és a végén vágja le a csendet, kis biztonsági sávot tartva a beszéd körül. Ez vonatkozik a felvételekre, az importált adathordozókra és a katalógus klónozására, beleértve az opcionális visszaállítást is. Az eredeti fájlok és a meglévő, felhasználó által létrehozott hangbankok változatlanok. Egy kiegészítő frissítés csak a pontosan a régi mellékelt Dangme indítóhangot javítja. Nem tölti le újra a modellt, és nem hozza vissza a törölt kezdőhangot.</p>
+<p id="pocket-reference-windows">A kezelő automatikusan rövidebb referenciaablakot használ azoknál a modelleknél, amelyek nem kezelik megbízhatóan a hosszú hivatkozásokat. Az angol továbbra is 30 másodpercig használható. Más modellek 15, 6 vagy 5 másodpercet használhatnak; az importálás párbeszédpanelen megjelenik a kiválasztott modell korlátja, és a rögzítés ennél a határnál leáll. Ugyanez a modellspecifikus ablak vonatkozik a katalógusfelvételekre és a meglévő hangbankokra is. Az eredeti adathordozók és a mentett bankok nem rövidülnek le vagy cserélődnek le, és nem kell újból letöltenie a modelleket vagy klónoznia a hangját.</p>
+<p id="local-audio-preparation">Egyetlen beszélő felvételét használja. A WAV, FLAC, Ogg, MP3, M4A/AAC és a támogatott egysávos WebM/Opus a meglévő dekódolókat használja. A helyi fájl teljes méretére nincs korlát: a Sonata behatárolt részletet olvas, nem az egész felvételt tölti memóriába. Az első 30 másodpercben keres hangot, rövid ráhagyással levágja a kezdeti majdnem-csendet, majd legfeljebb 30 másodpercet tart meg; a rövidebb modellkorlátok továbbra is érvényesek. A halk részleteket tartalékkal erősíti, túlvezérlés és a belső szünetek módosítása nélkül. Az eredeti nem változik. MP3/M4A-hoz Windows-hangtámogatás kell. Az internetes letöltési, sértetlenségi és feldolgozási védelmek megmaradnak. A könyvtárimport külön WAV/FLAC/OGG kötegelt munkafolyamat marad. A katalógus igény szerint a kiválasztott felvételeket tölti le, nem a teljes gyűjteményt. A forráshang nélküli mentett bankok megőrzik a generált előnézetet és a meglévő telepítési folyamatot.</p>
+<p>A katalógus ugyanazon beszélő különböző előadásait és közzétett stílusait is tartalmazhatja. A csoportosítás közzétett neveken, mappákon, egyéni felolvasóhivatkozásokon és forrásazonosítókon alapul; hasonló keresztnevek nem igazolnak személyazonosságot. A számozott vagy stílusjelölt minták az azonosított beszélőnél maradnak. Bizonyítottan azonos hang egyszer jelenik meg, de eltérő előadások azonos szöveggel is megmaradnak. A <strong>Részletek</strong> mutatja a forrást, licencet, feltételeket és figyelmeztetéseket. Az <strong>Azonosítatlan beszélők</strong> több embert tartalmazhat, nem egy személyt. Az érzelmi címke a felvételt írja le, nem garantált klónviselkedést. Egy oldal 100 beszélőt vagy felvételt mutat; a fa melletti <strong>Vissza</strong> és <strong>Tovább</strong> gombok címkéje jelzi a lapozás típusát. A kezdőoldal változatos címkéket és praktikus hosszakat részesít előnyben, ha az adatok engedik; ez nem minősítés. Kiválasztott felvételek igény szerint tölthetők le a teljes korpusz telepítése nélkül. Némelyik csak indexellenőrzött, míg az Előnézet vagy Telepítés nem ellenőrzi az eredeti bájtokat és dekódolást. Rövid kijelölt részlet vagy hosszú fejezet első 30 másodperce használatos. Korlátozott MP3-eleji letöltésként jelölik a Részletekben, nem ellenőrzött teljes fájlként. A kezdőhangok nem cserélődnek le.</p>
+<p><strong>Pocket Wolof:</strong> Egy telepítés tartalmazza a Big és Big Fast változatot, egy megfelelő nyilvános kezdőhangot és a volof klónozást. A két változat közös könyvtárat használ. Az alapértelmezett Big Fast kevesebb memóriát igényel; a Big teljes pontosságú gráfokat használ és lényegesen lassabb. Az illesztőprogram a gyakori számokat, éveket, időpontokat, tizedesvesszős számokat és mértékeket e modell volof szabályai szerint készíti elő. Szokatlan számformátumok számjegyenként hangozhatnak el. Az angol April marad, a többi nyelv megtartja saját szabályait.</p>
 <h2>Klonált Pocket hangot hoztam létre.</h2>
-<p>Válassza ki <strong>Hír hozzáadása</strong>, majd válasszon <strong>Felvesszük fel egy hangot.</strong>, <strong>A hangfájlból hozzáadás</strong>vagy <strong>Híreket adjon hozzá az oldaltól</strong>.</p>
-<h3>Felvesszük fel egy hangot.</h3>
+<p>Válassza ki <strong>Hang hozzáadása</strong>, majd válasszon <strong>Hang rögzítése</strong>, <strong>Hozzáadás hangfájlból</strong>vagy <strong>Hangok hozzáadása a könyvtárból</strong>.</p>
+<h3>Hang rögzítése</h3>
 <ol>
-<li>Válassza a listából A alapértelmezett mikrofont vagy egy másik mikrofont.</li>
-<li>Válassza ki <strong>Kezdjük a felvételt</strong> és akár 30 másodpercig is beszéljen. <strong>Állítsa le a felvételt</strong> a rögzítés befejezése után; a rögzítés 30 másodperc után automatikusan megáll.</li>
-<li>Válassza ki <strong>Előzetes előnézet</strong> Az ugyanaz a Alt+P parancs <strong>Előzetes megállás</strong> a visszajátszás során.</li>
-<li>Ha szükséges, válasszon <strong>Kezdjük a felvételt</strong> Megint ki kell dobnunk azt a felvételt, és újra kezdeni a nulláról.</li>
-<li>Válassza ki <strong>Következő</strong>Ha szükséges, szerkesztse meg a javasolt Windows felhasználói nevét, válassza ki, hogy AI helyreállítást szeretne-e használni, majd válassza ki OK-t.</li>
+<li>Válassza a(z) <strong>Alapértelmezett mikrofon</strong> lehetőséget vagy egy másik mikrofont a listából.</li>
+<li id="recording-limit">Az indításhoz használja ezt: <strong>Indítsa el a felvételt</strong>; a befejezéshez ezt: <strong>Felvétel leállítása</strong>. A felvétel a kiválasztott modell megjelenített időkorlátjánál automatikusan leáll.</li>
+<li>Az <strong>Előnézet</strong> előbb a forrásfelvételt, majd automatikusan a Pocket mintaszövegét játssza. Ugyanaz az Alt+P mindkét részt leállíthatja.</li>
+<li>Szükség esetén válassza ismét a(z) <strong>Indítsa el a felvételt</strong> gombot az aktuális felvétel elvetéséhez és egy új indításához.</li>
+<li>Válassza a(z) <strong>Telepítés</strong> gombot. Szükség esetén módosítsa a Windows-felhasználónévből javasolt nevet, döntse el, kéri-e a(z) <strong>Tisztítsa meg és állítsa vissza a felvételt mesterséges intelligencia segítségével</strong> lehetőséget, majd erősítse meg az OK gombbal.</li>
 </ol>
 <p>A felvétel és a klónozás a számítógépen marad. A Sonata az aktív beszéd szintjét a felvétel leghangosabb beszédéhez igazítja, megőrizve a csendet és megelőzve a túlvezérlést. Az előnézet és a klónozás ezt a szintbe állított hangot használja, amely a létrehozott bank mellett <code>voice-name-source.wav</code> néven megmarad. A feladott vagy újraindított felvételi próbák törlődnek. Mentse a forrás-WAV-ot a hangbankkal együtt, hogy egy későbbi bankformátum-váltás után újra létrehozhassa a hangot.</p>
 <h3>Mikrofon és szobás zaj ajánlásai</h3>
@@ -202,54 +237,60 @@ li { margin: .3rem 0; }
 </ul>
 <p>A bundled Jim Grimsby Jr. forrásfelvételeket egy zajos szobában készítették, ahol a Windows hangszigetelése az Automatikusra állított.</p>
 <h3>A hangfájltól hozzáadás</h3>
-<p>A WAV, a FLAC és az OGG fájlokat a fájlválasztó elfogadja.</p>
+<p id="local-audio-import">Egyetlen beszélő felvételét válassza. Itt is a fent leírt helyi hang-előkészítés érvényes; az eredeti fájl nem változik. A könyvtárimport külön kötegelt munkafolyamat marad.</p>
 <ol>
 <li>Nyitva <strong>Sonata Pocket Voice Manager</strong> a NVDA beállításokban.</li>
-<li>Válassza ki <strong>Hír hozzáadása</strong>, akkor <strong>A hangfájlból hozzáadás</strong>.</li>
+<li>A Hang hozzáadása előtt válassza ki az új hang telepített <strong>Nyelv</strong>.</li>
+<li>Válassza ki <strong>Hang hozzáadása</strong>, akkor <strong>Hozzáadás hangfájlból</strong>.</li>
 <li>Válassza ki a hangmintát.</li>
+<li>Az előnézeti párbeszédben az <strong>Előnézet</strong> vagy Alt+P a forrást, majd a Pocketet játssza. Újabb Alt+P bármelyik részt leállítja. Ez nem ment hangot.</li>
+<li>Ha kész, válassza a <strong>Telepítse</strong> gombot, vagy a Mégse lehetőséget a telepítés elhagyásához.</li>
 <li>Tegye be a nevet, amit a hanghoz szeretne használni.</li>
-<li>Válassza ki, hogy <strong>A felvételeket mesterséges intelligencia segítségével tisztítani és helyreállítani</strong>.</li>
+<li>Válassza ki, hogy <strong>Tisztítsa meg és állítsa vissza a felvételt mesterséges intelligencia segítségével</strong>.</li>
 <li>Válassza ki az OK-t, és várja a klonálás befejezését.</li>
 <li>A megerősítő párbeszéd arról számol be, hogy a hangot megteremtették és használásra készen áll.</li>
 </ol>
 <p>Az új hang a felszerelt Pocket modell előadó listájában jelenik meg.</p>
 <h3>Adjon hangokat egy könyvtárból</h3>
-<p>Ez a migrációs eszköz számos Pocket bankot újjáépít a bankformátum megváltoztatása után. Válassza ki egy WAV, FLAC vagy OGG forrásfelvételeket tartalmazó címlapot. A al címlapokat nem szkenneljük.</p>
+<p>Az áttelepítő eszköz formátumváltozás után több Pocket-bankot épít újra. Először a célként használni kívánt <strong>Nyelvet</strong> válassza a kezelőben, majd egy mappát a modellhez való WAV, FLAC vagy OGG felvételekkel. Almappákban nem keres. A kiterjesztés nélküli fájlnév lesz a hang neve.</p>
 <p>A katalógus klonálás nem használja az AI helyreállítást, és soha nem változtatja meg a forrásfelvételeket. A hangokat egyfolytában feldolgozzák. A megfelelő telepített bankot csak azután cserélik ki, ha az újonnan létrehozott bank jóváhagyást kap. Egy kudarcot valló felvételek nem állítják meg a többit. A jelenlegi hang befejezése után törölheti, és a végleges összefoglaló jelentések befejeződnek, kudarcot valló hangokat és kihagyott hangokat.</p>
 <h3>A felvétel kiválasztása</h3>
-<p>A Pocket nagyon eltérő eredményeket tud adni ugyanazon hangszóró különböző kivonásaiból.</p>
+<p>A Pocket nagyon eltérő eredményeket tud adni ugyanazon beszélő különböző kivonásaiból.</p>
 <p>A legjobb esélyed a sikerhez:</p>
 <ul>
-<li>Használj egy hangszóróval, és ne legyen egymás felett álló hang.</li>
+<li>Használjon egyetlen beszélőt átfedő hangok nélkül.</li>
 <li>Kerülje a zenét és a nagy háttérhangot.</li>
 <li>Ha lehetséges, kerülje meg a rövid beszédeket, az echo-t és a nehéz feldolgozást.</li>
 <li>Használjon egy mintát, amely a kívánt beszédstílust képviseli.</li>
 <li>Ellenőrizze a befejezett klónot, mielőtt rá támaszkodik.</li>
-<li>Ha az eredmény nem hangzik, nem hangzik, vagy nem hasonlít a hangszóróhoz, próbáld ki egy másik kivonatot, és klónozd újra.</li>
+<li>Ha az eredmény levágja a hangokat, megakad vagy nem hasonlít a beszélőhöz, próbáljon másik részletet, és klónozza újra.</li>
 </ul>
 <p>Az eredeti forrásfelvételeket egy biztonságos helyen tartsd meg. A zseb a generált hangbankból fut, így nem kell a forrásfelvételeket a mindennapi beszédhez.</p>
 <p>Csak klonolj a hangokat, amiket használhatsz, ellenőrizze a felvételre és a tervezett használatra vonatkozó jog- és beleegyezéskövetelményeket.</p>
 <h3>Jim Grimsby Jr. hangja.</h3>
 <p>Az English Pocket modell tartalmaz egy szintetikus Jim Grimsby Jr. hangot, amelyet Jim Grimsby Jr. által szolgáltatott felvételből készítettek. Ez a Sonata beépített felvételének és a beszédszintű munkafolyamának eredményeit mutatja.</p>
 <p>Copyright 2026 Jim Grimsby Jr. E szintetikus hang bármely jogszerű célra használható, másolható, újraterjeszthető és beszéd készíthető vele. A létrehozott beszéd nem tüntethető fel Jim Grimsby Jr. hiteles felvételeként, és a hang használata nem jelenti az ő támogatását.</p>
-<h3>Nem kötelező felújítani az AI</h3>
-<p>Válassza ki <strong>A felvételeket mesterséges intelligencia segítségével tisztítani és helyreállítani</strong> ha a hangszóró a zenével, a tömeg zajával, a környezeti zajral, a sziklázással, az echo-val vagy a felvétel súlyos sérüléseivel keveredett. A helyreállítórendszer elkülönítheti a beszélőt és helyreállíthat szokásos zajcsökkentéssel nem javítható felvételeket.</p>
-<p id="restoration-onnx">Az első használat, régi helyreállítás frissítése után is, körülbelül 1,5 GB ellenőrzött ONNX-modellt és numerikus összetevőt igényel. A Sonata letöltés előtt engedélyt kér, saját Pythonját és ONNX Runtime-ját használja újra; PyTorch nem települ. Sikertelen letöltés érintetlenül hagyja a régi telepítést. Az új környezet első sikeres helyreállítása után a Sonata eltávolítja a régi, csak helyreállításra használt Pythont, PyTorchot és modelleket. Forrásfelvételek és hangbankok megmaradnak. A helyreállítás jóval tovább tarthat a szokásos klónozásnál.</p>
+<h3 id="restoration-onnx">Opcionális AI-helyreállítás</h3>
+<p>Válassza ki <strong>A felvételeket mesterséges intelligencia segítségével tisztítani és helyreállítani</strong> ha a beszélő a zenével, a tömeg zajával, a környezeti zajral, a sziklázással, az echo-val vagy a felvétel súlyos sérüléseivel keveredett. A helyreállítórendszer elkülönítheti a beszélőt és helyreállíthat szokásos zajcsökkentéssel nem javítható felvételeket.</p>
+<p>Az első használat, régi helyreállítás frissítése után is, körülbelül 1,5 GB ellenőrzött ONNX-modellt és numerikus összetevőt igényel. A Sonata letöltés előtt engedélyt kér, saját Pythonját és ONNX Runtime-ját használja újra; PyTorch nem települ. Sikertelen letöltés érintetlenül hagyja a régi telepítést. Az új környezet első sikeres helyreállítása után a Sonata eltávolítja a régi, csak helyreállításra használt Pythont, PyTorchot és modelleket. Forrásfelvételek és hangbankok megmaradnak. A helyreállítás jóval tovább tarthat a szokásos klónozásnál.</p>
 <p>A helyreállított felvétel a generált Pocket hangbank mellett tárolódik <code>-resemble-enhanced.wav</code> a nevén, hogy közvetlenül meghallgassa.</p>
 <p>A fejlesztés során a helyreállítás Robert Browning hangját visszanyerte egy 1888-as felvételtől. Az is izolált egy használható hangot egy stációs azonosítóból, melynek keveredése zenével és egy élő baseball tömeggel. Végül elég hangos információt visszanyert a zajos Apollo 11 Hold-szállás átviteléből, hogy tiszta, értelmezhető PocketTTS hangot hozzon létre, bár a klón megtartotta a továbbítás rádiós hangját. A PocketTTS sok hangklonja, amelyet a fejlesztés során készítettek, nem lett volna lehetséges ez a helyreállítási lépés nélkül.</p>
 <p>Az AI helyreállítása opcionális, és egy tiszta forrást általában nélküle kell klónozni. Az eredmények még mindig a felvételtől függnek, ezért figyeljen mind a megőrzött helyreállított felvételre, mind a kész klónra. Egyes források artefaktákat tartalmazhatnak, vagy esetleg nem hozhatnak használható hangot.</p>
 <h2>Letölthető Pocket hangok</h2>
 <ol>
 <li>Nyitva <strong>Sonata Pocket Voice Manager</strong>.</li>
-<li>Válassza ki <strong>Hozzatok hangokat!</strong>.</li>
-<li>Várjuk, hogy feltöltse a listát.</li>
-<li>Válassza ki a hangot, a listán megmutatják a nevét, a forrást és a licencét.</li>
-<li>Válassza ki <strong>Előzetes előnézet</strong> Ha hallani akarja a forrás felvételét.</li>
-<li>Válassza ki <strong>Hang beállítása</strong>, vagy nyomja meg az Enter-t, hogy létrehozza és telepítse a Pocket hangbankot.</li>
-<li>Várja meg az üzenetet, amely megerősíti, hogy a hang be van telepítve és használatra kész.</li>
+<li>Válassza ki <strong>Hangokat kérni</strong>.</li>
+<li>Böngésszen a Pocket-kezelőben kiválasztott nyelv beszélői között. Bontson ki egy beszélőt a felvételei kiválasztásához.</li>
+<li>Válasszon felvételt. A <strong>Részletek</strong> pont tartalmazza a forrást, nyelvet, licencet, alkotókat és feldolgozási vagy nyelvazonosítási korlátokat. A géppel következtetett nyelvcímke nem igazolt anyanyelvi ellenőrzés.</li>
+<li>A megfelelő telepített kódoló és könyvtár automatikusan kiválasztódik. Az angol változatok közös könyvtárat használnak.</li>
+<li>Az <strong>Előnézet</strong> vagy Alt+P előbb a forrást, majd a Pocketet játssza. A halk felvételt túlvezérlés nélkül felerősíti; az eredeti letöltés nem változik, klónozáskor ugyanaz az előkészített forrás használatos. A kész bank csak a kijelölt modell nyelvén generált előnézetet ad.</li>
+<li>A <strong>Hang telepítése</strong> vagy Enter megnyitja a szokásos klónozási párbeszédet. Módosítsa a javasolt nevet, és szükség esetén válasszon <strong>Tisztítsa meg és állítsa vissza a felvételt mesterséges intelligencia segítségével</strong>; erősítse meg a létrehozást. Előnézet nélkül is telepíthet ugyanazzal az előkészítéssel.</li>
+<li>Várja meg a telepítés és használhatóság megerősítését. A bank újraindítás nélkül megjelenik, az aktív hang nem változik.</li>
 </ol>
-<p>A hang telepítése az alapértelmezett gomb ebben a párbeszédben. A előnézet letölti és játszik a forrásmintát, de nem telepíti.</p>
-<p>A licenc egy letölthető hangtól a másikhoz eltérhet.</p>
+<p>A Hang telepítése az alapértelmezett gomb. A Minta nem telepít hangot. Előre kiszámított bank csak a megfelelő modellhez jár; a forrásfelvételt a választott modellel kódolja.</p>
+<p>A letölthető hangok licence eltérhet. Használat vagy megosztás előtt olvassa el a <strong>Részleteket</strong>. A Minta nem telepít semmit és nem váltja át a beszélő modellt.</p>
+
+<p>Az Alt+P mindkét részt leállítja, és a gomb feliratváltozása után is megmarad. A Pocket a forrás lejátszása közben készül. Előnézet és telepítés nem váltja át az aktív hangot. Használat vagy megosztás előtt olvassa el a Részletek feltételeit.</p>
 <h2>A beépített Pocket hangok kezelése</h2>
 <p>Nyitva <strong>Sonata Pocket Voice Manager</strong>, majd válasszon <strong>A telepített hangok kezelése</strong>.</p>
 <h3>Előzetes előnézés hang</h3>
@@ -307,6 +348,7 @@ li { margin: .3rem 0; }
 <li>Ellenőrizze az internetkapcsolatot.</li>
 <li>Válassza ki <strong>Friss katalógus</strong> És próbáld meg újra.</li>
 <li>Győződjön meg róla, hogy van elég szabad lemezterület.</li>
+<li>Tanúsítvány- vagy biztonságoskapcsolat-hibánál ellenőrizze a Windows-frissítést, rendszerórát és hálózatot. A Sonata a Windows tanúsítvány- és gépnév-ellenőrzését használja; ne kapcsolja ki a tanúsítványvizsgálatot. Víruskereső webvédelme, HTTPS-ellenőrzés vagy VPN is megszakíthat letöltést. A hiba önmagában nem árulja el, melyik összetevő zárta a kapcsolatot.</li>
 <li>Vállalja meg a teljes hibaüzenetet, mielőtt bezárja.</li>
 <li>Ha a probléma folytatódik, mentse meg a NVDA naplót a hiba reprodukálása után.</li>
 </ul>
@@ -314,7 +356,7 @@ li { margin: .3rem 0; }
 <ul>
 <li>Átváltson egy ismert, működő szintetizátorra, így a beszéd megmarad a hibaelhárítás közben.</li>
 <li>Újraindítsa a NVDA-t.</li>
-<li>Menj vissza a Sonata-ra, és válasszon egy ismert működő hangot, változatot és hangszórót.</li>
+<li>Menj vissza a Sonata-ra, és válasszon egy ismert működő hangot, változatot és beszélőt.</li>
 <li>Ha csak egy modell bukik, távolítsa el és telepítse újra.</li>
 </ul>
 <h3>A beszéd lassan kezdődik.</h3>
@@ -336,7 +378,7 @@ li { margin: .3rem 0; }
 <li>A vizsgálat befejezése után a leállítási szintet normális beállításaira kell visszaállítani.</li>
 </ol>
 <p>A szerkesztetlen hibakeresési napló tartalmazhat beírt vagy felolvasott szöveget, fájlútvonalakat, fiókneveket és más magánadatokat. Nyilvános megosztás előtt tekintse át.</p>
-<p>Ha egy problémát jelentesz, írd be a kiegészítő verziót, a NVDA verziót, a kiválasztott hangot, változatot, hangszóró, mit tettél, mit vártál, és mi történt.</p>
+<p>Ha egy problémát jelentesz, írd be a kiegészítő verziót, a NVDA verziót, a kiválasztott hangot, változatot, beszélő, mit tettél, mit vártál, és mi történt.</p>
 <h2>Gyors hivatkozás</h2>
 <p>A modellek telepítésére vagy eltávolítására:</p>
 <p><strong>NVDA menü &gt; Szerszámok &gt; Sonata Sherpa Hangkezelő</strong></p>
@@ -345,7 +387,16 @@ li { margin: .3rem 0; }
 <p>A Pocket hangok klonálására, letöltésére, előnézetbeállítására, átnevezésére vagy törlésére:</p>
 <p><strong>NVDA menü &gt; Előállítások &gt; Beállítások &gt; Sonata Pocket Voice Manager</strong></p>
 <p>A Pocket kategória csak akkor jelenik meg, ha egy kompatibilis Pocket modellt telepítettek.</p>
+<section id="whats-new-2026-4">
+<h2>Újdonságok a 2026.4-ben (fejlesztés alatt)</h2>
+<p class="new-model-families">Inflect v3; KittenTTS 2; Junco; Kitsune TTS V1; Tiny-Voca Luganda; Klein Flash; Apptor Tiny TTS.</p>
+<p><strong>Új modellek és hangok:</strong> A Ninada 22 mobil hangot ad hozzá 11 nyelven. Ezenkívül hozzáadták a ViFastTts Vietnamese Small és a BASE, a EMA Lightning Turkish, a Leokani angol, a Ghana Nano Twi és a Arbo MCU angol és indonéz nyelveket is. A A Paradee 1.3 nyolc hanggal támogatja az angol, hindi, francia és spanyol nyelvet. A meglévő angol beszélőválasztások megmaradnak.</p>
+<p><strong>Pocket:</strong> Több nyelvspecifikus modell támogat klónozást megfelelő kezdőhangokkal és külön könyvtárakkal. A Hangok beszerzése telepített nyelv szerint csoportosít. Az angol Big, Big Fast, Big Very Fast, Small és Very small közös könyvtárú; minden változat saját bankot jegyez meg. A koreai Biget és Big Fastot kínál; a mandarin saját modellt és klónozást használ. A frissítések megőrzik a bankokat és szándékos törléseket.</p>
+<p><strong>Fontos javítások:</strong> Javult a nem angol Pocket-szövegkezelés, kezdőhang-választás és halk észt kezdőfelvétel; jobb a katalógusfókusz és telepítési bemondás. A ViFastTts helyreáll nem támogatott szövegnél és szükség szerint telepített angol hangot használ a felolvasás leállítása helyett. Bővültek a forrásolt karakterleírások, javult az egyértelmű angol live/lived kiejtés a sanoTTS-ben és helyreállt a SupraTTS közös kiejtési szótárral való kompatibilitása. A nyelvváltás, megszakítás és előzetes beszédgenerálás megmarad.</p>
+<p id="latest-maintenance-fixes">A leállított előnézet a forrás újbóli kiválasztása nélkül újraindítható; az <strong>Telepítse</strong> megállíthatja, és megnyithatja az elnevezési párbeszédet az opcionális MI-helyreállítással. A <strong>Hangokat kérni</strong> ismert neveket javasol és megerősítést kér felülírás előtt. A telepítés megtartja az aktív beszélőt; az átnevezés/törlés a listahelyet. Része az automatikus CPU-kompatibilis futtatókörnyezet-választás, a behatárolt helyi előkészítés és a dekódoló megszakítása/időkorlátja. Javult a kis modellek írásjelkezelése, a számelőjel/pontosság és a leállítás téves hibajelzése.</p>
+</section>
 <section id="whats-new-2026-3"><h2>Újdonságok a 2026.3-ban</h2><p id="whats-new-models">Új modellcsaládok és hangok: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS és AuroraTTS; Kokoro 7M English, Nabra Arabic és Noa Hebrew; további sanoTTS-hangok és hivatalosan szolgáltatott hindi és indonéz Pocket-modellek. Elérhetőség, hardverigény és licenckorlátok: a modell részleteiben.</p><p id="whats-new-features">Új funkciók: a Pocket English három mérete közös hangbankkönyvtárat használ, külön mentett bankválasztásokkal. A választható modellmegtartás és előzetes nyelv-/beszédelőkészítés csökkenti a váltási szüneteket. Az AI-helyreállítás már nem igényel PyTorchot. Az új Pocket-hangok NVDA-újraindítás nélkül megjelennek a hanggyűrűben; a rövid gépelési/navigációs beszéd hamarabb indul. A fenti részek ismertetik a funkciókat és kisebb Pocket-modellek megbízhatósági korlátait.</p><p id="whats-new-fixes">Fontos javítások: hiányzó modellletöltések és telepítési/frissítési visszajelzések; Pocket-beszélőváltás, hangátnevezés/-eltávolítás; többnyelvű szöveg, láthatatlan formázás és szóköz nélküli nyelvek szóhatárai. Javult a beszéd helyreállása és a Folyamatos felolvasás pozíciójelzése az előregenerálás megtartásával. A letöltések Windows-tanúsítvány- és kiszolgálónév-ellenőrzést használnak.</p></section>
-<section id="release-project-information"><h2>Projekt információk</h2><p><strong>Szerző és kapcsolattartó: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Engedély: </strong>A Sonata Sherpa Voices egy ingyenes szoftver, amelyet a GNU General Public License 3. verziója vagy bármely újabb verziója alatt adtak ki. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>Hitelek és licencek</h2><p>A Sonata Sherpa Voices a következő személyek és projektek munkáját foglalja magában, vagy épít rájuk. Hozzájárulásaik a megfelelő engedélyük alatt maradnak.</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>Fordítások</h2><p>Fordításellenőrzés: a korábbi holland és török hozzájárulások megőrzik az anyanyelvi ellenőrzésért járó elismerést. A 2026.3 dokumentáció új részei eszközös segítséggel készültek, anyanyelvi ellenőrzésük még nem történt meg. Más nem angol kézikönyvek továbbra is bétaverziós fordítások; eltéréskor az angol útmutató az irányadó.</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p><strong>Dutch translation and human review:</strong> Timon van Hasselt</p></section></main>
+<section id="release-project-information"><h2>Projekt információk</h2><p><strong>Szerző és kapcsolattartó: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Engedély: </strong>A Sonata Sherpa Voices egy ingyenes szoftver, amelyet a GNU General Public License 3. verziója vagy bármely újabb verziója alatt adtak ki. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
+<p><a href="credits.html">Hitelek és licencek</a></p></main>
 </body>
 </html>

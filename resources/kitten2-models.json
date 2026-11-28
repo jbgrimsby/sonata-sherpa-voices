@@ -1,0 +1,1524 @@
+{
+  "schema": 1,
+  "families": {
+    "pico": {
+      "repository": "KittenML/kitten-tts-2-pico",
+      "revision": "da8c9d029e16d9302f1827adb303d92316e25f73",
+      "phonemizer": "v1",
+      "languages": {
+        "en": {
+          "model": "kitten_tts_2_pico_en",
+          "model_file": "kitten_tts_2_pico_en.onnx",
+          "weights_file": "kitten_tts_2_pico_en.safetensors",
+          "voices": "voices_en.npz"
+        },
+        "de": {
+          "model": "kitten_tts_2_pico_de",
+          "model_file": "kitten_tts_2_pico_de.onnx",
+          "weights_file": "kitten_tts_2_pico_de.safetensors",
+          "voices": "voices_de.npz"
+        },
+        "es": {
+          "model": "kitten_tts_2_pico_es",
+          "model_file": "kitten_tts_2_pico_es.onnx",
+          "weights_file": "kitten_tts_2_pico_es.safetensors",
+          "voices": "voices_es.npz"
+        },
+        "it": {
+          "model": "kitten_tts_2_pico_it",
+          "model_file": "kitten_tts_2_pico_it.onnx",
+          "weights_file": "kitten_tts_2_pico_it.safetensors",
+          "voices": "voices_it.npz"
+        },
+        "pt": {
+          "model": "kitten_tts_2_pico_pt",
+          "model_file": "kitten_tts_2_pico_pt.onnx",
+          "weights_file": "kitten_tts_2_pico_pt.safetensors",
+          "voices": "voices_pt.npz"
+        },
+        "ru": {
+          "model": "kitten_tts_2_pico_ru",
+          "model_file": "kitten_tts_2_pico_ru.onnx",
+          "weights_file": "kitten_tts_2_pico_ru.safetensors",
+          "voices": "voices_ru.npz"
+        },
+        "hi": {
+          "model": "kitten_tts_2_pico_hi",
+          "model_file": "kitten_tts_2_pico_hi.onnx",
+          "weights_file": "kitten_tts_2_pico_hi.safetensors",
+          "voices": "voices_hi.npz"
+        },
+        "fr": {
+          "model": "kitten_tts_2_pico_fr",
+          "model_file": "kitten_tts_2_pico_fr.onnx",
+          "weights_file": "kitten_tts_2_pico_fr.safetensors",
+          "voices": "voices_fr.npz"
+        }
+      },
+      "voices": {
+        "en": [
+          {
+            "key": "eleanor",
+            "name": "Eleanor",
+            "description": "Somber historian (female)"
+          },
+          {
+            "key": "edith",
+            "name": "Edith",
+            "description": "Elderly grandmother soft (female)"
+          },
+          {
+            "key": "otis",
+            "name": "Otis",
+            "description": "Rumbling blues musician (male)"
+          },
+          {
+            "key": "frank",
+            "name": "Frank",
+            "description": "Grizzled war veteran gravelly (male)"
+          }
+        ],
+        "de": [
+          {
+            "key": "anna",
+            "name": "Anna",
+            "description": "Female 1"
+          },
+          {
+            "key": "mia",
+            "name": "Mia",
+            "description": "Female 2"
+          },
+          {
+            "key": "lukas",
+            "name": "Lukas",
+            "description": "Male 1"
+          },
+          {
+            "key": "paul",
+            "name": "Paul",
+            "description": "Male 2"
+          }
+        ],
+        "es": [
+          {
+            "key": "sofia",
+            "name": "Sofia",
+            "description": "Female 1"
+          },
+          {
+            "key": "elena",
+            "name": "Elena",
+            "description": "Female 2"
+          },
+          {
+            "key": "pablo",
+            "name": "Pablo",
+            "description": "Male 1"
+          },
+          {
+            "key": "mateo",
+            "name": "Mateo",
+            "description": "Male 2"
+          }
+        ],
+        "it": [
+          {
+            "key": "francesca",
+            "name": "Francesca",
+            "description": "Female 1"
+          },
+          {
+            "key": "alessandro",
+            "name": "Alessandro",
+            "description": "Male 1"
+          },
+          {
+            "key": "giorgio",
+            "name": "Giorgio",
+            "description": "Male 2"
+          },
+          {
+            "key": "davide",
+            "name": "Davide",
+            "description": "Male 3"
+          }
+        ],
+        "pt": [
+          {
+            "key": "juliana",
+            "name": "Juliana",
+            "description": "Female 1"
+          },
+          {
+            "key": "larissa",
+            "name": "Larissa",
+            "description": "Female 2"
+          },
+          {
+            "key": "gustavo",
+            "name": "Gustavo",
+            "description": "Male 1"
+          },
+          {
+            "key": "caio",
+            "name": "Caio",
+            "description": "Male 2"
+          }
+        ],
+        "ru": [
+          {
+            "key": "olga",
+            "name": "Olga",
+            "description": "Female 1"
+          },
+          {
+            "key": "tatiana",
+            "name": "Tatiana",
+            "description": "Female 2"
+          },
+          {
+            "key": "sergei",
+            "name": "Sergei",
+            "description": "Male 1"
+          },
+          {
+            "key": "alexei",
+            "name": "Alexei",
+            "description": "Male 2"
+          }
+        ],
+        "hi": [
+          {
+            "key": "priya",
+            "name": "Priya",
+            "description": "Female 1"
+          },
+          {
+            "key": "arjun",
+            "name": "Arjun",
+            "description": "Male 1"
+          }
+        ],
+        "fr": [
+          {
+            "key": "amelie",
+            "name": "Amelie",
+            "description": "Female 1"
+          },
+          {
+            "key": "lea",
+            "name": "Lea",
+            "description": "Female 2"
+          },
+          {
+            "key": "theo",
+            "name": "Theo",
+            "description": "Male 1"
+          },
+          {
+            "key": "baptiste",
+            "name": "Baptiste",
+            "description": "Male 2"
+          }
+        ]
+      },
+      "files": {
+        "README.md": {
+          "size": 3163,
+          "sha256": "d97410bacc44593c51fdb78163f45294c0d95390b0b8f9bd063b222a37cbd66f",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/README.md"
+        },
+        "config.json": {
+          "size": 18605,
+          "sha256": "4132f7c8f98d9ab4a613d0a55c8eaddd2fa7b6b623d58cfc50b3d3729fd3750f",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/config.json"
+        },
+        "g2p/cmu_misaki_us.json": {
+          "size": 3418388,
+          "sha256": "ae564e1a76df3501058a5ec99d135d016759c9475042fb6c3811374daee1ef04",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/g2p/cmu_misaki_us.json"
+        },
+        "kitten_tts_2_pico_de.onnx": {
+          "size": 7953526,
+          "sha256": "882d9b2bb7605751841398a5cc098973ac3c7b062929c22197ba80dbe1c96c51",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/kitten_tts_2_pico_de.onnx"
+        },
+        "kitten_tts_2_pico_en.onnx": {
+          "size": 7953526,
+          "sha256": "1968e082b71154a1e0e64ebea01d659b75683729b23869d021e183364dcd338a",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/kitten_tts_2_pico_en.onnx"
+        },
+        "kitten_tts_2_pico_es.onnx": {
+          "size": 7953526,
+          "sha256": "ebb705619f5c3aa8e51b5dc18fe197ad2a4eb016137cb1dad1de81593baa7bee",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/kitten_tts_2_pico_es.onnx"
+        },
+        "kitten_tts_2_pico_fr.onnx": {
+          "size": 7953526,
+          "sha256": "be95ec17285261d8bebdc2781ba3452539cd1e8aaa9b2122aec00d6b56a9aaf4",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/kitten_tts_2_pico_fr.onnx"
+        },
+        "kitten_tts_2_pico_hi.onnx": {
+          "size": 7953526,
+          "sha256": "e3aacac1778262fbd0abc2b20aeb5527d2ca936c35c8f03495c4f303a04f8dbf",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/kitten_tts_2_pico_hi.onnx"
+        },
+        "kitten_tts_2_pico_it.onnx": {
+          "size": 7953526,
+          "sha256": "2553394631e7216fc4171888c18cfdc075f3658189320c20e3d9706ce795be0d",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/kitten_tts_2_pico_it.onnx"
+        },
+        "kitten_tts_2_pico_pt.onnx": {
+          "size": 7953526,
+          "sha256": "868599329a26a906c2c77f2a5c1e7e3ebef9be7a2f22c95e5c2d272592c13feb",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/kitten_tts_2_pico_pt.onnx"
+        },
+        "kitten_tts_2_pico_ru.onnx": {
+          "size": 7953526,
+          "sha256": "14ce38c483fcf234b707422158446d545c9cd07d51d95195297045617d30f41a",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/kitten_tts_2_pico_ru.onnx"
+        },
+        "vocab.json": {
+          "size": 1313,
+          "sha256": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/vocab.json"
+        },
+        "voices_de.npz": {
+          "size": 2089942,
+          "sha256": "fc4c7a8548f54e0378aa0d5e1b134a4d13ae9142b095edb2340248dc99a0398f",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/voices_de.npz"
+        },
+        "voices_en.npz": {
+          "size": 2089952,
+          "sha256": "48496124eef320b70ccf741d871e401889597d5e14e15e6b2116bdc6100f1a0c",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/voices_en.npz"
+        },
+        "voices_es.npz": {
+          "size": 2089950,
+          "sha256": "832e908c27bc7f8e63dbd96e2a9b15c8e45c7c67b9fe2aff27435887ea2e7c07",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/voices_es.npz"
+        },
+        "voices_fr.npz": {
+          "size": 2089952,
+          "sha256": "c5bc25dbe99e0e4823ff52a51edec5bfa06071790b048a928a020e3fbbd93e34",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/voices_fr.npz"
+        },
+        "voices_hi.npz": {
+          "size": 1044986,
+          "sha256": "4d79ee747ab9d066dfb825e2125a131af0fa78f921535f839aef0f45a235c701",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/voices_hi.npz"
+        },
+        "voices_it.npz": {
+          "size": 2089974,
+          "sha256": "a43bcb3ab0b023145645bfd86ff2df3a6d4a254f345bfde8eae49ef209475374",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/voices_it.npz"
+        },
+        "voices_pt.npz": {
+          "size": 2089960,
+          "sha256": "8fcc5244c6e9a6ba48e7c80bf2de490203b75729f2e905abaabce95d74f36ad7",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/voices_pt.npz"
+        },
+        "voices_ru.npz": {
+          "size": 2089956,
+          "sha256": "76f67e934c4400dbc0f10efb135e8c9011781d0f23286bd45a0a9d29a6c43c3d",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-pico/resolve/da8c9d029e16d9302f1827adb303d92316e25f73/voices_ru.npz"
+        }
+      }
+    },
+    "nano": {
+      "repository": "KittenML/kitten-tts-2-nano",
+      "revision": "54526b8d8e45333cd720d3a082c106aacf416064",
+      "phonemizer": "v1",
+      "languages": {
+        "en": {
+          "model": "kitten_tts_2_nano_en",
+          "model_file": "kitten_tts_2_nano_en.onnx",
+          "weights_file": "kitten_tts_2_nano_en.safetensors",
+          "voices": "voices_en.npz"
+        },
+        "de": {
+          "model": "kitten_tts_2_nano_de",
+          "model_file": "kitten_tts_2_nano_de.onnx",
+          "weights_file": "kitten_tts_2_nano_de.safetensors",
+          "voices": "voices_de.npz"
+        },
+        "es": {
+          "model": "kitten_tts_2_nano_es",
+          "model_file": "kitten_tts_2_nano_es.onnx",
+          "weights_file": "kitten_tts_2_nano_es.safetensors",
+          "voices": "voices_es.npz"
+        },
+        "it": {
+          "model": "kitten_tts_2_nano_it",
+          "model_file": "kitten_tts_2_nano_it.onnx",
+          "weights_file": "kitten_tts_2_nano_it.safetensors",
+          "voices": "voices_it.npz"
+        },
+        "pt": {
+          "model": "kitten_tts_2_nano_pt",
+          "model_file": "kitten_tts_2_nano_pt.onnx",
+          "weights_file": "kitten_tts_2_nano_pt.safetensors",
+          "voices": "voices_pt.npz"
+        },
+        "ru": {
+          "model": "kitten_tts_2_nano_ru",
+          "model_file": "kitten_tts_2_nano_ru.onnx",
+          "weights_file": "kitten_tts_2_nano_ru.safetensors",
+          "voices": "voices_ru.npz"
+        },
+        "hi": {
+          "model": "kitten_tts_2_nano_hi",
+          "model_file": "kitten_tts_2_nano_hi.onnx",
+          "weights_file": "kitten_tts_2_nano_hi.safetensors",
+          "voices": "voices_hi.npz"
+        },
+        "fr": {
+          "model": "kitten_tts_2_nano_fr",
+          "model_file": "kitten_tts_2_nano_fr.onnx",
+          "weights_file": "kitten_tts_2_nano_fr.safetensors",
+          "voices": "voices_fr.npz"
+        }
+      },
+      "voices": {
+        "en": [
+          {
+            "key": "eleanor",
+            "name": "Eleanor",
+            "description": "Somber historian (female)"
+          },
+          {
+            "key": "martha",
+            "name": "Martha",
+            "description": "Weathered radio journalist (female)"
+          },
+          {
+            "key": "serena",
+            "name": "Serena",
+            "description": "Gentle yoga instructor (female)"
+          },
+          {
+            "key": "iris",
+            "name": "Iris",
+            "description": "Hushed museum guide (female)"
+          },
+          {
+            "key": "grace",
+            "name": "Grace",
+            "description": "Soothing nurse (female)"
+          },
+          {
+            "key": "edith",
+            "name": "Edith",
+            "description": "Elderly grandmother soft (female)"
+          },
+          {
+            "key": "otis",
+            "name": "Otis",
+            "description": "Rumbling blues musician (male)"
+          },
+          {
+            "key": "vincent",
+            "name": "Vincent",
+            "description": "Hushed museum guide (male)"
+          },
+          {
+            "key": "max",
+            "name": "Max",
+            "description": "Energetic sports announcer (male)"
+          },
+          {
+            "key": "danny",
+            "name": "Danny",
+            "description": "Cheerful podcast host (male)"
+          }
+        ],
+        "de": [
+          {
+            "key": "anna",
+            "name": "Anna",
+            "description": "Female 1"
+          },
+          {
+            "key": "mia",
+            "name": "Mia",
+            "description": "Female 2"
+          },
+          {
+            "key": "lukas",
+            "name": "Lukas",
+            "description": "Male 1"
+          },
+          {
+            "key": "paul",
+            "name": "Paul",
+            "description": "Male 2"
+          }
+        ],
+        "es": [
+          {
+            "key": "sofia",
+            "name": "Sofia",
+            "description": "Female 1"
+          },
+          {
+            "key": "elena",
+            "name": "Elena",
+            "description": "Female 2"
+          },
+          {
+            "key": "pablo",
+            "name": "Pablo",
+            "description": "Male 1"
+          },
+          {
+            "key": "mateo",
+            "name": "Mateo",
+            "description": "Male 2"
+          }
+        ],
+        "it": [
+          {
+            "key": "francesca",
+            "name": "Francesca",
+            "description": "Female 1"
+          },
+          {
+            "key": "alessandro",
+            "name": "Alessandro",
+            "description": "Male 1"
+          },
+          {
+            "key": "giorgio",
+            "name": "Giorgio",
+            "description": "Male 2"
+          },
+          {
+            "key": "davide",
+            "name": "Davide",
+            "description": "Male 3"
+          }
+        ],
+        "pt": [
+          {
+            "key": "juliana",
+            "name": "Juliana",
+            "description": "Female 1"
+          },
+          {
+            "key": "larissa",
+            "name": "Larissa",
+            "description": "Female 2"
+          },
+          {
+            "key": "gustavo",
+            "name": "Gustavo",
+            "description": "Male 1"
+          },
+          {
+            "key": "caio",
+            "name": "Caio",
+            "description": "Male 2"
+          }
+        ],
+        "ru": [
+          {
+            "key": "olga",
+            "name": "Olga",
+            "description": "Female 1"
+          },
+          {
+            "key": "tatiana",
+            "name": "Tatiana",
+            "description": "Female 2"
+          },
+          {
+            "key": "sergei",
+            "name": "Sergei",
+            "description": "Male 1"
+          },
+          {
+            "key": "alexei",
+            "name": "Alexei",
+            "description": "Male 2"
+          }
+        ],
+        "hi": [
+          {
+            "key": "priya",
+            "name": "Priya",
+            "description": "Female 1"
+          },
+          {
+            "key": "ananya",
+            "name": "Ananya",
+            "description": "Female 2"
+          },
+          {
+            "key": "arjun",
+            "name": "Arjun",
+            "description": "Male 1"
+          },
+          {
+            "key": "vikram",
+            "name": "Vikram",
+            "description": "Male 2"
+          }
+        ],
+        "fr": [
+          {
+            "key": "juliette",
+            "name": "Juliette",
+            "description": "Female 1"
+          },
+          {
+            "key": "gabriel",
+            "name": "Gabriel",
+            "description": "Male 1"
+          },
+          {
+            "key": "nicolas",
+            "name": "Nicolas",
+            "description": "Male 2"
+          }
+        ]
+      },
+      "files": {
+        "README.md": {
+          "size": 3438,
+          "sha256": "d40a816ec2055ef9e0b0e7730f1d14230dd13aa587df3cf732c3fbf5246a8124",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/README.md"
+        },
+        "config.json": {
+          "size": 19409,
+          "sha256": "8cba3572ce55fd7fce8c0223453cecda872f2236879635d40d3ad438799ac5c2",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/config.json"
+        },
+        "g2p/cmu_misaki_us.json": {
+          "size": 3418388,
+          "sha256": "ae564e1a76df3501058a5ec99d135d016759c9475042fb6c3811374daee1ef04",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/g2p/cmu_misaki_us.json"
+        },
+        "kitten_tts_2_nano_de.onnx": {
+          "size": 17364795,
+          "sha256": "ca09996f77955c3c50ac7713f4660fb1c4aa7c691a2db97ad4161942fd1127f6",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/kitten_tts_2_nano_de.onnx"
+        },
+        "kitten_tts_2_nano_en.onnx": {
+          "size": 17364795,
+          "sha256": "3a63a18b3f5cb1dbd99d7f53cb60fdb995e23a21e98d21f9f32d378668dab98e",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/kitten_tts_2_nano_en.onnx"
+        },
+        "kitten_tts_2_nano_es.onnx": {
+          "size": 17364795,
+          "sha256": "7efddfea453df71990aa8f89ba2cebb9d2e5cdba87175055cbb6af5e1079e9fa",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/kitten_tts_2_nano_es.onnx"
+        },
+        "kitten_tts_2_nano_fr.onnx": {
+          "size": 17364795,
+          "sha256": "8fa2289b36fc15108801997a76df3c36c57cfc922c6b0276aa97e75299f904c6",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/kitten_tts_2_nano_fr.onnx"
+        },
+        "kitten_tts_2_nano_hi.onnx": {
+          "size": 17364795,
+          "sha256": "6345d5d67974741e7e6c60f3e90bb0df0785ee759c439150755f32b5c7e138b3",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/kitten_tts_2_nano_hi.onnx"
+        },
+        "kitten_tts_2_nano_it.onnx": {
+          "size": 17364795,
+          "sha256": "eb62fe46239893884f0125eb5be738f11727136f861df5881013dbd2a3ff883b",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/kitten_tts_2_nano_it.onnx"
+        },
+        "kitten_tts_2_nano_pt.onnx": {
+          "size": 17364795,
+          "sha256": "e7797db01877d02941b755801161b209884f76648386fffdefb4fd889b550152",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/kitten_tts_2_nano_pt.onnx"
+        },
+        "kitten_tts_2_nano_ru.onnx": {
+          "size": 17364795,
+          "sha256": "b65aebabab795be6b1ee59ac351136ae880075807760b3eebc15ce6ce99c48cf",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/kitten_tts_2_nano_ru.onnx"
+        },
+        "vocab.json": {
+          "size": 1313,
+          "sha256": "f96ba7baac25095152c28d9d23bca33685cd7411aad802f9fb1c9a3d2b06d046",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/vocab.json"
+        },
+        "voices_de.npz": {
+          "size": 2089942,
+          "sha256": "6e2d792497a0097ce8deec3ec1ead649653dcaf7c1819faadc2789e89ac31827",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/voices_de.npz"
+        },
+        "voices_en.npz": {
+          "size": 5224846,
+          "sha256": "8dd673489b0130f23dd32d8c8b7cd49cf454cad029eaa6f0cd8c0f386c374e3e",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/voices_en.npz"
+        },
+        "voices_es.npz": {
+          "size": 2089950,
+          "sha256": "e88542f65387a9b00700ba0b65361ac6329cfc35a97386a6cd232267f8e50052",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/voices_es.npz"
+        },
+        "voices_fr.npz": {
+          "size": 1567482,
+          "sha256": "0ea74dde2948acc3a5e7ebb664a2cbc0e7c6d021ffdaf3edbbb1707a35355c22",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/voices_fr.npz"
+        },
+        "voices_hi.npz": {
+          "size": 2089954,
+          "sha256": "10a0e6474419bfda843adede81ca3cb22cfd428319a40979ecb26761fb2cce3d",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/voices_hi.npz"
+        },
+        "voices_it.npz": {
+          "size": 2089974,
+          "sha256": "314a0321a0764c0af60b59b71db4b2df276eb0013a797e51a03fabec6fcb9355",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/voices_it.npz"
+        },
+        "voices_pt.npz": {
+          "size": 2089960,
+          "sha256": "080d85a7f4d3b3ab5deb83bd7f4ba3278ef040a0be86b743ca80ad4a9e277807",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/voices_pt.npz"
+        },
+        "voices_ru.npz": {
+          "size": 2089956,
+          "sha256": "833bb1d28a719c0ce4fd969bf1377ea03099fa1e6714949e0df5b0fd5c1bebe7",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-nano/resolve/54526b8d8e45333cd720d3a082c106aacf416064/voices_ru.npz"
+        }
+      }
+    },
+    "mini": {
+      "repository": "KittenML/kitten-tts-2-mini",
+      "revision": "c01797caec3967b400da457656e011eb81f530a4",
+      "phonemizer": "v2",
+      "languages": {
+        "en": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_en.npz"
+        },
+        "de": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_de.npz"
+        },
+        "es": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_es.npz"
+        },
+        "it": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_it.npz"
+        },
+        "pt": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_pt.npz"
+        },
+        "ru": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_ru.npz"
+        },
+        "hi": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_hi.npz"
+        },
+        "da": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_da.npz"
+        },
+        "fi": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_fi.npz"
+        },
+        "fr": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_fr.npz"
+        },
+        "ja": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_ja.npz"
+        },
+        "ko": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_ko.npz"
+        },
+        "nl": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_nl.npz"
+        },
+        "sv": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_sv.npz"
+        },
+        "sw": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_sw.npz"
+        },
+        "tr": {
+          "model": "kitten_tts_2_mini",
+          "model_file": "kitten_tts_2_mini.onnx",
+          "weights_file": "kitten_tts_2_mini.safetensors",
+          "voices": "voices_tr.npz"
+        }
+      },
+      "voices": {
+        "en": [
+          {
+            "key": "eleanor",
+            "name": "Eleanor",
+            "description": "Somber historian (female)"
+          },
+          {
+            "key": "martha",
+            "name": "Martha",
+            "description": "Weathered radio journalist (female)"
+          },
+          {
+            "key": "serena",
+            "name": "Serena",
+            "description": "Gentle yoga instructor (female)"
+          },
+          {
+            "key": "iris",
+            "name": "Iris",
+            "description": "Hushed museum guide (female)"
+          },
+          {
+            "key": "grace",
+            "name": "Grace",
+            "description": "Soothing nurse (female)"
+          },
+          {
+            "key": "edith",
+            "name": "Edith",
+            "description": "Elderly grandmother soft (female)"
+          },
+          {
+            "key": "diana",
+            "name": "Diana",
+            "description": "Stern military officer (female)"
+          },
+          {
+            "key": "otis",
+            "name": "Otis",
+            "description": "Rumbling blues musician (male)"
+          },
+          {
+            "key": "vincent",
+            "name": "Vincent",
+            "description": "Hushed museum guide (male)"
+          },
+          {
+            "key": "max",
+            "name": "Max",
+            "description": "Energetic sports announcer (male)"
+          },
+          {
+            "key": "danny",
+            "name": "Danny",
+            "description": "Cheerful podcast host (male)"
+          }
+        ],
+        "de": [
+          {
+            "key": "lena",
+            "name": "Lena",
+            "description": "Female 1"
+          },
+          {
+            "key": "greta",
+            "name": "Greta",
+            "description": "Female 2"
+          },
+          {
+            "key": "jonas",
+            "name": "Jonas",
+            "description": "Male 1"
+          },
+          {
+            "key": "felix",
+            "name": "Felix",
+            "description": "Male 2"
+          },
+          {
+            "key": "eleanor",
+            "name": "Eleanor",
+            "description": "Somber historian (female)"
+          },
+          {
+            "key": "martha",
+            "name": "Martha",
+            "description": "Weathered radio journalist (female)"
+          },
+          {
+            "key": "serena",
+            "name": "Serena",
+            "description": "Gentle yoga instructor (female)"
+          },
+          {
+            "key": "iris",
+            "name": "Iris",
+            "description": "Hushed museum guide (female)"
+          },
+          {
+            "key": "grace",
+            "name": "Grace",
+            "description": "Soothing nurse (female)"
+          },
+          {
+            "key": "edith",
+            "name": "Edith",
+            "description": "Elderly grandmother soft (female)"
+          },
+          {
+            "key": "diana",
+            "name": "Diana",
+            "description": "Stern military officer (female)"
+          },
+          {
+            "key": "otis",
+            "name": "Otis",
+            "description": "Rumbling blues musician (male)"
+          },
+          {
+            "key": "vincent",
+            "name": "Vincent",
+            "description": "Hushed museum guide (male)"
+          }
+        ],
+        "es": [
+          {
+            "key": "lucia",
+            "name": "Lucia",
+            "description": "Female 1"
+          },
+          {
+            "key": "carmen",
+            "name": "Carmen",
+            "description": "Female 2"
+          },
+          {
+            "key": "javier",
+            "name": "Javier",
+            "description": "Male 1"
+          },
+          {
+            "key": "diego",
+            "name": "Diego",
+            "description": "Male 2"
+          },
+          {
+            "key": "eleanor",
+            "name": "Eleanor",
+            "description": "Somber historian (female)"
+          },
+          {
+            "key": "martha",
+            "name": "Martha",
+            "description": "Weathered radio journalist (female)"
+          },
+          {
+            "key": "serena",
+            "name": "Serena",
+            "description": "Gentle yoga instructor (female)"
+          },
+          {
+            "key": "iris",
+            "name": "Iris",
+            "description": "Hushed museum guide (female)"
+          },
+          {
+            "key": "grace",
+            "name": "Grace",
+            "description": "Soothing nurse (female)"
+          },
+          {
+            "key": "edith",
+            "name": "Edith",
+            "description": "Elderly grandmother soft (female)"
+          },
+          {
+            "key": "diana",
+            "name": "Diana",
+            "description": "Stern military officer (female)"
+          },
+          {
+            "key": "otis",
+            "name": "Otis",
+            "description": "Rumbling blues musician (male)"
+          },
+          {
+            "key": "vincent",
+            "name": "Vincent",
+            "description": "Hushed museum guide (male)"
+          }
+        ],
+        "it": [
+          {
+            "key": "giulia",
+            "name": "Giulia",
+            "description": "Female 1"
+          },
+          {
+            "key": "chiara",
+            "name": "Chiara",
+            "description": "Female 2"
+          },
+          {
+            "key": "marco",
+            "name": "Marco",
+            "description": "Male 1"
+          },
+          {
+            "key": "luca",
+            "name": "Luca",
+            "description": "Male 2"
+          },
+          {
+            "key": "eleanor",
+            "name": "Eleanor",
+            "description": "Somber historian (female)"
+          },
+          {
+            "key": "martha",
+            "name": "Martha",
+            "description": "Weathered radio journalist (female)"
+          },
+          {
+            "key": "serena",
+            "name": "Serena",
+            "description": "Gentle yoga instructor (female)"
+          },
+          {
+            "key": "iris",
+            "name": "Iris",
+            "description": "Hushed museum guide (female)"
+          },
+          {
+            "key": "grace",
+            "name": "Grace",
+            "description": "Soothing nurse (female)"
+          },
+          {
+            "key": "edith",
+            "name": "Edith",
+            "description": "Elderly grandmother soft (female)"
+          },
+          {
+            "key": "diana",
+            "name": "Diana",
+            "description": "Stern military officer (female)"
+          },
+          {
+            "key": "otis",
+            "name": "Otis",
+            "description": "Rumbling blues musician (male)"
+          },
+          {
+            "key": "vincent",
+            "name": "Vincent",
+            "description": "Hushed museum guide (male)"
+          }
+        ],
+        "pt": [
+          {
+            "key": "beatriz",
+            "name": "Beatriz",
+            "description": "Female 1"
+          },
+          {
+            "key": "camila",
+            "name": "Camila",
+            "description": "Female 2"
+          },
+          {
+            "key": "rafael",
+            "name": "Rafael",
+            "description": "Male 1"
+          },
+          {
+            "key": "thiago",
+            "name": "Thiago",
+            "description": "Male 2"
+          },
+          {
+            "key": "eleanor",
+            "name": "Eleanor",
+            "description": "Somber historian (female)"
+          },
+          {
+            "key": "martha",
+            "name": "Martha",
+            "description": "Weathered radio journalist (female)"
+          },
+          {
+            "key": "serena",
+            "name": "Serena",
+            "description": "Gentle yoga instructor (female)"
+          },
+          {
+            "key": "iris",
+            "name": "Iris",
+            "description": "Hushed museum guide (female)"
+          },
+          {
+            "key": "grace",
+            "name": "Grace",
+            "description": "Soothing nurse (female)"
+          },
+          {
+            "key": "edith",
+            "name": "Edith",
+            "description": "Elderly grandmother soft (female)"
+          },
+          {
+            "key": "diana",
+            "name": "Diana",
+            "description": "Stern military officer (female)"
+          },
+          {
+            "key": "otis",
+            "name": "Otis",
+            "description": "Rumbling blues musician (male)"
+          },
+          {
+            "key": "vincent",
+            "name": "Vincent",
+            "description": "Hushed museum guide (male)"
+          }
+        ],
+        "ru": [
+          {
+            "key": "anastasia",
+            "name": "Anastasia",
+            "description": "Female 1"
+          },
+          {
+            "key": "natasha",
+            "name": "Natasha",
+            "description": "Female 2"
+          },
+          {
+            "key": "dmitri",
+            "name": "Dmitri",
+            "description": "Male 1"
+          },
+          {
+            "key": "ivan",
+            "name": "Ivan",
+            "description": "Male 2"
+          },
+          {
+            "key": "eleanor",
+            "name": "Eleanor",
+            "description": "Somber historian (female)"
+          },
+          {
+            "key": "martha",
+            "name": "Martha",
+            "description": "Weathered radio journalist (female)"
+          },
+          {
+            "key": "serena",
+            "name": "Serena",
+            "description": "Gentle yoga instructor (female)"
+          },
+          {
+            "key": "iris",
+            "name": "Iris",
+            "description": "Hushed museum guide (female)"
+          },
+          {
+            "key": "grace",
+            "name": "Grace",
+            "description": "Soothing nurse (female)"
+          },
+          {
+            "key": "edith",
+            "name": "Edith",
+            "description": "Elderly grandmother soft (female)"
+          },
+          {
+            "key": "diana",
+            "name": "Diana",
+            "description": "Stern military officer (female)"
+          },
+          {
+            "key": "otis",
+            "name": "Otis",
+            "description": "Rumbling blues musician (male)"
+          },
+          {
+            "key": "vincent",
+            "name": "Vincent",
+            "description": "Hushed museum guide (male)"
+          }
+        ],
+        "hi": [
+          {
+            "key": "priya",
+            "name": "Priya",
+            "description": "Female 1"
+          },
+          {
+            "key": "ananya",
+            "name": "Ananya",
+            "description": "Female 2"
+          },
+          {
+            "key": "arjun",
+            "name": "Arjun",
+            "description": "Male 1"
+          },
+          {
+            "key": "vikram",
+            "name": "Vikram",
+            "description": "Male 2"
+          }
+        ],
+        "da": [
+          {
+            "key": "freja",
+            "name": "Freja",
+            "description": "Female 1"
+          },
+          {
+            "key": "mads",
+            "name": "Mads",
+            "description": "Male 1"
+          },
+          {
+            "key": "rasmus",
+            "name": "Rasmus",
+            "description": "Male 2"
+          }
+        ],
+        "fi": [
+          {
+            "key": "aino",
+            "name": "Aino",
+            "description": "Female 1"
+          },
+          {
+            "key": "helmi",
+            "name": "Helmi",
+            "description": "Female 2"
+          },
+          {
+            "key": "eero",
+            "name": "Eero",
+            "description": "Male 1"
+          },
+          {
+            "key": "juho",
+            "name": "Juho",
+            "description": "Male 2"
+          },
+          {
+            "key": "ville",
+            "name": "Ville",
+            "description": "Male 3"
+          }
+        ],
+        "fr": [
+          {
+            "key": "camille",
+            "name": "Camille",
+            "description": "Female 1"
+          },
+          {
+            "key": "chloe",
+            "name": "Chloe",
+            "description": "Female 2"
+          },
+          {
+            "key": "manon",
+            "name": "Manon",
+            "description": "Female 3"
+          },
+          {
+            "key": "louis",
+            "name": "Louis",
+            "description": "Male 1"
+          },
+          {
+            "key": "antoine",
+            "name": "Antoine",
+            "description": "Male 2"
+          },
+          {
+            "key": "julien",
+            "name": "Julien",
+            "description": "Male 3"
+          },
+          {
+            "key": "mathis",
+            "name": "Mathis",
+            "description": "Male 4"
+          },
+          {
+            "key": "etienne",
+            "name": "Etienne",
+            "description": "Male 5"
+          }
+        ],
+        "ja": [
+          {
+            "key": "yuki",
+            "name": "Yuki",
+            "description": "Female 1"
+          },
+          {
+            "key": "sakura",
+            "name": "Sakura",
+            "description": "Female 2"
+          },
+          {
+            "key": "haruka",
+            "name": "Haruka",
+            "description": "Female 3"
+          },
+          {
+            "key": "aoi",
+            "name": "Aoi",
+            "description": "Female 4"
+          },
+          {
+            "key": "haruto",
+            "name": "Haruto",
+            "description": "Male 1"
+          }
+        ],
+        "ko": [
+          {
+            "key": "seoyeon",
+            "name": "Seoyeon",
+            "description": "Female 1"
+          },
+          {
+            "key": "minjun",
+            "name": "Minjun",
+            "description": "Male 1"
+          },
+          {
+            "key": "jihoon",
+            "name": "Jihoon",
+            "description": "Male 2"
+          }
+        ],
+        "nl": [
+          {
+            "key": "sanne",
+            "name": "Sanne",
+            "description": "Female 1"
+          },
+          {
+            "key": "fenna",
+            "name": "Fenna",
+            "description": "Female 2"
+          },
+          {
+            "key": "daan",
+            "name": "Daan",
+            "description": "Male 1"
+          },
+          {
+            "key": "bram",
+            "name": "Bram",
+            "description": "Male 2"
+          },
+          {
+            "key": "joris",
+            "name": "Joris",
+            "description": "Male 3"
+          }
+        ],
+        "sv": [
+          {
+            "key": "astrid",
+            "name": "Astrid",
+            "description": "Female 1"
+          },
+          {
+            "key": "elsa",
+            "name": "Elsa",
+            "description": "Female 2"
+          },
+          {
+            "key": "oskar",
+            "name": "Oskar",
+            "description": "Male 1"
+          }
+        ],
+        "sw": [
+          {
+            "key": "zawadi",
+            "name": "Zawadi",
+            "description": "Female 1"
+          },
+          {
+            "key": "neema",
+            "name": "Neema",
+            "description": "Female 2"
+          },
+          {
+            "key": "baraka",
+            "name": "Baraka",
+            "description": "Male 1"
+          },
+          {
+            "key": "juma",
+            "name": "Juma",
+            "description": "Male 2"
+          }
+        ],
+        "tr": [
+          {
+            "key": "elif",
+            "name": "Elif",
+            "description": "Female 1"
+          },
+          {
+            "key": "zeynep",
+            "name": "Zeynep",
+            "description": "Female 2"
+          }
+        ]
+      },
+      "files": {
+        "README.md": {
+          "size": 6773,
+          "sha256": "17a37b47d4e208281b8bc00fb9f5686ece7256d518096ba36a617b4d1d82f4cb",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/README.md"
+        },
+        "config.json": {
+          "size": 16329,
+          "sha256": "e6a63545213fbb677da62e1bc9946059033252bf61f57682b47cb6d8a54d0cbf",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/config.json"
+        },
+        "g2p/cmu_misaki_us.json": {
+          "size": 3418388,
+          "sha256": "ae564e1a76df3501058a5ec99d135d016759c9475042fb6c3811374daee1ef04",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/g2p/cmu_misaki_us.json"
+        },
+        "kitten_tts_2_mini.onnx": {
+          "size": 82711386,
+          "sha256": "fa821c1cdd8f7fbfdbd5d1cae0a767673871d62696b85af7db059a9bd26b42d2",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/kitten_tts_2_mini.onnx"
+        },
+        "vocab.json": {
+          "size": 1324,
+          "sha256": "b007200ac2a7973ac25c509f8346815076b9d9f33758cb0bfe4de99e2f58f851",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/vocab.json"
+        },
+        "voices_da.npz": {
+          "size": 1567468,
+          "sha256": "a4d191e87175519bab110aed747ccdb48586455b9c4896aa74c2d269766d8eef",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_da.npz"
+        },
+        "voices_de.npz": {
+          "size": 6792294,
+          "sha256": "b33f8c44a7f3968ed53aca31666bed9110d5ab0023a75dc69125f3e3218e9a9d",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_de.npz"
+        },
+        "voices_en.npz": {
+          "size": 5747328,
+          "sha256": "5c18573d075f53f6f218c2056dfc84ad10e976e81e23d55e5a7a6adc6e9135a4",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_en.npz"
+        },
+        "voices_es.npz": {
+          "size": 6792300,
+          "sha256": "3de943ddab5eeced04a42c732d39152802df01fd94f194181a7bc5bd60d52c3b",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_es.npz"
+        },
+        "voices_fi.npz": {
+          "size": 2612426,
+          "sha256": "7764dec2e1e21cae23d623e9b9ccb5d15122f1fbbc582e40fbd57c53e3ce2c73",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_fi.npz"
+        },
+        "voices_fr.npz": {
+          "size": 4179894,
+          "sha256": "df2f679a9b3b73b6b3cf14003a782804db1a22985f68f3912859598249dcd79e",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_fr.npz"
+        },
+        "voices_hi.npz": {
+          "size": 2089954,
+          "sha256": "ce6d14445f10b16347daa9385f411d87f8cc73d989f5467c0fd975abdf906329",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_hi.npz"
+        },
+        "voices_it.npz": {
+          "size": 6792298,
+          "sha256": "1c9d98962dd50e240450d5316a1ad80f32d67f9b2919c9419422359d1c4333d6",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_it.npz"
+        },
+        "voices_ja.npz": {
+          "size": 2612432,
+          "sha256": "17293773d30660c39120541586451aa66c0a8e8b58590e38381e22dc1bf6d271",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_ja.npz"
+        },
+        "voices_ko.npz": {
+          "size": 1567476,
+          "sha256": "d3d5295000153ad90f7a321769cd4647b8db42612feaf6e3d6e765f1c35b9daf",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_ko.npz"
+        },
+        "voices_nl.npz": {
+          "size": 2612428,
+          "sha256": "d1862bfe3554d1c47d22dc44ed943335ba695cbbe6d5324a129365fadf22238d",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_nl.npz"
+        },
+        "voices_pt.npz": {
+          "size": 6792306,
+          "sha256": "83dc34bca3e2c454548d8d63cda7830aa22748cc1a0643fa5bdac445fe8f4f57",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_pt.npz"
+        },
+        "voices_ru.npz": {
+          "size": 6792308,
+          "sha256": "f998f1fce7b19a0714c47b99aaaa06c8ab94be13e1dfb3acf8a6a6c2b97a05f2",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_ru.npz"
+        },
+        "voices_sv.npz": {
+          "size": 1567468,
+          "sha256": "73c6b92a0be1c970bd0334b0099a57354057930c40911d17c6dfc0347c6b1cba",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_sv.npz"
+        },
+        "voices_sw.npz": {
+          "size": 2089952,
+          "sha256": "809450b8dc88cae0e042ad935c1e5751b9a2448a2251c51f29285cc6d3f46e09",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_sw.npz"
+        },
+        "voices_tr.npz": {
+          "size": 1044986,
+          "sha256": "d2af4c7636381c26ad3252002021cbacef130b401e45ed5d4ee079f901b61920",
+          "url": "https://huggingface.co/KittenML/kitten-tts-2-mini/resolve/c01797caec3967b400da457656e011eb81f530a4/voices_tr.npz"
+        }
+      }
+    }
+  }
+}

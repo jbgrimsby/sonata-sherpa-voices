@@ -76,6 +76,13 @@ POCKET_OPTIMIZED_REPO = (
 )
 POCKET_HINDI_REPO = "https://huggingface.co/saryps-labs/pocket-tts-hindi/resolve/main/onnx"
 POCKET_INDONESIAN_REPO = "https://huggingface.co/anak10thn/pocket-tts-indonesian/resolve/main/onnx"
+POCKET_BIG_STANDARD = json.loads((Path(__file__).resolve().parents[2] / "resources/pocket_big_standard.json").read_text(encoding="utf-8"))
+
+_labels_spec = importlib.util.spec_from_file_location('sonata_voice_display_labels',
+    Path(__file__).resolve().parents[2] / 'synthDrivers/sonata_sherpa/voice_grouping.py')
+_labels_module = importlib.util.module_from_spec(_labels_spec)
+_labels_spec.loader.exec_module(_labels_module)
+voice_display_name = _labels_module.voice_display_name
 
 def _pocket_models():
     """Current official PocketTTS languages in the bundle-aware ONNX runtime."""
@@ -114,11 +121,8 @@ def _pocket_models():
         "repo_url": f"{POCKET_ONNX_REPO}/{bundle}",
         "model_files": files,
         "pocket_bundle": bundle,
-        # The 24-layer model bundles share their language's voice embeddings.
-        # OpenVoiceOS publishes those banks under the fast bundle directory.
-        "pocket_voice_bundle": (
-            bundle if bundle == "french_24l" else bundle.removesuffix("_24l")
-        ),
+        # Saved conditioning states are checkpoint- and architecture-specific.
+        "pocket_voice_bundle": bundle,
         "default_voice": default_voice,
         "lang": lang,
         "source": "Kyutai PocketTTS; ONNX conversion by KevinAHM",
@@ -129,11 +133,14 @@ def _pocket_models():
         "url": f"{POCKET_OPTIMIZED_REPO}/english_2026-04/bundle.json",
         "repo_url": f"{POCKET_OPTIMIZED_REPO}/english_2026-04",
         "name": "Pocket English",
-        "quality": "Big INT8; Small 6.9M; Very small 1.9M",
-        "model_revision": POCKET_OPTIMIZED_REVISION + "+english-three-sizes-v1",
+        "quality": "Big / Big Fast / Big Very Fast / Small / Very small",
+        "model_revision": POCKET_OPTIMIZED_REVISION + "+english-four-variants-v2",
+        "big_standard": POCKET_BIG_STANDARD,
         "english_sizes": True,
         "replaces_catalog_ids": ["pocket-tts-native-int8"],
-        "required_components": {"english_sizes": 1},
+        "required_components": {"english_sizes": 3, "pocket_fastdec": 2},
+        "model_files": [name for name in files if name != 'mimi_decoder_int8.onnx'],
+        "model_files_sha256": json.loads((Path(__file__).resolve().parents[2]/'resources/pocket_fastdec/base-files.json').read_text(encoding='utf8')),
         "required_files": {**{f"onnx/{name}": 0 for name in files},
                            "small/small/config.json": 0,
                            "small/very-small/config.json": 0,
@@ -141,10 +148,20 @@ def _pocket_models():
                            "small/very-small/model.safetensors": 46713080,
                            "small/small/tokenizer.model": 59339,
                            "small/very-small/tokenizer.model": 59339,
-                           "voice-small.json": 0, "voice-very-small.json": 0},
-        "source": "Kyutai PocketTTS; ONNX conversion by stephvax using VolgaGerm/PocketTTS.cpp",
-        "license": "Model weights and ONNX conversion: CC BY 4.0; PocketTTS.cpp and Kyutai Rust code: MIT. Starter voices: Alba and VCTK references CC BY 4.0; voice-zero/LibriVox, voice-donations and Estelle CC0; Giovanni, Lola, Juergen and Rafael CC BY 4.0 in Kyutai's repository. Cosette (Expresso) and Jean (EARS) CC BY-NC 4.0: noncommercial use only. Per-voice sources, attribution and licence links accompany the installed banks. Sonata additional banks retain their existing permissions. Small variants require an x86-64-v3 CPU.",
+                           "voice-small.json": 0, "voice-very-small.json": 0,
+                           "voice-big-standard.json": 0,
+                           "voice-big-very-fast.json": 0,
+                           **{f"fastdec-onnx/{name}": 0 for name in files},
+                           "fastdec-onnx/mimi_decoder_int8.onnx": 8242065,
+                           **{f"standard-onnx/{name}": asset["bytes"] for name, asset in POCKET_BIG_STANDARD["files"].items()},
+                           "onnx/mimi_decoder_int8.onnx": 22616918},
+        "source": "Kyutai PocketTTS; Big standard ONNX conversion by KevinAHM; Big Fast ONNX conversion by stephvax using VolgaGerm/PocketTTS.cpp; Small and Very small by Kyutai",
+        "license": "Model weights and ONNX conversion: CC BY 4.0; PocketTTS.cpp and Kyutai Rust code: MIT. Starter voices: Alba and VCTK references CC BY 4.0; voice-zero/LibriVox, voice-donations and Estelle CC0; Giovanni, Lola, Juergen and Rafael CC BY 4.0 in Kyutai's repository. Cosette (Expresso) and Jean (EARS) CC BY-NC 4.0: noncommercial use only. Per-voice sources, attribution and licence links accompany the installed banks. Sonata additional banks retain their existing permissions.",
     })
+    _spec = importlib.util.spec_from_file_location('_sonata_catalog_fastdec', Path(__file__).resolve().parents[2]/'libs/sonata_pocket_fastdec.py')
+    _decoder = importlib.util.module_from_spec(_spec)
+    _spec.loader.exec_module(_decoder)
+    english['license'] += ' '+_decoder.TERMS
     models.extend((
         {
             "id": "pocket-tts-native-hindi-6l-2026-09-02-int8",
@@ -159,10 +176,7 @@ def _pocket_models():
             "repo_url": POCKET_HINDI_REPO,
             "model_files": files,
             "pocket_bundle": "hindi_6l_2026-09-02",
-            # The add-on's four redistributable NumPy banks are compatible
-            # speaker embeddings. Users may create native Hindi clones with
-            # Sonata's Pocket Voice Manager.
-            "default_voice": "alba",
+            "default_voice": "Hindi demo female (synthetic reference)",
             "lang": "hi-IN",
             "source": "Pocket TTS Hindi by Saryps Labs; ONNX conversion and validation by Saryps Labs, Jim Grimsby Jr., and Sonata Sherpa Voices",
             "license": "Model weights: CC BY 4.0; Pocket TTS and PocketTTS.cpp code: MIT; voice-bank licenses vary",
@@ -180,7 +194,7 @@ def _pocket_models():
             "repo_url": POCKET_INDONESIAN_REPO,
             "model_files": files,
             "pocket_bundle": "indonesian_6l_2026-09-10",
-            "default_voice": "alba",
+            "default_voice": "Indonesian 19961910",
             "lang": "id-ID",
             "source": "Pocket TTS Indonesian by Eka Irawan; ONNX conversion and validation by Jim Grimsby Jr. and Sonata Sherpa Voices",
             "license": "Model weights: CC BY 4.0; Pocket TTS code: MIT; bundled upstream prompt recordings: CC0; voice-bank licenses vary",
@@ -188,7 +202,25 @@ def _pocket_models():
     ))
     for model in models:
         if model.get('english_sizes'):
-            model['speakers'] = 30
+            model['speakers'] = 6
+        elif model['lang'].lower().startswith('hi'):
+            model['speakers'] = 1
+            model['license'] += '; optional catalog demonstrations are attributed synthetic Saryps Labs audio (CC BY 4.0), not original human prompts'
+        elif model['lang'].lower().startswith('id'):
+            model['speakers'] = 1
+        elif not model['lang'].lower().startswith('id'):
+            model['speakers'] = 1
+    path = Path(__file__).resolve().parents[2]/'resources/pocket_models.json'
+    assessed = json.loads(path.read_text(encoding='utf-8'))['models'] if path.is_file() else []
+    if assessed:
+        # Keep installed legacy profiles discoverable, but do not advertise old
+        # 24-layer/obsolete checkpoints instead of the tested six-layer choices.
+        # New checkpoint IDs prevent silently applying a new projection to an
+        # old user's banks; future updates of these same IDs reconcile normally.
+        models = [m for m in models if m.get('english_sizes')] + assessed
+    mandarin = Path(__file__).resolve().parents[2]/'resources/pocket_mandarin.json'
+    if mandarin.is_file():
+        models.append(json.loads(mandarin.read_text(encoding='utf-8')))
     return models
 
 KOKORO_V10 = [
@@ -437,6 +469,11 @@ def _sanotts_models():
             "source": "sanoTTS Heart voice by Ampixa",
             "license": "MIT; see the upstream sanoTTS model documentation",
         })
+    path = Path(__file__).resolve().parents[2] / 'synthDrivers/sonata_sherpa/arbo_mcu_profile.py'
+    spec = importlib.util.spec_from_file_location('sonata_arbo_catalog', path)
+    contract = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(contract)
+    models.extend(contract.catalog_entries())
     return models
 
 
@@ -463,9 +500,56 @@ def _phonon_model():
     return profile.catalog_entry()
 
 
+def _leokani_model(model_id='leokani-7m-en-int8'):
+    path = Path(__file__).resolve().parents[2] / 'synthDrivers/sonata_sherpa/leokani_profile.py'
+    spec = importlib.util.spec_from_file_location('sonata_leokani_catalog_profile', path)
+    profile = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(profile)
+    return profile.catalog_entry(model_id)
+
+
+def _kokoro_streaming_model():
+    path = Path(__file__).resolve().parents[2] / 'synthDrivers/sonata_sherpa/kokoro_streaming_profile.py'
+    spec = importlib.util.spec_from_file_location('sonata_kokoro_stream_catalog', path)
+    profile = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _ghana_twi_model():
+    path = Path(__file__).resolve().parents[2] / 'synthDrivers/sonata_sherpa/ghana_twi_profile.py'
+    spec = importlib.util.spec_from_file_location('sonata_ghana_twi_catalog', path)
+    profile = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _ema_lightning_model():
+    path = Path(__file__).resolve().parents[2] / 'synthDrivers/sonata_sherpa/ema_lightning_profile.py'
+    spec = importlib.util.spec_from_file_location('sonata_ema_catalog_profile', path)
+    profile = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _vifasttts_model(model_id="vifasttts-ngochuyen-small-vi"):
+    path = Path(__file__).resolve().parents[2] / 'synthDrivers/sonata_sherpa/vifasttts_profile.py'
+    spec = importlib.util.spec_from_file_location('sonata_vifasttts_catalog_profile', path)
+    profile = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(profile)
+    return profile.catalog_entry(model_id)
+
+
 NATIVE_MODELS = [
  # Pure model contract: discovery never loads a native library or model.
  _noa_model(),
+ _vifasttts_model(),
+ _vifasttts_model("vifasttts-ngochuyen-base-vi"),
+ _ema_lightning_model(),
+ _leokani_model(),
+ _leokani_model('leokani-7m-pono-en-fp32'),
+ _leokani_model('leokani-4p5m-dala-en-int8'),
+ _ghana_twi_model(),
  _phonon_model(),
  _steer_model(),
  {'id':'kokoro-paradis-8m-fr','name':'Paradis 8M French','language':'French (France)',
@@ -480,11 +564,11 @@ NATIVE_MODELS = [
   'url':'https://huggingface.co/IvannP/Paradis-TTS',
   'source':'IvannP Paradis-TTS; distilled from hexgrad Kokoro ff_siwis using Paradee',
   'license':'Code and distilled weights: Apache-2.0. SIWIS voice provenance: CC BY4.0 (Yamagishi, Honnet, Garner, Lazaridis, 2017). eSpeak pronunciation tools: GPL-3.0-or-later. No speaker endorsement implied.'},
- {'id':'kokoro-paradee-8m-en-int8','name':'Paradee 8M English','language':'English (United States)','engine':'Kokoro','quality':'8M INT8 fixed voice, native Misaki','speakers':1,'speaker_names':['af_heart'],'kokoro_misaki_native':True,'fixed_voice':True,
-  'model_url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.0/resolve/c7f83f86c04e84d0ae94cbe1aad7618e0544f80a/onnx/paradee_int8.onnx','model_sha256':'60e8f8a1bc7c546488154e9d99ecac6e9c50baf3f4b684c5b0de48ea03b698eb','model_min_bytes':8*1024*1024,
-  'config_url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.0/resolve/c7f83f86c04e84d0ae94cbe1aad7618e0544f80a/config.json','config_sha256':'f24046974a3a8c747affefb45c7c504263a99d5081787908b16abe8f5ac94fcd',
-  'model_revision':'paradee-c7f83f86','url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.0','lang':'en-us',
-  'source':'Paradee by Sahil Mahendrakar, distilled from Kokoro-82M; official INT8 ONNX export; native MisakiSharp frontend integrated by Sonata Sherpa Voices','license':'Apache-2.0'},
+ {'id':'kokoro-paradee-8m-en-int8','name':'Paradee 8M English','language':'English (United States and Britain)','engine':'Kokoro','quality':'8M INT8 four voices, native Misaki','speakers':4,'speaker_names':['af_heart','bf_isabella','am_puck','bm_fable'],'speaker_accents':['us','gb','us','gb'],'kokoro_misaki_native':True,'fixed_voice':True,'voice_input':True,
+  'model_url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.2/resolve/ed2934d4df8a4fd891e29584c5e1104649409765/onnx/paradee_int8.onnx','model_sha256':'a6989796692ac173597e15d405c971989202d5c73cfad65f22e90bd7b6c97da1','model_min_bytes':8*1024*1024,
+  'config_url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.2/resolve/ed2934d4df8a4fd891e29584c5e1104649409765/config.json','config_sha256':'002535cf8dd08a434cdddb13372da8a7b4844152bdf9b5b4e7342e12ec30bcfb',
+  'model_revision':'paradee-1.2-ed2934d4','url':'https://huggingface.co/sahilmahendrakar/Paradee-8M-v1.2','lang':'en-us',
+  'source':'Paradee by Sahil Mahendrakar, distilled from Kokoro-82M; official four-voice INT8 ONNX export; American/British native MisakiSharp frontend integrated by Sonata Sherpa Voices','license':'Apache-2.0'},
  {'id':'kokoro-7m-distill-en-fp32','name':'Kokoro 7M Distill English','language':'English (United States)','engine':'Kokoro','quality':'7M FP32 native Misaki','speakers':1,'speaker_names':['af_msa'],'kokoro_misaki_native':True,
   'model_url':'https://huggingface.co/oddadmix/Kokoro-7M-Distill-ONNX/resolve/d1c241e8db5095453e51c504e6eb4dd1c2217f04/onnx/model.onnx','model_sha256':'39949DA87F00C1DD00FD93D36AEFA2BC53E7D8E55D2DD782DAAA2591C897554B',
   'voice_url':'https://huggingface.co/oddadmix/Kokoro-7M-Distill-ONNX/resolve/d1c241e8db5095453e51c504e6eb4dd1c2217f04/voices/af_msa.bin','voice_sha256':'129D447A7C9BDCE1D5B6CB5ECB789BBFD9F427B7775131A97DFA5638583B3B92',
@@ -915,6 +999,11 @@ def load_catalog(cache_path: Path, refresh=False):
     result.extend(_load_kitten_catalog(cache_path, refresh=refresh))
     result.extend(_load_openvoiceos_piper_catalog(cache_path, refresh=refresh))
     if isinstance(piper, dict):
+        # New qualified voices remain discoverable with an older cached feed.
+        piper=dict(piper)
+        for key,source in PIPER_RAW_SOURCES.items():
+            if source.get('catalog_metadata'):
+                piper.setdefault(key,source['catalog_metadata'])
         available = _piper_archive_names(cache_path)
         for key, value in sorted(piper.items()):
             item = _piper_item(key, value)
@@ -933,3 +1022,37 @@ _hosted_spec.loader.exec_module(_hosted_module)
 _hosted_items = _hosted_module.read_catalog()
 _hosted_ids = {item['id'] for item in _hosted_items}
 NATIVE_MODELS = [item for item in NATIVE_MODELS if item['id'] not in _hosted_ids] + _hosted_items
+
+_kitten2_path=Path(__file__).resolve().parents[2]/'libs/sonata_kitten2.py'
+_kitten2_module=_https_sys.modules.get('sonata_kitten2')
+if _kitten2_module is None:
+    _kitten2_spec=importlib.util.spec_from_file_location('sonata_kitten2',_kitten2_path)
+    _kitten2_module=importlib.util.module_from_spec(_kitten2_spec)
+    _https_sys.modules['sonata_kitten2']=_kitten2_module
+    _kitten2_spec.loader.exec_module(_kitten2_module)
+elif Path(_kitten2_module.__file__).resolve()!=_kitten2_path.resolve():
+    raise ImportError('A different Kitten2 contract is loaded; restart required')
+NATIVE_MODELS.extend(_kitten2_module.offers())
+_tiny_voca_items=json.loads((Path(__file__).resolve().parents[2]/'resources/tiny-voca-models.json').read_text(encoding='utf8'))
+for _item in _tiny_voca_items:
+    _item['required_files']={asset['path']:asset['size'] for asset in _item['files']}
+NATIVE_MODELS.extend(_tiny_voca_items)
+_kitsune_path=Path(__file__).resolve().parents[2]/'libs/sonata_kitsune.py'
+_kitsune_spec=importlib.util.spec_from_file_location('sonata_kitsune',_kitsune_path)
+_kitsune_module=importlib.util.module_from_spec(_kitsune_spec)
+_kitsune_spec.loader.exec_module(_kitsune_module)
+NATIVE_MODELS.append(_kitsune_module.offer())
+_lightweight_path=Path(__file__).resolve().parents[2]/'libs/sonata_lightweight_tts.py'
+_lightweight_spec=importlib.util.spec_from_file_location('sonata_lightweight_tts',_lightweight_path)
+_lightweight_module=importlib.util.module_from_spec(_lightweight_spec)
+_lightweight_spec.loader.exec_module(_lightweight_module)
+NATIVE_MODELS.extend(_lightweight_module.offers())
+_compact_path=Path(__file__).resolve().parents[2]/'libs/sonata_compact_tts.py'
+_compact_spec=importlib.util.spec_from_file_location('sonata_compact_tts',_compact_path)
+_compact_module=importlib.util.module_from_spec(_compact_spec)
+_compact_spec.loader.exec_module(_compact_module)
+_compact_items=_compact_module.offers()
+_compact_ids={item['id'] for item in _compact_items}
+NATIVE_MODELS=[item for item in NATIVE_MODELS if item['id'] not in _compact_ids]+_compact_items
+for _offer in NATIVE_MODELS:
+    _offer['name'] = voice_display_name(_offer['id'], _offer['name'])

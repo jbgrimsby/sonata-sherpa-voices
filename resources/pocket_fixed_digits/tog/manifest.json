@@ -1,0 +1,60 @@
+{
+  "schema": 1,
+  "selector": "africa-tts-tog",
+  "sample_rate": 24000,
+  "digits": {
+    "4": {
+      "phoneticCount": "naaje",
+      "sourceRepresentation": "IPA",
+      "bytes": 68688,
+      "sha256": "2c5b76f60a1884f9772b9709f6ed607c1802072e1d46208f1343e1ff677a9d52",
+      "seconds": 0.7150416666666667,
+      "generatedSourceSHA256": "10dd0472cd0e8c041c3b1ffe7857cf721fda91cb7cf36aa8f8a5a695fcd31500",
+      "sourceStartFrame": 21119,
+      "sourceEndFrame": 36840
+    }
+  },
+  "purpose": "Shared native digit audio only. A field containing any unavailable value retains whole-field fallback. No zero or arbitrary cardinal grammar inferred.",
+  "source": {
+    "model": "https://huggingface.co/AfriSpeech/africa-tts/tree/f3b81a61a56ca1561f141e0bc9d1e5985b44543e",
+    "bankSHA256": "2913b83d2a03a4814919410d54c7c1605ea08b5c48660de43952a5b22e260c68",
+    "reference": {
+      "name": "sherpa-onnx/voices/tog.wav",
+      "url": "https://huggingface.co/AfriSpeech/africa-tts/resolve/f3b81a61a56ca1561f141e0bc9d1e5985b44543e/sherpa-onnx/voices/tog.wav",
+      "bytes": 175484,
+      "sha256": "87484973d8e97bbb075f4480b2fdd44486abfabe24f6dff2a88bf179c1576c5e"
+    },
+    "lexemeSources": {
+      "original": {
+        "url": "https://raw.githubusercontent.com/numeralbank/channumerals/cbbe4beb2ef4a07711d502d1aea547c7ce764e7b/raw/Citonga.htm",
+        "sha256": "c059dcc44d53f2bc93241fa30cda48f1b79b26a6102a85d223e3fa0984d4992f",
+        "use": "Original language-specific counting table and transcription/variant notes;facts only,not source audio."
+      },
+      "numeralbank": {
+        "url": "https://github.com/numeralbank/numerals/tree/1ff3984035d8445d707d09db13f2e0cc7ca9e907",
+        "use": "CC BY4.0dataset. Explicit phonetic counts;no reverse transliteration or code copied."
+      }
+    }
+  },
+  "attribution": "AfriSpeech / Ghana NLP;Kyutai Pocket TTS/Mimi. Prepared for Sonata by Jim Grimsby Jr. with ChatGPT assistance. No upstream endorsement or verified speaker identity.",
+  "changes": "Connected counts excerpted with2msedge fades and20/40mszero padding;source banks/recordings unchanged. Not per-clone generation.",
+  "terms": "CC BY-NC4.0voice data with inherited CC BY4notices in parent folder;not a relicensing of GPL program code.",
+  "lexicalQualification": "MalawiCiTonga2019independent4only. Source says y=IPA j;leading-hyphen roots/compounds excluded. Not Zambia toi or Mozambique toh.",
+  "qualificationSHA256": "22b61ce3bd438f9dfe3cda372ad9b6eea0ef69a0d1d06cc50fc967bc27e71516",
+  "qualification": "At least two compatible independently rearranged contexts per value;raw strict failures and diagnostic variants retained. Not native-language certification.",
+  "qualifiedValues": [
+    4
+  ],
+  "unqualifiedValues": [
+    0,
+    1,
+    2,
+    3,
+    5,
+    6,
+    7,
+    8,
+    9
+  ],
+  "sourceRepresentation": "IPA_AUDIO_ONLY_NOT_TEXT_NORMALIZATION"
+}

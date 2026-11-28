@@ -66,7 +66,7 @@ where
         .allow_headers(tower_http::cors::AllowHeaders::mirror_request());
     let router = Router::new()
         .route("/", get(root::<Q>))
-        .route("/health", get(health))
+        .route("/health", get(health::<Q>))
         .route("/tts", post(text_to_speech::<Q>))
         .route("/prepare", post(prepare_voice::<Q>))
         .layer(cors)
@@ -108,8 +108,12 @@ where
     Html(crate::config::INDEX_HTML.replace("DEFAULT_TEXT_PROMPT", text))
 }
 
-async fn health() -> impl IntoResponse {
-    axum::Json(serde_json::json!({ "status": "healthy" }))
+async fn health<Q: CpuBackend>(State(app): State<Shared<Q>>) -> impl IntoResponse
+where
+    TtsModel<Q>: Send + Sync,
+    VoiceState<Q>: Send + Sync,
+{
+    axum::Json(app.model.runtime_health())
 }
 
 fn http_error(status: StatusCode, detail: impl Into<String>) -> Response {

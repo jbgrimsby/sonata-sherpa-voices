@@ -25,11 +25,11 @@ li { margin: .3rem 0; }
 </style>
 </head>
 <body>
-<p id="translation-review-status">翻译审核：此前荷兰语和土耳其语贡献者的母语审核署名予以保留。新增的 2026.3 内容由 AI 辅助翻译，尚未经母语审核。其他非英语手册仍为测试版翻译；如有歧义，以英语指南为准。</p><p>多语言驱动更新：泰米尔语和卡纳达语复合词、安全的时间表达式交接，以及英语字母 A 的明确发音。<a href="../en/multilingual-driver-update.html">变更、覆盖范围限制和回滚说明（英语）</a></p><p>Silero 字符和数字覆盖：某些不常见的字母采用有来源依据的描述性识别方式，而非原语言的发音或惯用字母名称。西伯利亚鞑靼语和查库尔语表示零的本族语词仍未经验证。仅在缺少这类证据时，包含零的数字才由已安装的英语语音或临时 eSpeak 朗读；周围的本族语文本及所选语音保持不变。已验证的本族语数字数据优先使用。自动化语音与识别检查不代表母语发音认可。</p><main>
+<main>
 <h1>Sonata Sherpa Voices</h1>
 <h2>使用者指南</h2>
 <p> (Raquel Vega)<strong>致敬已故拉奎尔·维加.</strong></p>
-<p>欢迎来到Sonata Sherpa Voices. 这种增添功能为NVDA用户提供了在自己的计算机上运行的广泛的声音,从适合日常屏幕阅读器使用的快速声音到更高质量的声音.它还允许您从您选择的录音中创建Pocket声音.</p>
+<p><strong>开发版：</strong>本指南介绍正在为 2026.4 准备的已接受更改。目前公开发布的版本为 2026.3；以下部分功能尚不包含在该版本中。差异见<a href="#whats-new-2026-4">2026.4 新增内容</a>。</p><p id="translation-review-status"><strong>翻译审核：</strong> 此前荷兰语和土耳其语的母语审阅致谢保持不变。本次文档更新已翻译并经代理审阅，未经母语人士审阅。措辞有差异时以英语为准。</p><p>欢迎来到Sonata Sherpa Voices. 这种增添功能为NVDA用户提供了在自己的计算机上运行的广泛的声音,从适合日常屏幕阅读器使用的快速声音到更高质量的声音.它还允许您从您选择的录音中创建Pocket声音.</p>
 <p>索纳塔包括一个可访问的模型管理器,一个口袋语音管理器,独立的速度和音调控制器,自动的语言交换器和一个独立的语音辅助器,旨在保持NVDA响应性.</p>
 <p>在下载模型后,所有语音都在本地生成,不需要互联网连接.只需要浏览模型目录,下载模型和预览,获取口袋语音或安装可选的AI恢复组件.</p>
 <h2>要求</h2>
@@ -41,6 +41,7 @@ li { margin: .3rem 0; }
 </ul>
 <p>更快或更小的模型通常更适合键盘回声,对话导航和其他交互式屏幕阅读器工作.更大的模型可能听起来更好,但可能需要更长时间才能开始说话,特别是在较老的处理器上.</p>
 <p>这种补充程序是在旧计算机上开发和测试的.即使在该系统上,像Pocket这样的更大的模型也足够响应于日常使用的NVDA.性能因计算机和声音而异,所以尝试您感兴趣的模型,而不是假设更大的模型会太慢.</p>
+<p id="cpu-runtime-compatibility">Phonon 和 Pocket Small/Very small 会按处理器自动选择优化版或基础版 x64 运行时。无需重新下载模型或克隆声音；速度因电脑而异。</p>
 <h2>安装补充程序</h2>
 <ol>
 <li>打开 <code>.nvda-addon</code> 包装.</li>
@@ -64,14 +65,6 @@ li { margin: .3rem 0; }
 <li>如果声音变化需要重新启动,索纳塔会问NVDA是否应该重新启动.</li>
 </ol>
 <p>现有模型列表报告了目前显示的模型数量和目录中的总数.每个行包括模型名称,语言,模型家族,质量,说话人数量和安装状态.</p>
-<h3>单独托管的 Silero、Ito、STEER、SupraTTS 和 AuroraTTS 模型</h3>
-<p>这些模型通过语音管理器的常规下载控件安装，无需 Hugging Face 账户。目录使用由 Sonata 在 GitHub 托管的带版本模型资源，并校验压缩包及每个文件。模型权重单独下载，从不捆绑在插件中。</p>
-<p>STEER 提供 200 个固定英语语音；Ito 提供独立的男声和女声模型；SupraTTS 和 AuroraTTS 各提供一个固定英语语音。这些模型不提供声音克隆。Silero 提供独立的语言条目，并在适当情况下共享声学文件。现有的驱动输入处理、取消操作及可选的模型保温功能同样适用。</p>
-<p>各模型有各自的许可证。下载或使用前，请查阅该模型的详细信息（Details）；下载内容也包含适用的声明。</p>
-<h3>Phonon 31M English</h3>
-<p>Phonon 31M English 位于 Phonon 系列。它直接从官方仓库下载公开的  Q8 模型及其唯一默认语音，校验大小和校验和，无需账户。其原生 Rust 运行时通过 Sonata 现有的辅助进程、文本处理、取消及可选模型保温路径流式输出音频。此 Windows 版本需要 x86-64-v3/AVX2 级处理器。它不增加云端克隆或独立受限的 40M 模型，也不替换 Pocket 的模型或后端。</p>
-<h3>Noa Hebrew</h3>
-<p>Noa Hebrew 位于 VITS / Piper 系列，语言为希伯来语（以色列）。它从各自官方仓库下载原始  声学模型及配套的 renikud 发音前端，校验大小和校验和，无需账户。这是新增的希伯来语语音，不替换 SASPEECH；两者保留不同的发音前端。Noa 使用现有的数字和字符处理、混合英语备用路径、取消及可选模型保温功能。此希伯来语配置不提供原始模型中的英语 LJSpeech 说话人。其母语发音质量尚未经独立审核。</p>
 <h3>找个模型</h3>
 <p>下载的声音类别提供了三种缩小目录的方法:</p>
 <ul>
@@ -99,7 +92,7 @@ li { margin: .3rem 0; }
 <li>在安装模型上按 Enter,取消安装.</li>
 <li>按 Escape 关闭语音管理器。</li></ul>
 <p>根据选择的模型,安装或卸载将成为默认按.</p>
-<h2>卸载语音模型</h2>
+<h3 id="warm-model-retention">保持模型就绪以便切换</h3><p>模型保温是可选功能，默认关闭。它让最近使用的非活动模型保持加载，以额外内存换取更快的切换。</p><ol><li>从 NVDA 的“工具”菜单打开 <strong>Sonata Sherpa Voice Manager</strong>。</li><li>选择“关闭”旁的“<strong>模型保温</strong>”。在英文对话框中可用 Alt+W 到达此按钮。</li><li>勾选“<strong>将未使用的模型保留在内存中以便更快切换</strong>”。</li><li>设置“<strong>要保留的非活动模型数</strong>”。初始值为 1；活动模型不计入，因此 1 表示活动模型加一个非活动模型。</li><li>选择“确定”。设置将保存并应用到辅助进程；若无法立即应用，将在下次加载模型时生效。</li></ol><p>数量范围为 1 到 16。较早的非活动模型优先卸载。请按可用内存选择数量；各模型大小差异很大。此设置不会安装模型、让所有已安装模型保持加载，也不会更改“语音”“变体”或“说话人”的选择。</p><p id="same-voice-preparation">启用保温后，Sonata 还能在当前音频播放期间准备队列中的下一个语言模型，并提前生成一个后续语音片段。准备的限制见<a href="#language-switching">自动语言切换</a>。关闭模型保留后，将不再提前准备其他模型，但 Sonata 仍可用同一语音准备队列中的下一个片段。这既适用于普通朗读，也适用于全文朗读。只会使用 NVDA 已经提供的文本；首个片段或尚未提供的后续话语仍可能有生成延迟。最多提前准备一个片段；取消时会丢弃其音频，不会提前移动阅读位置标记。</p><h2>卸载语音模型</h2>
 <p>您可以从语音管理器的任何类别中删除模型.</p>
 <p>在安装声音中,按Alt+V返回安装声音列表:</p>
 <ol>
@@ -129,17 +122,16 @@ li { margin: .3rem 0; }
 <h2>了解声音,变体和说话人</h2>
 <p>索纳塔集团相关的安装模型,使NVDA的控制保持可管理.</p>
 <ul>
-<li><strong>声音</strong> 选择一个模型家族,如Piper,Kokoro,Kitten,PocketTTS,Matcha,Melo,FastPitch,GlowTTS,Mixer-TTS,OptiSpeech,TinyTTS,Inflect或Supertonic.</li>
+<li id="voice-selection"><strong>声音</strong> — 选择已安装的语音组，可能按模型系列、语言、朗读者或代际分组，具体取决于模型。</li>
 <li><strong>变量</strong> 在该家庭中选择特定的语言,模型版本,质量水平,模型类型或声音质量选项.</li>
 <li>说话人（Speaker）选择当前变体提供的某个声音。对 Pocket 而言，包括已安装和克隆的声库。</li>
 </ul>
 <p>正确的输入取决于您安装的内容. 改变声音可以改变可用的变体,更改变体可以改变可用的说话人.</p>
-<p>Pocket English 一次安装提供 Big、Small（6.9M）和 Very small（1.9M）变体，共享已安装的说话人列表。克隆仅使用一次 Big 编码器；Small 和 Very small 在需要时生成并缓存各自的条件数据。较小变体需要 x86-64-v3 CPU。缺少可恢复嵌入的旧保存状态声库，必须先用原始录音重建才能用于较小变体；Big 保留现有保存状态支持。目录中的其他 Pocket 条目是独立的语音选项，而不是英语变体。</p>
-<p id="pocket-variant-bank-selection">每个 Pocket English 变体在 NVDA 配置中分别记住所选声库。这是有意设计的：适合某个变体的声库，在另一个变体上可能不可靠。首次使用时，没有已保存选择的变体会沿用当前选中的兼容声库；之后返回该变体时，会恢复它自己的已保存声库。可通过说话人控件更改各变体的选择，无需为每种模型大小分别克隆同一个声音。</p>
-<p id="pocket-small-reliability">Small 和 Very small 的可靠性：结果取决于声库，而不仅仅是模型大小。有些声库表现良好，另一些可能漏字、重复、出现意外口音或输出不稳定。适合 Big 的声库不保证同样适合较小变体，录音长度本身也不能预测兼容性。请逐一试听各声库与变体在代表性阅读和导航中的表现。较小变体不可靠时，可尝试其他声库或使用 Big。较小变体始终是可选的。</p>
+<p><strong>Pocket English</strong> 在一种型号安装中提供五种变体，共享一份已安装语音库列表。 <strong>Big</strong>采用标准April转换和原装解码器。 <strong>Big Fast</strong>使用我们优化的April转换和原始解码器。 <strong>Big Very Fast</strong> 将同一优化后的模型转换与 FastDec 配合使用。 <strong>Small</strong> (6.9M) 和 <strong>Very small</strong> (1.9M) 也可供选择。所有三个 Big 选择都使用四月一代，而不是不同的英文检查点。现有的 Big Fast 选择保留了该身份及其原始解码器； Very Fast 是一个单独的选择。克隆运行一次；较小的变体在需要时派生并缓存兼容的语音数据。系统会自动为处理器选择其本机运行时，在支持的计算机上保留优化版本，并在较旧的受支持处理器上使用基准 x64 版本。没有可恢复嵌入的遗留状态保存库必须先从其原始记录重建，然后较小的变体才能使用它；所有三个 Big 变体都保留保存状态支持。其他 Pocket 目录条目是单独的语音选择，而不是英语变体。</p>
+<p id="pocket-fastdec">英文Big Very Fast、Small和Very small使用更快的FastDec音频解码器。 Small还使用原生Q8精度来减少内存使用； Very small 仍然未量化。 Big和Big Fast保留了原来的解码器。两个优化的 Big 选择共享其模型图，其中文件系统支持硬链接；否则使用本地验证的副本。升级附加组件会在本地安装或恢复所需的解码器文件：无需再次下载或创建未更改的模型文件、录音、语音库和保存的每个变体选择。</p><p id="pocket-variant-bank-selection">每个 Pocket English 变体在 NVDA 配置中分别记住所选声库。这是有意设计的：适合某个变体的声库，在另一个变体上可能不可靠。首次使用时，没有已保存选择的变体会沿用当前选中的兼容声库；之后返回该变体时，会恢复它自己的已保存声库。可通过说话人控件更改各变体的选择，无需为每种模型大小分别克隆同一个声音。</p>
+<p id="pocket-small-reliability">Small 和 Very small 的可靠性：结果取决于声库，而不仅仅是模型大小。有些声库表现良好，另一些可能漏字、重复、出现意外口音或输出不稳定。适合 Big 的声库不保证同样适合较小变体，录音长度本身也不能预测兼容性。请逐一试听各声库与变体在代表性阅读和导航中的表现。较小变体不可靠时，可尝试其他声库或使用 Big 或 Big Fast。较小变体始终是可选的。</p>
 <p>安装或升级插件时，Sonata 会检查已安装目录模型的修订版变更、必需组件版本和缺失文件。必要更新通过常规语音管理器提供。拒绝或失败的更新仍待处理；仅下载模型不会使未完成的安装被标记为最新。Pocket 声库和原始录音会保留，暂存替换也会保留旧模型用于回滚。需要网络连接及足够存储空间。完成更新后请重启 NVDA。</p>
-<p>安装三种英语大小并不意味着三者都常驻内存。现有模型保温设置控制保留多少个非活动模型。说话人条件数据是隐藏的生成数据，不是额外说话人；替换、重命名或删除声库会使相关派生数据失效或被删除。原始 WAV 录音绝不会成为说话人条目。</p>
-<p>启用模型保温后，Sonata 还可根据 NVDA 已排队的语音，预先准备即将使用的已安装语言模型。准备在当前语音生成完成后、缓冲音频播放期间开始，沿用现有保留数量，不改变所选语音或说话人，也不会下载模型。默认仍为关闭。若下一语言未能足够早确定，切换仍可能停顿。取消会丢弃过期的准备结果，但原生加载器可能仍需要时间才能完成。</p>
+<p>安装每个英文变体并不会将每个变体保留在内存中。现有的热模型保留设置控制保持加载的非活动模型数量。用于调整语音库的附加文件是隐藏的，自动生成的数据，而不是额外的语音。替换、重命名或删除语音库会使这些派生文件失效或删除。源 WAV 录音永远不会显示为已安装的声音。</p><p>启用模型保温后，Sonata 还可根据 NVDA 已排队的语音，预先准备即将使用的已安装语言模型。准备在当前语音生成完成后、缓冲音频播放期间开始，沿用现有保留数量，不改变所选语音或说话人，也不会下载模型。默认仍为关闭。若下一语言未能足够早确定，切换仍可能停顿。取消会丢弃过期的准备结果，但原生加载器可能仍需要时间才能完成。</p>
 <p>对于符合条件的下一语言片段，Sonata 还可在该播放窗口内生成语音，无需等到切换时才开始合成。仅提前生成一个后续片段，不会提前播放或报告。未来音频有固定内存上限，取消时会丢弃。较大片段或超过缓冲上限时使用常规按需合成。这可缩短切换模型的合成延迟，但无法消除语音音频本身的静音，也不保证下一片段总能及时准备好。</p>
 <p>全文朗读的起始位置标记会在其排队语音开始时报告，其他标记使用现有语音/模型播放边界，而非全部等到整批多语言语音结束。此设计保留模型文本批处理和提前语音生成。单个合并语音块内部的标记仍等到该块结束；这并非逐字或采样精度的跟踪。</p>
 <p>如果两种变体为不同的用途,它们的名称描述了区别.例如快与质量口袋模型,不同的Kitten尺寸,或标准与快的模型.较小或快的变体通常更适合直接交互式演讲.质量变体可能更适合连续阅读.</p>
@@ -155,7 +147,7 @@ li { margin: .3rem 0; }
 <li>音量控制了索纳塔的输出水平.</li>
 </ul>
 <p>如果说话变得难以理解,请降低速度或关闭速度增强.</p>
-<h2>自动切换语言</h2>
+<h2 id="language-switching">自动切换语言</h2>
 <p>在文件中支持NVDA语言更换命令,当NVDA的 <strong>自动切换语言</strong> 选项已启用.</p>
 <p>对于每一次语言变化,索纳塔试图:</p>
 <ol>
@@ -165,8 +157,11 @@ li { margin: .3rem 0; }
 </ol>
 <p>当文档返回原始语言时,索纳塔返回手动选择的语音.这些临时变更不会取代在语音设置中显示的语音和变量.</p>
 <p>某些模型无法朗读本族语文本中嵌入的拉丁字母。对于这些受限输入路径，Sonata 将本族语文本交给原模型，将拉丁片段交给有能力的已选基础语音；否则依次使用有能力的已安装英语语音、其他有能力的已安装语音或 NVDA 的 eSpeak。这不会改变已保存语音、下载模型或移除语音预生成。发音仍取决于模型；接受拉丁输入并不保证英语发音正确。</p>
-<p>语言交换是实验性的,因为每个支持的语言中发音并未被插件作者评估.司机应该选择正确的语言路径,但质量和发音仍然取决于选择的模型.</p>
-<p>选择NVDA <strong>在处理字符和符号时相信语音的语言</strong> 禁用它不应导致索纳塔失语.</p>
+<p>切换依据 NVDA 提供的语言信息，并非对未标记文本中所有语言的通用检测。文档语言标签错误或缺失可能导致意外选择。模型发音和语音质量与切换机制是不同问题；接受某种输入语言并不保证每个词都自然。</p><p>选择NVDA <strong>在处理字符和符号时相信语音的语言</strong> 禁用它不应导致索纳塔失语.</p>
+<h3>字母、数字和不支持的文本</h3><p>向需要口语词语的模型发送文本前，Sonata 会预处理所支持的字母和数字。覆盖范围取决于语言和表达类型，并不涵盖所有 Unicode 字符、日期、货币或数字格式。一些罕见字母采用有来源依据的描述性读法，而非传统字母名称。若当前处理路径无法处理某项内容，现有的已安装语音或临时 eSpeak 回退可朗读它，然后返回所选模型。</p><p>对于 Silero 的西伯利亚鞑靼语和察胡尔语处理路径，本地零的说法尚未经核实。在缺乏该证据期间，含零的数字使用已安装英语语音或临时 eSpeak；周围本地文本及保存的选择保持不变。经过核实的本地数字数据优先。</p><p>ViFastTts 将越南语文本和数字词交给越南语前端。此前端之外识别出的英语片段优先使用已安装英语语音，没有合适模型时使用英语 eSpeak。其他不支持的文本使用现有恢复路径，而非中断全文朗读。这并不意味着能完美检测英语，也不表示会翻译文本。</p><h3>Africa TTS Big Fast</h3>
+<p id="africa-english-dictionary">非洲模型还使用捆绑词典来支持混合到非洲语言文本中的英语单词和短语。他们保留选定的非洲声音；不需要英文模型。未列出的单词保留正常的语言发音。匹配不跨越标点符号、换行符或单独的语音块，并且不保证每个名称或借用单词的正确发音。</p>
+<p id="africa-tts-workflow">Africa TTS Big Fast 在 92 种非洲语言变体中共享一个模型和编码器。每个都有自己的入门语音和语音库；克隆之前在 Pocket 管理器中选择语言。 Pocket English 的语音库保持独立。发音和停止设置因型号而异。选定的变体使用提供的起始语音录音来记录不可靠的独立数字，逐位读取并保留前导零。某些变体仅覆盖部分数字：如果任何数字不可用，则整个数字将使用回退而不是丢失其部分值。缺失的字母或数字读数遵循 NVDA 的界面语言，使用匹配的已安装语音或临时 eSpeak。如果所需的阅读或语音不可用，Sonata 会尝试支持的基本语言，然后尝试英语。原生阅读优先。八个变体还在普通段落中准备有界的母语计数词。普通语音保留您选择的声音。选定的 Hausa 和 Yoruba 字母名称仅在字符回显或拼写期间使用共享录音，不适用于普通的单字母单词。这不是完整的数字或字母覆盖范围。型号术语保留在 <strong>细节</strong> 中。</p>
+<h3>Ghana Nano Twi</h3><p><strong>Ghana Nano Twi</strong> 位于 <strong>Matcha</strong> 下，支持契维语（加纳）。一次下载包含一个固定声音，提供“<strong>4 步</strong>”（默认）和更快的“<strong>2 步</strong>”变体。数字逐位用契维语朗读，并非完整的数字、日期或货币语法。孤立的本地字母采用语音读法，而非经过核实的传统字母名称。模型条款和声明见语音管理器的“<strong>详细信息</strong>”及下载模型文件夹。</p>
 <h2>"口袋语音经理"</h2>
 <p>仅在安装兼容的PocketTTS模型并重新启动NVDA后才出现Pocket Voice Manager.</p>
 <p>打开它:</p>
@@ -175,22 +170,23 @@ li { margin: .3rem 0; }
 <li>打开偏好,然后设置.</li>
 <li>选择 <strong>Sonata Pocket Voice Manager</strong> 从类别列表中.</li>
 </ol>
-<p>该类别包含四个按:</p>
-<ul>
-<li><strong>添加声音</strong> 打开录制样本,选择音频文件或从目录中重建声音的菜单.</li>
-<li><strong>让声音来听</strong> 预览和安装可下载的英语语音箱.</li>
-<li><strong>管理安装的声音</strong> 预览,更名和删除Pocket Voices.</li>
-<li><strong>参数</strong> 调整了"口袋生成"行为.</li>
-</ul>
-<p>在运行驱动程序内进行口袋语音更改.在添加,安装,更名或删除口袋语音后,通常不需要重新启动NVDA.</p>
-<h2>创建一个被克隆的口袋声音</h2>
+<p>选择要操作的已安装 Pocket“<strong>语言</strong>”。此类别还包含四个按钮：</p><ul><li>“<strong>Add voice</strong>”打开菜单，可录制样本、选择音频文件或从目录重建语音。</li><li>“获取声音”显示 Pocket 管理器所选语言的说话人。只有一段录音的说话人可以直接选择；有多段录音时，展开说话人后选择样本。试听和安装针对录音，不针对说话人分支。系统自动选择匹配的已安装模型，没有第二个语言或模型选择器。</li><li>“<strong>管理已安装的语音</strong>”可试听、重命名和删除 Pocket 语音。</li><li>“<strong>参数</strong>”调整 Pocket 的生成行为。</li></ul>
+<p id="african-reference-preparation">在为非洲 Pocket 编码语音之前，Sonata 仅在开头和结尾处修剪静音，从而在语音周围保留较小的安全裕度。这适用于录音、导入的媒体和目录克隆，包括可选恢复之后的克隆。原始文件和现有的用户创建的语音库保持不变。附加组件更新只修复与已知旧文件完全匹配的随附旧版 Dangme 起始语音。它不会再次下载模型或恢复您删除的起始声音。</p>
+<p id="pocket-reference-windows">对于不能可靠处理长参考的模型，管理器会自动使用较短的参考窗口。英语持续使用最多 30 秒。其他型号可能需要 15 秒、6 秒或 5 秒；导入对话框显示所选模型的限制，记录在该限制处停止。相同的特定于型号的窗口适用于目录录音和现有语音库。原始媒体和保存的库不会被缩短或替换，您无需再次下载模型或克隆声音。</p>
+<p id="local-audio-preparation">请使用单人录音。WAV、FLAC、Ogg、MP3、M4A/AAC 及受支持的单音轨 WebM/Opus 使用现有解码器。本地文件不设整体大小上限：Sonata 只将有限片段读入内存，而非整个录音。它在开头 30 秒内寻找声音，去掉开头的静音或近静音并保留一小段前导，再取最多 30 秒；模型自身更短的限制仍然有效。较轻的片段会在保留余量的情况下提升音量，不削波，也不改变内部停顿。原文件不变。MP3/M4A 需要 Windows 音频支持。网络下载、完整性和处理保护仍然保留。目录导入仍是独立的 WAV/FLAC/OGG 批量流程。 目录按需获取所选录音，不会下载整个集合。没有源音频的已保存声音库保留生成的预览和原有安装流程。</p>
+<p>目录保留同一说话人的不同演绎及公开风格。“详细信息”列出来源、使用条件和短参考录音警告。Sonata 可从压缩包或数据集页面获取所选录音，无需安装整个语料库。某些来源提供指定片段；长章节仅使用前 30 秒。原始文件不变，支持的 Opus 片段由内置解码器本地准备。额外目录选项不会替换原有初始语音。有些长 MP3 只下载受限的开头部分；“详细信息”会明确说明，而不会将其称为经过验证的完整文件。</p>
+<p>先预览，再安装：按一次“预览”或 Alt+P。Sonata 先朗读“原始录音”并播放原始音频，再朗读“Pocket 试听”并播放生成的预览段落。Pocket 在原始录音播放期间准备语音；录音很短时可能先播完。两部分均在双耳居中播放。按钮变为“预览 / 停止预览”，快捷键仍为 Alt+P；再次按下会停止播放和后台准备。停止原始录音后不会继续播放 Pocket。预览不要求命名，也不安装语音。</p>
+<p>分组依据公开姓名、文件夹和来源标识；相似姓名本身不能证明身份。不同演绎和公开风格样本均保留，已证实重复的音频只显示一次。“身份未确定的说话人”可能包含多个人，不代表同一说话人。风格标签不保证克隆效果。每页显示 100 个说话人或录音；使用树旁的“返回”和“下一页”按钮。许可和验证程度见“详细信息”；有些录音在选中前仅检查了索引。</p>
+<p>“安装”打开正常的克隆对话框，可编辑建议名称，并选择可选的“使用 AI 清理和恢复录音”。取消不会安装。未改变的试听编码可复用；选择恢复后会对清理后的源音频重新编码。“获取语音”会提高过轻录音的音量，避免削波且不改变原始文件；直接安装而不试听时也使用同样的准备。安装不改变当前使用的语音；列表会刷新，无需重启 NVDA。</p>
+<p>Pocket Wolof：一次安装包含 Big、Big Fast、匹配的公开初始语音和沃洛夫语克隆功能。两个变体共享语音库。默认 Big Fast 占用更少内存；Big 使用全精度计算图，速度明显较慢。驱动程序采用该模型的沃洛夫语规则，处理常见数字、年份、时间、逗号小数和计量单位。不常见的数字格式可能逐位朗读。英语仍使用 April，其他语言保留各自的处理规则。</p><p>在运行驱动程序内进行口袋语音更改.在添加,安装,更名或删除口袋语音后,通常不需要重新启动NVDA.</p>
+<p>添加或管理语音前先选择“<strong>语言</strong>”。系统自动选择匹配的已安装编码器和声库，没有独立模型选择器。每种语言有自己的声库；英语 Big、Big Fast、Big Very Fast、Small 和 Very small 共享一个声库。英语语音只需创建一次，五个变体即可使用。其他语言使用各自编码器，因此不同模型保存的语音状态不可互换。</p><p>英语管理器使用 Big Fast 进行克隆及生成试听。这不会更改 NVDA 朗读所选的变体或说话人。</p><p><strong>Pocket Mandarin</strong> 是独立的四层模型，拥有自己的声库和克隆编码器。它使用现有 Pocket 管理器，无需 PyTorch。拉丁文本使用正常的语言回退。短句可能漏词或重复；请用所选声库测试有代表性的朗读。英语 Pocket 保持不变。</p><p>其他六层 Pocket 语言模型分别下载。<strong>Big</strong> 是该语言检查点的标准转换，<strong>Big Fast</strong> 是优化转换。安装后可在“<strong>变体</strong>”中看到可用选项；韩语现在包含两者，巴斯克语仅提供 Big。同一检查点的两种转换共享声库。英语 Big 和 Big Fast 仍使用四月版本。与较小英语模型类似，某些语言检查点搭配特定声库时可能漏词或重复；不要假定两种转换必然表现相同，可先尝试其他声库。</p><p>当更新引入不同检查点时，Sonata 会将旧检查点已安装的声库分开保留，而不将其视为兼容。请下载语音，或用新模型的编码器克隆源录音。同一检查点的更新会保留声库及有意删除的结果。“<strong>语言</strong>”控件自动选择兼容的已安装编码器，无需手动选择编码器文件。</p><p>波斯语使用自己的短文本分块和规范化。请使用干净的两到五秒参考声音；其克隆编码器最多使用前五秒，不修改原录音。</p><p>全新安装模型时会提供该语言的初始语音。可公开下载的目录录音是可选项，而非额外内置初始语音。若没有剩余初始语音，安装程序会下载一段经过核查的目录录音并创建声库。已随 Sonata 提供但无法公开下载的录音仍然内置。更新保留现有语音，不恢复已删除的初始语音。仍可克隆其他语言的录音；所选目标模型决定新语音保存的位置及试听语言。</p><h2>创建一个被克隆的口袋声音</h2>
 <p>选择 <strong>添加声音</strong>然后选择 <strong>记录一个声音</strong>, <strong>从音频文件中添加</strong>或是 <strong>从目录中添加声音</strong>.</p>
 <h3>记录一个声音</h3>
 <ol>
-<li>从列表中选择默认麦克风或其他麦克风.</li>
-<li>选择开始录音（Start recording），说话时间最多为 30 秒。完成后选择停止录音（Stop recording）；录音也会在 30 秒时自动停止。</li><li>选择 <strong>预览</strong> 同样的Alt+P命令变成了 <strong>预览停止</strong> 在播放过程中.</li>
+<li>从列表中选择Default microphone或其他麦克风.</li>
+<li id="recording-limit">用<strong>开始录音(S)</strong>开始，用<strong>停止录音(S)</strong>结束。录音会在所选模型显示的时间上限处自动停止。</li><li>选择“预览”可先听原始录音，再听 Pocket。Alt+P 可开始或停止任一部分。</li>
 <li>如果需要,选择 <strong>开始录音</strong> 再一次抛弃那个接收,从零开始.</li>
-<li>选择 <strong>接下来</strong>如果需要,编辑建议的Windows用户名,选择是否使用AI恢复,然后选择OK.</li>
+<li>选择 <strong>安装(I)</strong>如果需要,编辑建议的Windows用户名,选择是否使用AI恢复,然后选择OK.</li>
 </ol>
 <p>录音和克隆仍然在计算机上.索纳塔将主动语音水平提高到录音中最响亮的语音水平,同时保持沉默并防止剪辑.预览和克隆使用了水平音频,它被保存在生成的银行旁边 <code>voice-name-source.wav</code>. 废弃或重新启动的拍摄被丢弃. 备份源WAV与语音银行,以便在未来的银行格式变化后重建语音.</p>
 <h3>麦克风和室内噪音建议</h3>
@@ -201,20 +197,11 @@ li { margin: .3rem 0; }
 </ul>
 <p>包装的吉姆·格里姆斯比·的源录音是在一个有噪音的房间里进行的,Windows的声音隔离设置为自动.保存的WAV包含没有周围房间的噪音的语音,因此AI恢复不需要.</p>
 <h3>从音频文件中添加</h3>
-<p>您需要记录一个人说话. 文件选手接受WAV,FLAC和OGG文件.</p>
-<ol>
-<li>开放 <strong>Sonata Pocket Voice Manager</strong> 在NVDA设置中.</li>
-<li>选择 <strong>添加声音</strong>然后, <strong>从音频文件中添加</strong>.</li>
-<li>选择音频样本.</li>
-<li>输入你想要使用的声音的名字.</li>
-<li>决定是否选择 <strong>使用人工智能清理和恢复录音</strong>.</li>
-<li>选择OK,然后等到克隆完成.</li>
-<li>一个确认对话框报告了声音已经创建并准备好使用.</li>
-</ol>
-<p>新的声音出现在安装 Pocket 模型的说话人列表中.</p>
+<p id="local-audio-import">请选择单人录音。上述本地音频准备也适用于此处；原文件不变。目录导入仍是独立的批量流程。</p>
+<ol><li>在 NVDA 设置中打开 <strong>Sonata Pocket Voice Manager</strong>。</li><li>选择新语音所用的已安装“<strong>语言</strong>”，然后再选择“Add voice”。</li><li>选择“<strong>Add voice</strong>”，再选择“<strong>Add from audio file</strong>”。</li><li>选择音频样本。</li><li>在预览对话框中选择“预览”或按 Alt+P，然后选择“安装”；选择“取消”则不安装该录音。</li>
+<li>输入所需语音名称。</li><li>决定是否选择“<strong>使用 AI 清理和恢复录音</strong>”。</li><li>选择“确定”，等待克隆完成。</li><li>确认对话框会报告语音已创建并可供使用。</li></ol><p>新的声音出现在安装 Pocket 模型的说话人列表中.</p>
 <h3>从目录中添加声音</h3>
-<p>移动工具在银行格式变更后重建许多Pocket银行.选择包含WAV,FLAC或OGG源录音的目录.子目录不被扫描.没有扩展的每个文件名都会成为语音名称.</p>
-<p>目录克隆不使用人工智能恢复,从来没有改变源录音.声音一次处理一次.一个匹配的安装银行仅在新生成的银行通过验证后才会被更换.一个失败的录音不会阻止剩下的批量.当前的声音结束后,您可以取消,最后的总结报告完成,失败,并跳过声音.</p>
+<p>声库格式更改后，此迁移工具可重建多个 Pocket 声库。先在 Pocket 管理器中选择目标“<strong>语言</strong>”，再选择包含供该模型使用的 WAV、FLAC 或 OGG 源录音的一个目录。不扫描子目录。各文件去掉扩展名后的名称将成为语音名称。</p><p>目录克隆不使用 AI 恢复，也不会改变原始录音。语音逐个处理。新声库通过验证后才会替换匹配的已安装声库。一段录音失败不会停止其余批次。可在当前语音处理完毕后取消；最后会汇总已完成、失败和跳过的语音。</p>
 <h3>选择录音</h3>
 <p>通过使用相同说话人的不同摘录来产生非常不同的结果.</p>
 <p>为了获得最好的成功:</p>
@@ -224,31 +211,20 @@ li { margin: .3rem 0; }
 <li>尽可能避免剪辑语音,回声和重处理.</li>
 <li>使用代表你想要的演讲风格的样本.</li>
 <li>在依赖它之前,先预览完成的克隆.</li>
-<li>如果结果听不到声音,犹,或者不像说话人,</li>
+<li>如果结果截断声音、停顿不顺，或不像说话人，请尝试其他片段并重新克隆。</li>
 </ul>
 <p>存储原始源录音在一个安全的地方.口袋从生成的语音银行运行,所以它不需要源录音日常语音.如果你想要重建克隆后,你会需要再次录音.</p>
 <p>只克隆您获准使用的声音。请检查录音及预期用途所适用的权利和同意要求。</p><h3>包装了吉姆·格里姆斯比小的声音</h3>
 <p>英语口袋模型包括由吉姆·格里姆斯比· (Jim Grimsby Jr.) 提供的录音产生的合成吉姆·格里姆斯比· (Jim Grimsby Jr.) 的声音. 它展示了索纳塔内置录音和语音水平工作流程的结果.</p>
 <p>版权:2026年吉姆·格里姆斯比小.允许使用、复制、重新分配这种合成声音，并用它生成语音，用于任何合法目的。生成的语音不应被代表为吉姆·格里姆斯比小的真实录音,使用语音并不意味着他的支持.</p>
 <h3>选择性人工智能恢复</h3>
-<p>选择 <strong>使用人工智能清理和恢复录音</strong> 如果说话人与音乐,人群噪音,环境噪音,声,回声或严重的录音损坏混在一起,恢复系统可以隔离说话人并恢复普通减少噪音无法修复的录音.</p>
+<p>当说话人的声音混有音乐、人群噪声、环境噪声、嘶声、回声，或录音严重受损时，选择<strong>使用 AI 清理和恢复录音</strong>。恢复系统可以分离说话人，并恢复普通降噪无法修复的录音。</p>
 <p id="restoration-onnx">首次使用，或旧修复组件升级后的首次使用，需要约 1.5 GB 经过校验的 ONNX 模型和数值计算组件。Sonata 会先请求下载许可，并复用自身的 Python 和 ONNX Runtime；不会安装 PyTorch。下载失败会保留旧安装。新运行时成功修复一段录音后，Sonata 才删除旧的修复专用 Python、PyTorch 和模型安装。原始录音及声库会保留。修复可能比普通克隆耗时长得多。</p>
 <p>恢复的录音存储在生成的 Pocket语音银行旁边 <code>-resemble-enhanced.wav</code> 在他的名字中,这样你就可以直接试听.</p>
 <p>在开发过程中,恢复恢复了罗伯特·布朗宁的声音从1888年录音中.它还隔离了与音乐和现场棒球群众混合的站点识别的可用的声音.最后,它从杂的阿波罗11月球登陆传输中恢复了足够的声音信息,以创建一个清晰,可理解的PocketTTS声音,尽管克隆保留了传输的无线电类似声音. 没有这个恢复步骤,许多在开发过程中制造的PocketTTS语音克隆都不可能实现.</p>
-<p>人工智能恢复是可选的,并且一个清洁的源通常应该在没有它的情况下被克隆.结果仍然取决于录音,所以听保存的恢复录音和完成的克隆.一些源可能包含文物或可能不会产生可用的声音.</p>
+<p>人工智能恢复是可选的,并且一个清洁的源通常应该在没有它的情况下被克隆.结果仍然取决于录音,所以听保存的恢复录音和完成的克隆.一些源可能含有音频伪影或可能不会产生可用的声音.</p>
 <h2>获取可下载的口袋声音</h2>
-<ol>
-<li>开放 <strong>Sonata Pocket Voice Manager</strong>.</li>
-<li>选择 <strong>让声音来听</strong>.</li>
-<li>等待列表加载.</li>
-<li>选择一个声音. 列表显示它的名字,来源和许可证.</li>
-<li>选择 <strong>预览</strong> 如果您想听到它的源录音.</li>
-<li>选择 <strong>安装语音</strong>,或按 Enter,创建和安装其 Pocket 语音银行.</li>
-<li>等到消息确认声音安装,准备使用.</li>
-</ol>
-<p>在此对话框中,安装语音是默认按.预览下载并播放源样本,但不安装.</p>
-<p>在使用或共享声音之前,请查看许可证列.</p>
-<h2>管理安装 Pocket 语音</h2>
+<ol><li>打开 <strong>Sonata Pocket Voice Manager</strong>。</li><li>选择“<strong>获取声音</strong>”。</li><li>“获取语音”显示 Pocket 管理器所选语言的说话人。只有一段录音的说话人可以直接选择；有多段录音时，展开说话人后选择样本。试听和安装针对录音，不针对说话人分支。系统自动选择匹配的已安装模型，没有第二个语言或模型选择器。</li><li>选择录音。在“<strong>详细信息</strong>”中阅读来源、录音语言、许可证、署名及任何处理或语言识别限制。机器推断的语言标签并不代表已通过母语审核。</li><li>系统自动选择该语言匹配的已安装编码器及声库。英语变体共享声库。</li><li>先预览，再安装：按一次“预览”或 Alt+P。Sonata 先朗读“原始录音”并播放原始音频，再朗读“Pocket 试听”并播放生成的预览段落。Pocket 在原始录音播放期间准备语音；录音很短时可能先播完。两部分均在双耳居中播放。按钮变为“预览 / 停止预览”，快捷键仍为 Alt+P；再次按下会停止播放和后台准备。停止原始录音后不会继续播放 Pocket。预览不要求命名，也不安装语音。</li><li><strong>安装语音</strong> / <kbd>Enter</kbd>: “安装”打开正常的克隆对话框，可编辑建议名称，并选择可选的“使用 AI 清理和恢复录音”。取消不会安装。未改变的试听编码可复用；选择恢复后会对清理后的源音频重新编码。“获取语音”会提高过轻录音的音量，避免削波且不改变原始文件；直接安装而不试听时也使用同样的准备。安装不改变当前使用的语音；列表会刷新，无需重启 NVDA。</li><li>等待确认语音已安装并可使用的消息。</li></ol><p>“安装语音”是此对话框的默认按钮。试听不会安装语音。预计算声库仅提供给相匹配的模型；源录音则由所选模型编码。</p><p>各个可下载语音的许可证可能不同。使用或分享前请查阅“<strong>详细信息</strong>”。试听不会安装任何内容，也不会切换正在发声的模型。</p><h2>管理安装 Pocket 语音</h2>
 <p>开放 <strong>Sonata Pocket Voice Manager</strong>然后选择 <strong>管理安装的声音</strong>.</p>
 <h3>预览一个声音</h3>
 <ol>
@@ -281,7 +257,7 @@ li { margin: .3rem 0; }
 <li>恢复默认值（Restore defaults）会恢复这些当前的默认设置。</li>
 </ul>
 <p>在任何编辑字段中使用上下箭头以0.1改变值.</p>
-<p>默认设置旨在提供可预测的屏幕阅读器语音.一个特定的克隆银行可能以不同的值更好地工作.一次性更改一个设置,预览或测试声音,如果结果变得不那么可靠,则返回默认设置.</p>
+<p>默认设置旨在提供可预测的屏幕阅读器语音.一个特定的克隆声库可能以不同的值更好地工作.一次性更改一个设置,预览或测试声音,如果结果变得不那么可靠,则返回默认设置.</p>
 <h2>模型文件和共享数据</h2>
 <p>在NVDA的用户配置文件中存储下载的声音和支持数据 <code>sonataSherpaVoices</code>.</p>
 <p>常见的数据,包括兼容型号家庭使用的eSpeak数据,被共享,而不是复制到每个安装型号中.当取消了依赖共享组件的最后一个模型时,管理员也可以取消组件.</p>
@@ -305,7 +281,7 @@ li { margin: .3rem 0; }
 <li>检查互联网连接.</li>
 <li>选择 <strong>更新目录</strong> 然后再试一次.</li>
 <li>确保有足够的磁盘空间.</li>
-<li>在关闭之前,请记住完整的错误信息.</li>
+<li>若出现证书或安全连接失败，请检查 Windows 更新、系统时钟及网络设置。Sonata 使用 Windows 证书和主机名验证；请勿关闭证书检查。防病毒软件的网页保护、HTTPS 检查或 VPN 也可能中断下载。单凭错误无法确定哪个组件关闭了连接。</li><li>在关闭之前,请记住完整的错误信息.</li>
 <li>如果问题继续,在复制故障后保存NVDA日志.</li>
 </ul>
 <h3>一个模特负载,但没有发言</h3>
@@ -342,6 +318,9 @@ li { margin: .3rem 0; }
 <p>要克隆,下载,预览,更名或删除Pocket语音:</p>
 <p><strong>NVDA菜单 &gt; 首选 &gt; 设置 &gt; Sonata Pocket Voice Manager</strong></p>
 <p>只有安装了兼容的Pocket模型时才会显示Pocket类别.</p>
-<section id="whats-new-2026-3"><h2>2026.3 新增内容</h2><p id="whats-new-models">新模型系列和语音：Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS, AuroraTTS; Kokoro 7M English, Nabra Arabic, Noa Hebrew；新增 sanoTTS 语音，以及官方托管的印地语和印度尼西亚语 Pocket 模型。请查阅各模型的详细信息，了解可用性、硬件要求和许可证限制。</p><p id="whats-new-features">新功能：Pocket English 提供三种模型大小，共享一个声库资料库，并分别保存所选声库。可选模型保温与提前准备语言/语音功能可减少切换停顿。AI 修复不再需要 PyTorch。新的 Pocket 语音无需重启 NVDA 即可出现在语音设置环中，简短的输入和导航语音也能更早开始。上文相关章节说明这些功能，以及较小 Pocket 模型的可靠性限制。</p><p id="whats-new-fixes">重要修复：修复缺失的模型下载及安装/更新结果报告；更正 Pocket 说话人切换以及语音重命名/删除；改进混合语言文本、不可见格式及无空格语言的词边界处理。在保留提前生成功能的同时，改进语音恢复和全文朗读的位置报告。下载使用 Windows 的证书和主机名验证。</p></section><section id="release-project-information"><h2>项目信息</h2><p><strong>作者及联系方式: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>执照: </strong>Sonata Sherpa Voices 是根据 GNU 通用公共许可证版本 3 或任何更高版本发布的免费软件。 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p><h2>学分和许可证</h2><p>Sonata Sherpa Voices 合并或建立在以下人员和项目的工作之上。他们的贡献仍然在各自的许可下。</p><ul><li><a href="https://github.com/mush42/sonata-nvda">Original Sonata NVDA add-on — Musharraf Omer</a> — <a href="https://github.com/mush42/sonata/blob/master/LICENSE">MIT</a></li><li><a href="https://github.com/k2-fsa/sherpa-onnx">sherpa-onnx — k2-fsa contributors</a> — <a href="https://github.com/k2-fsa/sherpa-onnx/blob/master/LICENSE">Apache 2.0</a></li><li><a href="https://github.com/nvaccess/nvda">NVDA — NV Access and contributors</a> — <a href="https://github.com/nvaccess/nvda/blob/master/copying.txt">GPL 2 or later with NVDA exceptions</a></li><li><a href="https://github.com/kyutai-labs/pocket-tts">Pocket TTS — Kyutai and contributors</a> — <a href="https://github.com/kyutai-labs/pocket-tts/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/timonvanhasselt">Pocket-TTS NVDA integration — Timon van Hasselt</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0 by permission</a></li><li><a href="https://huggingface.co/KevinAHM/pocket-tts-onnx">Pocket TTS ONNX export and inference — KevinAHM</a> — <a href="https://www.apache.org/licenses/LICENSE-2.0">Apache 2.0</a></li><li><a href="https://github.com/VolgaGerm/PocketTTS.cpp">PocketTTS.cpp native C++ backend — VolgaGerm and contributors</a> — <a href="https://github.com/VolgaGerm/PocketTTS.cpp/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/microsoft/onnxruntime">ONNX Runtime — Microsoft and contributors</a> — <a href="https://github.com/microsoft/onnxruntime/blob/main/LICENSE">MIT</a></li><li><a href="https://github.com/OHF-Voice/piper1-gpl">Piper Japanese, Thai and Lithuanian frontends — OHF-Voice/Piper contributors</a> — GPL 3 or later</li><li>TLTK transcription core — Wirote Aroonmanakun and Chulalongkorn University — BSD 3-Clause</li><li><a href="https://github.com/jbgrimsby/sonata-sherpa-voices/issues/3">Thai integration investigation and latency approach — NVDATH</a></li></ul><p><a href="../../THIRD_PARTY_NOTICES.txt">THIRD_PARTY_NOTICES.txt</a></p><h2>翻译</h2><p>翻译审核：此前荷兰语和土耳其语贡献者的母语审核署名予以保留。新增的 2026.3 内容由 AI 辅助翻译，尚未经母语审核。其他非英语手册仍为测试版翻译；如有歧义，以英语指南为准。 欢迎母语社区成员的更正。如果措辞不同，则以英文文档为准。</p><p><strong>Turkish translation:</strong> Fettah Pınar</p><p>Dutch translation and human review: Timon van Hasselt</p></section></main>
+<section id="whats-new-2026-4"><h2>2026.4 新增内容（开发中）</h2>
+<p class="new-model-families">Inflect v3; KittenTTS 2; Junco; Kitsune TTS V1; Tiny-Voca Luganda; Klein Flash; Apptor Tiny TTS.</p><p><strong>新模型和语音：</strong> Ninada增加了11种语言的22种手机语音。还添加了 ViFastTts Vietnamese Small 和 BASE、EMA Lightning Turkish、Leokani 英语、Ghana Nano Twi 和 Arbo MCU 英语和印度尼西亚语。 Paradee 1.3 支持英语、印地语、法语和西班牙语，共有八种说话人声音。现有的英语说话人选择会保留。</p><p><strong>Pocket：</strong>更多按语言区分的模型支持克隆，并提供匹配的初始语音和独立声库。“获取语音”按已安装语言分组显示可用录音。英语提供 Big、Big Fast、Big Very Fast、Small 和 Very small，共享一个声库；各变体记住自己的声库选择。韩语包含 Big 和 Big Fast，普通话有自己的模型和克隆流程。更新保留现有声库及有意删除的结果。</p><p><strong>重要修复：</strong>修正 Pocket 非英语文本处理、初始语音选择及爱沙尼亚语初始音频音量低的问题；改进 Pocket 目录焦点和安装提示。ViFastTts 能从不支持的文本恢复，并在适当时使用已安装英语语音，而非中断朗读。扩充有来源依据的字符描述，修正 sanoTTS 中含义明确的英语 live/lived 发音，并恢复 SupraTTS 与共享发音词典的兼容性。保留现有语言切换、取消和语音提前生成。</p><p id="latest-maintenance-fixes">预览停止后可直接重播，无需重新选择来源；<strong>安装</strong> 可停止预览并打开命名及可选 AI 修复对话框。<strong>获取声音</strong> 会建议已知姓名，并在覆盖前要求确认。安装不改变当前说话人；重命名和删除保留列表位置。包括兼容处理器运行时选择、有限本地音频准备，以及解码取消和超时保护。修正了小模型标点、数字正负号及精度、关闭时的错误警告。</p>
+</section><section id="whats-new-2026-3"><h2>2026.3 新增内容</h2><p id="whats-new-models">新模型系列和语音：Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS, AuroraTTS; Kokoro 7M English, Nabra Arabic, Noa Hebrew；新增 sanoTTS 语音，以及官方托管的印地语和印度尼西亚语 Pocket 模型。请查阅各模型的详细信息，了解可用性、硬件要求和许可证限制。</p><p id="whats-new-features">新功能：Pocket English 提供三种模型大小，共享一个声库资料库，并分别保存所选声库。可选模型保温与提前准备语言/语音功能可减少切换停顿。AI 修复不再需要 PyTorch。新的 Pocket 语音无需重启 NVDA 即可出现在语音设置环中，简短的输入和导航语音也能更早开始。上文相关章节说明这些功能，以及较小 Pocket 模型的可靠性限制。</p><p id="whats-new-fixes">重要修复：修复缺失的模型下载及安装/更新结果报告；更正 Pocket 说话人切换以及语音重命名/删除；改进混合语言文本、不可见格式及无空格语言的词边界处理。在保留提前生成功能的同时，改进语音恢复和全文朗读的位置报告。下载使用 Windows 的证书和主机名验证。</p></section><section id="release-project-information"><h2>项目信息</h2><p><strong>作者及联系方式: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>执照: </strong>Sonata Sherpa Voices 是根据 GNU 通用公共许可证版本 3 或任何更高版本发布的免费软件。 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
+<p><a href="credits.html">学分和许可证</a></p></main>
 </body>
 </html>
