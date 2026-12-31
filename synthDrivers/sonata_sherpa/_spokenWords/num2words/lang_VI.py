@@ -1,6 +1,8 @@
 # -*- coding: utf-8 -*-
 # Copyright (c) 2003, Taro Ogawa.  All Rights Reserved.
 # Copyright (c) 2013, Savoir-faire Linux inc.  All Rights Reserved.
+# Local modification for Sonata, 2026-11-29: correct the Vietnamese
+# 10^15/10^18 scale names; retain all formatter methods and other lexemes.
 
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
@@ -24,8 +26,8 @@ to_19 = (u'không', u'một', u'hai', u'ba', u'bốn', u'năm', u'sáu',
 tens = (u'hai mươi', u'ba mươi', u'bốn mươi', u'năm mươi',
         u'sáu mươi', u'bảy mươi', u'tám mươi', u'chín mươi')
 denom = ('',
-         u'nghìn', u'triệu', u'tỷ', u'nghìn tỷ', u'trăm nghìn tỷ',
-         'Quintillion', 'Sextillion', 'Septillion', 'Octillion', 'Nonillion',
+         u'nghìn', u'triệu', u'tỷ', u'nghìn tỷ', u'triệu tỷ',
+         u'tỷ tỷ', 'Sextillion', 'Septillion', 'Octillion', 'Nonillion',
          'Decillion', 'Undecillion', 'Duodecillion', 'Tredecillion',
          'Quattuordecillion', 'Sexdecillion', 'Septendecillion',
          'Octodecillion', 'Novemdecillion', 'Vigintillion')

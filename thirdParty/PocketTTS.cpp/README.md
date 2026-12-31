@@ -11,6 +11,14 @@ Sonata's local changes add Windows shared-library exports, direct use of
 Sonata NumPy voice embeddings, April 2026 Pocket-model generation settings,
 cooperative stream cancellation, and full-embedding speaker cache identity.
 
+`ptt_set_eos_startup_frames(handle, frames)` explicitly delays *EOS acceptance*,
+not audio delivery (0..6,default0). Sonata opts in6only for its exact qualified
+English WER-RL export,matching Kyutai a228e82's startup rule. Other callers keep
+existing stopping behavior. `ptt_get_last_stream_trace(handle)` returns a borrowed
+JSON buffer containing numeric termination/decoder evidence,no text or speaker
+content. Read it only after `ptt_stream_end` has joined the request;its lifetime
+ends when another stream begins. The buffer is not a thread-safe polling API.
+
 An isolated Africa TTS assessment adds two explicit, opt-in C API options:
 `ptt_set_verbatim_text(handle, 1)` preserves prepared IPA without the ordinary
 capitalization/punctuation/padding rules, and

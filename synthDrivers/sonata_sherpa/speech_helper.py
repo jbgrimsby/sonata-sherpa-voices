@@ -21,6 +21,8 @@ from pathlib import Path
 
 BASE = Path(__file__).resolve().parent
 POCKET_SPEAKER_CACHE_SIZE = 4
+# Historical constant name;the accepted treatment is now the English default.
+POCKET_OPENING_PRIVATE_BUILD = True
 ADDON_ROOT = BASE.parents[1]
 LIBS = ADDON_ROOT / "libs"
 for path in (os.fspath(LIBS), os.fspath(BASE)):
@@ -471,6 +473,19 @@ class ModelHost:
             return self.current_model_result
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
+        # Tiny's US/UK profiles select one verified graph, not two resident
+        # models. Activate before the generic different-model teardown below.
+        # The loader revalidates the complete profile/assets before mutation.
+        active_tiny = getattr(self.phoonnx, "kale_tiny", None)
+        if command == "load_phoonnx" and self.engine == "phoonnx" and active_tiny is not None:
+            path = Path(message["config_path"]).resolve()
+            if path.parent == active_tiny.root:
+                config = json.loads(path.read_text(encoding="utf-8"))
+                if config.get("pipeline") == "kale_tiny_onnx":
+                    result = loader(message)
+                    self.current_model_key = key
+                    self.current_model_result = result
+                    return result
         if self.current_model_key is not None:
             state = self._snapshot_model()
             if state.get("engine") == "sherpa":
@@ -1073,10 +1088,18 @@ class ModelHost:
         if not self.stop_generation(wait=True):
             raise RuntimeError("The previous Sonata utterance is still stopping")
         with self.model_lock:
-            self._release_matcha_fused()
             config_path = Path(message["config_path"])
             config = json.loads(config_path.read_text(encoding="utf-8"))
-            self.phoonnx = phoonnx_module.PhoonnxEngine(config_path, espeak_data_parent=message.get("espeak_data_parent"))
+            old_phoonnx = self.phoonnx
+            old_tiny = getattr(old_phoonnx, 'kale_tiny', None)
+            if not (old_tiny is not None and old_phoonnx.try_reconfigure_tiny(config_path, config)):
+                # Construct first:failure must not close the prior Tiny model.
+                if old_tiny is None:
+                    self._release_matcha_fused()
+                replacement = phoonnx_module.PhoonnxEngine(config_path, espeak_data_parent=message.get("espeak_data_parent"))
+                if old_tiny is not None:
+                    self._release_matcha_fused()
+                self.phoonnx = replacement
             self.pocket = None
             self.pocket_active_voice = None
             self.tiny = self.optispeech = self.glowtts = self.fastpitch = None
@@ -1085,7 +1108,7 @@ class ModelHost:
             self.options.update({"speaker": int(config.get("default_speaker", 0))})
             return {
                 "voice_id": config.get("id", config_path.parent.name),
-                "supports_streaming_output": config.get("pipeline") in {"phonon_native", "kokoro_streaming"},
+                "supports_streaming_output": config.get("pipeline") in {"phonon_native", "phonon_compact_native", "phonon_public_native", "kokoro_streaming", "kale_nano_onnx", "pawp_ne_onnx", "kale_tiny_onnx", "tiny_swara_onnx", "linnet_native"},
                 "sample_rate": self.sample_rate,
                 "speakers": {int(k):v for k,v in config.get("speakers", {"0":"Default speaker"}).items()},
                 "options": dict(self.options),
@@ -1112,6 +1135,10 @@ class ModelHost:
             self.pocket_voice_state_cache.clear()
             model_dir = Path(message["model_dir"])
             parameters = message["parameters"]
+            # Internal target,not a user setting. Actual fixed-step/safety
+            # constraints belong to the verified selected model,not text shape.
+            from sonata_pocket_parameters import internal_steps
+            parameters = dict(parameters, lsd_steps=internal_steps(message.get('bundle')))
             if message.get("runtime") == "rust":
                 self.pocket = pocket_rust_module.PocketTTSRust(
                     models_dir=model_dir, language=message["bundle"],
@@ -1131,7 +1158,10 @@ class ModelHost:
                 # Standard Pocket graphs stay on C++; the explicitly identified
                 # four-layer Mandarin contract has its own ONNX adapter. Never
                 # hide a damaged DLL behind a different inference fallback.
-                self.pocket = pocket_cpp_module.create_pocket_engine(**pocket_arguments)
+                if pocket_arguments['language']=='persian-v2-public-087cf633':
+                    from pocket_clone_factory import create_pocket_engine
+                    self.pocket=create_pocket_engine(**pocket_arguments)
+                else:self.pocket = pocket_cpp_module.create_pocket_engine(**pocket_arguments)
             else:
                 # Existing test106 English installations use the original
                 # flat ONNX export. Keep them usable until the user installs
@@ -1144,6 +1174,9 @@ class ModelHost:
                     lsd_steps=int(parameters["lsd_steps"]),
                     eos_threshold=float(parameters["eos_threshold"]),
                 )
+            self.pocket._sonata_bundle = message.get('bundle')
+            if getattr(self.pocket, '_africa_languages', ()):
+                self.pocket.lsd_steps = 1  # Proven4-step short-word regression hold.
             self.pocket_banks = {int(k): v for k, v in message["banks"].items()}
             self.engine = "pocket"
             self.tiny = None
@@ -1236,6 +1269,9 @@ class ModelHost:
         return cache_hit
 
     def set_options(self, values):
+        phonon=getattr(self.phoonnx,'phonon',None) if self.engine=='phoonnx' else None
+        if phonon is not None and values.get('speaker') is not None:
+            phonon.validate_speaker(values['speaker'])
         if self.engine == "silero" and values.get("speaker") is not None:
             selected = int(values["speaker"])
             if selected not in self.silero.speakers:
@@ -1261,7 +1297,8 @@ class ModelHost:
         event = "error"
         fallback_engine = None
         self.fixed_digit_metrics = None
-        input_chars = len(message.get("text", "")) if isinstance(message.get("text", ""), str) else 0
+        original_text = message.get("text", "")
+        input_chars = len(original_text) if isinstance(original_text, str) else 0
 
         def emit_audio(pcm):
             nonlocal first_audio_at
@@ -1331,18 +1368,41 @@ class ModelHost:
                         emit_audio(bytes(int(self.sample_rate*message["silence_ms"]/1000)*2))
                 else:
                     pipeline=self.phoonnx.config.get('pipeline')
+                    requested_speaker=(message.get('speaker') if pipeline in ('phonon_native','phonon_public_native')
+                        and message.get('speaker') is not None else self.options.get('speaker',0))
                     if pipeline in ('klein_onnx','apptor_onnx'):
+                        model_text = message['text']
+                        # Check before sanitation/splitting can erase context.
+                        # Accept only one raw glyph or the same glyph followed
+                        # by the two ASCII spaces added by the pinned NVDA callers.
+                        if (pipeline == 'klein_onnx'
+                                and not message.get('character_mode')
+                                and isinstance(original_text, str)
+                                and (len(original_text) == 1
+                                     or (len(original_text) == 3 and original_text[1:] == '  '))):
+                            raw_glyph = original_text[0]
+                            language = self.phoonnx.config.get('lightweight_language')
+                            if language in ('fr', 'it') and '\uff10' <= raw_glyph <= '\uff19':
+                                # Unicode U+FF10–19 are exact width aliases, not
+                                # a license to normalize other digits or forms.
+                                model_text = chr(ord(raw_glyph) - 0xFEE0)
                         # Reuse the established word-safe splitter to stay
                         # within these new graphs' 512-token training window.
                         # Their bounded native cancellation permits a longer
                         # natural phrase than Junco's existing short window.
+                        texts=_split_sherpa_text(model_text,first_target=180,
+                            first_maximum=220,later_target=180,later_maximum=220)
+                    elif pipeline=='linnet_native':
+                        # Keep each native session below its24s output budget;
+                        # never split inside a protected lexical unit or hide
+                        # a true cap as successful EOS. Dictionary has run once.
                         texts=_split_sherpa_text(message['text'],first_target=180,
                             first_maximum=220,later_target=180,later_maximum=220)
                     else:
                         texts=(_split_sherpa_text(message['text']) if pipeline=='junco_onnx' else (message['text'],))
                     for text in texts:
                         if self.cancel_event.is_set():break
-                        for pcm in self.phoonnx.stream(text, self.cancel_event.is_set, speaker=self.options.get("speaker", 0)):
+                        for pcm in self.phoonnx.stream(text, self.cancel_event.is_set, speaker=requested_speaker):
                             if self.cancel_event.is_set():
                                 break
                             emit_audio(pcm)
@@ -1367,7 +1427,8 @@ class ModelHost:
                               if silero_failure and not unsupported else str(error)),
                     "traceback": ("".join(traceback.format_tb(error.__traceback__))
                                   if silero_failure else traceback.format_exc()),
-                    "error_code": ("text_boundary_error" if boundary_failure else
+                    "error_code": (getattr(error,'linnet_error_code',None) if self.engine=='phoonnx' and getattr(self.phoonnx,'linnet',None)is not None and getattr(error,'linnet_error_code',None)in {'linnet_native_error','linnet_input_error','linnet_speaker_error','linnet_frame_cap','linnet_empty_audio'} else
+                                   "phonon_bank_error" if getattr(error,'phonon_bank_error',False) else "text_boundary_error" if boundary_failure else
                                    "unsupported_silero_input" if unsupported else
                                    "silero_request_error" if silero_failure else
                                      "espeak_request_error" if fallback_engine == "espeak" else None),
@@ -1394,7 +1455,9 @@ class ModelHost:
                     f" pocketProduction={metrics.get('production_factor', 0):.3f}"
                     f" pocketSpeaker={self.pocket_active_speaker}"
                     f" pocketTemperature={metrics.get('temperature', self.pocket.temperature):.3f}"
+                    f" pocketSampler={type(self.pocket).__name__}"
                     f" pocketLsdSteps={metrics.get('lsd_steps', self.pocket.lsd_steps)}"
+                    f" pocketRequestedLsdSteps={metrics.get('requested_lsd_steps', self.pocket.lsd_steps)}"
                     f" pocketEosThreshold={metrics.get('eos_threshold', self.pocket.eos_threshold):.3f}"
                 )
                 if self.pocket_switch_metrics:
@@ -1474,6 +1537,16 @@ class ModelHost:
             pass
 
     def _synthesize_espeak(self, message, emit_audio):
+        extra = {}
+        if "danish_name_profile" in message:
+            from danish_letter_names import IDENTITY, REVISION, PROFILE, name_plan
+            name_plan(message["text"], message.get("language"), message["danish_name_profile"])
+            if self.engine != "sherpa" or self.sherpa_backend._voice_id != IDENTITY:
+                raise ValueError("Danish name request does not own the selected model")
+            profile = json.loads(Path(self.sherpa_backend._active_config_path).read_text("utf8"))
+            if profile.get("model_revision") != REVISION or profile.get("catalog_id") != IDENTITY:
+                raise ValueError("Danish name request model revision mismatch")
+            extra["danish_name_profile"] = PROFILE
         espeak_module.synthesize(
             text=message["text"],
             language=message.get("language"),
@@ -1483,11 +1556,15 @@ class ModelHost:
             cancel_check=self.cancel_event.is_set,
             volume=message.get("volume", 100),
             silence_ms=message.get("silence_ms", 0),
+            **extra,
         )
         return 1
 
     async def _synthesize_sherpa(self, message, emit_audio):
-        chunks = _split_sherpa_text(message["text"])
+        text = message["text"]
+        if not message.get("character_mode") and not self.cancel_event.is_set():
+            text = self.sherpa_backend.prepare_japanese_request(text)
+        chunks = _split_sherpa_text(text)
         generated_chunks = 0
         lookahead_wait_ms = 0
         for text in chunks:
@@ -1767,7 +1844,9 @@ class ModelHost:
                 }
             self.options["speaker"] = requested_speaker
         self.pocket.temperature = float(params.get("temperature", self.pocket.temperature))
-        self.pocket.lsd_steps = int(params.get("lsd_steps", self.pocket.lsd_steps))
+        from sonata_pocket_parameters import internal_steps
+        self.pocket.lsd_steps = (1 if getattr(self.pocket, '_africa_languages', ())
+                                 else internal_steps(getattr(self.pocket, '_sonata_bundle', None)))
         configured_eos_threshold = float(
             params.get("eos_threshold", self.pocket.eos_threshold)
         )
@@ -1788,8 +1867,30 @@ class ModelHost:
                 chunks.extend(_split_pocket_text(clause, target=90, maximum=120, protect_titles=True))
         else:
             chunks = _split_pocket_text(message["text"])
+        # Accepted English opening treatment,request-scoped before transport.
+        # Deliberate appended silence and fixed/native-owned clips stay outside.
+        opening = None
+        if self.options.get('_pocket_opening_filter_trial', POCKET_OPENING_PRIVATE_BUILD) is True:
+            try:
+                from pocket_opening import trial_for
+                opening = trial_for(self, self.pocket, emit_audio, enabled=True)
+            except Exception:
+                opening = None  # Detector setup failure keeps ordinary speech.
+        output = opening.feed if opening is not None else emit_audio
+        raw_trial = bytearray() if opening is not None and os.environ.get('SONATA_TEST_CAPTURE_DIR') else None
+        def finish_opening(cancelled=False):
+            nonlocal opening
+            if opening is None:return
+            opening.finish(cancelled)
+            self.send({'event':'diagnostic','request_id':message['request_id'],
+                'message':'pocketOpeningTrial='+json.dumps(opening.metrics,sort_keys=True)})
+            if raw_trial is not None:
+                self._write_test_capture(dict(message,request_id=str(message['request_id'])+'-raw-opening-trial'),
+                    raw_trial,opening.started,None,time.perf_counter(),'private_raw_before_opening',len(chunks))
+            opening = None
         for text in chunks:
             if self.cancel_event.is_set():
+                finish_opening(True)
                 return
             # A single character needs the less aggressive -2.0 threshold to
             # produce a complete sound. This is deliberately utterance-local:
@@ -1808,18 +1909,37 @@ class ModelHost:
                     "playback_speed": playback_speed,
                     "max_chunk_frames": max_chunk_frames,
                 }
+                if message.get('character_mode'):
+                    from amharic_character_readings import helper_selected
+                    if helper_selected(self.pocket):
+                        stream_options['character_mode'] = True
                 for audio in self.pocket.stream(**stream_options):
                     if self.cancel_event.is_set():
+                        finish_opening(True)
                         return
                     pcm = np.clip(audio * gain, -1.0, 1.0)
-                    emit_audio((pcm * 32767).astype(np.int16).tobytes())
+                    pcm = (pcm * 32767).astype(np.int16).tobytes()
+                    if raw_trial is not None:raw_trial.extend(pcm)
+                    if opening is not None and opening.metrics['firstIncomingMs'] is None:
+                        self.send({'event':'diagnostic','request_id':message['request_id'],
+                            'message':'pocketOpeningTrialInput='+json.dumps({'samples':len(pcm)//2})})
+                    output(pcm)
+            except BaseException:
+                finish_opening(True)
+                raise
             finally:
                 self.pocket.eos_threshold = configured_eos_threshold
+                native_eos = (getattr(self.pocket, 'last_stream_metrics', None) or {}).get('native_eos')
+                if native_eos is not None:
+                    self.send({'event': 'diagnostic', 'request_id': message['request_id'],
+                               'message': 'pocketNativeEOS=' + json.dumps(native_eos)})
             if self.cancel_event.is_set():
+                finish_opening(True)
                 return
             metrics = getattr(self.pocket, "last_stream_metrics", None)
             if metrics:
                 self.pocket_metrics = dict(metrics)
+        finish_opening(self.cancel_event.is_set())
         silence_ms = int(message.get("silence_ms") or 0)
         if silence_ms and not self.cancel_event.is_set():
             emit_audio(bytes(int(24000 * silence_ms / 1000.0) * 2))
@@ -1928,6 +2048,17 @@ class ModelHost:
         elif command == "set_model_retention":
             result = self.set_model_retention(message.get("enabled"), message.get("count", 1))
             self.send({"event": "response", "request_id": request_id, "result": result})
+        elif command == 'configure_phonon_banks':
+            from phonon_banks import discover,labels,BankError
+            if (self.engine!='phoonnx' or getattr(self.phoonnx,'phonon',None) is None
+                    or Path(message['config_path']).resolve().parent!=self.phoonnx.root.resolve()):
+                raise BankError('Selected model is not the requested Phonon31M profile')
+            rows=discover(message['bank_root']);native=self.phoonnx.phonon
+            if rows!=native._banks or native._bank_root!=Path(message['bank_root']).absolute():
+                if not self.stop_generation(wait=True):raise BankError('Previous Phonon speech is still stopping')
+                with self.model_lock:native.configure_banks(message['bank_root'])
+            result={'speakers':labels(native._banks)}
+            self.send({'event':'response','request_id':request_id,'result':result})
         elif command == "set_options":
             result = self.set_options(message["values"])
             self.send({"event": "response", "request_id": request_id, "result": result})

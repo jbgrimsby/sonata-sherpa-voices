@@ -38,13 +38,19 @@ from . import _spokenWords
 from ._spokenWords.uniseg.graphemecluster import grapheme_clusters
 from . import text_sanitization
 from . import script_routing
+from . import neural_fallback
+from . import danish_letter_names
 from . import fixed_digit_clips
 from . import fixed_letter_clips
 from . import text_processing
+from . import speech_request_api
+from . import faroese_mms_digits
 from ._config import SonataConfig
 from .helpers import update_displaied_params_on_voice_change
 from .language_switching import select_default_voice_for_family, select_voice_for_language
-from .voice_grouping import legacy_inflect_voice, saved_variant_id, saved_variant_speaker
+from .voice_grouping import legacy_inflect_voice, saved_variant_id, saved_variant_speaker, speaker_display_name, SERBSKI_ID
+from . import silero_selection
+from . import amharic_character_readings
 from .aio import (
     ASYNCIO_EVENT_LOOP,
     CancelledError,
@@ -55,9 +61,12 @@ from .aio import (
 from .tts_system import (
     SonataTextToSpeechSystem,
     EspeakFallbackVoice,
+    DanishLetterNameVoice,
     SpeakerNotFoundError,
     SpeechOptions,
-)    
+)
+# tts_system adds the add-on's libs directory during a fresh NVDA startup.
+import sonata_kokoro_japanese
 
 import addonHandler
 
@@ -163,6 +172,10 @@ class SpeechTask:
             await speech_ahead.initialize_voice(voice, run_in_executor)
         if callable(self.player):
             self.player = self.player()
+        # An owned native path captures its generation before scheduling or
+        # model output. Legacy players retain the exact existing feed method.
+        make_owned_feed=getattr(self.player,'createOwnedFeed',None)
+        feed_func=make_owned_feed() if callable(make_owned_feed) else self.player.feed
         is_say_all = sayAll.SayAllHandler.isRunning()
         if is_say_all:
             self.task.speech_options.sentence_silence_ms = 50
@@ -177,6 +190,16 @@ class SpeechTask:
             plan,
         )
         engine = voice.properties.get("engine", "vits")
+        if engine == 'pocket_native' and not callable(make_owned_feed):
+            import asyncio
+            # Cancellation of an asyncio task cannot recall an executor call
+            # already queued before the first WavePlayer.feed. Check its owned
+            # stop witness at execution,not merely before scheduling that call.
+            owner = asyncio.current_task()
+            native_feed = feed_func
+            def feed_func(data):
+                if not getattr(owner, '_sonataStopRequested', False):
+                    return native_feed(data)
         startup_target_ms = rate_processing.pocket_startup_buffer_ms(plan, engine)
         startup_controller = rate_processing.PocketStartupBuffer(
             voice.sample_rate,
@@ -226,7 +249,6 @@ class SpeechTask:
             speech_stream = speech_ahead.serialized_stream(self.task, run_in_executor)
         else:
             speech_stream = await self.task.generate_audio()
-        feed_func = self.player.feed
         producer = None
         if allow_ahead or (self.next_voice is not None and retain_models):
             # Native WavePlayer.feed applies backpressure. Waiting until its last
@@ -303,6 +325,13 @@ class SpeechTask:
                 producer.cancel()
                 with suppress(asyncio.CancelledError):
                     await producer
+            else:
+                # Cancellation can arrive while the player is applying
+                # backpressure, with the async generator suspended at yield.
+                # Ending this task alone does not close that owned stream.
+                close = getattr(output_stream, "aclose", None)
+                if close is not None:
+                    await close()
             first_feed_ms = (
                 -1
                 if first_feed_at is None
@@ -343,12 +372,17 @@ def _partition_rejected_graphemes(text, codepoints):
 
 class ConfiguredInputRecoveryTask:
     """Recover at playback turn without changing the user's selected voice."""
-    def __init__(self, primary, original_text, language, character_mode=False, *, player_for_voice=None):
+    def __init__(self, primary, original_text, language, character_mode=False, *, player_for_voice=None,
+                 protected_fragment=False, symbol_language=None, voices=(), interface_language=None):
         self.primary = primary
         self.original_text = original_text
         self.language = language
         self.character_mode = character_mode
         self.player_for_voice = player_for_voice
+        self.protected_fragment = protected_fragment
+        self.symbol_language = language if symbol_language is None else symbol_language
+        self.voices = tuple(voices)
+        self.interface_language = interface_language
 
     async def __call__(self):
         try:
@@ -360,14 +394,44 @@ class ConfiguredInputRecoveryTask:
                 if self.primary.player is not None:
                     await run_in_executor(self.primary.player.sync)
                 raise
-            if not callable(self.player_for_voice) or not EspeakFallbackVoice.is_available():
+            if not callable(self.player_for_voice):
+                raise
+            source = self.primary.task.speech_options.voice
+            # Do not reinterpret explicit spelling or dictionary replacement
+            # language. Only ordinary,already-prepared compatible speech may
+            # try the configured interface language after its own language.
+            recovery_text = (None if self.character_mode or self.protected_fragment
+                             else self.primary.task.text)
+            for candidate in neural_fallback.recovery_candidates(
+                    self.voices, source, self.language, self.interface_language, recovery_text):
+                fallback = neural_fallback.bind(candidate, source)
+                provider = copy(self.primary.task)
+                provider.speech_options = provider.speech_options.copy()
+                provider.speech_options.voice = fallback
+                # Never send another model's speaker name/bank to this voice.
+                provider.speech_options._speaker = None
+                try:
+                    log.debug("Sonata request recovery: installed neural %s -> %s; language=%s",
+                              source.key, fallback.key, self.language)
+                    attempt = SpeechTask(provider, lambda voice=fallback: self.player_for_voice(voice))
+                    await attempt()
+                    return
+                except grpc_client.TextBoundaryRequestError as refused:
+                    if getattr(refused, "partial_audio", False):
+                        if attempt.player is not None and not callable(attempt.player):
+                            await run_in_executor(attempt.player.sync)
+                        raise
+                    # One pass over the finite inventory; no recursive recovery,
+                    # dictionary/number rerun or retry of an already tried voice.
+                    continue
+            if not EspeakFallbackVoice.is_available():
                 raise
             provider = copy(self.primary.task)
             provider.speech_options = provider.speech_options.copy()
-            fallback = EspeakFallbackVoice(self.language, provider.speech_options.voice)
+            fallback = EspeakFallbackVoice(self.language, source)
             provider.speech_options.set_voice(fallback)
-            # Keep the already prepared words, parameters and indexes. Resolve
-            # the registered fallback-rate player only at this playback turn.
+            log.debug("Sonata request recovery: no accepting installed neural voice for %s; using eSpeak",
+                      self.language)
             await SpeechTask(provider, lambda: self.player_for_voice(fallback))()
         except grpc_client.UnsupportedSileroInputError as error:
             if getattr(error, "partial_audio", False):
@@ -384,10 +448,17 @@ class ConfiguredInputRecoveryTask:
             )
             if parts is None or prepared_parts is None or len(parts) != len(prepared_parts):
                 raise
+            preparation_language = _spokenWords.numeric_context_language(self.symbol_language, self.language)
+            preserve_word_marks = (_spokenWords._basic_number_text(self.original_text, preparation_language,
+                numbers=not self.protected_fragment) == self.original_text)
             for (blocked, original), (prepared_blocked, prepared) in zip(parts, prepared_parts):
                 if blocked != prepared_blocked:
                     raise
-                expected = original if blocked else _spokenWords.basic(original, self.language)
+                expected = original if blocked else _spokenWords.basic(original,
+                    preparation_language,
+                    symbol_language=self.symbol_language,
+                    preserve_word_marks=preserve_word_marks,
+                    **({'numbers':False} if self.protected_fragment else {}))
                 if " ".join(expected.split()) != " ".join(prepared.split()):
                     # Do not reinterpret a split numeric identifier, map through
                     # a transliteration guess, or drop newly expanded letters.
@@ -443,8 +514,14 @@ def SpeakerSetting():
         displayName=_("Speaker"),
     )
 
-def create_wave_player(sample_rate):
-    return WavePlayer(
+def create_wave_player(sample_rate, *, owned=False):
+    # Import/load the separate native component only for a qualified model.
+    # Never replace nvwave.WavePlayer or NVDA's installed helper DLL.
+    if owned:
+        from ._owned_audio import WavePlayer as player_class
+    else:
+        player_class = WavePlayer
+    return player_class(
         channels=1,
         samplesPerSec=sample_rate,
         bitsPerSample=16,
@@ -460,6 +537,10 @@ def _report_unsupported_silero_segment(error):
     # without opening a dialog or moving focus. Never log the user's full text.
     message = (_("Sonata's speech helper stopped. Later segments will restore the selected voice and continue.")
                if isinstance(error, grpc_client.HelperDisconnectedError) else
+               _("The selected Phonon speaker is unavailable. No other speaker was substituted. Select Default voice or restore the bank.")
+               if isinstance(error, grpc_client.PhononBankRequestError) else
+               _("Sonata could not complete a Linnet speech segment. Later segments continue; details are in the NVDA log.")
+               if isinstance(error, grpc_client.LinnetRequestError) else
                _("Sonata has no verified spoken name for this character. Later speech continues; details are in the NVDA log.")
                if isinstance(error, grpc_client.UnsupportedCharacterInputError) else
                _("Sonata could not complete its fallback speech. Later segments continue; details are in the NVDA log.")
@@ -571,6 +652,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         SynthDriver.PitchSetting(),
     )
     supportedCommands = {
+        speech_request_api.ReviewContextCommand,
         text_processing.TextContextCommandV1,
         CharacterModeCommand,
         IndexCommand,
@@ -581,6 +663,17 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         PitchCommand,
     }
     supportedNotifications = {synthIndexReached, synthDoneSpeaking}
+    # Shared dictionary provenance is independent of a model's audio backend.
+    dictionary_context_protocol = 1
+
+    # Optional private NVDA source proposal,not an installed/global hook.
+    # Released versions have no such command and take the unchanged path.
+    try:
+        from speech.commands import DictionaryOverrideCommand as dictionary_context_command
+    except ImportError:
+        dictionary_context_command = None
+    else:
+        supportedCommands.add(dictionary_context_command)
 
     description = _("Sonata Sherpa Voices")
     name = "sonata_sherpa"
@@ -635,20 +728,26 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         if config.conf["speech"].isSet(self.name):
             saved_driver_config = config.conf["speech"][self.name]
         legacy_voice = None
+        parameter_owner_resolved = False
         try:
             if saved_driver_config is None:
                 raise KeyError
             voice_key = saved_driver_config["voice"]
-            legacy_voice = legacy_inflect_voice(self.voices, voice_key)
+            from . import selector_policy
+            legacy_voice = (selector_policy.legacy_voice(self.voices,voice_key,saved_driver_config.get('variant')) or silero_selection.legacy_voice(self.voices, voice_key,
+                saved_driver_config.get('variant')) or legacy_inflect_voice(self.voices, voice_key))
             configured_voice = legacy_voice or next(
                 filter(
                     lambda voice: (
-                        voice.key.startswith(voice_key)
+                        (voice.key == voice_key if silero_selection.is_silero(voice) else voice.key.startswith(voice_key))
                         or voice.family_key == voice_key
                     ),
                     self.voices,
                 )
             )
+            if silero_selection.is_silero(configured_voice) and voice_key == configured_voice.family_key:
+                legacy_voice = None
+            parameter_owner_resolved = True
         except (KeyError, StopIteration):
             configured_voice = self.voices[0]
         family_voices = family_map[configured_voice.family_key]
@@ -667,7 +766,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                 else None
             )
         saved_variant = saved_variant_id(configured_voice.family_key, saved_variant)
-        configured_voice = select_default_voice_for_family(
+        configured_voice = legacy_voice if legacy_voice is not None and legacy_voice.variant_key==saved_variant else select_default_voice_for_family(
             family_voices,
             saved_variant,
             languageHandler.getLanguage(),
@@ -676,6 +775,8 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         self.tts = SonataTextToSpeechSystem(
             self.voices, speech_options=init_speech_options
         )
+        self._stock_compat = None
+        self.supportedCommands = set(type(self).supportedCommands)
         self._players = {}
         self._player = self._get_or_create_player(
             self.tts.speech_options.voice.sample_rate
@@ -689,8 +790,23 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         self._family_map = family_map
         self.__voice = configured_voice.family_key
         self.availableVoices = self._get_valid_voices()
+        try:
+            self._sync_stock_compat()
+            if parameter_owner_resolved:
+                self._bind_pocket_parameters()
+        except Exception:
+            self.terminate()
+            raise
 
     def terminate(self):
+        self.__dict__.pop('_model_update_speech', None)
+        bridge = getattr(self, '_stock_compat', None)
+        if bridge is not None:
+            bridge.close()
+            self._stock_compat = None
+        shared_api = getattr(self, "_sharedSpeechRequestApi", None)
+        if shared_api is not None:
+            shared_api.close()
         api = getattr(self, "_speechTextProcessingApi", None)
         if api is not None:
             api.close()
@@ -699,6 +815,18 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         for player in self._players.values():
             player.close()
         self._players.clear()
+
+    def _sync_stock_compat(self):
+        bridge = getattr(self, '_stock_compat', None)
+        if (bridge is None and self.dictionary_context_protocol == 1
+                and type(self).dictionary_context_command is None):
+            import importlib
+            import speechDictHandler
+            from .stock_dictionary_compat import Bridge
+            bridge = Bridge(self, importlib.import_module('speech.speech'), speechDictHandler)
+            self._stock_compat = bridge
+            self.dictionary_context_command = bridge.command
+            self.supportedCommands.add(bridge.command)
 
     def getSpeechTextProcessingApi(self, protocol_version: int = 1) -> text_processing.TextProcessingApiV1 | None:
         """Opt-in discovery; old callers keep the unchanged model safety path."""
@@ -709,7 +837,35 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             api = self._speechTextProcessingApi = text_processing.TextProcessingApiV1(self)
         return None if api._closed else api
 
+    def getSharedSpeechRequestApi(self, protocol_version: int = 1):
+        """Explicit original-review contract;no producer/default activation."""
+        if type(protocol_version) is not int or protocol_version != speech_request_api.PROTOCOL_VERSION:
+            return None
+        api = getattr(self, "_sharedSpeechRequestApi", None)
+        if api is None:
+            api = self._sharedSpeechRequestApi = speech_request_api.SharedSpeechRequestApi(self)
+        return None if api._closed else api
+
     def speak(self, speechSequence):
+        if (getattr(self, '_model_update_speech', None) is not None
+                and not getattr(self, '_model_update_planning', False)):
+            from . import temporary_model
+            with temporary_model.synthesis_context(self, grpc_client):
+                self._model_update_planning = True
+                try:
+                    return self.speak(speechSequence)
+                finally:
+                    self._model_update_planning = False
+        native_dictionary_dispatch=()
+        dictionary_command=getattr(self,'dictionary_context_command',None)
+        native_review_dispatch = ()
+        shared_api = getattr(self, "_sharedSpeechRequestApi", None)
+        if shared_api is not None:
+            native_review_dispatch = shared_api.consume_dispatch(speechSequence)
+            if not isinstance(speechSequence, (list, tuple)):
+                speechSequence = list(speechSequence)
+            speechSequence = [item for item in speechSequence
+                              if type(item) is not speech_request_api.ReviewContextCommand]
         api = getattr(self, "_speechTextProcessingApi", None)
         if api is not None:
             # Preparation ran before NVDA dictionaries. Consume once, but never
@@ -725,10 +881,40 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                 # unbound metadata as legacy text, not a synthesis boundary.
                 speechSequence = [item for item in speechSequence
                                   if type(item) is not text_processing.TextContextCommandV1]
+        # Native/add-on text carriers are still strings. Copy only their
+        # underlying value AFTER context validation; attributes grant no trust.
+        speechSequence = [str.__str__(item) if isinstance(item, str) else item for item in speechSequence]
+        if dictionary_command is not None:
+            from . import native_dictionary_context
+            voice=self.tts.speech_options.voice
+            native_review_dispatch=native_dictionary_context.reindex(
+                speechSequence,dictionary_command,native_review_dispatch)
+            speechSequence,native_dictionary_dispatch=native_dictionary_context.bind(
+                speechSequence,dictionary_command,getattr(voice,'metadata',{}),voice.language)
         with self.tts.create_synthesis_context():
-            self._fast_prepare_and_run_speech_task(speechSequence)
+            selected_voice = self.tts.speech_options.voice
+            scoped_review = native_review_dispatch if faroese_mms_digits.selected(
+                getattr(selected_voice,'metadata',{}),selected_voice.language) else ()
+            self._fast_prepare_and_run_speech_task(speechSequence,
+                **({'native_review_dispatch':scoped_review} if scoped_review else {}),
+                **({'native_dictionary_dispatch':native_dictionary_dispatch} if native_dictionary_dispatch else {}))
 
-    def _fast_prepare_and_run_speech_task(self, speechSequence):
+    def canUseModelUpdateSpeech(self, root):
+        from . import temporary_model
+        try:
+            return bool(temporary_model.eligible(self, root))
+        except (OSError, ValueError):
+            return False
+
+    def beginModelUpdateSpeech(self, root, token):
+        from . import temporary_model
+        return temporary_model.activate(self, root, token, grpc_client)
+
+    def endModelUpdateSpeech(self, token):
+        from . import temporary_model
+        return temporary_model.deactivate(self, token)
+
+    def _fast_prepare_and_run_speech_task(self, speechSequence, *, native_review_dispatch=(),native_dictionary_dispatch=()):
         # Starting ordinary speech is not a user navigation/cancel signal; an
         # explicit structural lookahead hint may have just preceded this call.
         self.cancel(_invalidate_preparation=False)
@@ -737,22 +923,32 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         original_text_list = []
         character_mode_list = []
         index_command_list = []
+        silero_indexes_after_text = {}
         pocket_low_latency = False
         base_voice = self.tts.speech_options.voice
+        faroese_digit_route = faroese_mms_digits.selected(getattr(base_voice,'metadata',{}),base_voice.language)
         active_voice = base_voice
         character_mode = False
+        protected_fragment = False
+        declared_number_language = None
         latin_fallback = None
         interface_language = languageHandler.getLanguage()
         interface_fallbacks = {}
 
         def interface_fallback(language, source_voice):
-            if language not in interface_fallbacks:
-                interface_fallbacks[language] = (
+            key=(language,neural_fallback.identity(source_voice))
+            if key not in interface_fallbacks:
+                installed=neural_fallback.candidates(getattr(self,'voices',()),source_voice,language)
+                interface_fallbacks[key] = (neural_fallback.bind(installed[0],source_voice) if installed else
                     EspeakFallbackVoice(language, source_voice)
                     if EspeakFallbackVoice.is_available() and EspeakFallbackVoice.supports_language(language)
                     else None
                 )
-            return interface_fallbacks[language]
+            return interface_fallbacks[key]
+
+        def danish_fallback(language,source_voice):
+            installed=neural_fallback.candidates(getattr(self,'voices',()),source_voice,language)
+            return neural_fallback.bind(installed[0],source_voice)if installed else DanishLetterNameVoice(language,source_voice)
 
         speechSequence = text_sanitization.repair_bidi_language_switching(
             speechSequence,
@@ -766,15 +962,38 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                 task = SpeechTask(
                     self.tts.create_speech_provider(text, voice=active_voice,
                         pocket_low_latency=pocket_low_latency,
-                        **({'character_mode':True} if fixed_letter_clips.request_token(
+                        **({'number_language':declared_number_language} if declared_number_language
+                           and _spokenWords.locale_code(active_voice.language)==_spokenWords.locale_code(declared_number_language) else {}),
+                        **({'protected_fragment':True} if protected_fragment else {}),
+                        **({'character_mode':True} if
+                           (character_mode_list[text_index] and _spokenWords.locale_code(active_voice.language) in ('ha','sa'))
+                           or (character_mode_list[text_index] and getattr(active_voice,'metadata',{}).get('catalog_id')
+                               == 'kokoro-multi-lang-v1_0-ja')
+                           or (character_mode_list[text_index] and _spokenWords.locale_code(active_voice.language) == 'am'
+                               and amharic_character_readings.selected(getattr(active_voice,'metadata',{}), active_voice.language))
+                           or fixed_letter_clips.request_token(
                             text,getattr(active_voice,'metadata',{}),character_mode=character_mode_list[text_index]) else {})),
                     lambda voice=active_voice: self._get_player_for_voice(voice))
                 task = ConfiguredInputRecoveryTask(
-                    task, original_text_list[text_index], active_voice.language,
+                    task, original_text_list[text_index],
+                    (declared_number_language if declared_number_language
+                     and _spokenWords.locale_code(active_voice.language)==_spokenWords.locale_code(declared_number_language)
+                     and getattr(active_voice,'metadata',{}).get('pocket_family')!='africa'
+                     else active_voice.language),
                     character_mode_list[text_index],
+                    symbol_language=active_voice.language,
                     player_for_voice=self._get_player_for_voice,
+                    voices=getattr(self,'voices',()),
+                    interface_language=interface_language,
+                    **({'protected_fragment':True} if protected_fragment else {}),
                 )
                 speech_seq.append(task)
+                # Silero already plays each string as an independent task.
+                # Its markers can run at those boundaries without any new
+                # synthesis split or change to the current voice/options.
+                indexes = silero_indexes_after_text.pop(text_index + 1, None)
+                if indexes:
+                    speech_seq.append(IndexReachedTask(self._on_index_reached, indexes))
             # Keep the original model text/request intact. We cannot locate
             # an interior marker within its PCM without splitting synthesis;
             # report those markers at this existing playback boundary instead
@@ -786,7 +1005,9 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             original_text_list.clear()
             character_mode_list.clear()
 
-        for item in speechSequence:
+        native_review_decisions = dict(native_review_dispatch)
+        native_dictionary_positions=frozenset(native_dictionary_dispatch)
+        for item_position, item in enumerate(speechSequence):
             item_type = type(item)
             if getattr(item, "sonataPocketLowLatency", False):
                 flush_text()
@@ -794,7 +1015,10 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                 continue
             if item_type is IndexCommand:
                 if text_list:
-                    index_command_list.append(item.index)
+                    if active_voice.properties.get("engine") == "silero":
+                        silero_indexes_after_text.setdefault(len(text_list), []).append(item.index)
+                    else:
+                        index_command_list.append(item.index)
                 else:
                     # Say All's lineReached marker precedes its text. It must
                     # not wait for that entire paragraph to finish. This task
@@ -804,6 +1028,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
             elif item_type is LangChangeCommand:
                 flush_text()
                 requested_language = item.lang
+                declared_number_language = requested_language if isinstance(requested_language, str) else None
                 if requested_language is None:
                     active_voice = base_voice
                     log.debug(
@@ -821,7 +1046,8 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                         requested_language,
                         base_voice,
                     )
-                    if espeak_voice.is_available():
+                    if (espeak_voice.is_available()
+                            and espeak_voice.supports_language(requested_language)):
                         active_voice = espeak_voice
                         log.debug(
                             "Sonata automatic language switching has no installed "
@@ -832,7 +1058,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                         active_voice = base_voice
                         log.warning(
                             "Sonata automatic language switching cannot find "
-                            "NVDA's eSpeak engine for %s; using selected voice %s",
+                            "a usable NVDA eSpeak voice for %s; using selected voice %s",
                             requested_language,
                             base_voice.key,
                         )
@@ -849,28 +1075,116 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                 character_mode = item.state
                 continue
             elif item_type is str:
+                native_dictionary_label=item_position in native_dictionary_positions
+                effective_character_mode=character_mode and not native_dictionary_label
                 original_voice = active_voice
-                for segment_voice, segment in script_routing.input_segments(
+                segments = script_routing.input_segments(
                         item, original_voice, base_voice, getattr(self, "voices", ()),
-                        character_mode=character_mode,interface_language=interface_language,
-                        fallback_voice_factory=interface_fallback):
+                        character_mode=effective_character_mode,interface_language=interface_language,
+                        fallback_voice_factory=interface_fallback,
+                        **({'dictionary_literal':True}if native_dictionary_label else {}))
+                if (effective_character_mode and item in ('a', 'A', 'b', 'B')
+                        and _spokenWords.locale_code(declared_number_language) == 'en'
+                        and getattr(original_voice, 'metadata', {}).get('catalog_id') == 'vits-melo-tts-zh_en'):
+                    # The bilingual graph can return near-silence for these
+                    # single-letter inputs. Let the English spelling path name
+                    # them without rewriting matched dictionary output.
+                    fallback = EspeakFallbackVoice(declared_number_language, original_voice)
+                    if fallback.is_available() and fallback.supports_language(declared_number_language):
+                        segments = [(fallback, item)]
+                segments = danish_letter_names.spelling_segments(
+                    item, original_voice, segments, effective_character_mode, danish_fallback)
+                for segment_voice, segment, fragment in script_routing.split_numeric_context(
+                        item,segments,character_mode=effective_character_mode):
+                    fragment=fragment or native_dictionary_label
                     if segment_voice is None:
                         if latin_fallback is None:
                             latin_fallback = EspeakFallbackVoice("en", original_voice)
                         segment_voice = latin_fallback
-                    if segment_voice is not active_voice:
+                    # This model's finite digit safety repair must not
+                    # reinterpret a bound native label/identity/silence. The
+                    # existing optional API has already validated this record.
+                    observed_native = native_review_decisions.get(item_position)
+                    if observed_native is not None and faroese_mms_digits.native_veto(
+                            observed_native,getattr(segment_voice,'metadata',{}),segment_voice.language):
+                        fragment = True
+                    if segment_voice is not active_voice or fragment != protected_fragment:
                         flush_text()
                         active_voice = segment_voice
+                        protected_fragment = fragment
                     expanded = segment
                     metadata=getattr(active_voice,'metadata',{})
-                    fixed_request = (fixed_letter_clips.request_token(segment,metadata,character_mode=character_mode)
+                    digit_words = (faroese_mms_digits.prepare(segment,active_voice.language,metadata,
+                        numbers=not character_mode,digits=character_mode,
+                        declared_language=declared_number_language,protected=protected_fragment)
+                        if faroese_digit_route and segment == item else None)
+                    fixed_request = None if protected_fragment else (fixed_letter_clips.request_token(segment,metadata,character_mode=character_mode)
                                      or fixed_digit_clips.request_token(segment,metadata))
                     if fixed_request is not None:
                         # Keep original numeric identity before spelling and
                         # batching can turn it into words or adjoining prose.
                         flush_text()
-                    elif character_mode:
-                        packet = _spokenWords.character_packet(segment, active_voice.language)
+                    elif digit_words is not None:
+                        # Whole words go ordinary once,not letter-by-letter;
+                        # no shared Faroese table/CLDR or surrounding text edit.
+                        expanded = digit_words
+                    elif (effective_character_mode and not protected_fragment and segment == item
+                          and sonata_kokoro_japanese.selected(metadata)
+                          and (declared_number_language is None
+                               or _spokenWords.locale_code(declared_number_language) == 'ja')
+                          and sonata_kokoro_japanese.is_single_kanji(segment)):
+                        from characterProcessing import getCharacterDescription
+                        name = sonata_kokoro_japanese.character_name(
+                            segment, getCharacterDescription)
+                        # Without a Japanese name, use this same voice's normal word reader.
+                        # Keep the unit separate from adjacent character-mode requests.
+                        flush_text()
+                        text_list.append(name or segment)
+                        original_text_list.append(segment)
+                        character_mode_list.append(name is not None)
+                        flush_text()
+                        continue
+                    elif effective_character_mode:
+                        packet = _spokenWords.character_packet(segment, active_voice.language,
+                            model_metadata=metadata, declared_language=declared_number_language,
+                            selected_speaker=(getattr(self.tts.speech_options,'speaker',None)
+                                              if active_voice is base_voice else None))
+                        if (not protected_fragment and segment == item and active_voice is original_voice
+                                and metadata.get('pocket_family') == 'africa'
+                                and packet == [(segment, None, 'unresolved')]):
+                            from .africa_review_readings import english_review_name
+                            language = _spokenWords.locale_code(active_voice.language)
+                            # Existing names, including a qualified UI-language
+                            # fallback, already won in input_segments.
+                            name = (english_review_name(segment, language, metadata)
+                                    if not declared_number_language or
+                                    _spokenWords.locale_code(declared_number_language) == language else None)
+                            if name:
+                                fallback = interface_fallback('en', active_voice)
+                                if fallback is not None:
+                                    flush_text()
+                                    speech_seq.append(SpeechTask(
+                                        self.tts.create_speech_provider(name, voice=fallback),
+                                        lambda voice=fallback: self._get_player_for_voice(voice),
+                                    ))
+                                    continue
+                        if not protected_fragment and any(kind == 'bundled_amharic_model_reading' for _, _, kind in packet):
+                            # Approved explicit-spelling components may arrive
+                            # coalesced from a word. Keep each finite target as
+                            # its own request;never infer original TextInfo scope
+                            # or pass arbitrary authored strings as phonemes.
+                            flush_text()
+                            for raw, words, kind in packet:
+                                if words is None:
+                                    codes = ', '.join('U+%04X' % ord(ch) for ch in raw)
+                                    speech_seq.append(lambda value=codes: _reject_unsupported_spelling(value))
+                                else:
+                                    spoken = _spokenWords.spell(raw, active_voice.language) if kind == 'sourced_name' else words
+                                    task = SpeechTask(self.tts.create_speech_provider(spoken, voice=active_voice,
+                                        **({'character_mode': True} if kind == 'bundled_amharic_model_reading' else {})),
+                                        lambda voice=active_voice: self._get_player_for_voice(voice))
+                                    speech_seq.append(task)
+                            continue
                         if any(words is None for _, words, _ in packet):
                             flush_text()
                             for raw, words, kind in packet:
@@ -879,23 +1193,25 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                                     speech_seq.append(lambda value=codes: _reject_unsupported_spelling(value))
                                 else:
                                     spoken = _spokenWords.spell(raw, active_voice.language) if kind == 'sourced_name' else words
-                                    task = SpeechTask(self.tts.create_speech_provider(spoken, voice=active_voice),
+                                    task = SpeechTask(self.tts.create_speech_provider(spoken, voice=active_voice,
+                                        **({'character_mode':True} if _spokenWords.locale_code(active_voice.language) in ('ha','sa') else {})),
                                                       lambda voice=active_voice: self._get_player_for_voice(voice))
                                     speech_seq.append(task)
                             continue
                         expanded = _spokenWords.join_character_packet(packet, active_voice.language)
-                    else:
+                    elif not protected_fragment:
                         words = _spokenWords.isolated_character_words(segment, active_voice.language)
                         if words is not None:
                             expanded = words
                     text_list.append(expanded)
                     original_text_list.append(segment)
-                    character_mode_list.append(character_mode)
+                    character_mode_list.append(effective_character_mode)
                     if fixed_request is not None:
                         flush_text()
                 if active_voice is not original_voice:
                     flush_text()
                     active_voice = original_voice
+                    protected_fragment = False
                 continue
             flush_text()
             if item_type is BreakCommand:
@@ -924,12 +1240,16 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         ).result()
 
     def cancel(self, _invalidate_preparation=True):
+        shared_api = getattr(self, "_sharedSpeechRequestApi", None)
+        if shared_api is not None and _invalidate_preparation:
+            shared_api.cancel()
         api = getattr(self, "_speechTextProcessingApi", None)
         if api is not None:
             api.clear_dispatch()
         if _invalidate_preparation:
             grpc_client.invalidate_preparation()
         if self._current_task is not None:
+            self._current_task._sonataStopRequested = True
             asyncio_cancel_task(self._current_task)
         for player in self._players.values():
             player.stop()
@@ -956,10 +1276,36 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         else:
             synthDoneSpeaking.notify(synth=self)
 
-    def _get_or_create_player(self, sample_rate):
-        if sample_rate not in self._players:
-            self._players[sample_rate] = create_wave_player(sample_rate)
-        return self._players[sample_rate]
+    def _get_or_create_player(self, sample_rate, voice=None):
+        from . import vekol_text, tuga_profile
+        from .apptor_g2p_input import uses_owned_playback as apptor_owned
+        from ._spokenWords.burmese_htet_marks import selected as htet_selected
+        from sonata_mesm_tts import level as mesm_level
+        voice = voice or self.tts.speech_options.voice
+        metadata = getattr(voice, 'metadata', {})
+        # Every successfully loaded helper voice emits the same mono PCM16
+        # protocol through SpeechTask. All these legacy feeds share the entered-
+        # callback race,regardless of synthesis backend. A discovery-only object
+        # has no remote handle/sample rate and must not activate native playback.
+        loaded_pcm = (bool(getattr(voice, 'remote_id', None))
+                      and getattr(voice, 'sample_rate', None) == sample_rate)
+        fallback_pcm = (getattr(voice, 'properties', {}).get('engine') == 'espeak'
+                        and getattr(voice, 'sample_rate', None) == sample_rate)
+        owned = (loaded_pcm or fallback_pcm
+                 or vekol_text.selected(metadata, voice.language)
+                 or bool(tuga_profile.bank(metadata))
+                 or htet_selected(metadata, voice.language)
+                 # Mesm's queued executor feeds must carry a native Stop
+                 # generation, not reopen the ordinary player after cancel.
+                 # level() validates the exact published graph/speaker contract;
+                 # unrelated Kokoro/Misaki models keep their existing player.
+                 or (sample_rate == 24000 and mesm_level(metadata) is not None)
+                 or (sample_rate == 24000 and apptor_owned(metadata, voice.language)))
+        key = (sample_rate, 'sonata-owned') if owned else sample_rate
+        if key not in self._players:
+            self._players[key] = (create_wave_player(sample_rate, owned=True) if owned
+                                  else create_wave_player(sample_rate))
+        return self._players[key]
 
     def _get_player_for_voice(self, voice):
         # Installed voices are discovered from metadata, but engine-specific
@@ -968,7 +1314,7 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         # user's manual Variant, so initialize it before choosing its player.
         if not hasattr(voice, "sample_rate"):
             voice.load()
-        return self._get_or_create_player(voice.sample_rate)
+        return self._get_or_create_player(voice.sample_rate, voice)
 
     def _get_rateBoost(self):
         return self._rateBoost
@@ -1072,8 +1418,14 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         self._noise_w_factor = value
 
     def _set_voice(self, value):
+        from . import selector_policy
         # Accept old saved underlying model IDs during the test-build migration.
-        legacy_voice = legacy_inflect_voice(self.voices, value)
+        old_config = SonataConfig[value] if value in SonataConfig else {}
+        legacy_voice = selector_policy.legacy_voice(self.voices,value,old_config.get('variant'),self.tts.speech_options.voice) or silero_selection.legacy_voice(self.voices, value, old_config.get('variant')) or legacy_inflect_voice(self.voices, value)
+        # A new artifact family key is not a legacy profile request: restore
+        # its saved language rather than discovery's first language.
+        if legacy_voice is not None and value == legacy_voice.family_key:
+            legacy_voice = None
         if legacy_voice is not None:
             old_value = legacy_voice.key
             value = legacy_voice.family_key
@@ -1101,7 +1453,9 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                 languageHandler.getLanguage(),
             )
             variant = default_voice.variant_key
-        self._set_variant(variant)
+        self._selector_exact_entry=old_value
+        try:self._set_variant(variant)
+        finally:del self._selector_exact_entry
         # Update gui if shown
         try:
             update_displaied_params_on_voice_change(self)
@@ -1117,25 +1471,27 @@ class SynthDriver(synthDriverHandler.SynthDriver):
     def _get_variant(self):
         return self.tts.speech_options.voice.variant_key
 
+    def _bind_pocket_parameters(self):
+        # Bind the former global preference once to a genuine MANUAL selection,
+        # not a queued language span or whichever model happens to synthesize.
+        voice = self.tts.speech_options.voice
+        if voice.metadata.get('engine') != 'pocket_native':
+            return
+        import sonata_pocket_parameters as parameters
+        from .tts_system import _POCKET_PARAMETER_FILE
+        try:
+            parameters.bind_legacy(_POCKET_PARAMETER_FILE, voice.metadata)
+        except (OSError, ValueError, TypeError):
+            log.warning('Pocket parameter migration deferred;original settings preserved')
+
     def _set_variant(self, value):
-        value = saved_variant_id(self.__voice, value)
-        family_voices = self._family_map.get(self.__voice, ())
-        target = next(
-            (voice for voice in family_voices if voice.variant_key == value),
-            family_voices[0] if family_voices else None,
-        )
+        from . import selector_policy
+        target=selector_policy.select_variant(self,value,SonataConfig)
         if target is None:
             return
-        previous_speaker = self.tts.speech_options.voice.speaker
-        self.tts.voice = target.key
-        family_config = SonataConfig.setdefault(self.voice, {})
-        saved_speaker = saved_variant_speaker(SonataConfig, target, family_config)
-        if saved_speaker in target.speaker_names:
-            self.tts.speaker = saved_speaker
-        elif previous_speaker in target.speaker_names:
-            self.tts.speaker = previous_speaker
-        family_config["variant"] = target.variant_key
         voice = self.tts.speech_options.voice
+        self._sync_stock_compat()
+        self._bind_pocket_parameters()
         self._player = self._get_or_create_player(voice.sample_rate)
         with suppress(AttributeError):
             del self._availableSpeakers
@@ -1165,7 +1521,12 @@ class SynthDriver(synthDriverHandler.SynthDriver):
                     if display not in languages:
                         languages.append(display)
             display_name = representative.family_name
+            if silero_selection.is_silero(representative):
+                display_name += ' [' + family_key.removeprefix('silero-model-')[:8] + ']'
             if (representative.properties.get("engine") != "supertonic"
+                    and not silero_selection.is_silero(representative)
+                    and getattr(representative,'metadata',{}).get('catalog_id') != SERBSKI_ID
+                    and family_key not in ('kale-english','phonon-english')
                     and getattr(representative,'metadata',{}).get('pocket_family')!='africa' and languages):
                 display_name += f" ({', '.join(languages)})"
             all_voices[family_key] = VoiceInfo(
@@ -1179,21 +1540,68 @@ class SynthDriver(synthDriverHandler.SynthDriver):
         return self.tts.speaker
 
     def _set_speaker(self, value):
+        from . import selector_policy
+        value=selector_policy.speaker_alias(self.tts.speech_options.voice,value)
+        from sonata_kokoro11_speakers import REMOVED_NAME, removed_speaker
+        voice = self.tts.speech_options.voice
+        if (value == REMOVED_NAME and value not in voice.speaker_names
+                and removed_speaker(voice.metadata, voice.location, value)):
+            log.warning("Kokoro 1.1 speaker %s is absent from the model; speaker selection was left alone.", value)
+            return
         try:
+            selector_policy.speaker_route(self,value)
             self.tts.speaker = value
             family_config = SonataConfig.setdefault(self.voice, {})
             family_config["speaker"] = value
             SonataConfig.setdefault(self.tts.speech_options.voice.key, {})["speaker"] = value
         except SpeakerNotFoundError:
+            if (hasattr(self.tts.speech_options.voice,'_phonon_choices') or
+                    getattr(self.tts.speech_options.voice,'metadata',{}).get('pipeline')=='phonon_public_native'):
+                _report_unsupported_silero_segment(grpc_client.PhononBankRequestError('Unknown explicit Phonon speaker'))
+                raise
             family_config = SonataConfig.setdefault(self.voice, {})
             family_config["speaker"] = self.tts.speaker
             SonataConfig.setdefault(
                 self.tts.speech_options.voice.key,
                 {},
             )["speaker"] = self.tts.speaker
+        if silero_selection.is_silero(self.tts.speech_options.voice):
+            silero_selection.remember(SonataConfig, self.tts.speech_options.voice)
+        else:selector_policy.remember(SonataConfig,self.tts.speech_options.voice)
 
     def _get_availableSpeakers(self):
-        return {spk: VoiceInfo(spk, spk, None) for spk in self.tts.get_speakers()}
+        from . import selector_policy
+        combined=selector_policy.available_speakers(self)
+        if combined is not None:return {key:VoiceInfo(key,label,None) for key,label in combined.items()}
+        voice=self.tts.speech_options.voice
+        if hasattr(voice,'_phonon_choices'):
+            return {key:VoiceInfo(key,voice.speakers[speaker],None) for key,speaker in voice._phonon_choices.items()}
+        identity=getattr(self.tts.speech_options.voice,'metadata',{}).get('catalog_id')
+        return {spk: VoiceInfo(spk, speaker_display_name(identity,spk), None) for spk in self.tts.get_speakers()}
+
+    def refreshModels(self, changedRoot=None):
+        """Manager/main thread only; preserve manual choice and request APIs."""
+        from . import model_inventory
+        count = model_inventory.refresh(self,
+            SonataTextToSpeechSystem.load_piper_voices_from_nvda_config_dir,
+            grpc_client, changedRoot)
+        update_displaied_params_on_voice_change(self, model_inventory=True)
+        return count
+
+    def refreshPhononVoices(self):
+        """Refresh only the local31M bank shelf;never select the new bank."""
+        voice=self.tts.speech_options.voice
+        from .phonon_banks import selected
+        if not selected(getattr(voice,'metadata',{})):return False
+        self.cancel();voice.load()
+        with suppress(AttributeError):del self._availableSpeakers
+        if voice.speaker not in voice._phonon_choices:
+            _report_unsupported_silero_segment(grpc_client.PhononBankRequestError('Previously selected bank is unavailable'))
+            return False
+        self.tts.speech_options._speaker=voice.speaker
+        try:update_displaied_params_on_voice_change(self)
+        except Exception:log.exception('Failed to refresh Phonon Speaker settings')
+        return True
 
     def refreshPocketVoices(
         self,

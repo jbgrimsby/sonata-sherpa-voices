@@ -4,15 +4,17 @@ import json
 from pathlib import Path
 
 LANGUAGE_GROUP_NAMES = {
+    'dsb': 'Lower Sorbian', 'hsb': 'Upper Sorbian',
+    "af": "Afrikaans", "si": "Sinhala", "my": "Burmese",
     "sq": "Albanian", "ar": "Arabic", "hy": "Armenian", "eu": "Basque",
     "be": "Belarusian", "bn": "Bengali", "bg": "Bulgarian", "ca": "Catalan",
     "zh": "Chinese", "cs": "Czech", "da": "Danish", "nl": "Dutch",
     "en": "English", "fa": "Persian", "fi": "Finnish", "fr": "French",
-    "gl": "Galician", "ka": "Georgian", "de": "German", "el": "Greek",
+    "gl": "Galician", "ga": "Irish", "ka": "Georgian", "de": "German", "el": "Greek",
     "he": "Hebrew", "hi": "Hindi", "hu": "Hungarian", "is": "Icelandic",
     "id": "Indonesian", "it": "Italian", "ja": "Japanese", "kk": "Kazakh",
     "ko": "Korean", "ku": "Kurmanji Kurdish", "lv": "Latvian",
-    "lb": "Luxembourgish", "lt": "Lithuanian", "ml": "Malayalam", "mr": "Marathi", "ne": "Nepali",
+    "lb": "Luxembourgish", "lt": "Lithuanian", "ml": "Malayalam", "mt": "Maltese", "mr": "Marathi", "ne": "Nepali",
     "no": "Norwegian", "pl": "Polish", "pt": "Portuguese", "ro": "Romanian",
     "ru": "Russian", "sr": "Serbian", "sk": "Slovak", "sl": "Slovenian",
     "es": "Spanish", "sw": "Swahili", "sv": "Swedish", "te": "Telugu",
@@ -38,7 +40,9 @@ def language_groups(item):
     ``nl``, ``nl_NL`` and ``nl-BE``). A multilingual model is deliberately
     present in every base-language group it advertises.
     """
-    codes = [item.get("lang")]
+    # The sr code is this exact model's frontend, not its recorded languages.
+    codes = (['dsb','hsb'] if item.get('id')=='vits-piper-sr_RS-serbski_institut-medium'
+             else [item.get("lang")])
     advertised = item.get("languages") or ()
     if isinstance(advertised, str):
         advertised = (advertised,)

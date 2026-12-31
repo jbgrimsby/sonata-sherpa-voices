@@ -7,7 +7,9 @@ import shutil
 import tempfile
 import threading
 
-from sonata_kitten2 import ROOT, assets, profile, store_id
+from .provider_contracts import load
+_contract=load('sonata_kitten2')
+ROOT,assets,profile,store_id=_contract.ROOT,_contract.assets,_contract.profile,_contract.store_id
 from .model_updates import promote_model_staging
 from .piper_assets import install_frontend
 

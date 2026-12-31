@@ -150,6 +150,8 @@ def load_voice(config_path):
   m=Model(); m.num_threads=2; m.debug=0; m.provider=b'cpu'
   engine=cfgdata.get('engine','vits')
   if engine=='kokoro':
+   from sonata_kokoro11_speakers import repair_profile
+   cfgdata=repair_profile(cfgdata,root)
    model=_pick(root,cfgdata.get('model'), '*.onnx'); voices=_pick(root,cfgdata.get('voices','voices.bin'))
    # Sherpa's Kokoro frontend requires its language selector independently of
    # the NVDA language metadata.  Omitting it bypasses the intended lexicon for
@@ -370,6 +372,17 @@ def _generation_config(speed,parameters=None):
   language=str((parameters or {}).get('lang') or 'en').replace('_','-').split('-',1)[0].casefold()
   cfg.extra=json.dumps({'lang':language}).encode('utf-8')
  return cfg
+
+def prepare_japanese_request(text):
+ from sonata_kokoro_japanese import PROFILE, prepare_text
+ if _active_engine!='kokoro' or _voice_id!=PROFILE:
+  return text
+ from text_boundaries import TextBoundaryError
+ try:
+  return prepare_text(text,Path(_active_config_path).parent)
+ except (OSError,ValueError,ImportError,RuntimeError) as error:
+  raise TextBoundaryError(str(error)) from error
+
 
 def _synth_stream(text,speed,volume,pitch_factor,cancel_event,loop,enqueue_audio,parameters=None):
  gain=max(0.0,min(1.5,float(volume if volume is not None else 100)/100.0))

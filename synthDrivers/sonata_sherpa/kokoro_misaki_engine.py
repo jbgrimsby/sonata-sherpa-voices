@@ -38,6 +38,10 @@ class KokoroMisakiEngine:
         self.config_path = Path(config_path).resolve()
         root = self.config_path.parent
         config = json.loads(self.config_path.read_text(encoding="utf-8"))
+        self._mesm_gain_db=None
+        if config.get('mesm_key') is not None:
+            from sonata_mesm_tts import level
+            self._mesm_gain_db=level(config)
         self._strict_tokens=bool(config.get('paradee_language'))
         self.sample_rate = int(config.get("sample_rate") or 24000)
         options = ort.SessionOptions()
@@ -168,5 +172,13 @@ class KokoroMisakiEngine:
             inputs["voice"] = np.asarray([speaker], dtype=np.int64)
         audio = self.session.run(None, inputs)[0]
         if not np.isfinite(audio).all():raise ValueError('The Kokoro model returned nonfinite audio')
-        audio = np.clip(np.asarray(audio).reshape(-1).astype(np.float32), -1.0, 1.0)
+        audio = np.asarray(audio).reshape(-1).astype(np.float32)
+        if self._mesm_gain_db is not None:
+            # Publisher's per-voice level and soft knee. This is Mesm-only,
+            # leaves all samples/timing intact and precedes NVDA volume/Sonic.
+            audio=audio*np.float32(10**(self._mesm_gain_db/20))
+            magnitude=np.abs(audio)
+            audio=np.where(magnitude<=.9,audio,np.sign(audio)*(.9+.1*np.tanh((magnitude-.9)/.1))).astype(np.float32)
+        else:
+            audio=np.clip(audio,-1.,1.)
         return (audio * 32767.0).astype("<i2").tobytes()

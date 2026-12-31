@@ -4,6 +4,7 @@ No recordings are speakers. The main April bank is the source of truth; derived
 conditioning and native KV states live below a hidden per-bank directory.
 """
 import hashlib
+import base64
 import importlib.util
 import json
 import os
@@ -36,7 +37,7 @@ FACTORY_SMALL_STATES = {
 
 
 def file_hash(path):
-    with Path(path).open("rb") as stream:
+    with Path(filesystem_path(path)).open("rb") as stream:
         return hashlib.file_digest(stream, "sha256").hexdigest()
 
 
@@ -104,10 +105,10 @@ def _fields(data):
         yield number, wire, value
 
 
-def source_projection(encoder):
+def source_projection(encoder, *, expected_sha256=VERIFIED_ENCODER_SHA256):
     """Read the verified encoder's final linear initializer without shipping ONNX."""
     import numpy as np
-    if file_hash(encoder) != VERIFIED_ENCODER_SHA256:
+    if expected_sha256 not in (VERIFIED_ENCODER_SHA256,'66b287be9e7851250ae71c9f6cf85c150ba689ef565e77ff34cb92ee5a81ac9f') or file_hash(encoder) != expected_sha256:
         raise ValueError("This Pocket encoder has not been verified for shared-bank conversion")
     data = memoryview(Path(encoder).read_bytes())
     graphs = [value for number, wire, value in _fields(data) if number == 7 and wire == 2]
@@ -153,7 +154,7 @@ def source_projection(encoder):
 
 def tensor_from_safetensors(path, name):
     import numpy as np
-    with Path(path).open("rb") as stream:
+    with Path(filesystem_path(path)).open("rb") as stream:
         raw = stream.read(8)
         if len(raw) != 8:
             raise ValueError("Truncated Pocket tensor header")
@@ -183,7 +184,9 @@ def write_conditioning(path, conditioning, metadata):
               "emb": {"dtype": "F32", "shape": list(value.shape), "data_offsets": [0, len(raw)]}}
     encoded = json.dumps(header, separators=(",", ":")).encode("utf-8")
     encoded += b" "*((-len(encoded)) % 8)
-    path = Path(path)
+    # NVDA's executable is not necessarily long-path-aware. Use the existing
+    # filesystem IO rule,without changing cache identities or bank filenames.
+    path = Path(filesystem_path(path))
     path.parent.mkdir(parents=True, exist_ok=True)
     temporary = path.with_name(path.name+"."+uuid.uuid4().hex+".tmp")
     try:
@@ -194,6 +197,37 @@ def write_conditioning(path, conditioning, metadata):
         os.replace(temporary, path)
     finally:
         temporary.unlink(missing_ok=True)
+
+
+def native_conditioning(bank, model_hash, width):
+    """Verified migrated payload;no dependency on a discarded April encoder."""
+    import numpy as np
+    bank=Path(bank);sidecar=bank.with_suffix('.pocket-voice.json')
+    if not sidecar.exists():return None
+    if sidecar.is_symlink()or sidecar.stat().st_size>2*1024**2:raise ValueError('Invalid Pocket bank metadata')
+    metadata=json.loads(sidecar.read_text('utf8'))
+    if not isinstance(metadata,dict):raise ValueError('Invalid Pocket bank metadata object')
+    if 'pocket_bank_upgrade'in metadata and'pocket_native_conditioning'in metadata:raise ValueError('Ambiguous native Pocket bank metadata')
+    direct='pocket_native_conditioning'in metadata
+    record=metadata.get('pocket_native_conditioning')if direct else metadata.get('pocket_bank_upgrade')
+    if record is None:return None
+    if (not isinstance(record,dict)or record.get('revision')!=1 or record.get('source_bundle')!=('recording'if direct else'english_2026-04') or metadata.get('target_bundle')!='en-wer-rl-6l-202610'
+        or record.get('bank_sha256')!=file_hash(bank)):raise ValueError('Migrated Pocket bank identity mismatch')
+    size=next((k for k,v in SMALL_VARIANTS.items()if v['sha256']==model_hash and v['width']==width),None)
+    native=record.get('native_variants')
+    if not isinstance(native,dict):raise ValueError('Missing native Small variant table')
+    row=native.get(size,{})
+    if not isinstance(row,dict):raise ValueError('Invalid native Small variant descriptor')
+    count=row.get('frames')
+    if size is None or row.get('model_sha256')!=model_hash or row.get('width')!=width or type(count)is not int or not 1<=count<=375:raise ValueError('Missing verified native Small conditioning')
+    data=row.get('data')
+    if not isinstance(data,str)or len(data)>1024**2:raise ValueError('Invalid native Small conditioning size')
+    try:payload=base64.b64decode(data,validate=True)
+    except(ValueError,TypeError)as error:raise ValueError('Invalid native Small conditioning encoding')from error
+    if len(payload)!=count*width*4 or hashlib.sha256(payload).hexdigest()!=row.get('sha256'):raise ValueError('Native Small conditioning checksum mismatch')
+    value=np.frombuffer(payload,dtype='<f4').reshape(1,count,width)
+    if not np.isfinite(value).all():raise ValueError('Nonfinite native Small conditioning')
+    return value,row['sha256']
 
 
 class BankConverter:
@@ -217,27 +251,60 @@ class BankConverter:
         if bank.suffix.lower() not in {".npy", ".safetensors"}:
             raise ValueError("Recordings are not Pocket speaker banks")
         source_hash = file_hash(bank)
+        native=native_conditioning(bank,self.model_hash,self.width)
+        if native is not None:
+            value,payload_hash=native
+            output=companion_directory(bank)/f'{self.model_hash}-{source_hash[:24]}-native-v1.safetensors'
+            expected=dict(source_bank_sha256=source_hash,target_model_sha256=self.model_hash,native_payload_sha256=payload_hash,conversion='native-small-upgrade-v1')
+            if Path(filesystem_path(output)).exists():
+                try:
+                    old,meta=tensor_from_safetensors(output,'emb')
+                    if meta==expected and np.array_equal(old,value):return output
+                except(ValueError,KeyError,OSError,TypeError):pass
+            write_conditioning(output,value,expected)
+            return output
+        sidecar=bank.with_suffix('.pocket-voice.json')
+        window_hash=file_hash(sidecar)if sidecar.is_file()else None
+        def unchanged_windows():
+            current=file_hash(sidecar)if sidecar.is_file()else None
+            if current!=window_hash:raise ValueError('Pocket reference metadata changed during conversion; retry')
+        window_path=Path(__file__).resolve().parents[2]/'libs/sonata_pocket_reference_windows.py'
+        spec=importlib.util.spec_from_file_location('_sonata_reference_windows',window_path)
+        windows=importlib.util.module_from_spec(spec);spec.loader.exec_module(windows)
+        small_frames=windows.small_frames(bank,source_hash)
+        independent_small=windows.independent_small(bank,source_hash)
+        unchanged_windows()
+        if independent_small is not None and independent_small[0].shape[1]!=small_frames:
+            raise ValueError('Pocket short reference changed during conversion; retry')
         output = companion_directory(bank) / f"{self.model_hash}-{source_hash[:24]}.safetensors"
-        if source_hash == FACTORY_STATE_SHA256 and self.model_hash in FACTORY_SMALL_STATES:
+        if small_frames is not None:
+            output=output.with_name(output.stem+f'-quiet-prefix-v1-{small_frames}'+output.suffix)
+        if independent_small is not None:
+            output=output.with_name(output.stem+'-speech-v2-'+independent_small[1][:24]+output.suffix)
+        if source_hash == FACTORY_STATE_SHA256 and self.model_hash in FACTORY_SMALL_STATES and small_frames is None:
             expected_hash = FACTORY_SMALL_STATES[self.model_hash]
             factory = Path(__file__).resolve().parents[2] / "resources/pocket_starters/rafael-states" / (self.model_hash + ".safetensors")
             if file_hash(factory) != expected_hash:
                 raise ValueError("The matching Pocket factory voice state is missing or corrupt")
-            if not output.is_file() or file_hash(output) != expected_hash:
-                output.parent.mkdir(parents=True, exist_ok=True)
-                temporary = output.with_name(output.name + "." + uuid.uuid4().hex + ".tmp")
+            if not Path(filesystem_path(output)).is_file() or file_hash(output) != expected_hash:
+                io_output=Path(filesystem_path(output))
+                io_output.parent.mkdir(parents=True, exist_ok=True)
+                temporary = io_output.with_name(output.name + "." + uuid.uuid4().hex + ".tmp")
                 try:
                     shutil.copyfile(factory, temporary)
-                    os.replace(temporary, output)
+                    os.replace(temporary, io_output)
                 finally:
                     temporary.unlink(missing_ok=True)
             return output
         expected = {"source_bank_sha256": source_hash, "target_model_sha256": self.model_hash,
                     "conversion": "verified_april_latents_then_target_speaker_projection"}
-        if output.is_file():
+        if small_frames is not None:expected['quiet_prefix_frames']=str(small_frames)
+        if independent_small is not None:expected['independent_small_sha256']=independent_small[1]
+        if Path(filesystem_path(output)).is_file():
             try:
                 value, metadata = tensor_from_safetensors(output, "emb")
                 if metadata == expected and value.ndim == 3 and value.shape[0] == 1 and value.shape[1] > 0 and value.shape[2] == self.width and np.isfinite(value).all():
+                    unchanged_windows()
                     return output
             except (ValueError, KeyError, OSError, TypeError):
                 pass
@@ -250,6 +317,9 @@ class BankConverter:
                 raise ValueError("This legacy saved-state bank needs rebuilding from its source recording before Small or Very small can use it; Big remains supported") from error
         if value.dtype != np.dtype("float32") or value.ndim != 3 or value.shape[0] != 1 or not 0 < value.shape[1] <= 10000 or value.shape[2] != 1024 or not np.isfinite(value).all():
             raise ValueError("Expected a finite FP32 April Pocket embedding [1, time, 1024]")
+        if small_frames is not None:
+            if small_frames>value.shape[1]:raise ValueError('Small reference exceeds the saved bank')
+            value=independent_small[0]if independent_small is not None else value[:,:small_frames,:]
         if self._inverse is None:
             self._projection = source_projection(self.encoder).astype(np.float64)
             u, singular, vt = np.linalg.svd(self._projection, full_matrices=False)
@@ -263,5 +333,6 @@ class BankConverter:
         converted = (latent @ self.target.astype(np.float64).T).astype("<f4")
         if file_hash(bank) != source_hash:
             raise ValueError("Pocket bank changed during conversion; retry the operation")
+        unchanged_windows()
         write_conditioning(output, converted, expected)
         return output

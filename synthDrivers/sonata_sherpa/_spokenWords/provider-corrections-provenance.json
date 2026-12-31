@@ -1,4 +1,47 @@
 {
+  "turkishEmptyMagnitude1129": {
+    "entry":"_number_words raw converter result before sign-prefix adaptation,code tr only",
+    "preimage":"e438ead9",
+    "source":"Existing num2words/lang_TR.py verify_cardinal float/Decimal comparison and to_cardinal empty return;no external linguistic facts or tables added",
+    "repair":"Reject empty/whitespace raw magnitude before eksi can mask it. Reuse existing exact fallback;no global locale policy,new TR decimal grammar,wording,range or vendor eligibility change.",
+    "separateEarlierRepair":"47145d903e3cab4905afe7d17cf92af99832b01a cardinal coefficients unchanged",
+    "verification":"Selected Pocket provider,both pinned native source callers,decimalcomma,Unicode minus,exactbinary signed decimals,negativezero,resources/ID/padding/options/mixed units;exact inverseASTproof andpatchedempty/whitespace siblings",
+    "tests":["tests/test_turkish_empty_decimal1129.py","tests/turkish_empty_decimal_worker1129.py"]
+  },
+  "retainedCLDRDecimalRepairs1129": {
+    "locales":["pa","or","af","ee"],
+    "peerContractPins":["Firstc2607938985eadd6d7e3dc95cc8f36a65dfb94dc","Firstaa72a488bae54c02bfd54765bc8b3d963f2f2b6f"],
+    "sourceRefs":["sourced-lexical-data/cldr-pa-or-1128b.json","sourced-lexical-data/cldr-af-ee-1128b.json","unicode_rbnf/rbnf/ee.xml#spellout-cardinal"],
+    "ruleFacts":{"eeZeroFraction":"kakɛ →→;","eeGeneralFraction":"←← kple kakɛ →→;","eeNegative":"→→ xlẽyimegbee;"},
+    "scope":"Independently composed exact whole/digit-tail adapter. Probe existing1.1/-1.1frames;forEEzero-whole use explicit retained0.x. Preserve all rule/engine bytes,existing sign/range/options/tag/token limits;unexpectedframefailsclosed. No prose,source-table copy or new lexical vocabulary.",
+    "license":"Previously attributed retained Unicode CLDR data/Unicode-DFS-2016 notices unchanged. New independent adapter is project code;no additional externally copied implementation or source images bundled.",
+    "tests":["tests/test_cldr_decimal_tails1129.py","tests/cldr_decimal_tails_worker1129.py"]
+  },
+  "vendorArithmeticRepairs1129": {
+    "vi": {
+      "path":"num2words/lang_VI.py","preimageCommit":"ea87bee0",
+      "preimageLFsha256":"67f03114e5b83124d6d336f8199c9594f141cca9574e579bfbee63d7a1533381",
+      "modifiedLFsha256":"44d8367f017594bdec6218c8a94811b535c71d1ae6ea19a43d40a8048168eaed",
+      "facts":{"10^15":"triệu tỷ","10^18":"tỷ tỷ"},
+      "primarySource":"https://qptd.quangtri.gov.vn/sites/default/files/vanban/2014/luat_ke_toan.pdf#page=7",
+      "qualification":"Article12paragraph2explicitadjacent1000-group labels,primarygovernmenthostedtextread;notcurrentlawadviceorvisualfontclaim. Existingmathematicalbase1000compositionindependentlyvalue-tested. GSOsecondaryPDFtimedout,notclaimedverified.",
+      "scope":"Only2denomentries changed;allmethodASTs/otherlexemes exact. Existingwrapperbounds/exactinteger/signeddecimal/options/IDfallback unchanged. No additionalhighergrammar orsourceprose/tablecopy.",
+      "license":"Existing LGPL2.1-or-later vendor notices retained withdatedlocalmodificationheader. Two independentlyencodedshortfactualnames,not source publication relicensing."
+    },
+    "tr": {
+      "path": "num2words/lang_TR.py",
+      "preimageCommit": "f8a93a4fcf863175a3f078f90dadbf7e3c119169",
+      "preimageLFsha256": "594f0b64a0f20b0236a9464d55ca29045485fcfa7352ab5cc857f4a2d4250194",
+      "modifiedLFsha256": "8b676211dcb0ac880d41c632b4516d449241fe840ec97cbd402453047a0bbdf2",
+      "scope": "Only to_cardinal triplet coefficients: compound leading coefficient must retain its final one; interior small coefficients must be emitted before million-or-higher scales. Only unmodified one before bin is omitted. Existing joined spelling, numeric eligibility, float/sign policy and every other method remain unchanged.",
+      "sources": ["https://tdk.gov.tr/icerik/yazim-kurallari/sayilarin-yazilisi/", "https://bursaodm.meb.gov.tr/meb_iys_dosyalar/2020_12/16132717_5.Sinif_Matematik-1.calisma_foyu.pdf"],
+      "qualification": "TDK number-composition/grouping rules independently read; mathematical value reconstruction independently tests existing lexemes. No source table/prose copied. School PDF fetched/hash verified,29pages,cover inspected only: no worksheet example or register attestation claimed from its body.",
+      "schoolPdfBytes": 3669167,
+      "schoolPdfSHA256": "fdb15da0434f56705e3b5f763e98f2795dd32031a3d26db3ac11bf3265a05282",
+      "license": "Existing num2words LGPL-2.1-or-later notices/copyright retained; dated local modification notice added. No new bundled source material.",
+      "verification": "Complete0..999999 domain:every new joined output reconstructs its value;exact89910expected changes versus preimage. Interior-scale coefficients1..999/tails and seeded positive/negative values; all non-cardinal method ASTs exact,ordinals/unaffected floats/resources/padding/sign/option policy retained. Both pinned driver/API/native queue hosts,not model/acoustic acceptance."
+    }
+  },
   "scope": "Formatter output only; never authored prose,documents orbraille. Original vendored CLDR source remains untouched.",
   "repairs": {
     "el": {

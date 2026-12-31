@@ -13,7 +13,24 @@ import tempfile
 
 ADDON = Path(__file__).resolve().parents[1]
 DATA = json.loads((ADDON / 'resources/pocket_language_voices.json').read_text(encoding='utf-8'))
+# A new explicit checkpoint's published defaults,not a migration of the shared
+# settings file or a change to any existing language/English defaults.
+DATA.setdefault('model_defaults',{})['persian-v2-public-087cf633']=dict(temperature=.3,lsd_steps=4,eos_threshold=-2.)
+DATA['model_defaults']['en-wer-rl-6l-202610']=dict(temperature=.3,lsd_steps=4,eos_threshold=-4.)
 _source_catalog = None
+_clone_reference_support = None
+_africa_metadata = None
+
+
+def clone_reference_support():
+    """Load the pure local contract without relying on global import paths."""
+    global _clone_reference_support
+    if _clone_reference_support is None:
+        import importlib.util
+        spec=importlib.util.spec_from_file_location('_sonata_clone_reference',ADDON/'libs/sonata_pocket_clone_reference.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        _clone_reference_support=module
+    return _clone_reference_support
 
 
 def source_catalog():
@@ -27,11 +44,26 @@ def source_catalog():
     return _source_catalog
 
 
+def _africa_contract():
+    """Load packaged model metadata even when Sonata is not the active synth."""
+    global _africa_metadata
+    if _africa_metadata is None:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location('_pocket_africa_contract', ADDON / 'libs/sonata_africa.py')
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        _africa_metadata = module
+    return _africa_metadata
+
+
 def language_code(value):
     return str(value or 'en').replace('_', '-').split('-', 1)[0].lower()
 
 
 def reference_seconds(bundle):
+    if bundle=='persian-v2-public-087cf633':return 4.96
+    if str(bundle).startswith('africa-tts-')and clone_reference_support().supported(bundle):
+        return clone_reference_support().seconds(bundle)
     # Shared with the helper, but keep panel registration inference-free.
     import importlib.util
     spec = importlib.util.spec_from_file_location('_pocket_reference_policy',
@@ -43,9 +75,8 @@ def reference_seconds(bundle):
 
 def bundle_language(bundle):
     if str(bundle or '').startswith('africa-tts-'):
-        from sonata_africa import language,LANGUAGES
-        code=language(bundle)
-        return LANGUAGES[code]['language']
+        africa = _africa_contract()
+        return africa.LANGUAGES[africa.language(bundle)]['language']
     head = str(bundle).casefold().split('_', 1)[0].split('-', 1)[0]
     if head in DATA['languages']:
         return head
@@ -60,8 +91,8 @@ def bundle_language(bundle):
 
 def preview_text(bundle, language=None):
     if str(bundle or '').startswith('africa-tts-'):
-        import sonata_africa
-        return sonata_africa.LANGUAGES[sonata_africa.language(bundle)]['preview']
+        africa = _africa_contract()
+        return africa.LANGUAGES[africa.language(bundle)]['preview']
     code = bundle_language(bundle) or (language_code(language) if language else '')
     # An older/custom installed language remains a cloning target. Never
     # substitute English preview speech where native preview text is unknown.
@@ -87,14 +118,17 @@ def discover(roots):
                 tokenizer = (folder / meta.get('tokenizer', 'tokenizer.model')).resolve()
                 if not model.is_relative_to(folder) or not tokenizer.is_relative_to(folder):
                     continue
-                if not (model / 'bundle.json').is_file() or not tokenizer.is_file() or not any(model.glob('*.onnx')):
+                public=meta.get('pocket_bundle')=='persian-v2-public-087cf633'
+                graphs=model/'onnx'if public else model
+                if not (model / 'bundle.json').is_file() or not tokenizer.is_file() or not any(graphs.glob('*.onnx')):
                     continue
                 bundle_meta = json.loads((model / 'bundle.json').read_text(encoding='utf-8'))
+                if public and(bundle_meta.get('architecture')!='persian-v2-public-growing-kv'or
+                              bundle_meta.get('public_revision')!='087cf633b8f32ead9225e9621b062f76b7c328e8'):continue
                 if meta.get('pocket_family')=='africa':
-                    import sonata_africa
                     if bundle_meta.get('model_family')!='africa_tts':
                         continue
-                    for target in sonata_africa.targets(folder,model,tokenizer):
+                    for target in _africa_contract().targets(folder, model, tokenizer):
                         found.setdefault(os.path.normcase(str(target['root'])),target)
                     continue
                 bundle = str(meta.get('pocket_bundle') or bundle_meta.get('bundle_name') or '')
@@ -106,6 +140,7 @@ def discover(roots):
                     'bundle': bundle, 'language': lang,
                     'language_name': str(meta.get('display_language') or DATA['languages'].get(lang, lang)),
                     'name': str(meta.get('name') or folder.name),
+                    'native_english': meta.get('native_recording')==1,
                 })
             except (OSError, ValueError, TypeError):
                 continue
@@ -160,7 +195,7 @@ def voice_bank_state(bank):
     return state
 
 
-def commit_voice_bank(candidate, destination, expected=None, cancel_check=None):
+def commit_voice_bank(candidate, destination, expected=None, cancel_check=None, *, retain_backup=False):
     """Publish a validated bank/rights pair, retaining the old pair on failure.
 
     No overwrite is permitted without the caller's confirmed pre-encoding
@@ -181,15 +216,30 @@ def commit_voice_bank(candidate, destination, expected=None, cancel_check=None):
     if not candidate.is_file() or not metadata_path(candidate).is_file():
         raise ValueError('The prepared voice or its metadata is missing')
     destination.parent.mkdir(parents=True, exist_ok=True)
-    recovery = Path(tempfile.mkdtemp(prefix='pocket-bank-save-', dir=destination.parent))
-    backups, changed = {}, []
+    recovery_parent=destination.parent
+    if retain_backup and any(value is not None for value in expected.values()):
+        recovery_parent=destination.parent/'.sonata-pocket-bank-backups'
+        recovery_parent.mkdir(exist_ok=True)
+        if recovery_parent.is_symlink() or recovery_parent.resolve().parent!=destination.parent.resolve():
+            raise ValueError('Voice rollback copies must remain beside the original banks')
+    recovery = Path(tempfile.mkdtemp(prefix='pocket-bank-save-', dir=recovery_parent))
+    backups, changed, backup_hashes = {}, [], {}
     clean = True
+    saved = False
     try:
         for index, (name, value) in enumerate(expected.items()):
             if value is not None:
                 backup = recovery/str(index)
                 shutil.copy2(name, backup)
                 backups[Path(name)] = backup
+                with backup.open('rb') as source:
+                    backup_hashes[Path(name)] = hashlib.file_digest(source,'sha256').hexdigest()
+        if backups:
+            (recovery/'restore.json').write_text(json.dumps({
+                'revision':1,'voice':destination.name,'files':[
+                    {'original_name':p.name,'backup_name':b.name,
+                     'sha256':hashlib.sha256(b.read_bytes()).hexdigest()}
+                    for p,b in backups.items()]},indent=2)+'\n',encoding='utf8')
         check()
         if voice_bank_state(destination) != expected:
             raise FileExistsError('The installed voice changed; confirm its replacement again')
@@ -207,17 +257,31 @@ def commit_voice_bank(candidate, destination, expected=None, cancel_check=None):
                 if value is not None and path != destination and path.suffix in ('.npy', '.safetensors'):
                     path.unlink()
                     changed.append(path)
-        except Exception:
+            saved = True
+        except BaseException as interrupted:
             try:
                 for path in reversed(changed):
                     if path in backups:os.replace(backups[path], path)
                     else:path.unlink(missing_ok=True)
-            except Exception as failure:
+            except BaseException as failure:
                 clean = False  # Never discard the last recoverable old voice.
                 raise RuntimeError('Voice rollback failed; recovery files retained at '+str(recovery)) from failure
+            # An interruption can occur after replace/unlink but before the
+            # operation is appended to changed. Never discard the last original
+            # merely because that bookkeeping list reports successful rollback.
+            for path, digest in backup_hashes.items():
+                try:
+                    with path.open('rb') as source:
+                        restored = hashlib.file_digest(source,'sha256').hexdigest() == digest
+                except OSError:
+                    restored = False
+                if not restored:
+                    clean = False
+            if not clean:
+                interrupted.add_note('Original voice recovery retained at '+str(recovery))
             raise
     finally:
-        if clean:shutil.rmtree(recovery)
+        if clean and not (saved and retain_backup and backups):shutil.rmtree(recovery)
     return destination
 
 
@@ -230,7 +294,7 @@ def recording_suffix(item):
     return extension
 
 
-def write_metadata(bank, bundle, item=None):
+def write_metadata(bank, bundle, item=None, *, reference_windows=None,reference_tuning=None,native_variants=None):
     item = item or {}
     record = {'revision': 1, 'target_bundle': bundle,
               'target_language': item.get('target_language') or bundle_language(bundle) or 'und',
@@ -257,6 +321,16 @@ def write_metadata(bank, bundle, item=None):
         if item.get(key) is not None:
             record[key] = item[key]
     path = metadata_path(bank)
+    if reference_windows is not None:
+        if bundle!='english_2026-04':raise ValueError('Reference windows require the English April encoder')
+        from sonata_pocket_reference_windows import bind
+        record['reference_windows']=bind(bank,reference_windows)
+    if reference_tuning is not None:
+        record['reference_tuning']=clone_reference_support().bind(bank,bundle,reference_tuning)
+    if native_variants is not None:
+        from sonata_pocket_native_recording import BUNDLE,bind
+        if bundle!=BUNDLE:raise ValueError('Native English payloads belong to their exact model')
+        record['pocket_native_conditioning']=bind(bank,native_variants)
     temporary = path.with_suffix(path.suffix + '.tmp')
     try:
         temporary.write_text(json.dumps(record, ensure_ascii=False, indent=2) + '\n', encoding='utf-8')
@@ -509,7 +583,7 @@ def download(item, target, opener, cancel_check=None):
         raise
 
 
-def _prepare_local_reference(item, recording, folder, cancel_check):
+def _prepare_local_reference(item, recording, folder, cancel_check, *, _speech_scan=False):
     """Stream a selected local file into one bounded temporary reference WAV."""
     import importlib.util
     import io
@@ -546,8 +620,8 @@ def _prepare_local_reference(item, recording, folder, cancel_check):
             if not 8000<=audio.samplerate<=96000 or audio.channels not in (1,2) or audio.frames<1:
                 raise ValueError('Unsupported or empty speech reference format')
             rate=audio.samplerate;remaining=min(audio.frames,int((seconds+30)*rate));written=0
-            limit=int(seconds*rate);padding=int(.1*rate);window=max(1,int(.02*rate))
-            tail=np.empty((0,audio.channels),dtype='float32');found=False;skipped=0
+            limit=int((seconds+30 if _speech_scan else seconds)*rate);padding=int(.1*rate);window=max(1,int(.02*rate))
+            tail=np.empty((0,audio.channels),dtype='float32');found=bool(_speech_scan);skipped=0
             with sf.SoundFile(str(output),'w',samplerate=rate,channels=audio.channels,format='WAV',subtype='FLOAT') as out:
                 while remaining and written<limit:
                     check()
@@ -669,6 +743,8 @@ def install_bank(item, destination, bundle, opener, engine=None, cancel_check=No
     if cancel_check and cancel_check():
         raise InterruptedError('Pocket voice operation cancelled before installation')
     destination = Path(destination)
+    reference_tuning=None
+    native_variants=None
     if item.get('kind') in ('state', 'bundled') and item['bundle'] != bundle:
         raise ValueError('This saved voice belongs to a different Pocket model')
     if commit is None and (destination.exists() or any(destination.with_suffix(s).exists() for s in ('.npy', '.safetensors'))):
@@ -708,11 +784,20 @@ def install_bank(item, destination, bundle, opener, engine=None, cancel_check=No
                 # WAV to the encoder, not the original untrusted media again.
                 controls=dict(item,reference_duration_seconds=min(reference_seconds(bundle),item.get('reference_duration_seconds',30)))
                 item=controls
-                reference = prepare_reference(controls, raw, folder, cancel_check)
+                if bundle!='english_2026-04'and clone_reference_support().supported(bundle):
+                    reference,reference_tuning=clone_reference_support().prepare(bundle,raw,folder,cancel_check,
+                        maximum_seconds=controls['reference_duration_seconds'],normalize_peak=controls.get('normalize_peak'))
+                else:reference = prepare_reference(controls, raw, folder, cancel_check)
                 value = None
             if cancel_check and cancel_check():
                 raise InterruptedError('Pocket voice operation cancelled before encoding')
-            if prepared is None:value = engine.encode_voice(str(reference))
+            if prepared is not None and bundle=='en-wer-rl-6l-202610'and (engine.bundle_dir.parent/'native-encoders').is_dir()and not prepared.get('native_variants'):
+                raise ValueError('This English audition has no native Small recording data;prepare it again before installing')
+            if prepared is None:
+                from sonata_pocket_native_recording import BUNDLE,create_pair
+                root=engine.bundle_dir.parent if bundle==BUNDLE else None
+                if root is not None and(root/'native-encoders').is_dir():value,native_variants,reference=create_pair(root,reference,folder,engine,cancel_check)
+                else:value = clone_reference_support().encode(engine,reference,bundle,reference_tuning)
             if not isinstance(value, np.ndarray) or value.ndim != 3 or value.shape[0] != 1 or value.shape[1] < 1 or value.shape[-1] != engine.conditioning_dim or not np.isfinite(value).all():
                 raise ValueError('The target-model encoder produced an invalid voice bank')
             np.save(candidate, value)
@@ -721,7 +806,10 @@ def install_bank(item, destination, bundle, opener, engine=None, cancel_check=No
                 raise ValueError('The saved Pocket bank failed validation')
         # Pinned states are validated against their actual main graph by the
         # preview/driver importer, not reinterpreted as arbitrary embeddings.
-        write_metadata(candidate, bundle, item)
+        write_metadata(candidate, bundle, item,
+            reference_windows=prepared.get('reference_windows')if prepared is not None else None,
+            reference_tuning=prepared.get('reference_tuning')if prepared is not None else reference_tuning,
+            native_variants=prepared.get('native_variants')if prepared is not None else native_variants)
         if cancel_check and cancel_check():
             raise InterruptedError('Pocket voice operation cancelled before installation')
         # The manager's existing clone save path supplies its confirmed shared

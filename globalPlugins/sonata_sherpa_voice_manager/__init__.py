@@ -4,7 +4,11 @@ from pathlib import Path
 import wx, gui, globalPluginHandler, addonHandler, core, globalVars, config, ui
 from nvwave import WavePlayer
 from logHandler import log
-from .catalog import load_catalog, SHERPA_ESPEAK_DATA_URL, NATIVE_MODELS, piper_preview_url, network, voice_display_name
+from .catalog import (
+ load_catalog, downloadable_offers, WITHHELD_DOWNLOAD_IDS, SHERPA_ESPEAK_DATA_URL,
+ NATIVE_MODELS, piper_preview_url, network, voice_display_name, voice_display_language,
+ speaker_display_name, SERBSKI_ID, SERBSKI_DETAILS,
+)
 from .language_catalog import families_for_language, language_groups
 from . import shared_espeak
 from .model_updates import catalog_update_available, preserve_pocket_user_files, pending_model_updates, promote_model_staging, remove_model_tree, finish_model_update, remove_model_backups
@@ -13,6 +17,7 @@ from . import pocket_starters
 from . import pocket_routes
 from . import africa_tts
 from . import piper_assets
+from . import model_information
 addonHandler.initTranslation()
 ADDON=Path(__file__).resolve().parents[2]
 DATA=Path(globalVars.appArgs.configPath)/'sonataSherpaVoices'
@@ -24,10 +29,12 @@ PROMPT_MARKER=DATA/'voice-manager-offered'
 MODEL_UPGRADE_MARKER=DATA/'pending-model-updates.json'
 LONG_PATH_FIX=ADDON/'resources'/'tools'/'SonataLongPathFix.exe'
 
-ENGINE_LABELS={'kokoro':'Kokoro','kitten':'Kitten','matcha':'Matcha','matcha_fused':'Matcha','mixer_tts':'Mixer-TTS','nabra':'Nabra','supertonic':'Supertonic','pocket':'PocketTTS','pocket_native':'PocketTTS Native','tinytts':'TinyTTS','optispeech':'OptiSpeech','glowtts':'GlowTTS','fastpitch':'FastPitch','vits':'Piper'}
+ENGINE_LABELS={'kokoro':'Kokoro','kitten':'Kitten','matcha':'Matcha','matcha_fused':'Matcha','mixer_tts':'Mixer-TTS','nabra':'Nabra','supertonic':'Supertonic','pocket':'PocketTTS','pocket_native':'PocketTTS','tinytts':'TinyTTS','optispeech':'OptiSpeech','glowtts':'GlowTTS','fastpitch':'FastPitch','vits':'Piper'}
+# Display aliases only. Never rewrite the catalog/config engine dispatch key.
+POCKET_FAMILY_LABELS=frozenset(('pocket','pocket_native','Pocket Native','PocketTTS Native','Pocket TTS','PocketTTS','Pocket Persian v2'))
 ENGINE_LABELS['silero']='Silero'
 LARYNX_VOCODERS=(
- {'id':'small','name':'Small','folder':'main-larynx-hifigan-vctk-small','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/larynx-hifigan-vctk-small/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/larynx-hifigan-vctk-small/vocoder.json'},
+ {'id':'small','name':'Small','folder':'main-larynx-hifigan-vctk-small','model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/hifigan-multi-vctk-small/resolve/9a6d7f629de3b2dda542bd36882eaf504eae9eee/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/hifigan-multi-vctk-small/resolve/9a6d7f629de3b2dda542bd36882eaf504eae9eee/vocoder.json'},
  {'id':'medium','name':'Medium','folder':'main-larynx-hifigan-vctk-medium','archive_url':'https://github.com/rhasspy/larynx/releases/download/v1.0/hifi_gan_vctk_medium.tar.gz'},
  {'id':'large','name':'Large','folder':'main-larynx-hifigan-universal-large','archive_url':'https://github.com/rhasspy/larynx/releases/download/v1.0/hifi_gan_universal_large.tar.gz'},
 )
@@ -77,6 +84,45 @@ def _downloadPiperFile(url,target,expected=None):
   if actual != expected:
    raise RuntimeError('The downloaded Piper asset checksum does not match')
 
+def _coquiGermanFrontend():
+ """Owned installer utility without importing/activating the synthesizer."""
+ import importlib.util
+ name='_sonata_coqui_german_resources'
+ if name not in sys.modules:
+  path=ADDON/'synthDrivers'/'sonata_sherpa'/'coqui_german_frontend.py'
+  spec=importlib.util.spec_from_file_location(name,path)
+  module=importlib.util.module_from_spec(spec);sys.modules[name]=module
+  try: spec.loader.exec_module(module)
+  except BaseException:
+   sys.modules.pop(name,None);raise
+ return sys.modules[name]
+
+def _coquiVctkFrontend():
+ """Exact VCTK installer metadata without activating the synthesizer."""
+ import importlib.util
+ name='_sonata_coqui_vctk_resources'
+ if name not in sys.modules:
+  path=ADDON/'synthDrivers'/'sonata_sherpa'/'coqui_vctk_frontend.py'
+  spec=importlib.util.spec_from_file_location(name,path)
+  module=importlib.util.module_from_spec(spec);sys.modules[name]=module
+  try: spec.loader.exec_module(module)
+  except BaseException:
+   sys.modules.pop(name,None);raise
+ return sys.modules[name]
+
+def _coquiCatalanFrontend():
+ """Exact Catalan installer metadata without activating the synthesizer."""
+ import importlib.util
+ name='_sonata_coqui_catalan_resources'
+ if name not in sys.modules:
+  path=ADDON/'synthDrivers'/'sonata_sherpa'/'coqui_catalan_frontend.py'
+  spec=importlib.util.spec_from_file_location(name,path)
+  module=importlib.util.module_from_spec(spec);sys.modules[name]=module
+  try: spec.loader.exec_module(module)
+  except BaseException:
+   sys.modules.pop(name,None);raise
+ return sys.modules[name]
+
 def _rawPiperFrontend(v,modelConfig):
  """Never silently feed a non-eSpeak model to the eSpeak frontend."""
  frontend=str(modelConfig.get('phoneme_type') or 'espeak').casefold()
@@ -89,6 +135,32 @@ def _rawPiperFrontend(v,modelConfig):
  if v.get('hebrew_frontend') and frontend != 'hebrew':
   raise RuntimeError('The downloaded model does not use the selected Hebrew frontend')
  return frontend
+
+def _rawPiperAliasPairs(v,modelConfig,frontend,modelPath,configPath):
+ """Only the reviewed, byte-pinned Sinhala pair permits its three aliases.
+
+ Keep normal duplicate-ID checks fail-closed. Do not extend this to a language,
+ a frontend, a merely declared hash, or another revision of the same voice.
+ """
+ modelHash='dc957b3851683c0f036490bf4cd5e951faa7bc6cf207a539dd9f54427abdd530'
+ configHash='6f058dca09261ad6619b2724c322c5a5f3aa8f9182e8f7ce0e436baabbfdc33c'
+ if (v.get('id')!='vits-piper-si_LK-google-medium' or frontend!='espeak'
+     or v.get('model_revision')!='piper-7d1912925c997866f80a3948d2122926c87a6058-native-v1'
+     or v.get('model_sha256')!=modelHash or v.get('model_config_sha256')!=configHash):
+  return {}
+ for path,expected in ((modelPath,modelHash),(configPath,configHash)):
+  with Path(path).open('rb') as stream:
+   if hashlib.file_digest(stream,'sha256').hexdigest()!=expected:
+    return {}
+ if (modelConfig.get('espeak')!={'voice':'si'} or modelConfig.get('num_speakers')!=11
+     or modelConfig.get('audio',{}).get('sample_rate')!=22050):
+  return {}
+ aliases={'ᵐ':('m',25),'ⁿ':('n',26),'ᵑ':('ŋ',44)}
+ mapping=modelConfig.get('phoneme_id_map',{})
+ if any(mapping.get(alias)!=[number] or mapping.get(base)!=[number]
+        for alias,(base,number) in aliases.items()):
+  return {}
+ return aliases
 
 def _safeExtractTar(archive,destination):
  """Extract a downloaded archive without traversal paths or unsafe links."""
@@ -121,6 +193,7 @@ def readInstalledVoices():
     continue
    engine=config.get('engine','vits'); speakers=config.get('speakers') or {}
    engineLabel=config.get('catalog_engine') or ('STEER' if config.get('pipeline')=='steer_native' else ENGINE_LABELS.get(engine,engine.title()))
+   if engine in ('pocket','pocket_native') or engineLabel in POCKET_FAMILY_LABELS:engineLabel='PocketTTS'
    language=config.get('display_language') or config.get('language') or config.get('lang') or 'Unknown'
    quality=config.get('quality','standard')
    catalogId=str(config.get('catalog_id') or '')
@@ -129,16 +202,22 @@ def readInstalledVoices():
    result.append({
     'folder':folder,'config':config,'id':config.get('catalog_id') or config.get('id') or folder.name,
     'name':voice_display_name(catalogId,config.get('name') or folder.name),'engine':engineLabel,
-    'language':language,'quality':quality,'speakers':max(1,len(speakers)),
+    'language':voice_display_language(catalogId,language),'quality':quality,'speakers':max(1,len(speakers)),
    })
  return sorted(result,key=lambda v:(str(v['name']).lower(),str(v['engine']).lower()))
 
 def _familyLabel(value):
  value=str(value or 'Unknown')
- return 'Piper' if value in ('VITS / Piper','VITS','vits','Piper') else value
+ # Family is a browsing category,not an installer/runtime identity or a
+ # reason to merge the separately trained Voice entries and their banks.
+ if value in POCKET_FAMILY_LABELS:return 'PocketTTS'
+ return {'VITS / Piper':'Piper','VITS':'Piper','vits':'Piper','Piper':'Piper',
+         'Nabra':'Kokoro','Kokoro_Misaki':'Kokoro'}.get(value,value)
 
 def _isVoiceCloningModel(item):
- return bool(item.get('voice_cloning')) or _familyLabel(item.get('engine')).startswith('PocketTTS')
+ # An explicit capability takes precedence over a broad display family.
+ if item.get('voice_cloning') is not None:return bool(item['voice_cloning'])
+ return _familyLabel(item.get('engine')).startswith('PocketTTS')
 
 def _speakerDisplay(item):
  return _('Voice cloning') if _isVoiceCloningModel(item) else str(item.get('speakers',1))
@@ -148,17 +227,17 @@ def _voiceIdentity(value):
 
 def showDetails(item,title=None):
  if title is None: title=_('Model details')
- hidden={'url','model_url','config_url','speaker_names','extra_files','reference_voices','folder','config','mandarin_4l'}
- # Installed entries retain their full profile under config; expose its terms
- # as well as the downloadable catalog's terms without showing raw config data.
  item=dict(item)
- for key in ('license','source'):
-  if not item.get(key) and item.get('config',{}).get(key):item[key]=item['config'][key]
+ if item.get('id')==SERBSKI_ID:
+  item['limitations']=SERBSKI_DETAILS
  lines=[]
- for key,value in item.items():
-  if key in hidden: continue
+ # Details is a user description,not a dump of the installer/runtime contract.
+ for key,value in model_information.information(item,NATIVE_MODELS).items():
   if key in ('speakers','voice_cloning') and _isVoiceCloningModel(item): continue
-  lines.append(f'{_(key.replace("_"," ").title())}: {value}')
+  if key=='engine':value=_familyLabel(value)
+  if key=='speakers' and isinstance(value,dict):value=len(value)
+  label=_('Model family') if key=='engine' else _(key.replace("_"," ").title())
+  lines.append(f'{label}: {value}')
  if _isVoiceCloningModel(item): lines.append(_('Voice cloning: Supported'))
  gui.messageBox('\n'.join(lines),title,wx.OK|wx.ICON_INFORMATION)
 
@@ -273,11 +352,12 @@ class DownloadableVoicesPanel(wx.Panel):
    getattr(self,'catalog',[]),language,_('All languages'),_familyLabel
   )
   current=preferredFamily or self.family.GetStringSelection() or allFamilies
+  current=_familyLabel(current)
   self.family.Set(families)
   self.family.SetStringSelection(current if current in families else allFamilies)
  def _matchesFilters(self,item,language,family):
   if language and language!=_('All languages') and language not in language_groups(item): return False
-  if family and family!=_('All families') and _familyLabel(item.get('engine'))!=family: return False
+  if family and family!=_('All families') and _familyLabel(item.get('engine'))!=_familyLabel(family): return False
   return True
  def onLanguageFilter(self,event):
   self._updateFamilyChoices()
@@ -332,7 +412,7 @@ class DownloadableVoicesPanel(wx.Panel):
   if not names and v:
     names=[_('Default speaker')]; ids=[0]
   self._previewSpeakerIds=ids
-  self.speaker.Set(names)
+  self.speaker.Set([speaker_display_name(v.get('id'),name) for name in names] if v else names)
   if names:self.speaker.SetSelection(0)
   canPreview=bool(v and _familyLabel(v.get('engine'))=='Piper' and v.get('preview_base') and names)
   self.speaker.Enable(bool(canPreview and len(names)>1 and not self._previewActive)); self.preview.Enable(bool((canPreview and piper_preview_url(v,ids[0])) or self._previewActive))
@@ -461,6 +541,9 @@ class VoiceManager(wx.Dialog):
    return
   e.Skip()
  def onClose(self,e):
+  if getattr(self,'_modelUpdateHandoff',None) is not None:
+   ui.message(_('A model update is still in progress. Please wait.'))
+   return
   self.downloadPanel.stopPreview()
   if self.IsModal():self.EndModal(wx.ID_CANCEL)
   else:self.Destroy()
@@ -491,13 +574,27 @@ class VoiceManager(wx.Dialog):
     if _voiceIdentity(installed['id'])==_voiceIdentity(item['upgrade_source_id']):return installed
   return None
  def uninstallVoice(self,voice):
+  if getattr(self,'_modelUpdateHandoff',None) is not None:
+   ui.message(_('A model update is still in progress. Please wait.'))
+   return
   if gui.messageBox(_('Uninstall {name}?').format(name=voice['name']),_('Uninstall model'),wx.YES_NO|wx.ICON_WARNING)!=wx.YES:return
   sharedModelId=voice['config'].get('shared_model_id')
   gruutLanguage=voice['config'].get('gruut_language')
+  handoff=None
   try:
+   from . import model_removal
+   handoff=model_removal.begin_removal(voice['folder'],readInstalledVoices())
    remove_model_tree(voice['folder'])
   except Exception as ex:
+   if handoff is not None:
+    try:handoff.restore()
+    except Exception:log.exception('Model removal failed; the speaking fallback remains active')
    log.exception('Failed to uninstall sherpa voice'); gui.messageBox(_('Could not uninstall {name}.\n\n{error}').format(name=voice['name'],error=ex),_('Uninstall failed'),wx.OK|wx.ICON_ERROR); return
+  if handoff is not None:
+   try:handoff.complete()
+   except Exception as error:
+    log.exception('Voice was removed, but speech restoration did not complete')
+    gui.messageBox(str(error),_('Speech restoration'),wx.OK|wx.ICON_ERROR)
   # The voice is now removed. Optional shared-data cleanup must not turn that
   # completed operation into a false failure or leave the manager stale.
   try:
@@ -542,7 +639,7 @@ class VoiceManager(wx.Dialog):
      remove_model_tree(languageFolder)
   except Exception:
    log.exception('Voice was removed, but its unused pronunciation data could not be cleaned up')
-  self.restartRequired=True
+  self._refreshModels(None,retired=True)
   self.refreshAll()
   gui.messageBox(_('Voice model uninstalled.'),_('Uninstalled'),wx.OK|wx.ICON_INFORMATION)
  def refreshAll(self):
@@ -563,19 +660,34 @@ class VoiceManager(wx.Dialog):
   else:self.catalog=data
   self.downloadPanel.setCatalog(self.catalog); self.installedPanel.populate()
  def installVoice(self,v):
-  if not v or not (v.get('url') or v.get('raw_piper')):return
+  if not v or v.get('id') in WITHHELD_DOWNLOAD_IDS or not (v.get('url') or v.get('raw_piper')):return
+  if getattr(self,'_modelUpdateHandoff',None) is not None:
+   ui.message(_('A model update is still in progress. Please wait.'))
+   return
   installed=self.installedVoice(v)
   if installed and catalog_update_available(v,installed['config'],installed['folder']):
    message=_('Update {name}? Your Pocket voice banks and source recordings will be preserved.').format(name=v['name'])
    if gui.messageBox(message,_('Update model'),wx.YES_NO|wx.ICON_INFORMATION)!=wx.YES:return
+  self._rememberFirstInstall(v,installed)
   if v.get('steer_manual') and not v.get('model_archive'):
    self._installSteer(v)
    return
   if v.get('ito_native') and not v.get('model_archive'):
    self._installIto(v)
    return
-  dlg=wx.ProgressDialog(_('Downloading {name}').format(name=v['name']),_('Starting download...'),100,parent=self,style=wx.PD_APP_MODAL|wx.PD_AUTO_HIDE)
-  threading.Thread(target=self._install,args=(v,dlg),daemon=True).start()
+  dlg=None
+  try:
+   if v.get('pocket_english_upgrade'):
+    from . import update_speech
+    previous=Path(v.get('upgrade_source_folder')or VOICES/('catalog-'+v['id'].replace('/','_')))
+    self._modelUpdateRestartBefore=self.restartRequired
+    self._modelUpdateHandoff=update_speech.begin(previous)
+    ui.message(_('Updating Pocket English. Your speech selection will be restored when the update finishes.'))
+   dlg=wx.ProgressDialog(_('Downloading {name}').format(name=v['name']),_('Starting download...'),100,parent=self,style=wx.PD_APP_MODAL|wx.PD_AUTO_HIDE)
+   threading.Thread(target=self._install,args=(v,dlg),daemon=True).start()
+  except Exception as error:
+   if dlg is None:self._completeInstall(self._installFailed,v,error)
+   else:self._finishInstallDialog(dlg,self._installFailed,v,error)
  def _installSteer(self,v):
   warning=_('STEER model weights are a gated, noncommercial download under CC BY-NC 4.0. Sonata does not download or redistribute them. Open the official page, accept the terms yourself, and download this revision with its folder structure intact. Then select the folder containing acoustic.safetensors, vocoder.safetensors, voices.safetensors, config.json, voices.json, LICENSE.md, NOTICE and native/front. Sonata checks all 13 required files before installing. Cancelling leaves your installed models unchanged.')
   if gui.messageBox(warning,_('STEER model terms and download'),wx.OK|wx.CANCEL|wx.ICON_INFORMATION)!=wx.OK:return
@@ -620,6 +732,41 @@ class VoiceManager(wx.Dialog):
   self._success(v)
  def _install(self,v,dlg):
   try:
+   if v.get('tiny_swara_native'):
+    from .tiny_swara_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('vekol_native'):
+    from .vekol_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('ovoz_native'):
+    from .ovoz_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('kale_tiny_native'):
+    from .kale_tiny_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('pawp_native'):
+    from .pawp_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('kale_native'):
+    from .kale_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('qualified_language_backend'):
+    from .language_backend_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
    if v.get('kokoro_streaming_native'):
     from .kokoro_streaming_install import install
     install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
@@ -692,6 +839,16 @@ class VoiceManager(wx.Dialog):
     install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
     wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
     return
+   if v.get('mesm_native'):
+    from .mesm_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
+   if v.get('linnet_native'):
+    from .linnet_install import install
+    install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
    if v.get('compact_tts_native'):
     from .compact_tts_install import install
     install(v,VOICES,_downloadPiperFile,lambda percent:wx.CallAfter(dlg.Update,percent,_('Downloading model files...')))
@@ -745,6 +902,12 @@ class VoiceManager(wx.Dialog):
    if v.get('raw_piper'):
     self._installRawPiper(v,dlg)
     return
+   japanese_readings = v['id'] == 'kokoro-multi-lang-v1_0-ja' and v['engine'] == 'Kokoro'
+   if japanese_readings:
+    from .provider_contracts import load
+    japanese_contract = load('sonata_kokoro_japanese')
+    wx.CallAfter(dlg.Update,0,_('Installing Japanese reading data...'))
+    piper_assets.install_frontend(ADDON,SHARED,'japanese',_downloadPiperFile)
    VOICES.mkdir(parents=True,exist_ok=True)
    sharedModelId=v.get('shared_model_id')
    isProfile=bool(v.get('profile_only') and sharedModelId)
@@ -829,6 +992,7 @@ class VoiceManager(wx.Dialog):
     sharedData=shared_espeak.shared_relative_path(dest,SHARED)
 
    if engine=='kokoro':
+    if japanese_readings:config['components']={japanese_contract.COMPONENT:japanese_contract.VERSION}
     speakerNames=v.get('speaker_names',[])
     speakerIds=v.get('speaker_ids') or list(range(len(speakerNames)))
     speakers={str(speakerId):name for speakerId,name in zip(speakerIds,speakerNames)}
@@ -908,7 +1072,13 @@ class VoiceManager(wx.Dialog):
        'quality':v['quality'],'speakers':{'0':'Default voice'},'default_speaker':0,
        'model_revision':v['model_revision'],'license':v['license'],'source':v['source'],
        'model_archive':v['model_archive']}
-     if v.get('ito_hosted'):
+     if v.get('phonon_public_hosted'):
+      from .phonon_public_install import configure
+      data.update(configure(staging,v))
+     elif v.get('phonon_compact_hosted'):
+      from .phonon_compact_install import configure
+      data.update(configure(staging,v))
+     elif v.get('ito_hosted'):
       data.update(engine='ito',model='model.bin',sample_rate=24000,chunk_frames=4,activation_bits=8)
       data['speakers']={'0':v['name']}
      elif v.get('supra_native'):
@@ -1065,7 +1235,15 @@ class VoiceManager(wx.Dialog):
   if staging.exists(): shutil.rmtree(staging)
   staging.mkdir(parents=True)
   try:
+   german=_coquiGermanFrontend() if v.get('coqui_de_frontend') else None
+   if german: german.validate_offer(v)
+   vctk=_coquiVctkFrontend() if v.get('coqui_vctk_frontend') else None
+   if vctk:vctk.validate_offer(v)
+   catalan=_coquiCatalanFrontend() if v.get('coqui_ca_frontend') else None
+   if catalan:catalan.validate_offer(v)
    downloads=[('model.onnx',v['model_url']),('config.json',v['config_url'])]
+   if v.get('model_card_url'):downloads.append(('MODEL-CARD.md',v['model_card_url']))
+   expectedHashes={'model.onnx':v.get('model_sha256'),'config.json':v.get('model_config_sha256'),'MODEL-CARD.md':v.get('model_card_sha256')}
    if v.get('dictionary_url'): downloads.append(('dictionary',v['dictionary_url']))
    stressRoot=MODELS/'phoonnx-russian-stress'
    if v.get('stress_urls'):
@@ -1079,23 +1257,46 @@ class VoiceManager(wx.Dialog):
      partial=target.with_suffix(target.suffix+'.part')
      req=urllib.request.Request(url,headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
      with network.urlopen(req,timeout=180) as src, open(partial,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
+     if expectedHashes.get(name):
+      with partial.open('rb') as stream:
+       if hashlib.file_digest(stream,'sha256').hexdigest()!=expectedHashes[name]:raise RuntimeError('Phoonnx asset checksum mismatch: '+name)
      os.replace(partial,target)
+    if expectedHashes.get(name):
+     with target.open('rb') as stream:
+      if hashlib.file_digest(stream,'sha256').hexdigest()!=expectedHashes[name]:raise RuntimeError('Cached Phoonnx asset checksum mismatch: '+name)
    if v.get('style_url'):
     styleName=v.get('style_name') or 'style.bin'; styleTarget=staging/styleName
     req=urllib.request.Request(v['style_url'],headers={'User-Agent':'NVDA Sonata Sherpa Voices'})
     with network.urlopen(req,timeout=120) as src, open(styleTarget,'wb') as out: shutil.copyfileobj(src,out,1024*1024)
+    if v.get('style_sha256'):
+     with styleTarget.open('rb') as stream:
+      if hashlib.file_digest(stream,'sha256').hexdigest()!=v['style_sha256']:raise RuntimeError('Phoonnx speaker bank checksum mismatch')
    rel=lambda p:os.path.relpath(os.fspath(p),os.fspath(staging)).replace('\\','/')
    config={'catalog_id':v['id'],'catalog_engine':v['engine'],'engine':'phoonnx','id':v['id'],'name':v['name'],'display_language':v['language'],'language':v['lang'].replace('-','_'),'quality':v['quality'],'model':rel(modelRoot/'model.onnx'),'model_config':rel(modelRoot/'config.json'),'phoneme_type':v['phoneme_type'],'alphabet':v['alphabet'],'speakers':{'0':'Default speaker'},'default_speaker':0,'shared_model_id':sharedId,'shared_model_path':rel(modelRoot)}
+   if v.get('speaker_name'):config['speakers']={'0':v['speaker_name']}
+   if v.get('model_revision'):config['model_revision']=v['model_revision']
+   if vctk:
+    config['speakers']=vctk.speakers()
+    config['speaker_map_source_sha256']=vctk.SOURCE_MAP_SHA
+   if catalan:
+    config['speakers']=catalan.speakers()
+    config['speaker_map_source_sha256']=catalan.SOURCE_MAP_SHA
    if v.get('dictionary_url'): config['dictionary']=rel(modelRoot/'dictionary')
    if v.get('stress_urls'): config['stress_model']=rel(stressRoot)
    if v.get('style_url'): config['style']=v.get('style_name') or 'style.bin'
    if v.get('lowercase_text'): config['lowercase_text']=True
+   if german:
+    dataRoot=self._ensureGruutLanguage('de',dlg)/'gruut_lang_de'
+    frontendRoot=german.install_resources(modelRoot,_downloadPiperFile,dataRoot)
+    config['coqui_de_resources']=rel(frontendRoot)
+    config['coqui_de_data']=rel(dataRoot)
    (staging/'voice.json').write_text(json.dumps(config,indent=2),encoding='utf-8')
    promote_model_staging(staging,dest)
   except Exception:
    if staging.exists(): shutil.rmtree(staging)
    raise
   wx.CallAfter(dlg.Update,100,_('Voice installed'))
+  wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
 
  def _installRawPiper(self,v,dlg):
   """Install a verified upstream Piper ONNX/config pair for Sherpa."""
@@ -1128,17 +1329,19 @@ class VoiceManager(wx.Dialog):
    phonemes=piperConfig.get('phoneme_id_map')
    if not isinstance(phonemes,dict) or not phonemes:
     raise RuntimeError('The Piper configuration has no phoneme ID map')
+   aliases=_rawPiperAliasPairs(v,piperConfig,frontend,model,staging/'model.onnx.json')
    tokenRows=[]
-   usedIds=set()
+   usedIds={}
    for token,ids in phonemes.items():
     if not isinstance(token,str) or '\r' in token or '\n' in token:
      raise RuntimeError('The Piper configuration contains an invalid phoneme token')
     if not isinstance(ids,list) or len(ids)!=1:
      raise RuntimeError('The Piper configuration contains an unsupported phoneme mapping')
     tokenId=int(ids[0])
-    if tokenId < 0 or (tokenId in usedIds and frontend != 'pinyin'):
+    if tokenId < 0 or (tokenId in usedIds and frontend != 'pinyin'
+                      and aliases.get(token)!=(usedIds[tokenId],tokenId)):
      raise RuntimeError('The Piper configuration contains duplicate phoneme IDs')
-    usedIds.add(tokenId); tokenRows.append((tokenId,token))
+    usedIds.setdefault(tokenId,token); tokenRows.append((tokenId,token))
    tokenRows.sort()
    if sorted(usedIds) != list(range(len(usedIds))):
     raise RuntimeError('The Piper phoneme IDs are not contiguous')
@@ -1261,6 +1464,17 @@ class VoiceManager(wx.Dialog):
   modelDir=staging/'onnx'; voicesDir=staging/'voices'
   modelDir.mkdir(parents=True); voicesDir.mkdir(parents=True)
   try:
+   if v.get('pocket_english_upgrade'):
+    from . import pocket_english_upgrade
+    import synthDriverHandler
+    previousRoot=Path(v.get('upgrade_source_folder')or dest)
+    pocket_english_upgrade.require_inactive(previousRoot,synthDriverHandler.getSynth)
+    legacy=Path(globalVars.appArgs.configPath)/'pocket_tts'/'voices'
+    pocket_english_upgrade.install(ADDON,staging,previousRoot,v,_downloadPiperFile,legacy_library=legacy)
+    promote_model_staging(staging,dest,v.get('upgrade_source_folder'))
+    wx.CallAfter(dlg.Update,100,_('PocketTTS voice installed'))
+    wx.CallAfter(self._finishInstallDialog,dlg,self._success,v)
+    return
    folders={}
    localDecoder=pocket_sizes.fastdec(ADDON) if v.get('english_sizes') else None
    if v.get('mandarin_4l'):
@@ -1977,7 +2191,7 @@ class VoiceManager(wx.Dialog):
    isLarynx=('larynx/' in sourceVoiceId or catalogId.startswith('glowtts-larynx-') or catalogId.startswith('larynx/'))
    vocoderSpecs=LARYNX_VOCODERS if isLarynx else ({
     'id':'default','name':'Default',
-    'folder':v['vocoder_url'].split('/resolve/',1)[-1].rsplit('/',1)[0].replace('/','-'),
+    'folder':v.get('vocoder_folder') or v['vocoder_url'].split('/resolve/',1)[-1].rsplit('/',1)[0].replace('/','-'),
     'model_url':v['vocoder_url'],'config_url':v['vocoder_config_url'],
    },)
    for vocoderIndex,spec in enumerate(vocoderSpecs):
@@ -2086,9 +2300,95 @@ class VoiceManager(wx.Dialog):
    dlg.Hide()
    dlg.Destroy()
   finally:
-   wx.CallLater(250,callback,*args)
+   wx.CallLater(250,self._completeInstall,callback,*args)
+
+ def _completeInstall(self,callback,*args):
+  try:
+   callback(*args)
+  finally:
+   handoff=getattr(self,'_modelUpdateHandoff',None)
+   self._modelUpdateHandoff=None
+   if handoff is not None:
+    try:
+     if handoff.restore():
+      self.restartRequired=self._modelUpdateRestartBefore
+      ui.message(_('Your speech selection has been restored.'))
+    except Exception as error:
+     log.exception('Could not restore speech after model update')
+     gui.messageBox(str(error),_('Speech restoration'),wx.OK|wx.ICON_ERROR)
+   # Restoration may create a new driver, or the user may have deliberately
+   # stayed on another synth. Resolve the actual owner only after the lease.
+   pending=getattr(self,'_modelRefreshPending',None)
+   self._modelRefreshPending=None
+   if pending is not None:self._refreshModels(pending,retired=handoff is not None)
+   self._offerFirstModel()
+
+ def _usableInstalledModels(self):
+  # A known current profile must have its declared required files. Older or
+  # external profiles are conservatively counted,not declared broken merely
+  # because this Manager has no exact matching historical component manifest.
+  contracts={str(v['id']):v for v in [*NATIVE_MODELS,*getattr(self,'catalog',[])]}
+  result=[]
+  for installed in readInstalledVoices():
+   contract=contracts.get(str(installed['id']));metadata=installed['config']
+   if contract and metadata.get('model_revision')==contract.get('model_revision'):
+    if catalog_update_available(contract,metadata,installed['folder']):continue
+   result.append(installed)
+  return result
+
+ def _rememberFirstInstall(self,v,installed):
+  from .first_model import profiles
+  contexts=getattr(self,'_firstInstallContexts',None)
+  if contexts is None:self._firstInstallContexts=contexts={}
+  expected=VOICES/('catalog-'+v['id'].replace('/','_'))
+  fresh=(installed is None and not expected.exists() and not v.get('upgrade_source_id')
+         and not v.get('upgrade_source_folder'))
+  contexts[v['id']]=dict(eligible=fresh and not self._usableInstalledModels(),profiles=profiles(config.conf))
+
+ def _offerFirstModel(self):
+  if getattr(self,'_modelUpdateHandoff',None) is not None:return
+  pending=getattr(self,'_firstModelOffer',None);self._firstModelOffer=None
+  if pending is None:return
+  from . import first_model
+  import synthDriverHandler
+  if first_model.profiles(config.conf)!=pending['profiles']:return
+  installed=self._usableInstalledModels()
+  if not any(v['folder'].resolve()==pending['root'] for v in installed):return
+  current=synthDriverHandler.getSynth()
+  if getattr(current,'name',None)=='sonata_sherpa':return
+  answer=gui.messageBox(_('Your first voice is ready. Would you like to start using Sonata Sherpa Voices now?'),
+      'Sonata Sherpa Voices',wx.YES_NO|wx.NO_DEFAULT|wx.ICON_INFORMATION)
+  if answer!=wx.YES:return
+  if synthDriverHandler.getSynth() is not current or first_model.profiles(config.conf)!=pending['profiles']:return
+  try:first_model.activate(synthDriverHandler,config.conf)
+  except Exception as error:
+   log.exception('Could not activate Sonata after first model installation')
+   gui.messageBox(str(error).strip() or type(error).__name__,_('Speech restoration'),wx.OK|wx.ICON_ERROR)
+
+ def _refreshModels(self,root,*,retired=False):
+  self._refreshPocketRegistration()
+  if getattr(self,'_modelUpdateHandoff',None) is not None:
+   self._modelRefreshPending=root
+   return
+  import synthDriverHandler
+  current=synthDriverHandler.getSynth()
+  if getattr(current,'name',None)!='sonata_sherpa':return
+  try:
+   current.refreshModels(None if retired else root)
+  except Exception as error:
+   log.exception('Installed models could not be refreshed in the active Sonata driver')
+   gui.messageBox(str(error),_('Speech restoration'),wx.OK|wx.ICON_ERROR)
+
+ def _refreshPocketRegistration(self):
+  # Only the already-running global plugin may update its settings category.
+  # Never import/enable it or activate a synth merely because files arrived.
+  plugin=sys.modules.get('globalPlugins.sonata_sherpa_pocket_voice_manager')
+  if plugin is not None:
+   try:plugin.refreshRegistration()
+   except Exception:log.exception('Could not refresh the Pocket Voice Manager settings category')
 
  def _installFailed(self,v,error):
+  getattr(self,'_firstInstallContexts',{}).pop(v['id'],None)
   gui.messageBox(
     _('Could not install {name}.\n\n{error}').format(name=v['name'],error=error),
     _('Installation failed'),
@@ -2113,9 +2413,18 @@ class VoiceManager(wx.Dialog):
     return
    try:
     finish_model_update(installed['folder'],{v['id'],v.get('upgrade_source_id'),*v.get('replaces_catalog_ids',())})
-   except Exception:
+   except Exception as error:
     log.exception('Model update completed, but older update backups could not be cleaned up')
-  self.restartRequired=True
+    if metadata.get('pocket_bank_upgrade')==1:
+     self._installFailed(v,'Pocket bank upgrade could not be finalized;original data was restored or retained. Update remains pending.\n\n'+str(error))
+     return
+  self._refreshModels(installed['folder'])
+  first=getattr(self,'_firstInstallContexts',{}).pop(v['id'],None)
+  if first and first['eligible']:
+   usable=self._usableInstalledModels()
+   if len(usable)==1 and usable[0]['folder'].resolve()==installed['folder'].resolve():
+    self._firstModelOffer=dict(root=installed['folder'].resolve(),profiles=first['profiles'])
+    wx.CallAfter(self._offerFirstModel)
   self.installedPanel.populate()
   # Return directly to the installed model. Its Status column now confirms
   # installation without requiring a redundant modal message.
@@ -2160,7 +2469,7 @@ class GlobalPlugin(globalPluginHandler.GlobalPlugin):
 
  def _offerInstalledUpdates(self):
   if not MODEL_UPGRADE_MARKER.exists(): return False
-  updates=pending_model_updates(NATIVE_MODELS,readInstalledVoices())
+  updates=pending_model_updates(downloadable_offers(NATIVE_MODELS),readInstalledVoices())
   if not updates:
    MODEL_UPGRADE_MARKER.unlink(missing_ok=True)
    return False

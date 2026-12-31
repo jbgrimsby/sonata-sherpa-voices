@@ -298,6 +298,15 @@ def _map_basic_vowel(g: Glyph) -> Tuple[str, bool]:
         return "e", True
     if g.has(HATAF_QAMATS):
         return "o", True
+    # Sonata: the upstream mater case covers וֹ, but a single holam can
+    # also be attached directly to a Hebrew consonant. Do not interpret
+    # conflicting/repeated vowels or the separate U+05BA point here.
+    if (
+        "\u05d0" <= g.base <= "\u05ea"
+        and g.marks.count(HOLAM) == 1
+        and all(m in {HOLAM, DAGESH, SHIN_DOT, SIN_DOT} for m in g.marks)
+    ):
+        return "o", True
     if g.has(SHEVA):
         return "ə", False  # may become ∅ if sheva nach
     return "", False

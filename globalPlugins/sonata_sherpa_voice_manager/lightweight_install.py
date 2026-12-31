@@ -4,7 +4,9 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
-from sonata_lightweight_tts import DATA,profile
+from .provider_contracts import load
+_contract=load('sonata_lightweight_tts')
+DATA,profile=_contract.DATA,_contract.profile
 from .model_updates import promote_model_staging
 
 def install(item,voices,download,progress=lambda percent:None):

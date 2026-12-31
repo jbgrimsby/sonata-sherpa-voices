@@ -12,9 +12,13 @@ Full texts already bundled at ../pocket_fixed_digits/CC-BY-NC-4.0.txt and
 people or clone without consent. The code's MIT licence does not replace these
 model/recording restrictions.
 
-ada.npy is a regenerated Dangme starter. Dead edge silence is removed from a
-private decoded reference using the author's conservative preparation before
-encoding; the original recording is unchanged. Only the exact superseded
-supplied bank is eligible for automatic repair. User banks and deliberate
-starter deletion remain untouched. Existing model/archive notices describe
-the original download; the repaired bank's sidecar records the transformation.
+The files listed in manifest.json are regenerated matching African starters.
+Near-zero recorded edges are removed with a20ms margin and verified long quiet
+gaps are capped at100ms. A hash-bound prepared reference reaches the encoder
+without a second legacy trim. Original recordings remain unchanged. Weak or
+regressed candidates are not supplied as replacements. Only exact superseded
+factory-bank hashes are eligible; user clones, renamed banks and deliberate
+starter deletion remain untouched. Model/archive notices describe the original
+download; the repaired bank's sidecar records its transformation. Neural model
+weights, text readings and pronunciation certification are not changed by this
+recording preparation.

@@ -1,0 +1,48 @@
+OpenTTS Ukrainian pronunciation and offline stress data
+=====================================================
+IPA source: patriotyk/ipa-uk 3faf05ec50fd4880965b6c76f8e479a4f82117f5,
+MIT,copyright2022 lang-uk. Original LICENSE retained here. Source references
+the Wiktionary Ukrainian pronunciation algorithm;references/comments preserved.
+
+Offline dictionary: lang-uk/ukrainian-word-stress
+541d33edf89042913006c50968f91fd48a2b71db,MIT,copyright2022 lang-uk.
+Its stress.trie is converted to immutable SQLite using the documented byte
+format. Only records with unanimous positions are retained;ambiguous/unknown
+multi-vowel words require authored stress,not a random first reading. The
+original MIT license here has the same exact grant/copyright as that project.
+No dictionary binary/model weights are bundled by this source addition.
+
+Sonata modifications: scoped fixed-profile Piper framing and strict phonemes,
+bound allocations,read-only dictionary lookup,cooperative ORT cancellation,
+complete-request validation and explicit failures instead of silent omission.
+Legacy SQLite mode needs no runtime trie reader. Neither mode auto-fetches
+Stanza/PyTorch/resources. marisa-trie is MIT;its libmarisa is offered under
+BSD-2-Clause OR LGPL-2.1-or-later;the helper reader uses the BSD2 option.
+The initial SQLite-only prototype did not ship that reader. The optional
+onnx-context-dictionary-v1 profile now mmaps the ORIGINAL pinned stress.trie
+using helper-only marisa-trie1.3.1 CPython3.13 Windows x64. Complete MIT wrapper
+and libmarisa BSD-2-Clause alternative notices/provenance are retained in
+libs/_sonata_uk_marisa. NVDA's UI never imports that native reader.
+
+Optional neural stress: TigreGotico/stressonnx code
+9a57fbdb1abaf3fecdfd7d5c14b937d4a49d2ff3 (Apache-2.0), exports
+TigreGotico/stressonnx-models cb1594ddf81928e678a3a7ee7a22415e6e3a218f.
+Context model: Bohdan Mykhailenko's ukrainian-accentor-transformer (MIT),
+original tokenizer5289b00e07f0aa8678825cca59684b1fb0ec8c3c. Per-word model:
+Copyright2020-present Silero Team (MIT). Full licences are in
+libs/sonata_licenses/stressonnx-Apache-2.0.txt,ukrainian-accentor-MIT.txt and
+silero-stress-MIT.txt;downloaded models retain their original notices.
+Context training text is lang-uk News;publisher describes fair-use
+statistical/scientific analysis,not an explicit corpus row licence.
+This is provenance disclosure,not independent rights clearance.
+
+Sonata adapts bounded original SentencePiece/ONNX decoding,not a publisher
+auto-fetch runner. Authored stress/unanimous dictionary remain primary;only
+stress marks are accepted from the predictor,never changed original text.
+Known homographs left ambiguous by context are refused rather than resolved
+from the word-only default. Neural inference is not universal semantic or
+native pronunciation proof. Legacy SQLite profiles retain their old behavior.
+
+Model: Yehor/opentts-uk-piper ead54687ce5b5e3590672b0eef3307495465cdda,
+publisher CC BY-NC4.0. Speaker recording terms/consent and Hi-Fi TTS reader92
+CC BY4.0 base remain separate notices,not independent clearance or listing.

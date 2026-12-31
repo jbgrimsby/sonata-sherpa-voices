@@ -1,0 +1,34 @@
+{
+  "punjabiBoundaryFollowup1129":{"source":"Original retained likelySubtags/pa CLDR files plus First9db7534 exact bounded caller evidence","policy":"Only barepa or explicitGuru,optionalIN/PK;implicitPK/Arab andunknown,extension,malformed tags decline. Numbers-only padding andIDlabels preserve source;explicitDigits retains its choice. No new Unicode quantity/script/range admission.","math":"Private Decimal integer selection fixes retained-engine float rounding;no XML/engine/rule vocabulary changes.","verification":"Source/API/provider/native-queue checks in test_basic_boundary_repairs1129.py and existing baseline;not native-language/live/model acceptance."},
+  "schema": 1,
+  "punjabiTerritoryGate1128b":{"source":"https://raw.githubusercontent.com/unicode-org/cldr/951424004be6546803d531ee4a81d879d2aaaf5d/common/supplemental/likelySubtags.xml","sourceBytes":928588,"sourceSHA256":"114019e183cffd98262c8c137d40d215124f80d9ba474a594d6ffa1b551b0a96","facts":{"pa":"pa_Guru_IN","pa_PK":"pa_Arab_PK","pa_Arab":"pa_Arab_PK"},"policy":"No explicit script plusPK declines;explicit Guru overrides territory,Arab declines includingIN. Case/hyphen/underscore compatibility retained,no full BCP47 maximizer or Unicode-digit projection.","reuse":"Three short factual associations independently encoded,not a copy of the table. Source SPDX Unicode-3.0;RBNF Unicode-DFS-2016 source notices unchanged. Original sourcefile not retained or bundled."},
+  "qualified": "2026-11-28",
+  "upstreamCommit": "951424004be6546803d531ee4a81d879d2aaaf5d",
+  "license": "Unicode-DFS-2016, the SPDX identifier actually carried by these two files",
+  "licenseFile": "../unicode_rbnf/Unicode-DFS-2016.txt",
+  "licenseSource": "https://raw.githubusercontent.com/spdx/license-list-data/v3.27.0/text/Unicode-DFS-2016.txt",
+  "conversion": "Existing bundled interpreter consumes XML rules, not the newer CDATA list. Split percent-named sets and colon-delimited semicolon-terminated rules; preserve every lexical literal, grouping, access marker and radix. No conditional alternatives in these sources; no inferred vocabulary. Convert only XML representation. RBNF cardinal default selects ordinary cardinal, never stem/ordinal. Magnitude below10^18, no new dependency. Existing locale/grapheme/fixed-audio/native caller precedence remains.",
+  "sources": [
+    {
+      "lang": "pa",
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr/951424004be6546803d531ee4a81d879d2aaaf5d/common/rbnf/pa.xml",
+      "sourceBytes": 7759,
+      "sourceSHA256": "db8ecf6d7b0ac3098941a221f3515c242437b9886518c28d3a0e2a76bafd7e14",
+      "adaptedSHA256": "67dacb67b92d5b84db024bf80607b06abfc7570509e48277b10f5d9c438965bf",
+      "rules": 305,
+      "rulesets": 15,
+      "adaptedSHA256Scope": "UTF-8 LF canonical conversion before workspace CRLF policy"
+    },
+    {
+      "lang": "or",
+      "url": "https://raw.githubusercontent.com/unicode-org/cldr/951424004be6546803d531ee4a81d879d2aaaf5d/common/rbnf/or.xml",
+      "sourceBytes": 3850,
+      "sourceSHA256": "aa993439337b55c36ca59c33bc9e970c43b8610cce72bbc3672717309a3e1a61",
+      "adaptedSHA256": "103676619cb6a33fb1c615d0a4474a421f1266f5ddb721a276556ce7518abac2",
+      "rules": 134,
+      "rulesets": 5,
+      "adaptedSHA256Scope": "UTF-8 LF canonical conversion before workspace CRLF policy"
+    }
+  ],
+  "limits": "Source/caller/provider checks only. No acoustic, native-language, installed NVDA or whole-script coverage claim. Punjabi Gurmukhi and Odia sources do not license rules for Punjabi Arabic script; newly enabled numeric profiles explicitly decline other script tags. Existing normalization and old profile policies are otherwise unchanged."
+}

@@ -103,6 +103,7 @@ class PocketTTSRust:
     def lsd_steps(self, value):
         if int(value) < 1:
             raise ValueError("Pocket sampler steps must be positive")
+        self.requested_lsd_steps = int(value)
 
     def __init__(self, models_dir, language, temperature=.3, eos_threshold=-1, **unused):
         self.bundle_dir = Path(models_dir).absolute()
@@ -110,6 +111,7 @@ class PocketTTSRust:
         if self.definition is None:
             raise ValueError("Unsupported Pocket small variant")
         self.temperature, self.eos_threshold = float(temperature), float(eos_threshold)
+        self.lsd_steps = 4
         self._converter = variants.BankConverter(self.bundle_dir.parent.parent / "onnx/mimi_encoder.onnx",
                                                self.bundle_dir / "model.safetensors", self.definition["width"], self.definition["sha256"])
         self._voices = OrderedDict()
@@ -142,6 +144,10 @@ class PocketTTSRust:
         if not bank.is_file():
             raise ValueError("Pocket speaker bank is unavailable")
         stamp = _change_stamp(bank)
+        metadata=bank.with_suffix('.pocket-voice.json')
+        if metadata.is_file():
+            metadata_stamp=_change_stamp(metadata)
+            stamp=(stamp,metadata_stamp) if stamp is not None and metadata_stamp is not None else None
         cached = self._voices.pop(bank, None)
         if cached is not None and stamp is not None and cached.stamp == stamp and cached.conditioning.is_file():
             prepared = cached
@@ -268,7 +274,9 @@ class PocketTTSRust:
             connection.close()
             elapsed = max(time.perf_counter()-began, 1e-6)
             self.last_stream_metrics = {"temperature": self.temperature, "eos_threshold": self.eos_threshold,
-                                        "lsd_steps": 1, "production_factor": samples/24000/elapsed,
+                                        "lsd_steps": 1, "requested_lsd_steps": self.requested_lsd_steps,
+                                        "sampler_constraint": "native distilled drifting/pointwise head is one-step",
+                                        "production_factor": samples/24000/elapsed,
                                         "generation_seconds": elapsed, "decoded_audio_sec": samples/24000}
 
     def cancel(self):

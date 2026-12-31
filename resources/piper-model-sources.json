@@ -1,4 +1,931 @@
 {
+  "es_ES-carlfm-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/es_ES-carlfm-medium.onnx.json",
+    "model_sha256": "3daa45b7a637b68b2e36b4b195febd35ae5abc44388331a0af9bc4c377bb9c66",
+    "model_config_sha256": "34db96ea78ea8e9fa087e399bb5900a716bfaa43c7ec084fe6bf85368ea7bcbc",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/MODEL_CARD",
+    "model_card_sha256": "23649a49fa513eae213930d6c9643ed4ee323eb9914a9d913b3bccc0a7723f89",
+    "model_revision": "piper-97f2183611472245675bc257b5849a85ad0e853e-native-v1",
+    "phoneme_frontend": "espeak",
+    "preview_base": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/es/es_ES/carlfm/medium/samples",
+    "preview_speaker_ids": [0],
+    "limitations": "Upstream replacement for CarlFM X-low,not a claim of byte-identical weights or independently matched speaker identity.22,050Hz Medium;legacy16kHz installs/saved choices are preserved. Native-language listening remains ungraded.",
+    "license": "Publisher recordings: public domain, LibriVox Tux readings of Galdos Episodios Nacionales, carlfm01/my-speech-datasets. RDH nl_BE base: CC0 1.0. Retain pinned MODEL_CARD. Published training lineage, not independent rights clearance. Native listening is ungraded.",
+    "catalog_metadata": {"key":"es_ES-carlfm-medium","name":"carlfm","language":{"code":"es_ES","family":"es","region":"ES","name_native":"Español","name_english":"Spanish","country_english":"Spain"},"quality":"medium","num_speakers":1,"speaker_id_map":{},"aliases":[]}
+  },
+  "is_IS-talromur-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/is/is_IS/talromur/medium/is_IS-talromur-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/is/is_IS/talromur/medium/is_IS-talromur-medium.onnx.json",
+    "model_sha256": "1fa943f9a42012c51d1a6b624167d877c0c098ae09e500af005f38300978cd99",
+    "model_config_sha256": "c0fd8c7dea27df9add7d5826bc59f8f8f0a665a522120ede5b325708e6c1f37f",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/is/is_IS/talromur/medium/MODEL_CARD",
+    "model_card_sha256": "1dce9a11678827506c4a0e92d835a29f22b61e671f01e8b0ef44f7600e37ff51",
+    "model_revision": "piper-97f2183611472245675bc257b5849a85ad0e853e-native-v1",
+    "phoneme_frontend": "espeak",
+    "preview_base": "https://huggingface.co/rhasspy/piper-voices/resolve/97f2183611472245675bc257b5849a85ad0e853e/is/is_IS/talromur/medium/samples",
+    "preview_speaker_ids": [0,1,2,3],
+    "limitations": "Functional source/helper qualification covers all4exact speaker IDs. Uncalibrated Whisper-small recognition missed3..5of7sentence words and15of20paragraph words;the public human-control service was unavailable,so this is not a voice-quality verdict. Native Icelandic intelligibility,accent and pronunciation need competent listening;no calibration/native approval is claimed.",
+    "license": "Talromur target recordings: CC BY 4.0, speakers rosa, bjartur, dilja, alfur; hdl.handle.net/20.500.12537/104. Hi-Fi TTS reader 92 Cori Samuel base: NVIDIA Hi-Fi TTS, CC BY 4.0. Retain both attributions and pinned MODEL_CARD. Published lineage, not independent rights clearance; native listening ungraded.",
+    "catalog_metadata": {"key":"is_IS-talromur-medium","name":"talromur","language":{"code":"is_IS","family":"is","region":"IS","name_native":"íslenska","name_english":"Icelandic","country_english":"Iceland"},"quality":"medium","num_speakers":4,"speaker_id_map":{"rosa":0,"bjartur":1,"dilja":2,"alfur":3},"aliases":[]}
+  },
+  "ja_JP-kokoro-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/ja/ja_JP/kokoro/medium/ja_JP-kokoro-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/ja/ja_JP/kokoro/medium/ja_JP-kokoro-medium.onnx.json",
+    "model_sha256": "7212b8a3da662970fe3780f76b9c7a3e385a329914140a5c7102eee6a1c35742",
+    "model_config_sha256": "c4ba02362ef8b2dd13ce5b61faefa8c944a9a7fa9eef0d0f0302b242ee836e11",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/ja/ja_JP/kokoro/medium/MODEL_CARD",
+    "model_card_sha256": "92f47cff2ad7adfd9278e4256d38d89258d4f5d9e507d598d27ea724177bf0c5",
+    "model_revision": "piper-496a42ec36e99a5b544de784a102fbbb35b9967d-native-v1",
+    "phoneme_frontend": "japanese",
+    "name": "Piper Kokoro Japanese",
+    "license": "Kokoro Speech Dataset v1.1 small:publisher CC0,LibriVox public-domain readings. RDH Flemish base:CC0. Preserve the pinned MODEL_CARD. Existing Piper/OpenJTalk/Sudachi component licences remain separate. Published lineage,not independent rights clearance by Sonata.",
+    "limitations": "Japanese Piper single-speaker voice,not the small Kokoro engine or its banks. Uses the existing OpenJTalk full-context Japanese frontend,verified byte-identical to Piper1.7;not Japanese eSpeak or an English fallback. Native pronunciation/listening and live NVDA acceptance remain ungraded. Existing voices and defaults are unchanged.",
+    "catalog_metadata": {
+      "key": "ja_JP-kokoro-medium",
+      "name": "kokoro",
+      "language": {
+        "code": "ja_JP",
+        "family": "ja",
+        "region": "JP",
+        "name_native": "日本語",
+        "name_english": "Japanese",
+        "country_english": "Japan"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "aliases": []
+    }
+  },
+  "ml_IN-google-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/ml/ml_IN/google/medium/ml_IN-google-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/ml/ml_IN/google/medium/ml_IN-google-medium.onnx.json",
+    "model_sha256": "90df3ca12e95b2365ea656621682164859a75899b3cecf3ed5daea0875959f90",
+    "model_config_sha256": "8c41c977efee87a354ed0c89390f6ce58928b71f04778e00bcdb218b210c8958",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/ml/ml_IN/google/medium/MODEL_CARD",
+    "model_card_sha256": "f12fb74cde51280970a54b211ae9989c67e7db7ddb67fd41e1a90534a6d2c52b",
+    "model_revision": "piper-496a42ec36e99a5b544de784a102fbbb35b9967d-native-v1",
+    "phoneme_frontend": "espeak",
+    "name": "Google Malayalam (38 speakers)",
+    "license": "OpenSLR 63 Malayalam recordings: CC BY-SA 4.0. Hi-Fi TTS reader 92 (Cori Samuel) base recordings: CC BY 4.0. Preserve the pinned MODEL_CARD and both attributions. Published lineage,not independent rights clearance by Sonata.",
+    "limitations": "Distinct optional Piper Google Malayalam model,not Arjun or Standard. Native pronunciation,all-speaker listening and live NVDA acceptance remain ungraded. First captured PCM is not first heard speech. Existing voices and defaults are unchanged.",
+    "catalog_metadata": {
+      "key": "ml_IN-google-medium",
+      "name": "google",
+      "language": {
+        "code": "ml_IN",
+        "family": "ml",
+        "region": "IN",
+        "name_native": "മലയാളം",
+        "name_english": "Malayalam",
+        "country_english": "India"
+      },
+      "quality": "medium",
+      "num_speakers": 38,
+      "speaker_id_map": {
+        "mlf_03182": 0,
+        "mlf_02321": 1,
+        "mlf_06469": 2,
+        "mlf_03228": 3,
+        "mlf_03132": 4,
+        "mlf_03435": 5,
+        "mlf_07754": 6,
+        "mlf_01130": 7,
+        "mlf_06262": 8,
+        "mlf_02879": 9,
+        "mlf_05401": 10,
+        "mlf_04310": 11,
+        "mlf_09549": 12,
+        "mlf_01640": 13,
+        "mlf_02018": 14,
+        "mlf_04674": 15,
+        "mlf_02484": 16,
+        "mlf_02925": 17,
+        "mlf_09845": 18,
+        "mlf_09852": 19,
+        "mlf_08428": 20,
+        "mlm_03048": 21,
+        "mlm_00572": 22,
+        "mlm_09125": 23,
+        "mlm_05535": 24,
+        "mlm_03915": 25,
+        "mlm_02367": 26,
+        "mlm_07330": 27,
+        "mlm_09171": 28,
+        "mlm_08822": 29,
+        "mlm_08777": 30,
+        "mlm_00950": 31,
+        "mlm_02064": 32,
+        "mlm_02501": 33,
+        "mlm_04296": 34,
+        "mlm_02745": 35,
+        "mlm_06515": 36,
+        "mlm_03993": 37
+      },
+      "aliases": []
+    }
+  },
+  "te_IN-google-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/8906ee338f2b6ae9049217f711d93875525f4eb6/te/te_IN/google/medium/te_IN-google-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/8906ee338f2b6ae9049217f711d93875525f4eb6/te/te_IN/google/medium/te_IN-google-medium.onnx.json",
+    "model_sha256": "fee5f3cb88cb8658172b27e06e931da20fe4edb6b82138dbb9f3c3ccba7316d0",
+    "model_config_sha256": "f318848e8a58054258e7e7e106662c57a59311d23650ce884bd80924a6d86ff8",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/8906ee338f2b6ae9049217f711d93875525f4eb6/te/te_IN/google/medium/MODEL_CARD",
+    "model_card_sha256": "18bf450fa386e8c5637875675c23173b81f370b177f5c5ec3f416059c360bd8b",
+    "model_revision": "piper-8906ee338f2b6ae9049217f711d93875525f4eb6-native-v1",
+    "phoneme_frontend": "espeak",
+    "name": "Google Telugu (39 speakers)",
+    "license": "OpenSLR 66 Telugu recordings: CC BY-SA 4.0. Hi-Fi TTS reader 92 (Cori Samuel) base recordings: CC BY 4.0. Preserve the pinned MODEL_CARD and both attributions. Published lineage, not independent rights clearance by Sonata.",
+    "limitations": "Optional distinct 39-speaker Piper model, not a replacement for Maya. All speaker IDs delivered indexed PCM on both pinned source hosts. Independent native pronunciation/listening remains ungraded; cached ASR recovered the complete speaker 24 paragraph but did not establish the opening greeting for speakers 0, 23 and 38. This uncertainty is not a demonstrated voice failure. Defaults, ordinary text and existing voices remain unchanged.",
+    "catalog_metadata": {
+      "key": "te_IN-google-medium",
+      "name": "google",
+      "language": {
+        "code": "te_IN",
+        "family": "te",
+        "region": "IN",
+        "name_native": "తెలుగు",
+        "name_english": "Telugu",
+        "country_english": "India"
+      },
+      "quality": "medium",
+      "num_speakers": 39,
+      "speaker_id_map": {
+        "tef_05691": 0,
+        "tef_08318": 1,
+        "tef_01908": 2,
+        "tef_05994": 3,
+        "tef_06625": 4,
+        "tef_04261": 5,
+        "tef_04830": 6,
+        "tef_07789": 7,
+        "tef_09281": 8,
+        "tef_03689": 9,
+        "tef_06869": 10,
+        "tef_05705": 11,
+        "tef_05181": 12,
+        "tef_09935": 13,
+        "tef_08664": 14,
+        "tef_04213": 15,
+        "tef_06008": 16,
+        "tef_03910": 17,
+        "tef_01033": 18,
+        "tef_06566": 19,
+        "tef_05484": 20,
+        "tef_08712": 21,
+        "tef_06928": 22,
+        "tef_02828": 23,
+        "tem_00682": 24,
+        "tem_03338": 25,
+        "tem_04272": 26,
+        "tem_09015": 27,
+        "tem_02812": 28,
+        "tem_08680": 29,
+        "tem_06359": 30,
+        "tem_02769": 31,
+        "tem_07220": 32,
+        "tem_00974": 33,
+        "tem_05479": 34,
+        "tem_05425": 35,
+        "tem_09222": 36,
+        "tem_04771": 37,
+        "tem_08377": 38
+      },
+      "files": {
+        "te/te_IN/google/medium/te_IN-google-medium.onnx": {
+          "size_bytes": 76829619,
+          "md5_digest": "6401151bf0302399ba1271f3f041700f"
+        },
+        "te/te_IN/google/medium/te_IN-google-medium.onnx.json": {
+          "size_bytes": 6981,
+          "md5_digest": "a8acfc5345989ea84188a55703341ea1"
+        },
+        "te/te_IN/google/medium/MODEL_CARD": {
+          "size_bytes": 470,
+          "md5_digest": "5d5733670f00c4639cc07968111c9d51"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "lb_LU-marylux-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a71e68ee0ba811eb9dccd018bcc7c824aaf3ac3e/lb/lb_LU/marylux/medium/lb_LU-marylux-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a71e68ee0ba811eb9dccd018bcc7c824aaf3ac3e/lb/lb_LU/marylux/medium/lb_LU-marylux-medium.onnx.json",
+    "model_sha256": "ba78fbb64da6a61ceb3fc74343e05a0968508a8bee54ec42d61b7be767caa07c",
+    "model_config_sha256": "450afd2a8965cdb71896315fb70ddcfb20701cd73653f9b7fadb1764e38fa29e",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a71e68ee0ba811eb9dccd018bcc7c824aaf3ac3e/lb/lb_LU/marylux/medium/MODEL_CARD",
+    "model_card_sha256": "7b0f59134c12e8a2b78f487c95df2a7f59fa7e425730981155e245dddedafbcf",
+    "model_revision": "piper-a71e68ee0ba811eb9dccd018bcc7c824aaf3ac3e-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "Piper identifies the MaryLux source recordings from marytts/marylux-data as CC BY-NC-SA 4.0: attribution, noncommercial and share-alike conditions remain; https://github.com/marytts/marylux-data . The corpus credits Judith Manzoni, recorded in 2014 at Saarland University. Piper separately identifies the Hi-Fi TTS reader 92 (Cori Samuel) base, published as CC BY 4.0. Base terms do not override recording terms or establish the derived-weight license. These are published Piper/source notices, not independent training-subset, derived-weight, commercial or broader rights clearance or a new licence grant from Sonata. User-initiated direct official Piper download only; Sonata does not host or bundle the weights. Preserve the pinned MODEL_CARD and applicable source/base attribution. https://huggingface.co/rhasspy/piper-voices/blob/a71e68ee0ba811eb9dccd018bcc7c824aaf3ac3e/lb/lb_LU/marylux/medium/MODEL_CARD",
+    "catalog_metadata": {
+      "key": "lb_LU-marylux-medium",
+      "name": "marylux",
+      "language": {
+        "code": "lb_LU",
+        "family": "lb",
+        "region": "LU",
+        "name_native": "Lëtzebuergesch",
+        "name_english": "Luxembourgish",
+        "country_english": "Luxembourg"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "lb/lb_LU/marylux/medium/lb_LU-marylux-medium.onnx": {
+          "size_bytes": 63221984,
+          "md5_digest": "d2e1e2b3738bd2cbf478492d9eddfc00"
+        },
+        "lb/lb_LU/marylux/medium/lb_LU-marylux-medium.onnx.json": {
+          "size_bytes": 6314,
+          "md5_digest": "6a169d29763d885bf9e54fa742246bce"
+        },
+        "lb/lb_LU/marylux/medium/MODEL_CARD": {
+          "size_bytes": 507,
+          "md5_digest": "4923cfcc593a7c03bc2a27cae63ec6f1"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "en_US-l2arctic-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US/l2arctic/medium/en_US-l2arctic-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US/l2arctic/medium/en_US-l2arctic-medium.onnx.json",
+    "model_sha256": "b4151211fd27529fd433618f907c84a63cb22694dc3512b1b8f50a1205dc1bd3",
+    "model_config_sha256": "b2be56151b1a3c6252436a92479a579432d78f85561e04df7d9d91540f6dd2c6",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/en/en_US/l2arctic/medium/MODEL_CARD",
+    "model_card_sha256": "78a0d066cb0756a6269511f8584a3e3d1b6154f90d8112dfb8d691a425c4d68d",
+    "model_revision": "piper-787e2bde51f316fdd6727dbe37b765f37c766413-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "Piper publishes L2-ARCTIC recordings (Zhao et al., 2018, Texas A&M) as CC BY-NC 4.0; attribution and noncommercial restrictions retained. Hi-Fi TTS reader 92 (Cori Samuel) base is separately CC BY 4.0. Published upstream notices, not independent recording/training-subset/derived-weight or commercial clearance. User-initiated direct download from official Piper host only; Sonata does not host, bundle or relicense the weights. Twenty-four non-native English accents; automated content checks are not native-speaker quality approval.",
+    "catalog_metadata": {
+      "key": "en_US-l2arctic-medium",
+      "name": "l2arctic",
+      "language": {
+        "code": "en_US",
+        "family": "en",
+        "region": "US",
+        "name_native": "English",
+        "name_english": "English",
+        "country_english": "United States"
+      },
+      "quality": "medium",
+      "num_speakers": 24,
+      "speaker_id_map": {
+        "TXHC": 0,
+        "THV": 1,
+        "SVBI": 2,
+        "ZHAA": 3,
+        "PNV": 4,
+        "TLV": 5,
+        "ERMS": 6,
+        "MBMPS": 7,
+        "HQTV": 8,
+        "TNI": 9,
+        "ASI": 10,
+        "HJK": 11,
+        "LXC": 12,
+        "NCC": 13,
+        "YKWK": 14,
+        "YDCK": 15,
+        "HKK": 16,
+        "NJS": 17,
+        "YBAA": 18,
+        "RRBI": 19,
+        "BWC": 20,
+        "ABA": 21,
+        "EBVS": 22,
+        "SKA": 23
+      },
+      "files": {
+        "en/en_US/l2arctic/medium/en_US-l2arctic-medium.onnx": {
+          "size_bytes": 76798899,
+          "md5_digest": "e8c3014db60614418d3e4443b8eeb20c"
+        },
+        "en/en_US/l2arctic/medium/en_US-l2arctic-medium.onnx.json": {
+          "size_bytes": 6715,
+          "md5_digest": "96f05aa8049a75b533e8a7a0d816451b"
+        },
+        "en/en_US/l2arctic/medium/MODEL_CARD": {
+          "size_bytes": 542,
+          "md5_digest": "6264dce5d3fb7f45544b5723907dc297"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "de_DE-thorsten_emotional-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/de/de_DE/thorsten_emotional/medium/de_DE-thorsten_emotional-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/de/de_DE/thorsten_emotional/medium/de_DE-thorsten_emotional-medium.onnx.json",
+    "model_sha256": "ac8452dff937ed5f796618f1752f808c725af386962248ad1f15413a4ffb09fc",
+    "model_config_sha256": "2f5517a5f92c5b6493851a75179cab8ecd3dd8b20e691a4f7fddfe7299fff9ac",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/de/de_DE/thorsten_emotional/medium/MODEL_CARD",
+    "model_card_sha256": "61fbc5911a67bafec41547f3bb17e3173ad17cc194f426b8f6f0b98e74830dbb",
+    "model_revision": "piper-787e2bde51f316fdd6727dbe37b765f37c766413-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "Piper publishes Thorsten Voice recordings as CC0, from thorstenMueller/Thorsten-Voice. Retrained from German Thorsten Medium, itself from the separate CC0 Flemish RDH base. Published upstream notices, not independent recording/training-subset/derived-weight or commercial clearance. User-initiated direct download from official Piper host only; Sonata does not host, bundle or relicense the weights. Emotion and pronunciation quality are not native-speaker approved by isolated automated checks.",
+    "catalog_metadata": {
+      "key": "de_DE-thorsten_emotional-medium",
+      "name": "thorsten_emotional",
+      "language": {
+        "code": "de_DE",
+        "family": "de",
+        "region": "DE",
+        "name_native": "Deutsch",
+        "name_english": "German",
+        "country_english": "Germany"
+      },
+      "quality": "medium",
+      "num_speakers": 8,
+      "speaker_id_map": {
+        "amused": 0,
+        "angry": 1,
+        "disgusted": 2,
+        "drunk": 3,
+        "neutral": 4,
+        "sleepy": 5,
+        "surprised": 6,
+        "whisper": 7
+      },
+      "files": {
+        "de/de_DE/thorsten_emotional/medium/de_DE-thorsten_emotional-medium.onnx": {
+          "size_bytes": 76766131,
+          "md5_digest": "267acacfbc673ee892dd7b0394d1b036"
+        },
+        "de/de_DE/thorsten_emotional/medium/de_DE-thorsten_emotional-medium.onnx.json": {
+          "size_bytes": 6471,
+          "md5_digest": "cf809e0a5a39ff0fa07ad950e3838d55"
+        },
+        "de/de_DE/thorsten_emotional/medium/MODEL_CARD": {
+          "size_bytes": 545,
+          "md5_digest": "2b3773730b0e75fcee7daff4d521a27c"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "id_ID-news_tts-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json",
+    "model_sha256": "8c57c071ceef15308b56d7a6860b096d4c85d18195ad62fb118bfa7e7e48163f",
+    "model_config_sha256": "aaf5db003f2cfcd478340b52abe7cdea2f68dbdfe503c677f03470fa4f90b8fd",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/787e2bde51f316fdd6727dbe37b765f37c766413/id/id_ID/news_tts/medium/MODEL_CARD",
+    "model_card_sha256": "3080c84f63ad287a796688c6e878e42868ae3eacb7731200be5b5a7bc9698fda",
+    "model_revision": "piper-787e2bde51f316fdd6727dbe37b765f37c766413-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "Piper publishes Indonesian news_tts recordings by S. Sakti (data_indsp_news_tts) as CC BY-NC-SA 4.0; attribution, noncommercial and share-alike restrictions retained. Hi-Fi TTS reader 92 (Cori Samuel) base is separately CC BY 4.0. Published upstream notices, not independent recording/training-subset/derived-weight or commercial clearance. User-initiated direct download from official Piper host only; Sonata does not host, bundle or relicense the weights. First model use may be slower than subsequent requests; automated content checks are not native-pronunciation approval.",
+    "catalog_metadata": {
+      "key": "id_ID-news_tts-medium",
+      "name": "news_tts",
+      "language": {
+        "code": "id_ID",
+        "family": "id",
+        "region": "ID",
+        "name_native": "Bahasa Indonesia",
+        "name_english": "Indonesian",
+        "country_english": "Indonesia"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx": {
+          "size_bytes": 63221984,
+          "md5_digest": "119c9f6b4169a858a9777b1db9ab880f"
+        },
+        "id/id_ID/news_tts/medium/id_ID-news_tts-medium.onnx.json": {
+          "size_bytes": 6141,
+          "md5_digest": "11024b46b18877e77e8b742f98834ea4"
+        },
+        "id/id_ID/news_tts/medium/MODEL_CARD": {
+          "size_bytes": 513,
+          "md5_digest": "436e412f4f6eadce597dbc7c02a819a4"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "tr_TR-dfki-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/ab3b3128e347f21f587920e653f7f5c456e1cd2f/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/ab3b3128e347f21f587920e653f7f5c456e1cd2f/tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx.json",
+    "model_sha256": "2a1eeca0c95bbd0b941544c78f2e70403c12498f6f19a6b61c3f95aa2fed8e25",
+    "model_config_sha256": "78a1d043af1f005527a76cccdde27bd628264db66069f179631288cfc7c92094",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5e5cbfd83ff2692b1220d72e3effc4a4a62c6dd7/tr/tr_TR/dfki/medium/MODEL_CARD",
+    "model_card_sha256": "321ac55446e2d823feb9c12a5f74485db2aa491ccb18cb9aea69588214f6e19b",
+    "model_revision": "piper-ab3b3128e347f21f587920e653f7f5c456e1cd2f-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "Piper identifies the Turkish DFKI source recordings as CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/, from https://github.com/marytts/dfki-ot-data/ : attribution, noncommercial and share-alike conditions remain. Piper separately identifies the RDH nl_BE Flemish base as CC0; the base terms do not override the recording terms or establish a weights licence. These are published Piper source/training notices, not independent derived-weight, commercial or broader rights clearance or a new licence grant from Sonata. User-initiated direct official Piper download only; Sonata does not host or bundle these weights. Preserve the pinned MODEL_CARD and applicable source/base notices. https://huggingface.co/rhasspy/piper-voices/blob/5e5cbfd83ff2692b1220d72e3effc4a4a62c6dd7/tr/tr_TR/dfki/medium/MODEL_CARD",
+    "catalog_metadata": {
+      "key": "tr_TR-dfki-medium",
+      "name": "dfki",
+      "language": {
+        "code": "tr_TR",
+        "family": "tr",
+        "region": "TR",
+        "name_native": "Türkçe",
+        "name_english": "Turkish",
+        "country_english": "Turkey"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx": {
+          "size_bytes": 63221984,
+          "md5_digest": "fb614e65cc49fb2041bb2896f6fb0f25"
+        },
+        "tr/tr_TR/dfki/medium/tr_TR-dfki-medium.onnx.json": {
+          "size_bytes": 6240,
+          "md5_digest": "d360e44e880c2260a36908545777860c"
+        },
+        "tr/tr_TR/dfki/medium/MODEL_CARD": {
+          "size_bytes": 642,
+          "md5_digest": "c64a8ec1c5e151e19a6eb2bbda783522"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "ru_RU-ruslan-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/3aa81dc90fa03bbac332095ba85e1f705d495d13/ru/ru_RU/ruslan/medium/ru_RU-ruslan-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/3aa81dc90fa03bbac332095ba85e1f705d495d13/ru/ru_RU/ruslan/medium/ru_RU-ruslan-medium.onnx.json",
+    "model_sha256": "0e1ca670683224328d07a6b28d45295dd00de18f50d4b94b62882b8e39681ffa",
+    "model_config_sha256": "430d08ebafe33b6d187a7d7918517b9ab410534230d426db94452b32ebb13de1",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/3aa81dc90fa03bbac332095ba85e1f705d495d13/ru/ru_RU/ruslan/medium/MODEL_CARD",
+    "model_card_sha256": "89974ab2c21cee79727d1a032877f205c42e814ea2250fe0b503c8a3998e4227",
+    "model_revision": "piper-3aa81dc90fa03bbac332095ba85e1f705d495d13-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated direct upstream download only; Sonata does not host or bundle these model weights. Piper identifies the RUSLAN recording corpus as CC BY-NC-SA 4.0: attribution, noncommercial and share-alike conditions remain; https://ruslan-corpus.github.io/ . RUSLAN authors: Lenar Gabdrakhmanov, Rustem Garaev and Evgenii Razinkov. Fine-tuned from nl_BE-rdh-medium, one Flemish speaker, RDH base separately CC0; https://github.com/r-dh/dutch-vl-tts . Base terms do not override the recording terms or establish the derived-weight license. Preserve exact model card and source/base attribution. These are Piper's published notices, not independent training-subset, derived-weight or commercial license clearance or a new grant from Sonata. https://huggingface.co/rhasspy/piper-voices/blob/3aa81dc90fa03bbac332095ba85e1f705d495d13/ru/ru_RU/ruslan/medium/MODEL_CARD",
+    "catalog_metadata": {
+      "key": "ru_RU-ruslan-medium",
+      "name": "ruslan",
+      "language": {"code": "ru_RU", "family": "ru", "region": "RU", "name_native": "Русский", "name_english": "Russian", "country_english": "Russia"},
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "ru/ru_RU/ruslan/medium/ru_RU-ruslan-medium.onnx": {"size_bytes": 63221984, "md5_digest": "6dc14778060ebe7ffb56e7270fb05e53"},
+        "ru/ru_RU/ruslan/medium/ru_RU-ruslan-medium.onnx.json": {"size_bytes": 6216, "md5_digest": "4cfcf3869c529cc61161b70bf9a8dea4"},
+        "ru/ru_RU/ruslan/medium/MODEL_CARD": {"size_bytes": 455, "md5_digest": "3728440347b1af7edb81d147eedd105a"}
+      },
+      "aliases": []
+    }
+  },
+  "pl_PL-mc_speech-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/pl/pl_PL/mc_speech/medium/pl_PL-mc_speech-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/pl/pl_PL/mc_speech/medium/pl_PL-mc_speech-medium.onnx.json",
+    "model_sha256": "4c926111b26753c1b0804bebc239ab490e9d5a16d1b1f5b6aed291cd884e370a",
+    "model_config_sha256": "1271c137539ca544acb94d66cea23430b54be8011ce3fba41cff5c8dbed82a16",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/pl/pl_PL/mc_speech/medium/MODEL_CARD",
+    "model_card_sha256": "5bbf1e3e7ece56293a294bfbd5a36b84f7515f153eb20ce8ef97c31cf6e420b5",
+    "model_revision": "piper-a6a610ca99eea18a5730d7db5b46ad129b80d5ac-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated direct upstream download only; Sonata does not host or bundle these model weights. Piper MC Speech Medium model card identifies The MC Speech Dataset as CC0, https://www.kaggle.com/datasets/czyzi0/the-mc-speech-dataset . Preserve requested source attribution: Mateusz Czyżnikiewicz (2022), Warsaw University of Technology, Analiza porównawcza korpusów nagrań mowy dla celów syntezy mowy w języku polskim, DOI 10.13140/RG.2.2.26293.24800. Fine-tuned from nl_BE-rdh-medium, RDH base separately CC0; base terms do not establish the retraining corpus or derived-weight terms. Preserve exact model card and source/base notices; published terms are reported, not independent training-subset, derived-weight or blanket commercial license clearance or a new grant from Sonata. https://huggingface.co/rhasspy/piper-voices/blob/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/pl/pl_PL/mc_speech/medium/MODEL_CARD",
+    "catalog_metadata": {
+      "key": "pl_PL-mc_speech-medium",
+      "name": "mc_speech",
+      "language": {"code": "pl_PL", "family": "pl", "region": "PL", "name_native": "Polski", "name_english": "Polish", "country_english": "Poland"},
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "pl/pl_PL/mc_speech/medium/pl_PL-mc_speech-medium.onnx": {"size_bytes": 63221984, "md5_digest": "7d58732526efb16ee7cc5010c39f6b9d"},
+        "pl/pl_PL/mc_speech/medium/pl_PL-mc_speech-medium.onnx.json": {"size_bytes": 6205, "md5_digest": "032e61c354d782253596c684a40187a2"},
+        "pl/pl_PL/mc_speech/medium/MODEL_CARD": {"size_bytes": 438, "md5_digest": "fb025faf3d1f1a017b65ad3a84054ae2"}
+      },
+      "aliases": []
+    }
+  },
+  "en_GB-semaine-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/en/en_GB/semaine/medium/en_GB-semaine-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/en/en_GB/semaine/medium/en_GB-semaine-medium.onnx.json",
+    "model_sha256": "6d6f6fe18d06a0901a1a06f870166ea322632b488e220704c252187f308a2f47",
+    "model_config_sha256": "6296f11f928589c466150c76c94f05ee14ffcfddf151d23571d049f8014d7b48",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/en/en_GB/semaine/medium/MODEL_CARD",
+    "model_card_sha256": "7cdb0ed41bf2d53ca9eabd29e95e15346105eece0f4b8b7adddc48127f5da461",
+    "model_revision": "piper-a6a610ca99eea18a5730d7db5b46ad129b80d5ac-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated direct upstream download only; Sonata does not host or bundle these model weights. Piper Semaine Medium model card identifies the DFKI SEMAINE recordings as CC BY-NC-SA 4.0: attribution, noncommercial and share-alike conditions remain applicable; https://github.com/marytts/dfki-semaine-data/blob/cbeb97b9bb0deecf4355220fcfba280a7b30983a/LICENSE.md . Fine-tuned from hifi_tts_92, Hi-Fi TTS reader 92 Cori Samuel; NVIDIA Corporation, Bakhturina, Lavrukhin, Ginsburg and Zhang (2021), CC BY 4.0, https://openslr.org/109/ . The base terms do not override the recording terms. Preserve exact model card and source/base attribution; published notices are reported, not independent derived-weight or commercial license clearance or a new grant from Sonata. https://huggingface.co/rhasspy/piper-voices/blob/a6a610ca99eea18a5730d7db5b46ad129b80d5ac/en/en_GB/semaine/medium/MODEL_CARD",
+    "catalog_metadata": {
+      "key": "en_GB-semaine-medium",
+      "name": "semaine",
+      "language": {"code": "en_GB", "family": "en", "region": "GB", "name_native": "English", "name_english": "English", "country_english": "Great Britain"},
+      "quality": "medium",
+      "num_speakers": 4,
+      "speaker_id_map": {"prudence": 0, "spike": 1, "obadiah": 2, "poppy": 3},
+      "files": {
+        "en/en_GB/semaine/medium/en_GB-semaine-medium.onnx": {"size_bytes": 76757937, "md5_digest": "b6a30fee16689731337fb1f6f0c3534b"},
+        "en/en_GB/semaine/medium/en_GB-semaine-medium.onnx.json": {"size_bytes": 6407, "md5_digest": "e02cfda1ee21125814da53fa2d05efa5"},
+        "en/en_GB/semaine/medium/MODEL_CARD": {"size_bytes": 509, "md5_digest": "32e181701afabc254f4db645d8562395"}
+      },
+      "aliases": []
+    }
+  },
+  "uk_UA-lada-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx.json",
+    "model_sha256": "12a880820fa1088643a46c8d483624ca7df7bdca945c3496f5f9fa4386c75317",
+    "model_config_sha256": "75fd595669f0777880f9a0d9d6548151ffe827e799fb67a069ce50af90a1993a",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/uk/uk_UA/lada/medium/MODEL_CARD",
+    "model_card_sha256": "62a27a3c622e5108f7c8da5d6a73046d16ba162ebcfd4a33bc9848d7a0a499bc",
+    "model_revision": "piper-a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated upstream download only; Sonata does not host or bundle these model weights. Piper Lada Medium model card: Ukrainian speech-uk/opentts-lada corpus, Apache 2.0, https://huggingface.co/datasets/speech-uk/opentts-lada ; original dataset/attribution egorsmkv/ukrainian-tts-datasets/lada, https://github.com/egorsmkv/ukrainian-tts-datasets/tree/main/lada . Fine-tuned from hifi_tts_92, Hi-Fi TTS reader 92 Cori Samuel, CC BY 4.0, https://openslr.org/109/ . Preserve exact model card, corpus/base attribution and notices; not a new rights grant from Sonata. https://huggingface.co/rhasspy/piper-voices/blob/a2a2ad2739cb8a08e4fca97d6d08cd635d8333b7/uk/uk_UA/lada/medium/MODEL_CARD",
+    "catalog_metadata": {
+      "key": "uk_UA-lada-medium",
+      "name": "lada",
+      "language": {"code": "uk_UA", "family": "uk", "region": "UA", "name_native": "украї́нська мо́ва", "name_english": "Ukrainian", "country_english": "Ukraine"},
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx": {"size_bytes": 63221984, "md5_digest": "749a5da333d48b7336a77808e1628e6c"},
+        "uk/uk_UA/lada/medium/uk_UA-lada-medium.onnx.json": {"size_bytes": 6159, "md5_digest": "0cd87beb6238d2ba40b7c763a32f079d"},
+        "uk/uk_UA/lada/medium/MODEL_CARD": {"size_bytes": 661, "md5_digest": "5170f5e381bd81fb2b08ff54a6ab53b3"}
+      },
+      "aliases": []
+    }
+  },
+  "en_GB-alan-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/4564f994a916fb1ff316c1024ecabd80283247ab/en/en_GB/alan/medium/en_GB-alan-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/4564f994a916fb1ff316c1024ecabd80283247ab/en/en_GB/alan/medium/en_GB-alan-medium.onnx.json",
+    "model_sha256": "149984ff0aedb53d9d5a0051f5ce5d0532bca5237d7a8f16ec624d4d98904dd1",
+    "model_config_sha256": "7031e69a78c5341023de991664157704abc5c2e1e8068cdf0e91c7338fcfe685",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/en/en_GB/alan/medium/MODEL_CARD",
+    "model_card_sha256": "ad2fe3b0a3de14084a6704e2ec4649b4d237ffae288935deed405685b25f1228",
+    "model_revision": "piper-4564f994a916fb1ff316c1024ecabd80283247ab-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated direct upstream download only; Sonata does not host or bundle these model weights. Piper states in MODEL_CARD that the source recordings from MycroftAI/mimic3-voices voices/en_UK/apope_low are All Rights Reserved and not licensed for commercial use. This recording-notice update is not a change to the model weights license. Source-specific LICENSE notice: Copyright 2022 Mycroft AI; All Rights Reserved; https://github.com/MycroftAI/mimic3-voices/blob/b239a9084e21fbaa7ac78ea6e31f5de1c31c8f42/voices/en_UK/apope_low/LICENSE . The source repository root CC BY-SA 4.0 notice is separate and does not resolve that source-specific notice. Retrained from nl_BE-rdh-medium base, CC0; base terms do not license the retraining recordings. Preserve the pinned model card and source/base attribution; published terms are reported, not independent license clearance or a new grant from Sonata. https://huggingface.co/rhasspy/piper-voices/blob/670c4b326e8dfbdbbe6c14a9c5f56d4bb93dcd05/en/en_GB/alan/medium/MODEL_CARD",
+    "catalog_metadata": {
+      "key": "en_GB-alan-medium",
+      "name": "alan",
+      "language": {"code": "en_GB", "family": "en", "region": "GB", "name_native": "English", "name_english": "English", "country_english": "Great Britain"},
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "en/en_GB/alan/medium/en_GB-alan-medium.onnx": {"size_bytes": 63221984, "md5_digest": "496b1d420e2623d0bc0649cfdca23650"},
+        "en/en_GB/alan/medium/en_GB-alan-medium.onnx.json": {"size_bytes": 6251, "md5_digest": "7904db70c161a437d9a7182708bf864a"},
+        "en/en_GB/alan/medium/MODEL_CARD": {"size_bytes": 591, "md5_digest": "0a98fd516217dcb3d414a6d7ce2dbbc6"}
+      },
+      "aliases": []
+    }
+  },
+  "af_ZA-google-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/af/af_ZA/google/medium/af_ZA-google-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/af/af_ZA/google/medium/af_ZA-google-medium.onnx.json",
+    "model_sha256": "ba17e4a57f2f4a9da5947bc0066c461d2684a36d4085faf63c434ae8ce8ff795",
+    "model_config_sha256": "afa86761f3c6738bea27e20fa8174df0ce1f021b5a8d3504d9358880b1f53155",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/af/af_ZA/google/medium/MODEL_CARD",
+    "model_card_sha256": "a9823fd99c1326b821e94fe4e0c50e4de3b631e5f07bc5550eee5193cbea492e",
+    "model_revision": "piper-613b6e5ad36ddca4e70e171957291483dc244d9f-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated upstream download only; Sonata does not host or bundle these model weights. Afrikaans Google/NorthWestUniversity corpus SLR32,Copyright2017Google,CC BY-SA4.0,https://openslr.org/32/;vanNiekerk et al.2017 Rapid development of TTS corpora for four South African languages. Base Hi-Fi TTS/NVIDIA reader92CoriSamuel,CC BY4.0,https://openslr.org/109/,Bakhturina et al.2021. English training lines filtered according to publisher. Preserve exact card and source/base attribution;not a new rights grant from Sonata.",
+    "catalog_metadata": {
+      "key": "af_ZA-google-medium",
+      "name": "google",
+      "language": {"code": "af_ZA", "family": "af", "region": "ZA", "name_native": "Afrikaans", "name_english": "Afrikaans", "country_english": "South Africa"},
+      "quality": "medium",
+      "num_speakers": 9,
+      "speaker_id_map": {"afr_7214": 0, "afr_8148": 1, "afr_7130": 2, "afr_1919": 3, "afr_8963": 4, "afr_2418": 5, "afr_6590": 6, "afr_8924": 7, "afr_0184": 8},
+      "files": {
+        "af/af_ZA/google/medium/af_ZA-google-medium.onnx": {"size_bytes": 76768179, "md5_digest": "d2dd59884ce2469bbcd0c218170ec4dc"},
+        "af/af_ZA/google/medium/af_ZA-google-medium.onnx.json": {"size_bytes": 6605, "md5_digest": "c3643afe0a15ae006569e2d482629f9c"},
+        "af/af_ZA/google/medium/MODEL_CARD": {"size_bytes": 566, "md5_digest": "1244386d01403d121b3bc5d24fea06ac"}
+      },
+      "aliases": []
+    }
+  },
+  "si_LK-google-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/si/si_LK/google/medium/si_LK-google-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/si/si_LK/google/medium/si_LK-google-medium.onnx.json",
+    "model_sha256": "dc957b3851683c0f036490bf4cd5e951faa7bc6cf207a539dd9f54427abdd530",
+    "model_config_sha256": "6f058dca09261ad6619b2724c322c5a5f3aa8f9182e8f7ce0e436baabbfdc33c",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/7d1912925c997866f80a3948d2122926c87a6058/si/si_LK/google/medium/MODEL_CARD",
+    "model_card_sha256": "a7700ef76e198797b95826600b213e0d84bc9aed3847a6fb23e03a3ed627c40d",
+    "model_revision": "piper-7d1912925c997866f80a3948d2122926c87a6058-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated upstream download only; Sonata does not host or bundle these model weights. Sinhala Google corpus OpenSLR30, CC BY-SA4.0, https://openslr.org/30/ . Base Hi-Fi TTS/NVIDIA reader92 Cori Samuel, CC BY4.0, https://openslr.org/109/; Bakhturina, Lavrukhin, Ginsburg and Zhang, Interspeech2021. Preserve exact MODEL_CARD and source/base attribution; not a new rights grant from Sonata.",
+    "catalog_metadata": {
+      "key": "si_LK-google-medium",
+      "name": "google",
+      "language": {"code": "si_LK", "family": "si", "region": "LK", "name_native": "සිංහල", "name_english": "Sinhala", "country_english": "Sri Lanka"},
+      "quality": "medium",
+      "num_speakers": 11,
+      "speaker_id_map": {"sin_6314": 0, "sin_5681": 1, "sin_2282": 2, "sin_2241": 3, "sin_4191": 4, "sin_7183": 5, "sin_6897": 6, "sin_9228": 7, "sin_3531": 8, "sin_3688": 9, "sin_4499": 10},
+      "aliases": []
+    }
+  },
+  "fr_FR-upmc-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/03b8afc6a42ab34599a268d00c874e0024f4345c/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/03b8afc6a42ab34599a268d00c874e0024f4345c/fr/fr_FR/upmc/medium/fr_FR-upmc-medium.onnx.json",
+    "model_sha256": "5fb1f33170653efe62f5d209d7c89743c5402e24e6010cb0b66cd39ec836e315",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/03b8afc6a42ab34599a268d00c874e0024f4345c/fr/fr_FR/upmc/medium/MODEL_CARD",
+    "model_card_sha256": "a2bfe31ce1df02777c4e9e7c29f2cb212ad23f6f7cfd582e39e5b486c499b055",
+    "model_config_sha256": "ee6df9a4ee72b042c0f8dc666bf3045c8a0c126c71b7bc5e45d2c61bcbdf8954",
+    "model_revision": "piper-03b8afc6a42ab34599a268d00c874e0024f4345c-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated upstream download only; Sonata does not host or bundle these model weights. UPMC Jessica and Pierre recording datasets: CC BY-SA 4.0; https://github.com/marytts/upmc-jessica-data and https://github.com/marytts/upmc-pierre-data . Retrained from Hi-Fi TTS reader 92, Cori Samuel; NVIDIA Hi-Fi Multi-Speaker English TTS Dataset, CC BY 4.0, https://www.openslr.org/109/; Bakhturina, Lavrukhin, Ginsburg and Zhang, Interspeech 2021, https://arxiv.org/abs/2104.01497 . Preserve the exact upstream MODEL_CARD and attribution/share-alike notices. Publisher recording and training-lineage notices, not a separate blanket licence grant from Sonata.",
+    "catalog_metadata": {
+      "key": "fr_FR-upmc-medium",
+      "name": "upmc",
+      "language": {"code": "fr_FR", "family": "fr", "region": "FR", "name_native": "Français", "name_english": "French", "country_english": "France"},
+      "quality": "medium",
+      "num_speakers": 2,
+      "speaker_id_map": {"jessica": 0, "pierre": 1},
+      "aliases": []
+    }
+  },
+  "gu_IN-google-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/gu/gu_IN/google/medium/gu_IN-google-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/gu/gu_IN/google/medium/gu_IN-google-medium.onnx.json",
+    "model_sha256": "3286099de6e8850145f4a0fc8e4b294b7f3120af77e756e4fa71b4329bbb04d7",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/gu/gu_IN/google/medium/MODEL_CARD",
+    "model_card_sha256": "4ca041ef4ccf53452012617144709dc384b256dfe0a9629efd724d76466ce271",
+    "model_config_sha256": "056138f67848530afde5aa781c5a8df655574a1d86710b380cfe62f81ebd3de2",
+    "model_revision": "piper-613b6e5ad36ddca4e70e171957291483dc244d9f-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated upstream download only; Sonata does not host or bundle these model weights. Gujarati Google corpus SLR78,Copyright2018/2019Google,CC BY-SA4.0,https://openslr.org/78/;He et al.2020 Open-source Multi-speaker Speech Corpora. Base Hi-Fi TTS/NVIDIA reader92CoriSamuel,CC BY4.0,https://openslr.org/109/,Bakhturina et al.2021. Preserve exact publisher MODEL_CARD and source/base attribution;not a new rights grant from Sonata.",
+    "catalog_metadata": {
+      "key": "gu_IN-google-medium",
+      "name": "google",
+      "language": {
+        "code": "gu_IN",
+        "family": "gu",
+        "region": "IN",
+        "name_native": "ગુજરાતી",
+        "name_english": "Gujarati",
+        "country_english": "India"
+      },
+      "quality": "medium",
+      "num_speakers": 35,
+      "speaker_id_map": {
+        "guf_03209": 0,
+        "guf_01414": 1,
+        "guf_04693": 2,
+        "guf_02898": 3,
+        "guf_02595": 4,
+        "guf_05004": 5,
+        "guf_09152": 6,
+        "guf_06488": 7,
+        "guf_06185": 8,
+        "guf_06536": 9,
+        "guf_04741": 10,
+        "guf_01063": 11,
+        "guf_04653": 12,
+        "guf_02858": 13,
+        "guf_05044": 14,
+        "guf_01906": 15,
+        "guf_06839": 16,
+        "guf_04390": 17,
+        "gum_06799": 18,
+        "gum_08758": 19,
+        "gum_09061": 20,
+        "gum_02348": 21,
+        "gum_07046": 22,
+        "gum_00856": 23,
+        "gum_07349": 24,
+        "gum_00553": 25,
+        "gum_05251": 26,
+        "gum_09192": 27,
+        "gum_06612": 28,
+        "gum_00987": 29,
+        "gum_00505": 30,
+        "gum_08710": 31,
+        "gum_01366": 32,
+        "gum_08407": 33,
+        "gum_08841": 34
+      },
+      "files": {
+        "gu/gu_IN/google/medium/gu_IN-google-medium.onnx": {
+          "size_bytes": 76821427,
+          "md5_digest": "6a0a88ed0737c81ed67f9840521d0dbc"
+        },
+        "gu/gu_IN/google/medium/gu_IN-google-medium.onnx.json": {
+          "size_bytes": 7060,
+          "md5_digest": "c44a42700f8f3504651a01e930d6fbda"
+        },
+        "gu/gu_IN/google/medium/MODEL_CARD": {
+          "size_bytes": 472,
+          "md5_digest": "814e6b33b04e0319de691b2b66eeb206"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "kn_IN-google-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/kn/kn_IN/google/medium/kn_IN-google-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/kn/kn_IN/google/medium/kn_IN-google-medium.onnx.json",
+    "model_sha256": "f64afb21c0545537f03606f86ea9870235184da53947b4f7c3d4286fb5a9a7b3",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/kn/kn_IN/google/medium/MODEL_CARD",
+    "model_card_sha256": "4e43a5f43a8a21713ce0756520864bc7dcca088b480c2ba7d87751db02e7c666",
+    "model_config_sha256": "f9f94a32811703e658f19fa0d7cfa3a11301be6d145922fcecc0427b38bfc7b4",
+    "model_revision": "piper-613b6e5ad36ddca4e70e171957291483dc244d9f-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated upstream download only; Sonata does not host or bundle these model weights. Kannada Google corpus SLR79,Copyright2018/2019Google,CC BY-SA4.0,https://openslr.org/79/;He et al.2020 Open-source Multi-speaker Speech Corpora. Base Hi-Fi TTS/NVIDIA reader92CoriSamuel,CC BY4.0,https://openslr.org/109/,Bakhturina et al.2021. Preserve exact publisher MODEL_CARD and source/base attribution;not a new rights grant from Sonata.",
+    "catalog_metadata": {
+      "key": "kn_IN-google-medium",
+      "name": "google",
+      "language": {
+        "code": "kn_IN",
+        "family": "kn",
+        "region": "IN",
+        "name_native": "ಕನ್ನಡ",
+        "name_english": "Kannada",
+        "country_english": "India"
+      },
+      "quality": "medium",
+      "num_speakers": 45,
+      "speaker_id_map": {
+        "knf_09696": 0,
+        "knf_00254": 1,
+        "knf_01493": 2,
+        "knf_03755": 3,
+        "knf_00557": 4,
+        "knf_05550": 5,
+        "knf_02049": 6,
+        "knf_06123": 7,
+        "knf_03271": 8,
+        "knf_02173": 9,
+        "knf_05820": 10,
+        "knf_07901": 11,
+        "knf_03574": 12,
+        "knf_09123": 13,
+        "knf_01779": 14,
+        "knf_03467": 15,
+        "knf_00001": 16,
+        "knf_01796": 17,
+        "knf_08476": 18,
+        "knf_07598": 19,
+        "knm_02894": 20,
+        "knm_04689": 21,
+        "knm_00574": 22,
+        "knm_00271": 23,
+        "knm_07524": 24,
+        "knm_01114": 25,
+        "knm_00417": 26,
+        "knm_00180": 27,
+        "knm_05066": 28,
+        "knm_08025": 29,
+        "knm_09140": 30,
+        "knm_02533": 31,
+        "knm_02352": 32,
+        "knm_00378": 33,
+        "knm_02910": 34,
+        "knm_07221": 35,
+        "knm_05927": 36,
+        "knm_03197": 37,
+        "knm_09877": 38,
+        "knm_04526": 39,
+        "knm_06230": 40,
+        "knm_04992": 41,
+        "knm_04705": 42,
+        "knm_07918": 43,
+        "knm_00811": 44
+      },
+      "files": {
+        "kn/kn_IN/google/medium/kn_IN-google-medium.onnx": {
+          "size_bytes": 76841907,
+          "md5_digest": "bbb50f892c179765a614760c4816704a"
+        },
+        "kn/kn_IN/google/medium/kn_IN-google-medium.onnx.json": {
+          "size_bytes": 7148,
+          "md5_digest": "6474e018f9f6df6f6022ec226edbd16b"
+        },
+        "kn/kn_IN/google/medium/MODEL_CARD": {
+          "size_bytes": 471,
+          "md5_digest": "b1a35812368b5d4b7e5ccee16d682e18"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "ta_IN-google-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/ta/ta_IN/google/medium/ta_IN-google-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/ta/ta_IN/google/medium/ta_IN-google-medium.onnx.json",
+    "model_sha256": "1a2c7e0e2aa79dc5992dd4c09a49e780d6604faa71b9e2219d0ea863c760f523",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/ta/ta_IN/google/medium/MODEL_CARD",
+    "model_card_sha256": "f6a283093fc81136a968be781361079c4352af6e98629bac4d27825872b233ab",
+    "model_config_sha256": "f6eea46edf7d9b055b4630baa0f6b1ad86c09d858a981815780c61f906404846",
+    "model_revision": "piper-613b6e5ad36ddca4e70e171957291483dc244d9f-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated upstream download only; Sonata does not host or bundle these model weights. Tamil Google corpus SLR65,Copyright2018/2019Google,CC BY-SA4.0,https://openslr.org/65/;He et al.2020 Open-source Multi-speaker Speech Corpora. Base Hi-Fi TTS/NVIDIA reader92CoriSamuel,CC BY4.0,https://openslr.org/109/,Bakhturina et al.2021. Preserve exact publisher MODEL_CARD and source/base attribution;not a new rights grant from Sonata.",
+    "catalog_metadata": {
+      "key": "ta_IN-google-medium",
+      "name": "google",
+      "language": {
+        "code": "ta_IN",
+        "family": "ta",
+        "region": "IN",
+        "name_native": "தமிழ்",
+        "name_english": "Tamil",
+        "country_english": "India"
+      },
+      "quality": "medium",
+      "num_speakers": 40,
+      "speaker_id_map": {
+        "taf_04125": 0,
+        "taf_05572": 1,
+        "taf_03219": 2,
+        "taf_06478": 3,
+        "taf_03822": 4,
+        "taf_04696": 5,
+        "taf_02916": 6,
+        "taf_02330": 7,
+        "taf_08213": 8,
+        "taf_09705": 9,
+        "taf_00008": 10,
+        "taf_02042": 11,
+        "taf_07049": 12,
+        "taf_07352": 13,
+        "taf_07894": 14,
+        "taf_02027": 15,
+        "taf_02345": 16,
+        "taf_06958": 17,
+        "taf_07910": 18,
+        "taf_01484": 19,
+        "taf_09689": 20,
+        "taf_06796": 21,
+        "taf_07367": 22,
+        "tag_09162": 23,
+        "tag_01469": 24,
+        "tag_03777": 25,
+        "tag_01181": 26,
+        "tag_08228": 27,
+        "tag_01818": 28,
+        "tag_01424": 29,
+        "tag_09674": 30,
+        "tag_07925": 31,
+        "tag_05935": 32,
+        "tag_03762": 33,
+        "tag_03191": 34,
+        "tag_05632": 35,
+        "tag_03837": 36,
+        "tag_00929": 37,
+        "tag_08288": 38,
+        "tag_06418": 39
+      },
+      "files": {
+        "ta/ta_IN/google/medium/ta_IN-google-medium.onnx": {
+          "size_bytes": 76831667,
+          "md5_digest": "5ab8087fc7a9f5a34b3c4ecb8b0e8838"
+        },
+        "ta/ta_IN/google/medium/ta_IN-google-medium.onnx.json": {
+          "size_bytes": 7036,
+          "md5_digest": "0300f18042b8b07e240bda4fb0dd7f87"
+        },
+        "ta/ta_IN/google/medium/MODEL_CARD": {
+          "size_bytes": 469,
+          "md5_digest": "d04dedd4eec59c5e8ff8130d28aa124a"
+        }
+      },
+      "aliases": []
+    }
+  },
+  "ar_JO-clartts-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx.json",
+    "model_sha256": "51b34b7b88800a6c76ec6e7ea9a6f968b7c8a76803ca7cf4410b0fc801bc8a09",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/613b6e5ad36ddca4e70e171957291483dc244d9f/ar/ar_JO/clartts/medium/MODEL_CARD",
+    "model_card_sha256": "68b981cddd95b10f36f71ae395d7c6210d844111073fee309381e1ed023ac1f7",
+    "model_config_sha256": "45a33261eefcb92547bda8a2dd3b3071dc3be1b55a9bdaed266a0dd2deb189bd",
+    "model_revision": "piper-613b6e5ad36ddca4e70e171957291483dc244d9f-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "User-initiated upstream download only; Sonata does not host or bundle these model weights. ClArTTS Classical Arabic corpus,CC BY4.0 per publisher and institution dataset card https://huggingface.co/datasets/MBZUAI/ClArTTS and author card https://huggingface.co/datasets/AtharvA7k/ClArTTS;Kulkarni,Kulkarni,Shatnawi,Aldarmaki2023. One male Classical Arabic audiobook reader with full case endings,not a Jordanian conversational-dialect claim despite ar_JO locale. Base rdh Flemish speaker CC0 per exact publisher card. Original clartts.com unavailable;paper uses research-purpose description but current dataset cards explicitly declare CC BY4.0. Preserve exact notices,no blanket clearance/new rights grant from Sonata.",
+    "catalog_metadata": {
+      "key": "ar_JO-clartts-medium",
+      "name": "clartts",
+      "language": {
+        "code": "ar_JO",
+        "family": "ar",
+        "region": "JO",
+        "name_native": "العربية",
+        "name_english": "Arabic",
+        "country_english": "Jordan"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx": {
+          "size_bytes": 63221984,
+          "md5_digest": "015df36143e7a9dc74d9623477cdbe2b"
+        },
+        "ar/ar_JO/clartts/medium/ar_JO-clartts-medium.onnx.json": {
+          "size_bytes": 6064,
+          "md5_digest": "40b1cbcc7a8694547df49ebdbe2e5e25"
+        },
+        "ar/ar_JO/clartts/medium/MODEL_CARD": {
+          "size_bytes": 546,
+          "md5_digest": "32d0dfc720bb34482408e0408542249e"
+        }
+      },
+      "aliases": []
+    },
+    "language": "Classical Arabic (ClArTTS; upstream ar_JO)"
+  },
   "ca_ES-upc_ona-medium": {
     "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/ca/ca_ES/upc_ona/medium/ca_ES-upc_ona-medium.onnx",
     "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5ec43b186ef915a195d3ddbcfd9916e76c503c3f/ca/ca_ES/upc_ona/medium/ca_ES-upc_ona-medium.onnx.json",
@@ -187,15 +1114,31 @@
     "license": "CC BY-NC 4.0; noncommercial use only"
   },
   "el_GR-rapunzelina-medium": {
-    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx",
-    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx.json",
-    "model_sha256": "3ca9fb3092215ee92edfc019b43feb0115ff4dfe638eb34474833ab1de840952",
-    "model_config_sha256": "3a6182ec7c7550e14ef15e5d9badbb18f973a434086ac9658a1b10991fd192f8",
-    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/el/el_GR/rapunzelina/medium/MODEL_CARD",
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/el/el_GR/rapunzelina/medium/el_GR-rapunzelina-medium.onnx.json",
+    "model_sha256": "02d4d1ad78f26f6931672536b77034efdc55dbc827ce3cdbedec14fbf8d0288d",
+    "model_config_sha256": "b612d17c62dd01b48ccfa9b0b11ab147ec50eb3802dd4f76e6a6838900b018c1",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/el/el_GR/rapunzelina/medium/MODEL_CARD",
+    "model_card_sha256": "bcb6d4bec566a5108a02dcdca292f4ab9a0e856ecc25ed6f8bbccdacb5ab96ef",
+    "model_revision": "piper-496a42ec36e99a5b544de784a102fbbb35b9967d-native-v1",
     "phoneme_frontend": "espeak",
-    "model_revision": "piper-5041a7a49ae5b3a0f30e6837769eb03fdbb231bd-raw-v1",
-    "model_card_sha256": "dc69f15382dabed061fa8d31b65c14e5c4b57ba2fe6906012c756478da156b50",
-    "license": "CC0"
+    "license": "Greek recordings: CC0, Greek Single Speaker Speech Dataset. Hi-Fi TTS reader 92 (Cori Samuel) base recordings: CC BY 4.0. Published training lineage, not independent rights clearance by Sonata. Preserve MODEL_CARD. Native pronunciation is ungraded; isolated short words can be unusually drawn out.",
+    "catalog_metadata": {
+      "key": "el_GR-rapunzelina-medium",
+      "name": "rapunzelina",
+      "language": {
+        "code": "el_GR",
+        "family": "el",
+        "region": "GR",
+        "name_native": "Ελληνικά",
+        "name_english": "Greek",
+        "country_english": "Greece"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "aliases": []
+    }
   },
   "en_US-mike-medium": {
     "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/cf910fb59f1d79ab3b625a63993a108751c6c25d/en/en_US/mike/medium/en_US-mike-medium.onnx",
@@ -418,15 +1361,45 @@
     "license": "CC BY 4.0"
   },
   "te_IN-maya-medium": {
-    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/te/te_IN/maya/medium/te_IN-maya-medium.onnx",
-    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/te/te_IN/maya/medium/te_IN-maya-medium.onnx.json",
-    "model_sha256": "c3518ad4e3ca8ea6059c1e002f3772068f634960f58b237a96ff629db1c6200e",
-    "model_config_sha256": "c07074aadf0a33e230647611af9041e1fb6609b995d017ee95009586a491508f",
-    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/te/te_IN/maya/medium/MODEL_CARD",
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/9642c3d66c983be64ac78d7c95eaa30aee17f638/te/te_IN/maya/medium/te_IN-maya-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/9642c3d66c983be64ac78d7c95eaa30aee17f638/te/te_IN/maya/medium/te_IN-maya-medium.onnx.json",
+    "model_sha256": "002f00fa441e8c2d8b60d3489d33773696aff084afa6d2ceec450c6e3ab0b719",
+    "model_config_sha256": "645ac8f3810429be4d179f7d1d1927411ef0c1cfd05cbdd959e14fac3256bd92",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/9642c3d66c983be64ac78d7c95eaa30aee17f638/te/te_IN/maya/medium/MODEL_CARD",
     "phoneme_frontend": "espeak",
-    "model_revision": "piper-5041a7a49ae5b3a0f30e6837769eb03fdbb231bd-raw-v1",
-    "model_card_sha256": "fe0a4b70db1f6c952df23492ed1fe6c09a85a2b0df3df5f8975dbf2d84f07992",
-    "license": "Custom IIT Madras IndicTTS terms; see model card and linked license"
+    "model_revision": "piper-9642c3d66c983be64ac78d7c95eaa30aee17f638-native-v1",
+    "model_card_sha256": "6c2cc07bc7bdbbda10f2d96c5658b03fbec8a6ec9ad277f3ed1677849a03e2f1",
+    "license": "Piper identifies the Telugu source recordings as IIT Madras IndicTTS under custom terms: https://www.iitm.ac.in/donlab/indictts/downloads/license.pdf . Retain the 2016 TTS Consortium, TDIL/MeitY and IIT Madras notice; read the full agreement, including sections 2.1/2.2, notice retention, sold-derivative conditions and redistributor notice. A byte-verified IIT Madras publisher copy is https://huggingface.co/smtiitm/Fastspeech2_HS/resolve/d4fe7ccfcb71f668bc25d54e97ebbef57d17a9f3/license.pdf . Training base: hifi_tts_92; Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA Corporation, CC BY 4.0, https://www.openslr.org/109/; reader 92 Cori Samuel. Bakhturina, Lavrukhin, Ginsburg and Zhang, Interspeech 2021, https://arxiv.org/abs/2104.01497. Hi-Fi attribution is required in addition to the Telugu recording terms. Piper grants no separate voice-model license; whether weights are derivatives and the exact Telugu training subset/version and applicable derivative-weight terms remain unresolved, not independent license clearance. User-initiated direct official Piper download only; Sonata does not host or bundle these weights, relicense them or clear commercial/distribution rights. Published lineage/licensing guidance: https://github.com/OHF-Voice/piper1-gpl/blob/c059e67a2b5602e062dfcfe797cfe3217065d1c3/docs/LICENSING.md .",
+    "catalog_metadata": {
+      "key": "te_IN-maya-medium",
+      "name": "maya",
+      "language": {
+        "code": "te_IN",
+        "family": "te",
+        "region": "IN",
+        "name_native": "తెలుగు",
+        "name_english": "Telugu",
+        "country_english": "India"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "te/te_IN/maya/medium/te_IN-maya-medium.onnx": {
+          "size_bytes": 63221984,
+          "md5_digest": "94aecfcf357d8d474b32862eebcf0f84"
+        },
+        "te/te_IN/maya/medium/te_IN-maya-medium.onnx.json": {
+          "size_bytes": 6161,
+          "md5_digest": "9cb2cbb47f1d6ff99b234c8341e94c45"
+        },
+        "te/te_IN/maya/medium/MODEL_CARD": {
+          "size_bytes": 495,
+          "md5_digest": "5056303cb17d2ecee67f711e9772ae60"
+        }
+      },
+      "aliases": []
+    }
   },
   "te_IN-padmavathi-medium": {
     "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/5041a7a49ae5b3a0f30e6837769eb03fdbb231bd/te/te_IN/padmavathi/medium/te_IN-padmavathi-medium.onnx",
@@ -995,6 +1968,47 @@
     "model_card_sha256": "238bae411adb04592aedec7f297270323b6f6f4a41542232cfc1c25fb61f75a9",
     "license": "Own recordings: Gosia, OHF-Voice/voice-datasets, https://github.com/OHF-Voice/voice-datasets, CC0, https://creativecommons.org/publicdomain/zero/1.0/. Base recordings: Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA, CC BY 4.0, https://creativecommons.org/licenses/by/4.0/, https://www.openslr.org/109/; reader 92 Cori Samuel. Bakhturina, Lavrukhin, Ginsburg and Zhang, Interspeech 2021, https://arxiv.org/abs/2104.01497. Attribution required. Publisher training-lineage notices, not a new licence grant from Sonata. Preserve the exact MODEL_CARD."
   },
+  "en_US-hfc_male-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/en/en_US/hfc_male/medium/en_US-hfc_male-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/en/en_US/hfc_male/medium/en_US-hfc_male-medium.onnx.json",
+    "model_sha256": "e5c439ef26fa3a230a307f5dd96521ccfb9de16ea3796016920e6c7a624ef542",
+    "model_config_sha256": "1212ae4c83758e9479a63f71b6e408827990f643e0febcc11d408c664c66ffad",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25/en/en_US/hfc_male/medium/MODEL_CARD",
+    "model_card_sha256": "4dbd52ac9c1d8fda40342913da31f6edf558bf6f5657e38e36d25f1c323283bd",
+    "model_revision": "piper-b9110752e0ab85cfcf6fc4606b9a08df4c5c1c25-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "Piper identifies the source recordings as NICT Hi-Fi-CAPTAIN, https://ast-astrec.nict.go.jp/en/release/hi-fi-captain/, CC BY-NC-SA 4.0, https://creativecommons.org/licenses/by-nc-sa/4.0/: attribution, noncommercial and share-alike conditions. Piper separately identifies the RDH nl_BE Flemish base as CC0; this does not change the recording conditions. The dataset site currently redirects to maintenance; exact training-subset and any independent derived-weight/commercial permission are not established here. Published Piper lineage/terms, not a new licence grant or independent clearance by Sonata. Direct official upstream download only; Sonata does not host or bundle these weights. Preserve the pinned MODEL_CARD and applicable notices.",
+    "catalog_metadata": {
+      "key": "en_US-hfc_male-medium",
+      "name": "hfc_male",
+      "language": {
+        "code": "en_US",
+        "family": "en",
+        "region": "US",
+        "name_native": "English",
+        "name_english": "English",
+        "country_english": "United States"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "files": {
+        "en/en_US/hfc_male/medium/en_US-hfc_male-medium.onnx": {
+          "size_bytes": 63221984,
+          "md5_digest": "41c00fb6a9850c30c3aecfb4c03d1ac6"
+        },
+        "en/en_US/hfc_male/medium/en_US-hfc_male-medium.onnx.json": {
+          "size_bytes": 6383,
+          "md5_digest": "4b14c3d08f6cc9894ec499a6b1842ebb"
+        },
+        "en/en_US/hfc_male/medium/MODEL_CARD": {
+          "size_bytes": 494,
+          "md5_digest": "7b4dd4df25b70c3ffc99d6649372bc98"
+        }
+      },
+      "aliases": []
+    }
+  },
   "no_NO-talesyntese-medium": {
     "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/no/no_NO/talesyntese/medium/no_NO-talesyntese-medium.onnx",
     "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3/no/no_NO/talesyntese/medium/no_NO-talesyntese-medium.onnx.json",
@@ -1005,5 +2019,170 @@
     "model_revision": "piper-6b9cfaacb4fb2e02a9621227e3c1a48bec9710c3-native-v1",
     "phoneme_frontend": "espeak",
     "license": "Own recordings: CC0. Base recordings: rdh Flemish speaker, CC0. Publisher training-lineage notices, not a new licence grant from Sonata. Preserve the exact MODEL_CARD."
+  },
+  "en_GB-southern_english_female-medium-496a42e": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/en/en_GB/southern_english_female/medium/en_GB-southern_english_female-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/en/en_GB/southern_english_female/medium/en_GB-southern_english_female-medium.onnx.json",
+    "model_sha256": "c7fa10820ead9cdac58d4da9b9e418cda5b0db1e8d6dfa2fd1a8ecdefc901867",
+    "model_config_sha256": "79b6de5bd2bfd9d9ec8e7ebe8270bed096eb17b105a65e461ebb2e720ec0c160",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/en/en_GB/southern_english_female/medium/MODEL_CARD",
+    "model_card_sha256": "8367df18ab0daae99055d5cca5e359e8f9e010bf2b9540d267f2210afac45e4e",
+    "model_revision": "piper-496a42ec36e99a5b544de784a102fbbb35b9967d-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "OpenSLR 83 Southern English Female recordings: CC BY-SA 4.0. Hi-Fi TTS reader 92 (Cori Samuel) base recordings: CC BY 4.0. Published lineage, not independent rights clearance by Sonata. This new optional 28-speaker model does not remap the legacy six-speaker Medium or Low. Preserve MODEL_CARD.",
+    "catalog_metadata": {
+      "key": "en_GB-southern_english_female-medium",
+      "name": "southern_english_female",
+      "language": {
+        "code": "en_GB",
+        "family": "en",
+        "region": "GB",
+        "name_native": "English",
+        "name_english": "English",
+        "country_english": "Great Britain"
+      },
+      "quality": "medium",
+      "num_speakers": 28,
+      "speaker_id_map": {
+        "sof_00295": 0,
+        "sof_00610": 1,
+        "sof_01208": 2,
+        "sof_01523": 3,
+        "sof_02121": 4,
+        "sof_02436": 5,
+        "sof_02484": 6,
+        "sof_03034": 7,
+        "sof_03349": 8,
+        "sof_03397": 9,
+        "sof_03853": 10,
+        "sof_04310": 11,
+        "sof_04415": 12,
+        "sof_04766": 13,
+        "sof_05223": 14,
+        "sof_05679": 15,
+        "sof_06136": 16,
+        "sof_06592": 17,
+        "sof_07049": 18,
+        "sof_07060": 19,
+        "sof_07505": 20,
+        "sof_07508": 21,
+        "sof_07973": 22,
+        "sof_08421": 23,
+        "sof_08784": 24,
+        "sof_08886": 25,
+        "sof_09334": 26,
+        "sof_09697": 27
+      },
+      "aliases": []
+    },
+    "id": "vits-piper-en_GB-southern_english_female-medium-496a42e",
+    "name": "Southern English Female 2026 (28 speakers)",
+    "preview_base": null,
+    "upstream_piper_key": "en_GB-southern_english_female-medium",
+    "preserved_archive_offers": {
+      "en_GB-southern_english_female-medium": {
+        "catalog_metadata": {
+          "key": "en_GB-southern_english_female-medium",
+          "name": "southern_english_female",
+          "language": {
+            "code": "en_GB",
+            "family": "en",
+            "region": "GB",
+            "name_native": "English",
+            "name_english": "English",
+            "country_english": "Great Britain"
+          },
+          "quality": "medium",
+          "num_speakers": 6,
+          "speaker_id_map": {
+            "0": 0,
+            "1": 1,
+            "2": 2,
+            "3": 5,
+            "4": 3,
+            "5": 4
+          },
+          "aliases": []
+        },
+        "preview_base": null,
+        "source": "Legacy six-speaker Sherpa Medium archive; separate from the new 28-speaker Piper model. No verified identity crosswalk.",
+        "archive_sha256": "cea2dcbe8a8e2a44a4bab6824e10dc38fcd5cf84458e8b3f3e5be1c5fb804512",
+        "model_sha256": "a9c4f9084d69c2160b66612b0dad82f7e8307582df8743b54e23268c73ed1981"
+      },
+      "en_GB-southern_english_female-low": {
+        "catalog_metadata": {
+          "key": "en_GB-southern_english_female-low",
+          "name": "southern_english_female",
+          "language": {
+            "code": "en_GB",
+            "family": "en",
+            "region": "GB",
+            "name_native": "English",
+            "name_english": "English",
+            "country_english": "Great Britain"
+          },
+          "quality": "low",
+          "num_speakers": 1,
+          "speaker_id_map": {},
+          "aliases": [
+            "en-gb-southern_english_female-low"
+          ]
+        }
+      }
+    }
+  },
+  "pt_BR-edresson-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/pt/pt_BR/edresson/medium/pt_BR-edresson-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/pt/pt_BR/edresson/medium/pt_BR-edresson-medium.onnx.json",
+    "model_sha256": "823497d58c9af5972a5008a5aed25c25d73e6ad31413342a73993803967c0c6a",
+    "model_config_sha256": "44b9910549f9530e924049b8ef659d73f9d2f9ab50fd3a0b220c4a8736030652",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/496a42ec36e99a5b544de784a102fbbb35b9967d/pt/pt_BR/edresson/medium/MODEL_CARD",
+    "model_card_sha256": "2f36d39612908af447222bf4809c1c1c7acec2f4b70dd24db424259e9f3c09b4",
+    "model_revision": "piper-496a42ec36e99a5b544de784a102fbbb35b9967d-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "TTS-Portuguese Corpus (Edresson): CC BY 4.0. RDH Flemish base recordings: CC0. Published lineage, not independent rights clearance by Sonata. Upstream Medium replaces its 16 kHz Low; installed Low voices are not removed or selected automatically. Preserve MODEL_CARD.",
+    "catalog_metadata": {
+      "key": "pt_BR-edresson-medium",
+      "name": "edresson",
+      "language": {
+        "code": "pt_BR",
+        "family": "pt",
+        "region": "BR",
+        "name_native": "Português",
+        "name_english": "Portuguese",
+        "country_english": "Brazil"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "aliases": []
+    }
+  },
+  "ru_RU-natasha-medium": {
+    "model_url": "https://huggingface.co/rhasspy/piper-voices/resolve/fec14c5593f04daee96577858146fbe02efa85b3/ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx",
+    "config_url": "https://huggingface.co/rhasspy/piper-voices/resolve/fec14c5593f04daee96577858146fbe02efa85b3/ru/ru_RU/natasha/medium/ru_RU-natasha-medium.onnx.json",
+    "model_sha256": "e8b6fda373e043e0e45d806c92eb782aec3b92e7c04633f44eecde6cd9538b7e",
+    "model_config_sha256": "f3d579337ceba34873c7ef473c522eb83d00587e09863b7991afdc886846e64c",
+    "model_card_url": "https://huggingface.co/rhasspy/piper-voices/resolve/fec14c5593f04daee96577858146fbe02efa85b3/ru/ru_RU/natasha/medium/MODEL_CARD",
+    "model_card_sha256": "eea51aef83f0028269e885d3552bbfcbcfa89426b2ee7f4fd39a322c568cc5a6",
+    "model_revision": "piper-fec14c5593f04daee96577858146fbe02efa85b3-native-v1",
+    "phoneme_frontend": "espeak",
+    "license": "SOVA TTS Natasha recordings: CC BY 4.0. Hi-Fi TTS reader 92 (Cori Samuel) base recordings: CC BY 4.0. Published lineage, not independent rights clearance by Sonata. Distinct Piper model, not the existing Phoonnx Vosk Natasha. Preserve MODEL_CARD.",
+    "catalog_metadata": {
+      "key": "ru_RU-natasha-medium",
+      "name": "natasha",
+      "language": {
+        "code": "ru_RU",
+        "family": "ru",
+        "region": "RU",
+        "name_native": "Русский",
+        "name_english": "Russian",
+        "country_english": "Russia"
+      },
+      "quality": "medium",
+      "num_speakers": 1,
+      "speaker_id_map": {},
+      "aliases": []
+    }
   }
 }

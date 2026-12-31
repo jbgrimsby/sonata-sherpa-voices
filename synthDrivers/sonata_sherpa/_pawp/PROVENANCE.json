@@ -1,0 +1,62 @@
+{
+  "revision": "4c61307ecefeb1ea42452f2575fc3f80514c5742",
+  "url": "https://github.com/Firojpaudel/PAWP_TTS/tree/4c61307ecefeb1ea42452f2575fc3f80514c5742",
+  "sourcePins": [
+    {
+      "path": "publisher/src/pawp_tts/application/frontend_service.py",
+      "bytes": 6491,
+      "sha256": "cf9b7c79d1151f00a3a8619e52360ab6deff9fd28833663bb736f578b006e731"
+    },
+    {
+      "path": "publisher/src/pawp_tts/infrastructure/frontend/nepali_adapter.py",
+      "bytes": 5671,
+      "sha256": "5eb83286de67f981638c6545becceebd961d10e2035d5856036c912977b329d8"
+    },
+    {
+      "path": "publisher/src/pawp_tts/infrastructure/inference/streaming.py",
+      "bytes": 14377,
+      "sha256": "96a646c29d0235fcc8e1edd47efe4650625789f716c30e032ce707fe92b5979e"
+    },
+    {
+      "path": "publisher/src/pawp_tts/domain/entities/models.py",
+      "bytes": 4840,
+      "sha256": "782d38ad1d986f5a849280daaa0ea4f90845b9627e4e9dc9247496afa268981c"
+    },
+    {
+      "path": "publisher/src/pawp_tts/domain/phonology/codemix.py",
+      "bytes": 7026,
+      "sha256": "845bfcdd497c2fe53236bf4768c094591178aeb50ea31bdd223cac8db84a9570"
+    },
+    {
+      "path": "publisher/src/pawp_tts/domain/phonology/inventory.py",
+      "bytes": 8352,
+      "sha256": "b56250d52311557653b85dec76ce8821a6518104ac04785e0d2027c66c9cdee6"
+    },
+    {
+      "path": "publisher/src/pawp_tts/domain/phonology/nepali_rules.py",
+      "bytes": 21910,
+      "sha256": "e09b49e91ed7b9ee974cddfba4db515abf076c70e142f24a4f6ebea2a7060eb7"
+    },
+    {
+      "path": "publisher/src/pawp_tts/domain/ports/interfaces.py",
+      "bytes": 2488,
+      "sha256": "1b87207162696dd1fa98d82abe392defce748062c4582cedbe4e2503286cce90"
+    },
+    {
+      "path": "publisher/LICENSE",
+      "bytes": 11343,
+      "sha256": "85443a6e991f13fd56be3df4935285df24dfe9164ccb6d998244c3064c39898d"
+    },
+    {
+      "path": "publisher/MODEL_LICENSE.md",
+      "bytes": 1796,
+      "sha256": "596730a87623e740864049260a69d2bf1a7d4b23b0653ebc5f15a8103b08fb69"
+    },
+    {
+      "path": "publisher/NOTICE",
+      "bytes": 565,
+      "sha256": "c5fa19b54bd2527674803fdf7d3af88d670388238aec06e9075315d85d2adf72"
+    }
+  ],
+  "changes": "Seven reviewed frontend/domain modules: absolute imports relocated to private _pawp namespace only; inert package markers added. Three unchanged NumPy streaming functions extracted from streaming.py,without Torch/exporter/runner. Sonata-owned bounded runner/profile/installer separate. No source downloaded at runtime."
+}

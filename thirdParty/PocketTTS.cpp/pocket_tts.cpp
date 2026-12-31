@@ -169,6 +169,7 @@ struct Config {
     std::string precision = "int8";
     float temperature = 0.7f;
     float eos_threshold = -4.0f;
+    int min_frames_before_eos = 0;  // Explicit checkpoint-local opt-in.
     float noise_clamp = 0.0f;
     int lsd_steps = 1, num_threads = 0, first_chunk_frames = 1, max_chunk_frames = 15;
     int eos_extra_frames = -1;  // -1 = auto-calculate from text length
@@ -190,6 +191,10 @@ struct AudioData {
 
 using StreamCallback = std::function<bool(const float*, size_t)>;
 using CancelCheck = std::function<bool()>;
+
+static bool accepts_eos(float score, float threshold, int step, int minimum) {
+    return step >= minimum && score > threshold;
+}
 
 // ════════════════════════════════════════════════════════════════════════════
 // Utilities
@@ -1931,6 +1936,12 @@ public:
         cfg_.long_text_eos_frames = long_eos;
     }
     void set_verbatim_text(bool enabled) { cfg_.verbatim_text = enabled; }
+    void set_eos_startup_frames(int frames) {
+        if (frames < 0 || frames > 6)
+            throw std::invalid_argument("Invalid Pocket EOS startup frames");
+        cfg_.min_frames_before_eos = frames;
+    }
+    const std::string& last_stream_trace() const { return last_stream_trace_; }
     void set_snapshot_compaction(bool enabled) {
         if (!voice_kv_cache_.empty())
             throw std::logic_error("Set snapshot layout before preparing or generating voices");
@@ -1978,6 +1989,7 @@ public:
 
 private:
     Config cfg_;
+    std::string last_stream_trace_ = "[]";  // Read only after stream worker joins.
     std::unique_ptr<OrtSession> enc_, txt_, main_, flow_, dec_;
     std::unique_ptr<Tokenizer> tok_;
     std::unique_ptr<StatefulRunner> main_runner_;
@@ -2102,6 +2114,8 @@ private:
         PocketTTS& tts;
         int max_, idx_ = 0, extra_ = 0;
         int eos_frame_ = -1;
+        int first_crossing_ = -1, suppressed_ = 0, steps_ = 0;
+        std::vector<float> startup_scores_;
         int eos_extra_;  // frames to generate after EOS
         bool done_ = false, eos_ = false;
         float temp_;
@@ -2240,7 +2254,14 @@ private:
                 eos_logit = main_outputs[1].GetTensorData<float>()[0];
             }
             
-            if (!eos_ && eos_logit > tts.cfg_.eos_threshold) {
+            ++steps_;
+            if (startup_scores_.size() < 8) startup_scores_.push_back(eos_logit);
+            if (eos_logit > tts.cfg_.eos_threshold) {
+                if (first_crossing_ < 0) first_crossing_ = idx_;
+                if (idx_ < tts.cfg_.min_frames_before_eos) ++suppressed_;
+            }
+            if (!eos_ && accepts_eos(eos_logit, tts.cfg_.eos_threshold,
+                                      idx_, tts.cfg_.min_frames_before_eos)) {
                 eos_ = true;
                 eos_frame_ = idx_;
             }
@@ -2294,6 +2315,27 @@ private:
         
         int frame_idx() const { return idx_; }
         int eos_frame() const { return eos_frame_; }
+        bool ended_by_eos() const { return done_; }
+        std::string trace() const {
+            std::ostringstream out;
+            out << "\"minimum\":" << tts.cfg_.min_frames_before_eos
+                << ",\"threshold\":" << tts.cfg_.eos_threshold
+                << ",\"firstCrossing\":" << first_crossing_
+                << ",\"firstEOS\":" << eos_frame_
+                << ",\"suppressedCrossings\":" << suppressed_
+                << ",\"modelSteps\":" << steps_
+                << ",\"generatedFrames\":" << idx_
+                << ",\"maximumFrames\":" << max_
+                << ",\"extraFrames\":" << eos_extra_
+                << ",\"startupScores\":[";
+            for (size_t i = 0; i < startup_scores_.size(); ++i) {
+                if (i) out << ',';
+                if (std::isfinite(startup_scores_[i])) out << startup_scores_[i];
+                else out << "null";
+            }
+            out << ']';
+            return out.str();
+        }
     };
     
     friend class LatentGen;
@@ -2514,6 +2556,7 @@ void PocketTTS::stream(const std::string& text, const Tensor& voice, StreamCallb
     if (!preserve_voice_path) voice_kv_path_.clear();
     voice_kv_cache_path_ = cache_path;
     auto sentences = split_for_token_limit(text);
+    last_stream_trace_ = "[";
     
     for (size_t si = 0; si < sentences.size(); ++si) {
         auto [prepared, eos_extra] = prepare_text(
@@ -2568,6 +2611,8 @@ void PocketTTS::stream(const std::string& text, const Tensor& voice, StreamCallb
         });
         
         bool first = true;
+        int decoded_frames = 0, decoder_calls = 0, first_decode_frames = 0;
+        size_t decoded_samples = 0, handed_samples = 0;
         
         while (true) {
             if (cancel_check && cancel_check()) {
@@ -2607,20 +2652,24 @@ void PocketTTS::stream(const std::string& text, const Tensor& voice, StreamCallb
                                                                   lat.shape.data(), lat.shape.size()));
                 
                 auto outputs = dec_runner_->run(inputs);
+                decoded_frames += static_cast<int>(batch.size());
+                ++decoder_calls;
+                if (decoder_calls == 1) first_decode_frames = static_cast<int>(batch.size());
+                auto shape = outputs[0].GetTensorTypeAndShapeInfo().GetShape();
+                size_t n = 1;
+                for (auto d : shape) n *= d;
+                decoded_samples += n;
                 if (cancel_check && cancel_check()) {
                     std::lock_guard<std::mutex> lock(mtx);
                     aborted = true;
                     break;
                 }
-                auto shape = outputs[0].GetTensorTypeAndShapeInfo().GetShape();
-                size_t n = 1;
-                for (auto d : shape) n *= d;
-                
                 if (!cb(outputs[0].GetTensorData<float>(), n)) {
                     std::lock_guard<std::mutex> lock(mtx);
                     aborted = true;
                     break;
                 }
+                handed_samples += n;
                 first = false;
             }
         }
@@ -2628,8 +2677,21 @@ void PocketTTS::stream(const std::string& text, const Tensor& voice, StreamCallb
         if (gen_thread.joinable()) {
             gen_thread.join();
         }
-        if (aborted) return;
+        const bool cancelled = cancel_check && cancel_check();
+        std::ostringstream trace;
+        trace << (last_stream_trace_.size() > 1 ? ",{" : "{") << gen.trace()
+              << ",\"decodedFrames\":" << decoded_frames
+              << ",\"decoderCalls\":" << decoder_calls
+              << ",\"firstDecodeFrames\":" << first_decode_frames
+              << ",\"decodedSamples\":" << decoded_samples
+              << ",\"handedSamples\":" << handed_samples
+              << ",\"cancelled\":" << (cancelled ? "true" : "false")
+              << ",\"termination\":\"" << (cancelled ? "cancel" : aborted ? "callback"
+                    : gen.ended_by_eos() ? "eos" : "maximum") << "\"}";
+        last_stream_trace_ += trace.str();
+        if (aborted || cancelled) { last_stream_trace_ += ']'; return; }
     }
+    last_stream_trace_ += ']';
 }
 
 // ════════════════════════════════════════════════════════════════════════════
@@ -3195,6 +3257,21 @@ int ptt_set_verbatim_text(void* handle, int enabled) {
         static_cast<pocket_tts::PocketTTS*>(handle)->set_verbatim_text(enabled != 0);
         return 0;
     } catch (...) { return -1; }
+}
+
+int ptt_set_eos_startup_frames(void* handle, int frames) {
+    if (!handle) return -1;
+    try {
+        static_cast<pocket_tts::PocketTTS*>(handle)->set_eos_startup_frames(frames);
+        return 0;
+    } catch (...) { return -1; }
+}
+
+// Caller must join its stream with ptt_stream_end before reading this owned
+// buffer. It is valid until the next stream starts; no text or speaker data.
+const char* ptt_get_last_stream_trace(void* handle) {
+    if (!handle) return nullptr;
+    return static_cast<pocket_tts::PocketTTS*>(handle)->last_stream_trace().c_str();
 }
 
 int ptt_set_snapshot_compaction(void* handle, int enabled) {

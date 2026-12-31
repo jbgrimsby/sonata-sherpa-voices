@@ -1,4 +1,86 @@
 .gitignore export-ignore
+# User documentation only. Historical reports remain in source/Git,not installers.
+/doc/**/*.txt export-ignore
+/doc/**/*.json export-ignore
+/doc/**/*.tsv export-ignore
+/doc/**/*.md export-ignore
+/doc/en/multilingual-driver-update.html export-ignore
+synthDrivers/sonata_sherpa/_linnet04/linnet_tts.dll -text
+# Development-only roots must never enter an installed add-on,including newly
+# added QA files. Runtime/native Python dependencies remain explicitly tracked.
+/tools/** export-ignore
+/tests/** export-ignore
+/validation-records/** export-ignore
+/diagnostics/** export-ignore
+/benchmarks/** export-ignore
+/resources/pocket_wer_rl_NOTICE.txt -text
+/tools/reconcile_selector_manuals1222.py export-ignore
+/tools/data/selector-manual-deltas1222.json export-ignore
+/tests/test_selector_manuals1222.py export-ignore
+/validation-records/selector-manuals-20261222.json export-ignore
+# Model-line selector QA is private development evidence,not add-on payload.
+/tools/qualify_model_selectors1222.py export-ignore
+/tests/test_model_selectors1222.py export-ignore
+/validation-records/model-selector-policy-20261222.json export-ignore
+/tests/test_variant_speaker_selection.py export-ignore
+/validation-records/pocket-four-variants-20261029.json export-ignore
+/tests/test_phonon_single_clip1219.py export-ignore
+/validation-records/phonon-single-clip-20261219.json.gz export-ignore
+/tests/test_phonon_identity_model1219.py export-ignore
+/validation-records/phonon-human-identity-20261219.json.gz export-ignore
+/diagnostics/speaker_identity1219.py -text export-ignore
+/diagnostics/speaker_identity_evaluator1219.py -text export-ignore
+/tests/test_speaker_identity1219.py export-ignore
+/validation-records/speaker-identity-20261219.json.gz export-ignore
+/tests/test_phonon_jack_whole1219.py export-ignore
+/validation-records/phonon-utterance-jack-20261219.json.gz export-ignore
+/tests/test_phonon_alba_whole1219.py export-ignore
+/validation-records/phonon-utterance-alba-20261219.json.gz export-ignore
+/tests/test_phonon_utterance1219.py export-ignore
+/validation-records/phonon-utterance-20261219.json.gz export-ignore
+/tests/test_phonon_nonlinear_listening1219.py export-ignore
+/validation-records/phonon-nonlinear-listening-20261219.json.gz export-ignore
+/tests/test_phonon_nonlinear1219.py export-ignore
+/validation-records/phonon-nonlinear-shared-20261219.json.gz export-ignore
+/tests/test_phonon_calibration1219.py export-ignore
+/validation-records/phonon-response-calibration-20261219.json.gz export-ignore
+/diagnostics/phonon_response_probe1219/** -text export-ignore
+/tests/test_phonon_response_probe1219.py export-ignore
+/validation-records/phonon-response-probe-20261219.json.gz export-ignore
+# Exact private conditioning trace/reproducer bytes are SHA256-pinned.
+/validation-records/phonon-conditioning-trace-20261219.json -text
+/diagnostics/phonon_conditioning_trace1219.py -text
+tools/assess_phonon_larger1218.py export-ignore
+tools/run_phonon_larger1218.py export-ignore
+tools/close_phonon_larger1218.py export-ignore
+validation-records/phonon-larger-trial-20261218.json export-ignore
+thirdParty/Phonon09/** -text whitespace=-trailing-space export-ignore
+synthDrivers/sonata_sherpa/_phonon_compact/** -text whitespace=-trailing-space
+tools/connect_phonon1218.py export-ignore
+tools/verify_phonon1218.py export-ignore
+tools/publish_phonon1218.py export-ignore
+tools/close_phonon1218.py export-ignore
+tests/test_phonon_compact.py export-ignore
+validation-records/phonon-integration-20261218.json export-ignore
+# Exact upstream native/frontend/licence bytes; never normalize their hashes.
+synthDrivers/sonata_sherpa/_kale/** -text whitespace=-trailing-space
+tools/review_sherpa_maintenance1208.py export-ignore
+tools/prepare_kale_native1218.py export-ignore
+tools/verify_kale1218.py export-ignore
+tests/test_kale.py export-ignore
+tools/assess_kale1218.py export-ignore
+tools/kale_frontend1218.mjs export-ignore
+tests/test_kale_intake1218.py export-ignore
+validation-records/sherpa-maintenance-20261208.json export-ignore
+tools/assess_irina1208.py export-ignore
+tools/assess_irina_asr1208.py export-ignore
+tools/close_irina1208.py export-ignore
+validation-records/irina-*-20261208.* export-ignore
+tools/assess_piper19_maintenance1207.py export-ignore
+validation-records/piper19-maintenance-20261207.json export-ignore
+tools/prepare_pocket_dev4_package1207.py export-ignore
+tools/verify_pocket_dev4_package1207.py export-ignore
+validation-records/pocket-private-dev4-20261207.json.gz export-ignore
 tests/test_same_voice_ahead.py export-ignore
 tools/prepare_kitten2_integration.py export-ignore
 tools/vendor_kitten2_japanese.py export-ignore
@@ -23,6 +105,7 @@ resources/pocket_fastdec/*.safetensors -text
 resources/pocket_fastdec/*.onnx -text
 resources/pocket_fixed_digits/**/*.wav -text
 resources/pocket_africa_starters/*.npy -text
+resources/pocket_english_starters/** -text
 resources/africa_codeswitch/*.gz -text
 libs/_sonata_zstandard/*.pyd -text
 libs/_sonata_zstandard/LICENSE-*.txt -text whitespace=-trailing-space
@@ -48,7 +131,25 @@ resources/licenses/bundled-python-LICENSES.txt -text whitespace=-trailing-space
 # Preserve Microsoft's extracted licence text, including upstream whitespace.
 libs/sonata_licenses/msvc-runtime-2015-2022.txt -text whitespace=-trailing-space
 .gitattributes export-ignore
+# This batch's byte-sealed JSON must survive Windows checkout unchanged.
+/validation-records/burmese-na-pha-written-20261215.json -text
+/validation-records/burmese-na-pha-cleanup-20261215.json -text
+/validation-records/burmese-na-authored-guard-20261215.json -text
+/validation-records/burmese-na-final-guard-20261215.json -text
+/validation-records/burmese-pha-authored-guard-20261215.json -text
+/validation-records/burmese-pha-final-guard-20261215.json -text
+/validation-records/burmese-legacy-eight-cleanup-20261215.json -text
+/validation-records/burmese-core-seven-written-20261215.json -text
+/validation-records/burmese-core-seven-cleanup-20261215.json -text
+/validation-records/burmese-punctuation-cleanup-20261215.json -text
 AGENTS.md export-ignore
+doc/dev/language-gap-ledger.json export-ignore
+doc/dev/language-speech-baseline.json export-ignore
+tools/probe_language_entry.py export-ignore
+tools/reconcile_language_baseline.py export-ignore
+tests/test_catalan_acute_characters.py export-ignore
+tests/test_persian_tanwin_characters.py export-ignore
+tests/test_arabic_superscript_alef.py export-ignore
 RELEASE_NOTES.md export-ignore
 CHANGELOG.md export-ignore
 ROADMAP.md export-ignore
@@ -120,3 +221,139 @@ synthDrivers/sonata_sherpa/_spokenWords/unicode_rbnf/cldr-2026-ta/ta-upstream.xm
 thirdParty/PocketTTS-rust export-ignore
 thirdParty/SteerTTS export-ignore
 thirdParty/Phonon export-ignore
+/tools/review_ingute1208.py export-ignore
+/validation-records/ingute-source-review-20261208.json export-ignore
+/tools/compare_live_pocket_banks1208.py export-ignore
+/validation-records/live-pocket-bank-onsets-20261208.json.gz export-ignore
+/tools/compare_big_fast_lsd4_1208.py export-ignore
+/validation-records/pocket-big-fast-lsd4-20261208.json.gz export-ignore
+/tools/compare_manual_trim1208.py export-ignore
+/validation-records/pocket-human-trim-20261208.json.gz export-ignore
+/validation-records/pocket-nvda-report-preamble-20261208.json.gz export-ignore
+/tools/qualify_pocket_quiet_edges1208.py export-ignore
+/validation-records/pocket-quiet-edges-20261208.json.gz export-ignore
+/tools/verify_pocket_dev5_package1208.py export-ignore
+/validation-records/pocket-private-dev5-20261208.json.gz export-ignore
+/tools/compare_rebuilt_pocket_banks1208.py export-ignore
+/validation-records/pocket-rebuild-comparison-20261208.json.gz export-ignore
+/tools/assess_pocket_opening_gate1209.py export-ignore
+/validation-records/pocket-opening-gate-20261209.json.gz export-ignore
+/tools/prepare_opening_listen1209.py export-ignore
+/validation-records/pocket-opening-listen-20261209.json export-ignore
+/tools/qualify_pocket_opening_stream1209.py export-ignore
+/validation-records/pocket-opening-stream-20261209.json.gz export-ignore
+/validation-records/frisian-circumflex-cleanup-20261216.json -text
+/validation-records/khakas-four-forms-cleanup-20261216.json -text
+/validation-records/french-character-batch-index-20261217.json -text
+/validation-records/spanish-historical-maintenance-20261217.json -text
+/validation-records/catalan-character-receipt-match-20261217.json -text
+/validation-records/catalan-character-batch-index-20261217.json -text
+/validation-records/catalan-character-batch-setup-failure-20261217.json -text
+/validation-records/galician-character-batch-index-20261217.json -text
+/validation-records/portuguese-character-batch-index-20261217.json -text
+/validation-records/danish-stock-single-index-20261217.json -text
+/validation-records/urdu-character-batch-index-20261217.json -text
+# Preserve the exact Windows-generated checkpoint bytes/hash;CRLF is intentional.
+/validation-records/danish-historical-maintenance-20261217.json -text whitespace=cr-at-eol
+/validation-records/afrikaans-alphabet-batch-index-20261217.json -text
+/validation-records/required-unit-reconciliation-20261217.json -text
+/validation-records/optional-sweep-metadata-20261217.json -text
+/validation-records/gujarati-character-batch-index-20261217.json -text
+/validation-records/spanish-i-stock-closeout-probe-20261217.json -text
+/validation-records/spanish-i-stock-index-20261217.json -text
+/validation-records/gujarati-historical-maintenance-20261217.json -text
+/validation-records/burmese-symbol-owner-index-20261217.json -text
+/validation-records/release-required-blocker-matrix-20261217.json -text
+/validation-records/urdu-guard-dsb-declared-intake-20261217.json -text
+/validation-records/dsb-neural-route-amharic-primary-20261217.json -text
+/validation-records/amharic-four-vowels-tigrinya-primary-20261217.json -text
+/validation-records/amharic-independent-page-intake-20261217.json -text
+/validation-records/tigrinya-un2007-page-intake-20261217.json -text
+/validation-records/amharic-selected-frontend-index-20261217.json -text
+/validation-records/amharic-isolated-candidate-index-20261217.json -text
+/validation-records/amharic-private-carrier-index-20261217.json -text
+/validation-records/amharic-consumer-origin-index-20261217.json -text
+/validation-records/amharic-ingress-tigrinya-primary-index-20261217.json -text
+/validation-records/hausa-identifier-owner-20261217.json -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+/validation-records/afrikaans-accent-primary-scope-index-20261217.json -text
+/validation-records/sinhala-two-vowel-stock-single-match-20261217.json -text
+/validation-records/sinhala-true-stock-single-index-20261217.json -text
+/validation-records/afrikaans-full-descriptions-20261217.json -text
+/validation-records/source-pages/afrikaans-full-descriptions-1217/bitstream.json -text
+/validation-records/source-pages/afrikaans-full-descriptions-1217/bundle.json -text
+/validation-records/source-pages/afrikaans-full-descriptions-1217/item.json -text
+/validation-records/urdu-hamza-primary-teaching-20261217.json -text
+/validation-records/source-pages/urdu-hamza-primary-1217/ut-urdu-script.pdf -text
+/validation-records/tigrinya-primary-page-search-20261217.json -text
+/validation-records/urdu-navees-meitei-options-20261217.json -text
+/validation-records/source-pages/navees-urdu-1217/index.html -text
+/validation-records/meitei-phul-artifact-blocker-20261217.json -text
+/validation-records/meitei-pair-provenance-20261217.json -text
+/validation-records/meitei-pair-recovery-20261217.json -text
+/validation-records/meitei-startup-diagnosis-20261217.json -text
+/validation-records/meitei-startup-phases-20261217.json -text
+/validation-records/meitei-native-pipe-20261217.json -text
+/validation-records/meitei-approved-startup-20261217.json -text
+/validation-records/meitei-delivery-approved-20261217.json -text
+/validation-records/qa-denials-remediation-20261217.json -text
+/validation-records/indic-production-pair-20261217.json -text
+/validation-records/indic-pair-publication-20261217.json -text
+/validation-records/silero-settings-entry-20261217.json -text
+/validation-records/amharic-component-delivery-20261217.json -text
+/validation-records/greek-component-delivery-20261217.json -text
+/validation-records/lithuanian-component-delivery-20261217.json -text
+/validation-records/gujarati-component-delivery-20261217.json -text
+/validation-records/irish-component-delivery-20261218.json -text
+/validation-records/afrikaans-component-delivery-20261218.json -text
+/validation-records/urdu-component-delivery-20261218.json -text
+/validation-records/sinhala-component-delivery-20261218.json -text
+/validation-records/az-received-unit-intake-20261218.json -text
+/validation-records/dsb-declared-route-delta-20261218.json -text
+/validation-records/phonon-stronger-direct-20261219.json.gz binary
+/validation-records/phonon-broader-direct-20261219.json.gz binary
+/tests/test_vekol1221.py export-ignore
+/tools/vekol_original_caller1221.py export-ignore
+/tools/verify_vekol_integration1221.py export-ignore
+/validation-records/vekol-source-gates-20261221.json.gz binary export-ignore
+/tools/trace_vekol_cancel1221.py export-ignore
+/tests/test_vekol_cancel1221.py export-ignore
+/validation-records/vekol-cancel-boundary-20261221.json.gz binary export-ignore
+/tests/test_owned_feed_cancel1221.py export-ignore
+/validation-records/vekol-running-feed-proof-20261221.json -text whitespace=cr-at-eol export-ignore
+/diagnostics/nvda_sorani1221/** export-ignore
+/diagnostics/nvda_sorani1221/*.patch -text whitespace=-trailing-space,-blank-at-eof,-space-before-tab export-ignore
+/tools/verify_native_dictionary1221.py export-ignore
+/tools/qualify_sorani_owner1221.py export-ignore
+/tests/test_native_dictionary_context1221.py export-ignore
+/validation-records/vekol-private-owner-20261221.json.gz binary export-ignore
+/native/sonata_audio/** export-ignore
+/tools/build_owned_audio1221.py export-ignore
+/tools/prepare_owned_audio1221.py export-ignore
+/tools/native_audio_host1221.py export-ignore
+/tools/qualify_native_audio1221.py export-ignore
+/tools/qualify_stock_audio1221.py export-ignore
+/tools/qualify_stock_compat1221.py export-ignore
+/tools/seal_stock_compat1221.py export-ignore
+/tests/test_native_audio1221.py export-ignore
+/tests/test_stock_compat1221.py export-ignore
+/validation-records/vekol-native-audio-20261221.json.gz binary export-ignore
+/validation-records/stock-compatibility-20261221.json.gz binary export-ignore
+# Preserve the exact compiled native-source and upstream-license bytes sealed
+# in the receipt;their existing whitespace-only lines are not runtime edits.
+/native/sonata_audio/wasapi.cpp whitespace=-blank-at-eol
+/synthDrivers/sonata_sherpa/_owned_audio/COPYING.txt whitespace=-blank-at-eol
+/tools/qualify_shared_dictionary1221.py export-ignore
+/tests/test_shared_dictionary1221.py export-ignore
+/validation-records/shared-dictionary-20261221.json.gz binary export-ignore
+/tests/test_swara_fingerprint_origin1221.py export-ignore
+/tools/inspect_swara_metadata1221.py export-ignore
+/tests/test_swara_metadata1221.py export-ignore
+/tools/qualify_vekol_audio1222.py export-ignore
+/tests/test_vekol_audio1222.py export-ignore
+/tools/qualify_tiny_swara_audio1222.py export-ignore
+/tests/test_tiny_swara_audio1222.py export-ignore
+/tests/test_manager_families1222.py export-ignore
+/tests/test_tuga_selectors1222.py export-ignore
+/tools/qualify_tuga_selectors1222.py export-ignore
+/tests/test_tuga_stop1222.py export-ignore
+/tools/qualify_tuga_stop1222.py export-ignore

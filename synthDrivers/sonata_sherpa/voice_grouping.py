@@ -8,10 +8,28 @@ NABRA_NAMES = {
     'nabra-82m-ar-v0_1-fp32': 'Nabra 82M Arabic FP32',
     'nabra-82m-arabic-int8': 'Nabra 82M Arabic INT8',
 }
+SERBSKI_ID='vits-piper-sr_RS-serbski_institut-medium'
+SERBSKI_LANGUAGES='Lower Sorbian / Upper Sorbian'
+SERBSKI_DETAILS=('Speaker dsb (0): Lower Sorbian; hsb (1): Upper Sorbian. '
+    'Existing released model uses the publisher\'s sr / Serbian eSpeak frontend; '
+    'language labels describe its speakers, not a new frontend. '
+    'Lower Sorbian connected content checked with calibrated ASR; '
+    'native pronunciation and Upper Sorbian audio not independently graded.')
 
 
 def voice_display_name(catalog_id, fallback):
+    if catalog_id==SERBSKI_ID:return 'Serbski Institut (Lower / Upper Sorbian)'
     return NABRA_NAMES.get(catalog_id, fallback)
+
+
+def voice_display_language(catalog_id,fallback):
+    return SERBSKI_LANGUAGES if catalog_id==SERBSKI_ID else fallback
+
+
+def speaker_display_name(catalog_id,speaker):
+    if catalog_id==SERBSKI_ID:
+        return {'dsb':'Lower Sorbian (dsb)','hsb':'Upper Sorbian (hsb)'}.get(speaker,speaker)
+    return speaker
 
 
 def legacy_inflect_voice(voices, value):

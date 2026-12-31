@@ -18,6 +18,19 @@ cancellation, shared graph ownership for Klein's language variants, verified
 upstream downloads, private frontend namespace, driver/manager integration.
 Apache-2.0 text: inflect-Apache-2.0.txt in this directory.
 
+Apptor Austrian German v0.2, exact 3571b07da6ca045b3ab79222fedadfc5c7c03845:
+https://huggingface.co/apptor/apptor-tiny-tts-at
+Apache-2.0 publisher acoustic/G2P/frontend contract. The separately downloaded
+reviewed minimal frontend is hash-verified and namespaced, without importing its
+package initializer or number/date/math normalizer. Sonata keeps numeric
+preparation single-owner; explicit raw dictionary literals use existing German
+eSpeak when the learned frontend cannot represent them. AT is an accent style,
+not an exported real speaker; only F2/M2 are exposed. No Vocos weights/filter in
+this raw two-graph option. Publisher credits Qwen3-TTS built-in synthetic
+teachers (Apache-2.0), Common Voice German CC0 accent recordings/texts, and
+eSpeak-produced G2P training targets. These source declarations are not an
+independent training-rights clearance or native voice-quality certification.
+
 This notice covers bundled adapter code, not a claim of independently cleared
 model-training or voice rights. Weights and Apptor's minimal frontend files are
 not bundled. User-initiated pinned publisher downloads include their original
@@ -25,3 +38,20 @@ licences/cards. Model/data provenance and terms remain in catalog Details and
 the downloaded SONATA-SOURCE-NOTICES.txt. Apptor's Vocos weights are declared
 MIT; Qwen3-TTS synthetic voices Apache-2.0; Common Voice texts CC0. Klein's
 publisher declares Apache-2.0 with FineWeb/FineWeb-2 ODC-By data notices.
+
+Erdapfel alternate Apptor frontend (Sonata modification,2026-12-23):
+Erdapfel by apptor,61e7738f34df8b059fdc861a797b31710b841a26,declares
+CC BY4.0 weights,74 inherited voices and integral vocoder,based on
+Kartoffel-TinyVoca v0.3 by Sebastian Bodza (CC BY4.0). Tiny-Voca architecture
+by Nazeem/n4ze3m and Erdapfel consumer/rules code:Apache-2.0. Common Voice
+Austrian accent data:CC0. Exact publisher LICENSE/card download with the graphs.
+https://huggingface.co/apptor/Erdapfel-TinyVoca/tree/61e7738f34df8b059fdc861a797b31710b841a26
+Sonata replaces the publisher Dizione frontend with the separately qualified
+Apache Apptor3571b07 learned G2P and explicit symbol/stress mapping. No Dizione
+lexicon,learned fallback or data is used/downloaded. The Dizione CC BY-SA lexicon
+is not part of this alternative. Apptor's original Apache license/card are
+retained separately. Original Erdapfel Austrian substitutions and style1.0
+are retained;AT is style,not a speaker. Unsupported atoms/complete oversized
+plans are rejected before PCM,never split by guessed IDs,clipped or dropped.
+No claim of equivalent publisher pronunciation or independent training-rights
+certification;competent listening and later candidate/live acceptance remain.

@@ -14,7 +14,7 @@ from gui.settingsDialogs import NVDASettingsDialog, SpeechSettingsPanel
 
 PLUGIN_DIRECTORY = os.path.abspath(os.path.dirname(__file__))
 LIB_DIRECTORY = os.path.join(PLUGIN_DIRECTORY, "lib")
-def update_displaied_params_on_voice_change(synth):
+def update_displaied_params_on_voice_change(synth, *, model_inventory=False):
     """Refresh the active ring and speech panels, including a hidden category."""
     if synthDriverHandler.getSynth() is not synth:
         return
@@ -52,9 +52,15 @@ def update_displaied_params_on_voice_change(synth):
         )
     for panel in dict.fromkeys(panels):
         voice_panel = panel.voicePanel
+        if model_inventory:
+            # Both supported NVDA pins cache StringDriverSetting choices in
+            # _voices. updateDriverSettings changes only the selected index,
+            # not that list or its control's items.
+            voice_panel._voices = list(synth.availableVoices.values())
+            voice_panel.voiceList.SetItems([voice.displayName for voice in voice_panel._voices])
         voice_panel._speakers = speakers
         voice_panel._variants = variants
         voice_panel.speakerList.SetItems([speaker.displayName for speaker in speakers])
         voice_panel.variantList.SetItems([variant.displayName for variant in variants])
-        voice_panel.updateDriverSettings("speaker")
+        voice_panel.updateDriverSettings(None if model_inventory else "speaker")
         voice_panel.updateDriverSettings("variant")

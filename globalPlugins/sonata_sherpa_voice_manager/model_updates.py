@@ -6,6 +6,7 @@ import re
 import importlib.util
 import os
 from pathlib import Path
+from .provider_contracts import load
 
 _filesystem_spec = importlib.util.spec_from_file_location(
     '_sonata_model_filesystem', Path(__file__).resolve().parents[2]/'libs/sonata_filesystem.py')
@@ -58,6 +59,35 @@ def finish_model_update(destination, catalog_ids=()):
     candidates = list(_backup_candidates(destination, identities, previous_name))
     if keep not in candidates:
         raise ValueError('The immediate previous model was not verified for retention')
+    current=json.loads((Path(destination)/'voice.json').read_text('utf8'))
+    if current.get('pocket_bank_upgrade')==1:
+        # Jim's explicit English upgrade discards obsolete April copies only
+        # after the new complete library and unchanged source are verified.
+        spec=importlib.util.spec_from_file_location('_finish_pocket_bank_upgrade',Path(__file__).resolve().parents[2]/'libs/sonata_pocket_bank_upgrade.py')
+        module=importlib.util.module_from_spec(spec);spec.loader.exec_module(module)
+        try:
+            if current.get('engine')!='pocket_native'or current.get('pocket_bundle')!='en-wer-rl-6l-202610':raise ValueError('Invalid English upgrade identity')
+            record=module.validate(destination);module.verify_previous(keep,destination,record)
+        except Exception as error:
+            # Reject the new installation before touching old banks. Restore
+            # the exact old model,including any last-moment user bank change.
+            import uuid
+            # The failed replacement may contain newly added user data. Keep
+            # it in the existing hidden backup root,not among installed models;
+            # it is not a disposable staging copy until its data is reviewed.
+            rejected=keep.parent/(Path(destination).name+'-rejected-'+uuid.uuid4().hex[:12])
+            Path(destination).rename(rejected)
+            try:keep.rename(Path(destination).parent/previous_name)
+            except BaseException:
+                rejected.rename(destination)
+                raise
+            _pending_promotions.pop(key,None)
+            if hasattr(error,'add_note'):error.add_note('Failed Pocket replacement retained for recovery: '+str(rejected))
+            if isinstance(error,ValueError):raise ValueError(str(error)+'\nFailed Pocket replacement retained for recovery: '+str(rejected))from error
+            raise
+        for directory in candidates:remove_model_tree(directory)
+        _pending_promotions.pop(key,None)
+        return candidates
     removed = []
     for directory in candidates:
         if directory != keep:
@@ -89,8 +119,12 @@ def catalog_update_available(catalog_item, installed_config, installed_root=None
         return True
     if installed_root is not None:
         file_root = Path(installed_root)
+        if (catalog_item.get("id") == "kokoro-multi-lang-v1_0-ja"
+                and not load("sonata_kokoro_japanese").profile_ready(file_root)):
+            return True
         if catalog_item.get('kitten2_native'):
-            from sonata_kitten2 import assets,store_id
+            contract=load('sonata_kitten2')
+            assets,store_id=contract.assets,contract.store_id
             try:
                 expected=(file_root.parent/'_models'/store_id(catalog_item['id'])).resolve()
                 relative=installed_config.get('shared_model_path')

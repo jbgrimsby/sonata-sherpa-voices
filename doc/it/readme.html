@@ -31,7 +31,7 @@ li { margin: .3rem 0; }
 <h1>Sonata Sherpa Voices</h1>
 <h2>Guida degli utenti</h2>
 <p><strong>Dedicato alla defunta Raquel Vega.</strong></p>
-<p><strong>Edizione di sviluppo:</strong> Questa guida descrive le modifiche accettate in preparazione per 2026.4. La versione pubblicata è 2026.3; alcune funzioni qui descritte non sono ancora incluse. Consulta <a href="#whats-new-2026-4">Novità per 2026.4</a> per le differenze.</p>
+
 <p id="translation-review-status"><strong>Revisione delle traduzioni:</strong> Restano i precedenti crediti per la revisione madrelingua di olandese e turco. Queste ultime modifiche documentali sono tradotte e riviste dall’agente, non da madrelingua. In caso di differenze prevale l’inglese.</p>
 <p>Benvenuti a Sonata Sherpa Voices. Questo add-on offre agli utenti di NVDA una vasta gamma di voci che si eseguono sui propri computer, dalle voci veloci adatte all'uso quotidiano del lettore di schermo alle voci di più alta qualità per la lettura continua. Ti consente anche di creare voci Pocket da registrazioni di tua scelta.</p>
 <p>Sonata include un gestore modello accessibile, un gestore vocale Pocket, controlli indipendenti di velocità e tono, commutazione automatica del linguaggio e un assistente vocale separato progettato per mantenere NVDA responsive.</p>
@@ -63,12 +63,13 @@ li { margin: .3rem 0; }
 <li>Si spostano al <strong>Voci scaricabili</strong> categoria.</li>
 <li>Aspetta che il catalogo si carichi.</li>
 <li>Selezionare un modello dal <strong>Modelli disponibili</strong> - La lista.</li>
-<li>Premere Enter o scegliere <strong>Installazione</strong>.</li>
+<li>Premere Enter o scegliere <strong>Installa</strong>.</li>
 <li>Aspetta che il download e l'installazione siano terminati.</li>
 <li>La colonna Status del modello cambia da Disponibile a Installato.</li>
 <li>Installare gli ulteriori modelli desiderati, quindi scegliere Chiudi (Close).</li>
-<li>Se i cambiamenti vocali richiedono un riavvio, Sonata chiede se NVDA dovrebbe riavviare.</li>
+<li>L'installazione e l'aggiornamento dei modelli non richiedono il riavvio di NVDA. Se Sonata è selezionato, il suo elenco di voci si aggiorna automaticamente.</li>
 </ol>
+<p id="first-model-activation"><q>La prima voce è pronta. Vuoi iniziare a utilizzare Sonata Sherpa Voices adesso?</q> Scegli Sì per attivare Sonata Sherpa Voices, oppure No per mantenere il sintetizzatore attuale e selezionare Sonata in seguito. La scelta viene proposta dopo la prima installazione riuscita di un modello, anche dopo aver rimosso l'ultimo, ma non per installazioni aggiuntive o aggiornamenti.</p>
 <p>L'elenco dei modelli disponibili riporta quanti modelli sono attualmente visualizzati e il numero totale nel catalogo.</p>
 <h3>Trovare un modello</h3>
 <p>La categoria voci scaricabili fornisce tre modi per restringere il catalogo:</p>
@@ -123,8 +124,8 @@ li { margin: .3rem 0; }
 <li>Scegliere <strong>Disinstallare</strong>, o premere Enter.</li>
 <li>Confirma la rimozione.</li>
 </ol>
-<p>L'elenco viene aggiornato dopo la rimozione. Quando si chiude il gestore, NVDA offre di riavviare se necessario per l'entrata in vigore della modifica.</p>
-<p>Non rimuovere tutti i modelli mentre Sonata Sherpa Voices è il sintetizzatore attivo.</p>
+<p>Dopo la rimozione riuscita di un modello, gli elenchi si aggiornano automaticamente. Non è necessario riavviare NVDA.</p>
+<p id="last-model-removal">Se rimuovi l'ultimo modello ancora installato mentre Sonata Sherpa Voices è attivo, NVDA passa automaticamente a Windows OneCore oppure a eSpeak se OneCore non è disponibile. Scegli Sì per attivare Sonata Sherpa Voices, oppure No per mantenere il sintetizzatore attuale e selezionare Sonata in seguito. La scelta viene proposta dopo la prima installazione riuscita di un modello, anche dopo aver rimosso l'ultimo, ma non per installazioni aggiuntive o aggiornamenti.</p>
 <h2>Selezionare Sonata come sintetizzatore</h2>
 <p>Dopo aver installato almeno un modello:</p>
 <ol>
@@ -137,18 +138,20 @@ li { margin: .3rem 0; }
 </ol>
 <p>Puoi quindi selezionare il modello e l'parlante dalle impostazioni Speech di NVDA o dall'anello delle impostazioni del sintetizzatore.</p>
 <h2>Comprendere voce, variante e oratore</h2>
-<p>Sonata gruppi relativi modelli installati in modo che i controlli di NVDA rimangono gestibili.</p>
+<p>Sonata raggruppa le dimensioni compatibili di una specifica linea di modelli, non tutti i modelli di un motore.</p>
 <ul>
-<li id="voice-selection"><strong>Voce</strong> — Seleziona un gruppo di voci installato: famiglia, lingua, lettore o generazione, a seconda del modello.</li>
-<li><strong>Variante</strong> seleziona una particolare lingua, una versione del modello, un livello di qualità, un tipo di modello o un'opzione di qualità del suono all'interno di tale famiglia.</li>
-<li>Parlante (Speaker) seleziona una delle voci della variante scelta. Per Pocket comprende le banche vocali installate e clonate.</li>
+<li id="voice-selection"><strong>Voce</strong> — Seleziona una specifica linea di modelli. Pocket English e Pocket French, ad esempio, sono scelte distinte.</li>
+<li><strong>Variante</strong> — Seleziona una dimensione o qualità installata di quella linea, oppure una lingua per un modello realmente multilingue come Supertonic, Kokoro Full o Silero. Inglese statunitense e britannico non sono varianti linguistiche separate: l’accento dipende dal parlante.</li>
+<li>Parlante (Speaker) — Seleziona una delle voci della variante scelta. Per Pocket comprende le banche vocali installate e clonate.</li>
 </ul>
 <p>Le voci esatte dipendono da ciò che hai installato. Cambiare voce può cambiare le varianti disponibili, e cambiare variante può cambiare gli parlanti disponibili.</p>
-<p><strong>Pocket English</strong> fornisce cinque varianti in un'unica installazione di modello, condividendo un elenco di banchi vocali installati. <strong>Big</strong> utilizza la conversione standard di aprile e il decoder originale. <strong>Big Fast</strong> utilizza la nostra conversione ottimizzata di aprile e il decoder originale. <strong>Big Very Fast</strong> utilizza la stessa conversione ottimizzata con FastDec. Sono disponibili anche <strong>Small</strong> (6,9 M) e <strong>Very small</strong> (1,9 M). Tutte e tre le scelte Big utilizzano la generazione di aprile, non diversi checkpoint inglesi. Le selezioni Big Fast esistenti mantengono quell'identità e il suo decodificatore originale; Very Fast è una scelta separata. La clonazione viene eseguita una volta; le varianti più piccole ricavano e memorizzano nella cache i dati vocali compatibili quando necessario. Il runtime nativo viene selezionato automaticamente per il processore, mantenendo la versione ottimizzata sui computer compatibili e utilizzando una versione x64 di base sui processori supportati meno recenti. Una banca legacy dello stato salvato senza un incorporamento recuperabile deve essere ricostruita dalla sua registrazione originale prima che le varianti più piccole possano utilizzarla; tutte e tre le varianti Big mantengono il supporto dello stato salvato. Le altre voci del catalogo Pocket sono scelte vocali separate, non varianti inglesi.</p>
-<p id="pocket-fastdec">Le varianti inglesi Big Very Fast, Small e Very small utilizzano il decodificatore audio FastDec più veloce. Small utilizza anche la precisione nativa Q8 per ridurre l'utilizzo della memoria; Very small rimane non quantizzato. Big e Big Fast mantengono i decoder originali. Le due scelte Big ottimizzate condividono i grafici del modello in cui il filesystem supporta i collegamenti fisici; altrimenti vengono utilizzate copie verificate locali. L'aggiornamento del componente aggiuntivo installa o ripristina localmente i file del decodificatore richiesti: i file del modello invariati, le registrazioni, i banchi vocali e le scelte salvate per variante non devono essere scaricati o creati nuovamente.</p>
-<p id="pocket-variant-bank-selection">Ogni variante inglese Pocket ricorda la propria banca vocale nel profilo di configurazione NVDA. È voluto: una banca affidabile con una variante può esserlo meno con un’altra. Al primo uso, senza scelta salvata, la variante eredita la banca compatibile attualmente selezionata; in seguito ripristina la propria banca salvata quando si torna a usarla. Modificare ogni scelta tramite il controllo del parlante; non serve clonare la stessa voce per ogni dimensione del modello.</p>
+
+
+<p id="pocket-model-update">Aggiorna Pocket English dal gestore delle voci. Sonata usa temporaneamente un altro modello installato o, se necessario, Windows OneCore o eSpeak, poi ripristina voce e impostazioni dopo il successo o un errore gestito in sicurezza. Una nuova scelta durante l'aggiornamento ha la precedenza. Se la sintesi temporanea non può avviarsi, l'aggiornamento si ferma. Banche e registrazioni vengono conservate; se il gestore segnala una vecchia libreria non supportata, ricreala o importala prima. Non servono duplicati delle banche April.</p>
+<p id="pocket-variant-bank-selection">Quando le varianti supportano lo stesso parlante o la stessa banca compatibile, la scelta del parlante segue il passaggio in entrambe le direzioni. Selezionare Bob in Big Fast e passare a Small: Bob rimane selezionato. Scegliere un’altra banca condivisa in Small e tornare a Big Fast: segue la nuova scelta, invece di ripristinare una scelta precedente per quella dimensione. Usare il controllo Parlante (Speaker). Il solo cambio di variante non ricrea né elimina banche; un aggiornamento del modello avviato esplicitamente e separatamente può convertire le banche compatibili secondo la propria procedura di migrazione. Un nome visualizzato uguale non dimostra che sia la stessa banca. Linee di modelli distinte e gruppi di parlanti specifici di una lingua mantengono le proprie scelte valide.</p>
+
 <p id="pocket-small-reliability"><strong>Affidabilità di Small e Very small:</strong> I risultati dipendono dal banco vocale, non solo dalle dimensioni del modello. Alcuni funzionano bene; altri possono omettere o ripetere parole, produrre accenti inattesi o una resa instabile. Un banco valido con una variante Big non garantisce gli stessi risultati con quelle piccole; la sola durata della registrazione non predice la compatibilità. Ascolta lettura e navigazione rappresentative con ogni banco e variante. Se una variante piccola è inaffidabile, prova un altro banco o Big o Big Fast. Le varianti piccole restano facoltative.</p>
-<p id="maintenance">All’installazione o aggiornamento del componente aggiuntivo, Sonata verifica revisioni cambiate, versioni richieste dei componenti e file obbligatori mancanti dei modelli installati del catalogo. Gli aggiornamenti necessari vengono presentati nel normale gestore voci. Quelli rifiutati o falliti restano in sospeso; un download non rende aggiornata un’installazione incompleta. Banche Pocket e registrazioni originali sono conservate; le sostituzioni preparate mantengono il modello precedente per il ripristino. Servono Internet e spazio libero sufficiente. Riavviare NVDA dopo gli aggiornamenti.</p>
+<p id="maintenance">All’installazione o aggiornamento del componente aggiuntivo, Sonata verifica revisioni cambiate, versioni richieste dei componenti e file obbligatori mancanti dei modelli installati del catalogo. Gli aggiornamenti necessari vengono presentati nel normale gestore voci. Quelli rifiutati o falliti restano in sospeso; un download non rende aggiornata un’installazione incompleta. Banche Pocket e registrazioni originali sono conservate; le sostituzioni preparate mantengono il modello precedente per il ripristino. Servono Internet e spazio libero sufficiente. L'installazione e l'aggiornamento dei modelli non richiedono il riavvio di NVDA.</p>
 <p>L'installazione di ogni variante inglese non mantiene tutte le varianti in memoria. L'impostazione di conservazione del modello warm esistente controlla il numero di modelli inattivi che rimangono caricati. I file aggiuntivi utilizzati per adattare una banca vocale sono dati nascosti, generati automaticamente, non voci aggiuntive. La sostituzione, la ridenominazione o l'eliminazione di una banca vocale invalida o rimuove questi file derivati. Le registrazioni WAV di origine non vengono mai visualizzate come voci installate.</p>
 <p id="prepare">Con la conservazione dei modelli caricati attiva, Sonata può preparare il prossimo modello di lingua installato dal parlato già accodato da NVDA. Inizia dopo la generazione corrente, mentre viene riprodotto l’audio nel buffer. Usa il numero di riserve esistente, non cambia voce o parlante selezionato e non scarica mai modelli. L’opzione resta disattivata per impostazione predefinita. Un cambio può ancora causare una pausa se la lingua successiva non era nota abbastanza presto; l’annullamento scarta un risultato di preparazione obsoleto, anche se il caricatore nativo può richiedere tempo per terminare.</p>
 <p id="lookahead">Per un successivo segmento linguistico idoneo, Sonata può anche generare il parlato durante questa riproduzione senza attendere il cambio. Viene generato in anticipo un solo segmento; non viene riprodotto né annunciato prima del dovuto. L’audio futuro ha un limite fisso di memoria ed è scartato all’annullamento. Segmenti più grandi o oltre il limite usano la normale sintesi su richiesta. Questo può ridurre il ritardo di sintesi al cambio di modello, ma non elimina silenzi già presenti nell’audio né garantisce che ogni prossimo segmento sia pronto.</p>
@@ -180,15 +183,15 @@ li { margin: .3rem 0; }
 <p id="latin-fallback">Alcuni modelli non pronunciano lettere latine inserite nel loro testo nativo. Per questi percorsi limitati, Sonata mantiene il testo nativo con il suo modello e invia i tratti latini alla voce di base selezionata se capace, altrimenti a una voce inglese installata capace, un’altra voce installata capace o eSpeak di NVDA. Non cambia la voce salvata, non scarica modelli e non rimuove la generazione anticipata. La pronuncia dipende sempre dal modello; accettare caratteri latini non garantisce una pronuncia inglese corretta.</p>
 <h3>Lettere, numeri e testo non supportato</h3>
 <p>Sonata prepara lettere e numeri supportati prima di inviarli a modelli che richiedono parole pronunciate. La copertura dipende da lingua e tipo di espressione; non comprende ogni carattere Unicode, data, valuta o formato numerico. Alcune lettere insolite usano letture descrittive documentate anziché i nomi convenzionali dell'alfabeto. Se il percorso corrente non gestisce un elemento, la voce installata di ripiego o eSpeak temporaneo può leggerlo e tornare al modello selezionato.</p>
-<p>Per i percorsi Silero di tataro siberiano e tsakhur, le parole native per zero restano non verificate. Finché mancano le prove, un numero contenente zero usa una voce inglese installata o eSpeak temporaneo; testo nativo circostante e selezione salvata restano intatti. I dati nativi verificati delle cifre hanno precedenza.</p>
-<p>ViFastTts mantiene testo e parole numeriche vietnamite nel frontend vietnamita. I tratti inglesi riconosciuti al di fuori di esso usano prima una voce inglese installata, oppure eSpeak inglese se manca un modello adatto. Altro testo non supportato usa il percorso di recupero esistente anziché interrompere Dire tutto. Ciò non promette rilevamento perfetto dell'inglese o traduzione del testo.</p>
-<h3>Africa TTS Big Fast</h3>
-<p id="africa-english-dictionary">Il modello africano utilizza anche un dizionario in bundle per le parole e le frasi inglesi supportate mescolate al testo in lingua africana. Rimangono nella voce africana selezionata; non è richiesto alcun modello inglese. Le parole non elencate mantengono la normale pronuncia della lingua. La corrispondenza non copre la punteggiatura, i ritorni a capo o le parti separate del discorso e non garantisce la pronuncia corretta per ogni nome o parola presa in prestito.</p>
-<p id="africa-tts-workflow">Africa TTS Big Fast condivide un modello e un codificatore con 92 varianti in lingua africana. Ognuno ha la propria voce iniziale e la propria libreria vocale; selezionare la lingua nel gestore Pocket prima della clonazione. I banchi vocali per Pocket English rimangono separati. Le impostazioni di pronuncia e arresto dipendono dal modello. Le varianti selezionate utilizzano le registrazioni vocali iniziali fornite per numeri autonomi altrimenti inaffidabili, leggendo cifra per cifra e preservando gli zeri iniziali. Alcune varianti hanno solo una copertura parziale delle cifre: se una cifra non è disponibile, l'intero numero utilizza il fallback anziché perdere parte del suo valore. Le letture di lettere o numeri mancanti seguono la lingua dell'interfaccia di NVDA, utilizzando una voce installata corrispondente o eSpeak temporaneo. Se la lettura o la voce richiesta non è disponibile, Sonata prova la lingua di base supportata e poi l'inglese. Le letture native hanno la priorità. Otto varianti preparano anche parole di conteggio native limitate nei passaggi ordinari. Il discorso ordinario mantiene la voce selezionata. I nomi delle lettere Hausa e Yoruba selezionati utilizzano registrazioni condivise solo durante l'eco dei caratteri o la lettura lettera per lettera, non per le normali parole di una lettera. Questa non è la copertura completa del numero o dell'alfabeto. I termini del modello rimangono in <strong>Dettagli</strong>.</p>
-<h3>Ghana Nano Twi</h3>
-<p><strong>Ghana Nano Twi</strong> è disponibile in <strong>Matcha</strong> per twi (Ghana). Un download include una voce fissa con varianti a <strong>4 passaggi</strong> (predefinita) e a <strong>2 passaggi</strong>, più veloce. Le cifre si leggono singolarmente in twi; non è una grammatica completa di numeri, date o valute. Le lettere native isolate usano letture fonetiche anziché nomi convenzionali verificati. Termini e avvisi sono nei <strong>Dettagli</strong> del gestore e nella cartella del modello scaricato.</p>
+
+
+
+
+
+
+
 <h2>Il gestore di Pocket Voice</h2>
-<p>Il Pocket Voice Manager appare solo dopo l'installazione di un modello PocketTTS compatibile e il riavvio di NVDA.</p>
+<p>Il gestore delle voci Pocket è disponibile dopo aver installato un modello PocketTTS compatibile. L'installazione e l'aggiornamento dei modelli non richiedono il riavvio di NVDA.</p>
 <p>Per aprirlo:</p>
 <ol>
 <li>Apri il menu NVDA.</li>
@@ -209,12 +212,12 @@ li { margin: .3rem 0; }
 <p id="local-audio-preparation">Usare una registrazione di una sola persona. WAV, FLAC, Ogg, MP3, M4A/AAC e WebM/Opus supportati a traccia singola usano i decodificatori esistenti. Non c’è un limite alla dimensione totale dei file locali: Sonata legge un estratto limitato senza caricare l’intera registrazione in memoria. Cerca suono nei primi 30 secondi, elimina il quasi silenzio iniziale lasciando un breve margine e conserva poi fino a 30 secondi; restano validi i limiti inferiori del modello. Gli estratti deboli sono amplificati con margine, senza saturazione né modifiche alle pause interne. L’originale non cambia. MP3/M4A richiedono il supporto audio di Windows. Restano le protezioni per download Internet, integrità ed elaborazione. L’importazione di cartelle resta il flusso separato in blocco per WAV/FLAC/OGG. Il catalogo recupera le registrazioni scelte quando servono, non l’intera raccolta. I banchi salvati senza audio sorgente conservano l’anteprima generata e il flusso d’installazione esistente.</p>
 
 <p>Le modifiche della voce di tasca sono aggiornate all'interno del driver in esecuzione. Normalmente non è necessario riavviare NVDA dopo aver aggiunto, installato, rinominato o eliminato una voce di tasca.</p>
-<p>Scegli <strong>Lingua</strong> prima di aggiungere o gestire voci. Codificatore installato e libreria compatibili vengono selezionati automaticamente; non c'è un selettore di modello separato. Ogni lingua ha la propria libreria; le varianti inglesi Big, Big Fast, Big Very Fast, Small e Very small ne condividono una. Creare una voce inglese una volta la rende disponibile a tutte e cinque. Altre lingue usano codificatori propri, quindi gli stati salvati di modelli diversi non sono intercambiabili.</p>
+
 <p>Il gestore inglese usa Big Fast per clonazione e anteprime generate. Questo non cambia la variante o il parlante scelti per la voce di NVDA.</p>
-<p><strong>Pocket Mandarin</strong> è un modello separato a quattro strati, con libreria e codificatore di clonazione propri. Usa il gestore Pocket esistente senza PyTorch. Il testo latino usa il normale ripiego linguistico. Frasi brevi possono omettere o ripetere parole; prova una lettura rappresentativa con il banco scelto. Pocket English resta invariato.</p>
-<p>Altre lingue Pocket a sei strati sono download separati. <strong>Big</strong> è la conversione standard e <strong>Big Fast</strong> quella ottimizzata del checkpoint di quella lingua. Le scelte disponibili appaiono in <strong>Variante</strong> dopo l'installazione; il coreano ora include entrambe, mentre il basco offre solo Big. Entrambe le conversioni dello stesso checkpoint condividono la libreria. L'inglese resta sulla generazione di aprile. Come per i modelli inglesi piccoli, alcuni checkpoint linguistici possono omettere o ripetere parole con certi banchi; provane un altro prima di presumere un comportamento identico delle conversioni.</p>
-<p>Se un aggiornamento introduce un checkpoint diverso, Sonata tiene separati i banchi installati del precedente anziché considerarli compatibili. Scarica una voce o clona la sua registrazione originale con il codificatore del nuovo modello. Gli aggiornamenti dello stesso checkpoint preservano banchi ed eliminazioni deliberate. <strong>Lingua</strong> seleziona automaticamente un codificatore installato compatibile; non devi sceglierne il file.</p>
-<p>Il persiano usa brevi segmenti di testo e normalizzazione propri. Usa un riferimento vocale pulito di due-cinque secondi; il codificatore impiega al massimo i primi cinque secondi e lascia invariata la registrazione originale.</p>
+
+
+
+
 
 <p>Le nuove installazioni partono con voci per quella lingua. Le registrazioni pubbliche del catalogo sono scelte facoltative, non ulteriori voci iniziali incluse. Se non rimane alcuna voce iniziale, l'installazione scarica una registrazione verificata dal catalogo e crea il banco. Le registrazioni già fornite con Sonata ma prive di download pubblico restano incluse. Gli aggiornamenti preservano le voci esistenti e non ripristinano le iniziali eliminate. Puoi ancora clonare una tua registrazione in un'altra lingua; il modello di destinazione determina dove viene salvata e la lingua della sua anteprima.</p>
 <h2>Creare una voce clonata Pocket</h2>
@@ -316,9 +319,11 @@ li { margin: .3rem 0; }
 <h2>Parametri di tasca</h2>
 <p>Apri <strong>Sonata Pocket Voice Manager</strong> e scegliere <strong>Parametri</strong>.</p>
 <p>Il dialogo prevede:</p>
+<p id="pocket-model-parameters">Scegli <strong>Variante</strong> per modificare i parametri di quel preciso modello/formato senza cambiare la voce attiva. <strong>Ripristina le impostazioni predefinite</strong> ripristina solo quella variante. <strong>OK</strong> salva tutte le varianti modificate; <strong>Annulla</strong> annulla tutte le modifiche. Le precedenti impostazioni globali restano associate al modello selezionato manualmente. Gli altri modelli usano i propri valori predefiniti finché non vengono modificati.</p>
+<p id="pocket-model-defaults"><strong>Pocket English</strong>: <code dir="ltr">Big / Big Fast</code> — Temperatura: <code dir="ltr">0.3</code>; Soglia di fine discorso: <code dir="ltr">-4.0</code>. <code dir="ltr">Small / Very small</code> — Temperatura: <code dir="ltr">0.3</code>; Soglia di fine discorso: <code dir="ltr">-1.0</code>.</p>
 <ul>
-<li>Temperatura (Temperature), da 0.0 a 2.0. I valori inferiori producono generalmente parlato più coerente e prevedibile; 0.0 disattiva la casualità del campionamento. Il valore predefinito è 0.1.</li>
-<li>Soglia di fine parlato (End-of-speech threshold), da -10.0 a 0.0. Controlla quando Pocket considera terminato il parlato. Il valore predefinito è -2.0.</li>
+<li>Temperatura (Temperature), da 0.0 a 2.0. I valori inferiori producono generalmente parlato più coerente e prevedibile; 0.0 disattiva la casualità del campionamento.</li>
+<li>Soglia di fine parlato (End-of-speech threshold), da -10.0 a 0.0. Controlla quando Pocket considera terminato il parlato.</li>
 <li>Ripristina valori predefiniti (Restore defaults) ripristina questi valori predefiniti attuali.</li>
 </ul>
 <p>Utilizzare Up e Down Arrow in entrambi i campi di modifica per modificare il valore di 0.1.</p>
@@ -332,13 +337,13 @@ li { margin: .3rem 0; }
 <h3>Sonata non è disponibile nella lista dei sintetizzatori</h3>
 <ul>
 <li>Assicurarsi che sia installato almeno un modello.</li>
-<li>Chiudere il Voice Manager e riavviare NVDA quando viene offerto.</li>
+<li>Chiudi il gestore delle voci e riapri l'elenco dei sintetizzatori. L'installazione e l'aggiornamento dei modelli non richiedono il riavvio di NVDA.</li>
 <li>Confirmare che si utilizza NVDA 2026.1 o successiva.</li>
 </ul>
 <h3>Il Pocket Voice Manager non appare</h3>
 <ul>
 <li>Installare un modello PocketTTS compatibile tramite il Sonata Sherpa Voice Manager.</li>
-<li>Chiudere il gestore e riavviare NVDA.</li>
+<li>Chiudi il gestore. L'installazione e l'aggiornamento dei modelli non richiedono il riavvio di NVDA.</li>
 <li>Riapri NVDA Impostazioni e cercare <strong>Sonata Pocket Voice Manager</strong>.</li>
 </ul>
 <h3>Un modello non si installa</h3>
@@ -385,15 +390,8 @@ li { margin: .3rem 0; }
 <p>Per clonare, scaricare, prevedere, rinominare o eliminare Pocket voces:</p>
 <p><strong>Menù NVDA &gt; Preferenze &gt; Impostazioni &gt; Sonata Pocket Voice Manager</strong></p>
 <p>La categoria Pocket viene visualizzata solo quando è installato un modello Pocket compatibile.</p>
-<section id="whats-new-2026-4">
-<h2>Novità per 2026.4 (in sviluppo)</h2>
-<p class="new-model-families">Inflect v3; KittenTTS 2; Junco; Kitsune TTS V1; Tiny-Voca Luganda; Klein Flash; Apptor Tiny TTS.</p>
-<p><strong>Nuovi modelli e voci:</strong> Ninada aggiunge 22 voci mobili in 11 lingue. Aggiunti anche ViFastTts Vietnamese Small e BASE, EMA Lightning Turkish, Leokani inglese, Ghana Nano Twi e Arbo MCU inglese e indonesiano. Paradee 1.3 supporta inglese, hindi, francese e spagnolo con otto voci. Le selezioni esistenti delle voci inglesi vengono mantenute.</p>
-<p><strong>Pocket:</strong> Più modelli per lingue specifiche supportano clonazione con voci iniziali corrispondenti e librerie separate. Ottieni voci raggruppa le registrazioni per lingua installata. L'inglese offre Big, Big Fast, Big Very Fast, Small e Very small con una libreria condivisa; ogni variante ricorda il suo banco. Il coreano include Big e Big Fast e il mandarino ha modello e clonazione propri. Gli aggiornamenti preservano banchi ed eliminazioni deliberate.</p>
-<p><strong>Correzioni importanti:</strong> Corretti elaborazione Pocket non inglese, selezione delle voci iniziali e volume basso della voce iniziale estone; migliorati focus del catalogo e annunci d'installazione. ViFastTts recupera testo non supportato e usa una voce inglese installata quando opportuno anziché interrompere la lettura. Ampliate le descrizioni documentate dei caratteri, corrette pronunce inglesi chiare di live/lived in sanoTTS e ripristinata la compatibilità di SupraTTS con il dizionario condiviso. Cambio di lingua, annullamento e generazione anticipata restano disponibili.</p>
-<p id="latest-maintenance-fixes">L’anteprima interrotta può ripartire senza riselezionare la fonte; <strong>Installa</strong> può fermarla e aprire il dialogo per nome e restauro facoltativo con IA. <strong>Ottieni voci</strong> propone nomi noti e chiede conferma prima di sovrascrivere. Installare conserva il parlante attivo; rinominare/eliminare conserva la posizione nell’elenco. Sono inclusi la selezione automatica del runtime compatibile con la CPU, la preparazione locale limitata e annullamento/timeout del decodificatore. Sono corretti punteggiatura dei modelli piccoli, segni/precisione numerica e falsi avvisi all’arresto.</p>
-</section>
-<section id="whats-new-2026-3"><h2>Novità della versione 2026.3</h2><p id="whats-new-models">Nuove famiglie e voci: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS e AuroraTTS; Kokoro 7M English, Nabra Arabic e Noa Hebrew; altre voci sanoTTS e modelli Pocket hindi e indonesiano ospitati ufficialmente. Consultare i dettagli di ogni modello per disponibilità, requisiti hardware e restrizioni di licenza.</p><p id="whats-new-features">Nuove funzioni: Pocket English offre tre dimensioni con una libreria di banche vocali condivisa e scelte di banca salvate separatamente. La conservazione facoltativa dei modelli caricati e la preparazione anticipata di lingua e parlato riducono le pause nei cambi. Il ripristino IA non richiede più PyTorch. Le nuove voci Pocket appaiono nell’anello delle voci senza riavviare NVDA; il parlato breve di digitazione e navigazione inizia prima. Le sezioni precedenti spiegano funzioni e limiti di affidabilità dei modelli Pocket piccoli.</p><p id="whats-new-fixes">Correzioni importanti: riparati download mancanti e segnalazioni di installazione/aggiornamento; corretti cambi di parlante Pocket e ridenominazione/rimozione delle voci; migliorati testo multilingue, formattazione invisibile e confini delle parole nelle lingue senza spazi. Migliorati recupero del parlato e posizioni di Leggi tutto senza rimuovere la generazione anticipata. I download usano la verifica Windows di certificati e nomi host.</p></section>
+
+
 <section id="release-project-information"><h2>Informazioni sul progetto</h2><p><strong>Autore e contatto: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Licenza: </strong>Sonata Sherpa Voices è un software gratuito rilasciato sotto la GNU General Public License versione 3 o qualsiasi versione successiva. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
 <p><a href="credits.html">Crediti e licenze</a></p></main>
 </body>

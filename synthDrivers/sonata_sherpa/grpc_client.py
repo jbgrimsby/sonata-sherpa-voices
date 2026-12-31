@@ -65,6 +65,7 @@ HELPER = BASE / "speech_helper_bootstrap.py"
 _lock = threading.RLock()
 _send_lock = threading.Lock()
 _load_lock = threading.RLock()
+_model_update = None
 _process = None
 _command = None
 _events = None
@@ -86,6 +87,22 @@ _opts = SimpleNamespace(speaker=0, length_scale=1.0, noise_scale=0.667, noise_w=
 
 class SpeechRequestError(RuntimeError):
     """A terminal per-request failure; subsequent queued tasks may continue."""
+
+
+LINNET_ERRORS=frozenset({'linnet_native_error','linnet_input_error','linnet_speaker_error','linnet_frame_cap','linnet_empty_audio'})
+
+
+class LinnetRequestError(SpeechRequestError):
+    """Typed terminal failure,never replay a partial utterance or substitute a bank."""
+
+
+class PhononBankRequestError(SpeechRequestError):
+    """An explicit local bank failed;no alternative speaker is permitted."""
+
+
+def configure_phonon_banks(config_path,root):
+    try:return _request('configure_phonon_banks',config_path=os.fspath(config_path),bank_root=os.fspath(root))
+    except RuntimeError as error:raise PhononBankRequestError(str(error)) from error
 
 
 class UnsupportedCharacterInputError(SpeechRequestError):
@@ -320,7 +337,7 @@ def _reader_main(generation):
             elif event == "error":
                 with _lock:
                     _inflight_speech.discard(request_id)
-                error_type = (UnsupportedSileroInputError
+                error_type = (LinnetRequestError if message.get('error_code')in LINNET_ERRORS else PhononBankRequestError if message.get('error_code')=='phonon_bank_error' else UnsupportedSileroInputError
                               if message.get("error_code") == "unsupported_silero_input"
                               else SileroRequestError if message.get("error_code") == "silero_request_error"
                               else EspeakRequestError if message.get("error_code") == "espeak_request_error"
@@ -331,6 +348,7 @@ def _reader_main(generation):
                 if isinstance(remote_traceback, str) and remote_traceback:
                     error.add_note("Sonata helper traceback:\n" + remote_traceback[-16384:])
                 if isinstance(error, SpeechRequestError):
+                    error.error_code=message.get('error_code')
                     error.partial_audio = bool(message.get("partial_audio"))
                     error.unsupported_codepoints = tuple(code for code in message.get("unsupported_codepoints", ()) if isinstance(code, int) and 0 <= code <= 0x10FFFF)
                 stream = _streams.get(request_id)
@@ -459,6 +477,61 @@ def _ensure_started():
         _start()
 
 def _request(command, timeout=30, _allow_shutdown=False, **values):
+    if command.startswith('load_') or command in ('prepare_model', 'update_pocket_voices'):
+        with _load_lock:
+            _check_model_update(values.get('load_values', values))
+            return _request_unlocked(command, timeout, _allow_shutdown, **values)
+    return _request_unlocked(command, timeout, _allow_shutdown, **values)
+
+
+def _check_model_update(values):
+    if _model_update is None:
+        return
+    root, token = _model_update
+    paths = [values.get(key) for key in ('config_path', 'model_dir', 'tokenizer_path')]
+    paths.extend(values.get('banks', {}).values())
+    for path in paths:
+        if path is not None and Path(path).resolve().is_relative_to(root):
+            raise RuntimeError('This Sonata model is being updated;temporary speech is active')
+
+
+def begin_model_update(root):
+    """Retire retained handles and fence exactly one owned model directory."""
+    global _model_update, _shutdown
+    with _load_lock:
+        if _model_update is not None:
+            raise RuntimeError('Another Sonata model update is still in progress')
+        token = object()
+        _model_update = (Path(root).resolve(), token)
+        previous = _process
+        try:
+            invalidate_preparation()
+            terminate()
+            if previous is not None and previous.poll() is None:
+                raise RuntimeError('The previous Sonata model host has not exited;no model update is safe')
+            _shutdown = False
+            return token
+        except BaseException:
+            _model_update = None
+            _shutdown = False
+            raise
+
+
+def end_model_update(token):
+    global _model_update
+    with _load_lock:
+        if _model_update is None or _model_update[1] is not token:
+            raise RuntimeError('The Sonata model-update owner does not match')
+        _model_update = None
+
+
+def owns_model_update(token, root):
+    with _load_lock:
+        return (_model_update is not None and _model_update[1] is token
+                and _model_update[0] == Path(root).resolve())
+
+
+def _request_unlocked(command, timeout=30, _allow_shutdown=False, **values):
     if _allow_shutdown:
         # Graceful teardown may use the EXISTING connection, never launch a
         # replacement helper merely to shut it down.
@@ -880,6 +953,7 @@ async def speak_espeak(
     espeak_data_parent,
     volume=None,
     appended_silence_ms=None,
+    danish_name_profile=None,
 ):
     """Stream a temporary eSpeak request without disturbing the warm model."""
     global _current_speech_id
@@ -892,7 +966,7 @@ async def speak_espeak(
     with _lock:
         _inflight_speech.add(request_id)
     try:
-        _send({
+        message = {
             "command": "speak",
             "request_id": request_id,
             "text": text,
@@ -903,7 +977,10 @@ async def speak_espeak(
             "silence_ms": appended_silence_ms,
             "fallback_engine": "espeak",
             "model_engine": "espeak",
-        })
+        }
+        if danish_name_profile is not None:
+            message["danish_name_profile"] = danish_name_profile
+        _send(message)
     except Exception:
         with _lock:
             _inflight_speech.discard(request_id)

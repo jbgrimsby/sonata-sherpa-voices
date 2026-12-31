@@ -19,7 +19,14 @@ ALIASES = {"kk": "kz", "nb": "no", "nn": "no"}
 _vendor = None
 _rbnf = {}
 _INDIC = frozenset({"gu", "mr"})
-_CLDR = frozenset({"sq", "hy", "bg", "zh", "ka", "el", "hi", "lb", "ne", "sw", "et", "hr", "ky", "ta", "ur", "ml", "te"})
+_CLDR = frozenset({"sq", "hy", "bg", "zh", "ka", "el", "hi", "lb", "ne", "sw", "et", "hr", "ky", "ta", "ur", "ml", "te", "af", "ee", "pa", "or"})
+# Newly enabled CLDR rule sets stop before their numeric fallback.
+# See sourced-lexical-data/cldr-{af-ee,pa-or}-1128b.json; no Akan/Twi alias.
+_CLDR_FINITE = frozenset({"af", "ee", "pa", "or"})
+# Exact Decimal selection fixes the retained interpreter's integer-to-float
+# rule lookup, not its grammar. Nepali/Chinese retain their separate failures.
+_CLDR_EXACT_INTEGER = frozenset({'af','bg','ee','el','et','hi','hr','hy','ka',
+    'ky','lb','ml','or','pa','sq','sw','te'})
 # Maintained CLDR morphology replaces older literal hundred concatenations.
 # Keep the vendored libraries intact; Telugu also needs explicit priority over
 # its older num2words converter, including decimal rendering.
@@ -60,9 +67,42 @@ def _converters():
 
 def _letter_profile_allowed(language):
     # These source tables and retained phonetic identities own Latin only.
-    return not(locale_code(language)in('fy','ku')and any(
+    if locale_code(language)=='mt':
+        from .maltese_digits import supports
+        return supports(language)
+    return not(locale_code(language)in('fy','ku','af')and any(
         len(tag)==4 and tag.title()!='Latn'
         for tag in str(language).replace('-','_').split('_')[1:]))
+
+
+def _cldr_profile_allowed(language):
+    """New rule sets qualify their written script, not every locale subtag."""
+    code=locale_code(language)
+    if code=='pa':
+        if not isinstance(language,str) or not language.isascii():return False
+        match=re.fullmatch(r'pa(?:[-_](?P<script>[A-Za-z]{4}))?(?:[-_](?P<region>IN|PK))?',language,re.I)
+        if match is None:return False
+        script,region=match['script'],match['region']
+        return ((script is None or script.lower()=='guru')
+                and (script is not None or region is None or region.lower()!='pk'))
+    expected = {'af':'latn','ee':'latn','pa':'guru','or':'orya'}.get(code)
+    if expected is None:return True
+    tags=str(language).replace('-','_').split('_')[1:]
+    scripts=[tag.lower() for tag in tags if len(tag)==4 and tag.isalpha()]
+    if any(script!=expected for script in scripts):return False
+    # Punjabi without an explicit script is Shahmukhi in Pakistan. Explicit
+    # Guru overrides that territory inference;explicit Arab always declines,
+    # including pa-Arab-IN. Do not borrow Gurmukhi rules for Shahmukhi.
+    return not(code=='pa' and not scripts and any(tag.lower()=='pk' for tag in tags))
+
+
+def _punjabi_native_field(text):
+    """Canonical whole Guru quantity below1e18;not mixed/padded/digit mode."""
+    if not isinstance(text,str) or not 1<=len(text)<=18:
+        return None
+    if not all('\u0a66'<=ch<='\u0a6f' for ch in text):return None
+    key=''.join(str(ord(ch)-0xA66)for ch in text)
+    return key if len(key)==1 or not key.startswith('0') else None
 
 
 def _letter_names(language):
@@ -77,9 +117,41 @@ def _letter_names(language):
 def capability(language):
     from .bounded_cardinals import supports as bounded_supports
     code = locale_code(language)
-    numbers = code in _converters() or code in _CLDR or code in _INDIC or code == "gl" or bounded_supports(language, code)
+    if code=='mt':
+        from .maltese_digits import supports
+        return {"numbers":False,"digits":supports(language),"partialDigits":False,
+                "letterNames":bool(_letter_names(language)),"richEnglishForms":False}
+    if code=='ga':
+        from .irish_numbers import supports
+        return {"numbers":supports(language),"digits":supports(language),"partialDigits":False,
+                "letterNames":bool(_letter_names(language)),"richEnglishForms":False}
+    if code=='sa':
+        from .sanskrit_abstract import supports
+        return {"numbers":supports(language),"digits":False,"partialDigits":False,
+                "letterNames":bool(_letter_names(language)),"richEnglishForms":False}
+    if code=='ha':
+        from .hausa_cardinals import supports
+        # Cardinal qualification does not silently activate digit fallback.
+        return {"numbers":supports(language),"digits":False,"partialDigits":False,
+                "letterNames":bool(_letter_names(language)),"richEnglishForms":False}
+    numbers = (_cldr_profile_allowed(language) and
+        (code in _converters() or code in _CLDR or code in _INDIC or code == "gl" or bounded_supports(language, code)))
     return {"numbers": numbers, "digits": (numbers and code not in _PARTIAL_DIGITS) or code in _DIGITS, "partialDigits": code in _PARTIAL_DIGITS, "letterNames": bool(_letter_names(language)),
             "richEnglishForms": code == "en"}
+
+
+def numeric_context_language(selected_language, declared_language):
+    """A same-family source decline may veto quantities,never enable grammar.
+
+    Compatible locales retain the selected renderer (including its qualified
+    decimal frame). No family allowlist or model/backend identity is involved.
+    Symbol policy is separately owned by basic's symbol_language argument.
+    """
+    if (not isinstance(declared_language, str) or not declared_language
+            or declared_language == selected_language or not locale_code(selected_language)
+            or locale_code(declared_language) != locale_code(selected_language)):
+        return selected_language
+    return declared_language if not capability(declared_language)["numbers"] else selected_language
 
 
 def _galician_engine():
@@ -118,6 +190,18 @@ def _galician_decimal(clean, decimal, ordinary_negative):
 def cardinal(value, language):
     global _galician
     code = locale_code(language)
+    if code=='ga':
+        from .irish_numbers import cardinal as irish_cardinal
+        return irish_cardinal(value,language)
+    if code=='sa':
+        from .sanskrit_abstract import cardinal as abstract_cardinal
+        return abstract_cardinal(value,language)
+    if code=='ha':
+        from .hausa_cardinals import cardinal as hausa_cardinal, supports
+        if not supports(language):raise NotImplementedError('Hausa Latin count locale not admitted')
+        return hausa_cardinal(value)
+    if not _cldr_profile_allowed(language):
+        raise NotImplementedError('CLDR number script not qualified for ' + str(language))
     if code in ('bn', 'vi') and int(value) < 0:
         # These providers lose/misindex negatives. Reuse positive words and
         # the sourced sign contract rather than passing them a negative value.
@@ -127,7 +211,7 @@ def cardinal(value, language):
     if bounded_supports(language, code):
         return bounded_cardinal(value if code in EXACT_ONLY_CARDINALS else int(value), code)
     if (abs(int(value)) >= 10 ** 21 or (code == "ur" and abs(int(value)) >= 10 ** 15)
-            or (code in _CLDR_PREFERRED and abs(int(value)) >= 10 ** 18)):
+            or (code in (_CLDR_PREFERRED | _CLDR_FINITE) and abs(int(value)) >= 10 ** 18)):
         raise ValueError("Quantity beyond validated language scale")
     if code=='ta':
         from .tamil_cardinals import cardinal as modern_tamil
@@ -146,7 +230,18 @@ def cardinal(value, language):
         from .unicode_rbnf import RbnfEngine
         if code not in _rbnf:
             _rbnf[code] = RbnfEngine.for_language(code)
-        result = _rbnf[code].format_number(int(value)).text
+        try:
+            if code in _CLDR_EXACT_INTEGER:
+                with localcontext() as context:
+                    context.prec=max(context.prec,40)
+                    result=_rbnf[code].format_number(Decimal(int(value))).text
+            else:
+                result = _rbnf[code].format_number(int(value)).text
+        except RecursionError as error:
+            # A retained high-scale rule may recurse without reducing its
+            # remainder. Decline this cardinal into the existing exact-digit
+            # or raw fallback;do not broaden grammar or abort the speech queue.
+            raise ValueError('Retained CLDR cardinal recursion exceeded its boundary') from error
     elif code == "gl":
         result = _galician_engine().run(str(int(value)))
     elif code in _INDIC:
@@ -163,6 +258,9 @@ def cardinal(value, language):
 
 
 def digit_words(raw, language):
+    if locale_code(language)=='mt':
+        from .maltese_digits import words
+        return words(raw,language)
     table = _DIGITS.get(locale_code(language)) or _PARTIAL_DIGITS.get(locale_code(language))
     if table:
         return " ".join((table[unicodedata.decimal(ch)] or ch) for ch in raw)
@@ -179,8 +277,42 @@ def number_words(raw, language, decimal, *, _ordinary_negative=True):
         return _number_words(raw, language, decimal, _ordinary_negative=_ordinary_negative)
 
 
+def _retain_existing_zero_point_frame(clean, value, result, converter):
+    """Exact zero count ONLY inside a complete retained all-zero point frame.
+
+    Do not infer a point from bare whole words or reinterpret fractional
+    denominator grammar. No new language vocabulary or separator admission.
+    """
+    if '.' not in clean or set(clean.split('.')[1]) != {'0'}:
+        return result
+    point = getattr(converter, 'pointword', None)
+    if not isinstance(point, str) or not point:
+        return result
+    zero = str(converter.to_cardinal(0))
+    if not zero.strip() or any(ch.isdecimal() for ch in zero):
+        return result
+    prefix = str(converter.to_cardinal(int(value))) + ' ' + point + ' '
+    if not result.startswith(prefix):
+        return result
+    suffix = result[len(prefix):]
+    if re.fullmatch(re.escape(zero) + '(?: ' + re.escape(zero) + ')*', suffix) is None:
+        return result
+    return prefix + ' '.join([zero] * len(clean.split('.')[1]))
+
+
 def _number_words(raw, language, decimal, *, _ordinary_negative=True):
     code = locale_code(language)
+    if code=='ga':
+        from .irish_numbers import number_words as irish_number_words
+        return irish_number_words(raw,language)
+    if code=='sa':
+        from .sanskrit_abstract import number_words as abstract_words
+        return abstract_words(raw,language)
+    if code=='ha':
+        from .hausa_cardinals import number_words as hausa_number_words
+        return hausa_number_words(raw,language)
+    if not _cldr_profile_allowed(language):
+        raise NotImplementedError('CLDR number script not qualified for ' + str(language))
     from .bounded_cardinals import EXACT_ONLY_CARDINALS
     if code in EXACT_ONLY_CARDINALS:
         # A lexical point does not license signs, grouping, fractions or IDs.
@@ -197,10 +329,11 @@ def _number_words(raw, language, decimal, *, _ordinary_negative=True):
     clean = re.sub(r'^([+-]?)\.', r'\g<1>0.', clean)
     value = Decimal(clean)
     if (value.copy_abs() >= 10 ** 21 or (locale_code(language) == "ur" and value.copy_abs() >= 10 ** 15)
-            or (locale_code(language) in _CLDR_PREFERRED and value.copy_abs() >= 10 ** 18)):
+            or (code in (_CLDR_PREFERRED | _CLDR_FINITE) and value.copy_abs() >= 10 ** 18)):
         raise ValueError("Quantity beyond validated bound")
     integer = clean.lstrip("+-").split(".")[0]
     if len(integer) > 1 and integer.startswith("0"):
+        if code=='pa':raise ValueError('Punjabi padding belongs to explicit digits')
         if raw.isdecimal():
             return digit_words(raw, language)
         raise ValueError("Preserve identifier-like leading zeros")
@@ -265,20 +398,63 @@ def _number_words(raw, language, decimal, *, _ordinary_negative=True):
         # ID/TH and several other providers perform Decimal arithmetic. The
         # process-wide context (normally 28 digits) must not round our authored
         # quantity or change another caller's context/rounding configuration.
-        result = str(converter.to_cardinal(value))
-        if value.is_signed() and result == str(converter.to_cardinal(value.copy_abs())):
+        # HU's integral Decimal branch counts len(str(value)), including
+        # '.00', when choosing its integer scale. Pass the exact integer to
+        # that existing branch; otherwise e.g.1000000.00 recurses unchanged.
+        # The authored zero-tail collision guard below still owns fallback.
+        converter_value = int(value) if code == 'hu' and value == value.to_integral_value() else value
+        result = str(converter.to_cardinal(converter_value))
+        if code in ('sr', 'uk', 'lt', 'lv', 'kz') and '.' in clean and set(clean.split('.')[1]) == {'0'}:
+            # These retained providers prepend every leading zero, then also
+            # render int(tail)==0. Remove ONLY that proven duplicate zero;
+            # keep their point/whole/sign vocabulary and nonzero tail grammar.
+            # KZ reaches this only after its earlier qualified unsigned low
+            # fractional route has returned; that denominator grammar stays.
+            zero = str(converter.to_cardinal(0))
+            frame = str(converter.to_cardinal(int(value))) + ' ' + converter.pointword + ' '
+            expected = frame + ' '.join([zero] * (len(clean.split('.')[1]) + 1))
+            if result != expected:
+                raise ValueError('Unexpected retained all-zero decimal frame')
+            result = result[:-(len(zero) + 1)]
+        result = _retain_existing_zero_point_frame(clean, value, result, converter)
+        if code == 'tr' and not result.strip():
+            # Float/Decimal rejection is an empty magnitude, not a successful
+            # unsigned reading to which the sign adapter may prepend eksi.
+            raise ValueError('Converter returned empty Turkish magnitude')
+        if value.is_signed() and result == str(converter.to_cardinal(abs(converter_value) if code == 'hu' else value.copy_abs())):
             from .exact_decimals import SIGNED_FRACTION_LANGUAGES
             if code not in SIGNED_FRACTION_LANGUAGES:
                 raise ValueError('Number converter discarded a negative sign')
             result = converter.negword.strip() + ' ' + result
     elif code in _CLDR:
         cardinal(0, language)  # Ensure the per-language rule engine exists.
-        result = _rbnf[code].format_number(value).text
+        if code in ('pa','or','af','ee') and '.' in clean:
+            from .cldr_decimal_fields import render_cldr_point
+            result=render_cldr_point(clean,code,lambda n:cardinal(n,language),
+                lambda tail:digit_words(tail,language),
+                lambda n:correct_spelling(code,_rbnf[code].format_number(n).text))
+        else:
+            from .cldr_decimal_fields import allows_extended_point, render_extended_point
+            if allows_extended_point(clean, code, language):
+                result = render_extended_point(
+                    clean, code, language, lambda n: cardinal(n, language),
+                    lambda tail: digit_words(tail, language), _rbnf[code].format_number,
+                    lambda text: correct_spelling(code, text))
+            else:
+                try:
+                    result = _rbnf[code].format_number(value).text
+                except RecursionError as error:
+                    raise ValueError('Retained CLDR decimal recursion exceeded its boundary') from error
     else:
         raise NotImplementedError("Decimal rules unavailable for " + str(language))
     if not result.strip() or any(ch.isdecimal() for ch in result):
         raise ValueError("Converter returned numeric characters")
     result = correct_spelling(code,result)
+    if '.' in clean and value == value.to_integral_value() and result == cardinal(int(value), language):
+        # Any retained renderer's whole-only answer erases an authored zero
+        # tail. Keep the existing exact digit fallback: this is a result
+        # collision guard, not a locale list or a new decimal/separator rule.
+        raise ValueError('Number converter discarded an authored zero tail')
     if value != value.to_integral_value() and result == cardinal(int(value), language):
         # Some providers round small fractions away internally. A plausible
         # integer-only answer is still data loss: let the existing exact digit
@@ -457,7 +633,7 @@ def _georgian_single_money_scalar(raw, decimal):
 
 
 
-def convert(text, language, options, decimal=".", date_order="mdy", *, _georgian_money_guard=True):
+def convert(text, language, options, decimal=".", date_order="mdy", *, _georgian_money_guard=True, _native_quantity_guard=True):
     """Retain English semantic precedence; foreign forms are capability bounded.
 
     Unsupported foreign dates/times/currencies remain intact rather than being
@@ -466,7 +642,32 @@ def convert(text, language, options, decimal=".", date_order="mdy", *, _georgian
     """
     if not text or len(text) > MAX_TEXT:
         return text
+    if options.get('times'):
+        from .advanced_time_fields import prepare
+        prepared=prepare(text,language,cardinal)
+        if prepared is not None:
+            return prepared
     code = locale_code(language)
+    if _native_quantity_guard and options.get('numbers'):
+        from .native_quantity_fields import ascii_quantity
+        key=ascii_quantity(text,language)
+        if key is not None:
+            # Reuse the exact old ASCII route/options,not a second grammar.
+            result=convert(key,language,options,decimal,date_order,
+                           _georgian_money_guard=_georgian_money_guard,
+                           _native_quantity_guard=False)
+            return result if isinstance(result,str)and result and not any(ch.isdecimal()for ch in result)else text
+    if code=='sa':
+        from .sanskrit_abstract import convert as abstract_convert
+        return abstract_convert(text,language,options)
+    if code=='pa' and options.get('numbers') and _cldr_profile_allowed(language):
+        key=_punjabi_native_field(text)
+        if key is not None:
+            try:return cardinal(int(key),language)
+            except (ValueError,TypeError,ArithmeticError,NotImplementedError,NoRuleForNumberError):return text
+    if code=='ha':
+        from .hausa_cardinals import convert as hausa_convert
+        return hausa_convert(text,language,options)
     if code == "en":
         # English owns token-local Unicode digit projection. Do not normalize
         # disabled/identifier text before its semantic precedence decisions.
@@ -512,6 +713,11 @@ def convert(text, language, options, decimal=".", date_order="mdy", *, _georgian
         def raw_fallback(preserve_separator=False):
             return fallback(source_raw, preserve_separator, match.span())
         kind = match.lastgroup
+        if kind=='opaqueExplicitComposite':
+            # First's qualified opaque fallback retains the established basic
+            # Digits route,including locale-specific numeric-minus spelling.
+            # Drop all advanced/quantity flags so recursion cannot reclaim it.
+            return convert(source_raw,language,{'numbers':False,'digits':bool(options.get('digits'))},decimal,date_order)
         if kind == "georgianMoney":
             if _georgian_single_money_scalar(raw, decimal):
                 # Preserve the existing complete scalar reading, including its
@@ -523,6 +729,13 @@ def convert(text, language, options, decimal=".", date_order="mdy", *, _georgian
         if kind != "number" or not options.get("numbers") or not capability(language)["numbers"]:
             return raw_fallback()
         start, end = match.span()
+        if code in ('pa','ga') and re.search(r'(?i)(?:^|\s)ID\s*[:#=]\s*$',text[:start]):
+            return raw_fallback()
+        if code=='ga' and re.fullmatch(r'[1-9][0-9]{2}',raw) and text.strip()!=raw:
+            # This addition qualifies standalone abstract100..999 only. Keep
+            # noun/personal counts,labels and series on their prior digit/raw
+            # route;the existing0..99 reading remains independently qualified.
+            return raw_fallback()
         if (code == 'gl' and start and text[start - 1] == '−' and decimal in raw):
             # An unprojected sign belongs to a zero, identifier or non-unary
             # field. Do not expand only its unsigned decimal operand.
@@ -546,6 +759,9 @@ def convert(text, language, options, decimal=".", date_order="mdy", *, _georgian
     tokenizer = _georgian_money_tokenizer() if code == "ka" and _georgian_money_guard and ("GEL" in text or "\u20be" in text) else english.TOKEN
     if code in ('ta', 'te', 'crh', 'sah', 'os', 'lb', 'tyv') and ':' in text:
         tokenizer = _clock_offset_tokenizer()
+    from .temporal_spans import explicit_composite_tokenizer
+    tokenizer=explicit_composite_tokenizer(tokenizer,times=bool(options.get('times')),
+                                         phones=bool(options.get('phones')))
     from .ordinary_signs import project_unicode_minus
     def can_project(raw):
         try:
@@ -595,9 +811,49 @@ def _word_internal_joiner(text, index):
     return before >= 0 and after < len(text) and text[before].isalpha() and text[after].isalpha()
 
 
-def basic(text, language, *, name_symbols=True):
-    """Standalone driver safety net, idempotent on already expanded words."""
-    expanded = convert(text, language, {"numbers": True, "digits": True})
+def _word_internal_composing_mark(text, index, language=None):
+    """Preserve received composing letters in bounded literal words.
+
+    Existing internal-letter cases stay exact. New word-edge cases require
+    one decomposition in a <=64-codepoint multi-letter word with ordinary
+    boundaries AND an existing locale-qualified composed identity. Lookup
+    receives the actual text;standalone-only records cannot grant word scope.
+    Singletons,extra marks,identifiers/math boundaries and unknown letters
+    keep the symbol path. No names or normalized text are substituted here.
+    """
+    if (index < 1
+            or not unicodedata.category(text[index]).startswith('M')
+            or not text[index-1].isalpha()):
+        return False
+    composed = unicodedata.normalize('NFC', text[index - 1:index + 1])
+    if len(composed) != 1 or not composed.isalpha():
+        return False
+    if index>=2 and index+1<len(text) and text[index-2].isalpha() and text[index+1].isalpha():
+        return True
+    if not language or not _letter_profile_allowed(language):return False
+    key=_letter_key(composed,language)
+    if key not in _letter_names(language):
+        from .localized_character_words import lookup
+        if not (lookup(composed,language,original_text=text) or lookup(key,language,original_text=text)):
+            return False
+    start,end=index-1,index+1
+    while start and text[start-1].isalpha():
+        start-=1
+        if end-start>64:return False
+    while end<len(text) and text[end].isalpha():
+        end+=1
+        if end-start>64:return False
+    if end-start<3:return False  # At least two letters,not a naked glyph.
+    before=text[start-1]if start else ''
+    after=text[end]if end<len(text)else ''
+    boundaries="!,-.:?;'\"()[]{}«»“”‘’…"
+    return ((not before or before.isspace() or before in boundaries)
+            and (not after or after.isspace() or after in boundaries))
+
+
+def _basic_number_text(text, language, *, numbers=True):
+    """The existing numeric safety pass,also used by recovery context checks."""
+    expanded = convert(text, language, {"numbers": numbers, "digits": True}, _native_quantity_guard=False)
     # The richer optional parser is bounded. The safety net must also cover
     # residual digits beyond its match/text limits, using a deterministic pass.
     # A long identifier is digit-spelled rather than guessed as a huge quantity.
@@ -616,16 +872,30 @@ def basic(text, language, *, name_symbols=True):
             pieces.extend((" ",converted," ") if converted != raw else (raw,))
             index=end
         expanded="".join(pieces)
-    names = symbols(language)
-    native_marks = locale_code(language) in _NATIVE_GRAPHEME_LANGUAGES
+    return expanded
+
+
+def basic(text, language, *, name_symbols=True, numbers=True, symbol_language=None,
+          preserve_word_marks=True):
+    """Standalone driver safety net, idempotent on already expanded words."""
+    expanded = _basic_number_text(text, language, numbers=numbers)
+    symbol_language = language if symbol_language is None else symbol_language
+    # Number expansion must not manufacture a word/grapheme origin. Without
+    # an unchanged literal carrier,retain the established naming policy.
+    literal_word_context = preserve_word_marks and expanded == text
+    names = symbols(symbol_language)
+    native_marks = locale_code(symbol_language) in _NATIVE_GRAPHEME_LANGUAGES
     # Preserve normal sentence punctuation accepted by the model frontend.
     # Name surviving meaningful symbols; never erase unknown characters.
     spoken = []
     # Persian uses these inside ordinary words, not only ordinal lexemes.
     # Explicit character inspection still goes through character_packet.
-    persian = locale_code(language) == 'fa'
+    persian = locale_code(symbol_language) == 'fa'
     for index, character in enumerate(expanded):
         if persian and _word_internal_joiner(expanded, index):
+            spoken.append(character)
+            continue
+        if literal_word_context and name_symbols and character in names and _word_internal_composing_mark(expanded, index, symbol_language):
             spoken.append(character)
             continue
         if native_marks and _attached_native_mark(expanded, index):
@@ -648,12 +918,12 @@ def basic(text, language, *, name_symbols=True):
     return "".join(spoken)
 
 
-def character_packet(text, language, digits=True, app_dir=None):
+def character_packet(text, language, digits=True, app_dir=None, *, model_metadata=None, declared_language=None, selected_speaker=None):
     """Native names or bundled licensed identities; preserve raw units."""
     from .uniseg.graphemecluster import grapheme_clusters
     from .localized_character_words import lookup as bundled_lookup, maximum_unit_length
     def lookup(unit,language,app_dir=None):
-        return bundled_lookup(unit,language,app_dir)if _letter_profile_allowed(language)else None
+        return bundled_lookup(unit,language,app_dir,original_text=text)if _letter_profile_allowed(language)else None
     units = list(grapheme_clusters(text))
     names = _letter_names(language)
     # Ninada's Odia/Punjabi frontends accept whole native syllables. New
@@ -679,7 +949,17 @@ def character_packet(text, language, digits=True, app_dir=None):
         words = names.get(key);kind = 'sourced_name'
         if words is None and normalized.isdecimal():
             supported = capability(language)
-            if digits and not (supported['digits'] or supported['partialDigits']):
+            # Lith decimal VALUE, not a historic glyph name. The selected
+            # Sinhala frontend already speaks ASCII digits. Admit one exact
+            # incoming numeric unit only; do not normalize prose, clusters or
+            # archaic nondecimal numerals. Native/custom symbol choices reach
+            # this branch only when NVDA explicitly requests CharacterMode.
+            if (digits and text == raw and len(raw) == 1
+                    and '\u0de6' <= raw <= '\u0def'
+                    and re.fullmatch(r'si(?:[_-]Sinh)?(?:[_-]LK)?', str(language or ''), re.I)):
+                words = str(unicodedata.decimal(raw))
+                kind = 'bundled_explicit_character_decimal_value'
+            elif digits and not (supported['digits'] or supported['partialDigits']):
                 words = normalized;kind = 'unexpanded_digit'
             else:
                 words = digit_words(normalized, language) if digits else normalized;kind = 'digit'
@@ -695,6 +975,10 @@ def character_packet(text, language, digits=True, app_dir=None):
                 # Keep the grapheme intact while naming each constituent only
                 # when every part has a bundled description in this locale.
                 constituents = [lookup(ch, language, app_dir) for ch in normalized]
+                # Some newly qualified names identify an isolated written
+                # sign only. Do not promote them to cluster/word-ending rules.
+                constituents = [None if value and value[2].startswith('standalone_')
+                                else value for value in constituents]
                 new_explicit = any(value and 'explicit_character_' in value[2] for value in constituents)
                 preserve_native_cluster = (new_explicit
                     and (native_cluster_language or additional_native_cluster)
@@ -711,16 +995,105 @@ def character_packet(text, language, digits=True, app_dir=None):
             words = normalized;kind = 'native_reading_policy'
         result.append((raw, words, kind if words is not None else 'unresolved'))
         index += consumed
+    if model_metadata is not None:
+        try:
+            from ..africa_review_readings import repair as africa_review_repair
+        except ImportError:
+            from africa_review_readings import repair as africa_review_repair
+        result = africa_review_repair(result, text, language, model_metadata, digits=digits)
+        if digits and model_metadata.get('pipeline')=='vekol_onnx':
+            try:
+                from ..vekol_text import repair_digit as vekol_digit_repair
+            except ImportError:
+                from vekol_text import repair_digit as vekol_digit_repair
+            result=vekol_digit_repair(result,text,language,model_metadata,declared_language,selected_speaker)
+        from .serbski_dsb_spelling import repair as serbski_repair
+        result = serbski_repair(result, text, language, model_metadata, selected_speaker)
+        from .dutch_coqui_spelling import repair
+        result = repair(result, text, language, model_metadata, declared_language)
+        from .spanish_coqui_spelling import repair as spanish_repair
+        result = spanish_repair(result, text, language, model_metadata, declared_language)
+        from .kale_nano_spelling import repair as kale_repair
+        result = kale_repair(result, text, language, model_metadata, declared_language)
+        from .kale_tiny_spelling import repair as kale_tiny_repair
+        result = kale_tiny_repair(result, text, language, model_metadata, declared_language)
+        from .acholi_mms_digits import repair as acholi_digit_repair
+        result = acholi_digit_repair(result, text, language, model_metadata, declared_language)
+        from .achi_mms_digit_one import repair as achi_one_repair
+        result = achi_one_repair(result, text, language, model_metadata, declared_language)
+        from .achuar_mms_digits import repair as achuar_digit_repair
+        result = achuar_digit_repair(result, text, language, model_metadata, declared_language)
+        from .ace_mms_digits import repair as ace_digit_repair
+        result = ace_digit_repair(result, text, language, model_metadata, declared_language)
+        from .faroese_mms_eth import repair as faroese_eth_repair
+        result = faroese_eth_repair(result, text, language, model_metadata, declared_language)
+        from .faroese_mms_letters import repair as faroese_letter_repair
+        result = faroese_letter_repair(result, text, language, model_metadata, declared_language)
+        from .faroese_mms_acute import repair as faroese_acute_repair
+        result = faroese_acute_repair(result, text, language, model_metadata, declared_language)
+        if locale_code(language) == 'az':
+            from .azerbaijani_cis_dot import repair as azeri_dot_repair
+            result = azeri_dot_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'si':
+            from .sinhala_google_components import repair as sinhala_component_repair
+            result = sinhala_component_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'ur':
+            from .urdu_aegis_hamza import repair as urdu_hamza_repair
+            result = urdu_hamza_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'af':
+            from .afrikaans_google_accents import repair as afrikaans_accent_repair
+            result = afrikaans_accent_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'ga':
+            from .irish_coqui_acute import repair as irish_acute_repair
+            result = irish_acute_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'mt':
+            from .maltese_coqui_accents import repair as maltese_accent_repair
+            result = maltese_accent_repair(result, text, language, model_metadata)
+            from .maltese_coqui_grave import repair as maltese_grave_repair
+            result = maltese_grave_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'my':
+            from .burmese_htet_marks import repair as burmese_mark_repair
+            result = burmese_mark_repair(result, text, language, model_metadata)
+            from .burmese_htet_remaining import repair as burmese_remaining_repair
+            result = burmese_remaining_repair(result, text, language, model_metadata)
+            from .burmese_htet_great_sa import repair as burmese_great_sa_repair
+            result = burmese_great_sa_repair(result, text, language, model_metadata)
+            from .burmese_htet_vowels import repair as burmese_vowel_repair
+            result = burmese_vowel_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'gu':
+            from .gujarati_google_marks import repair as gujarati_sign_repair
+            result = gujarati_sign_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'lt':
+            from .lithuanian_coqui_marks import repair as lithuanian_mark_repair
+            result = lithuanian_mark_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'el':
+            from .greek_coqui_marks import repair as greek_mark_repair
+            result = greek_mark_repair(result, text, language, model_metadata)
+        if locale_code(language) == 'am':
+            try:
+                from ..amharic_character_readings import repair as amharic_repair
+            except ImportError:
+                from amharic_character_readings import repair as amharic_repair
+            result = amharic_repair(result, text, language, model_metadata)
     return result
 
 
 def join_character_packet(packet, language):
     """Preserve established spelling output unless a bundled verified identity adds words."""
+    numeric=[(raw,spoken,kind) for raw,spoken,kind in packet if raw.isdecimal()]
+    # All numeric units explicitly retained as raw digit packets carry OFF.
+    # A mixed partial-digit packet with any expanded digit is still enabled;
+    # do not lose its known readings merely because another digit stays raw.
+    preserve_digits=bool(numeric) and all(spoken==raw for raw,spoken,_ in numeric) and any(
+        kind=='digit' for _,_,kind in numeric)
     additional_native_cluster = (locale_code(language) in ('or', 'pa')
         and any(kind == 'native_reading_policy' and len(raw) > 1 for raw, _, kind in packet))
     if not additional_native_cluster and not any(kind.startswith('bundled_') for _, _, kind in packet):
-        return spell(''.join(raw for raw, _, _ in packet), language)
-    return basic((', ' if locale_code(language) == 'en' else ' ').join(words for _, words, _ in packet), language)
+        return spell(''.join(raw for raw, _, _ in packet), language,digits=not preserve_digits)
+    joined=(', ' if locale_code(language) == 'en' else ' ').join(words for _, words, _ in packet)
+    if preserve_digits:return joined
+    return basic(joined, language,
+                 **({'numbers':False} if locale_code(language) in ('ha','sa') else {}))
 
 
 def isolated_character_words(text, language, digits=True):

@@ -12,11 +12,11 @@ def offers():
         result.append(dict(id=identity,name=spec['name'],engine=spec['engine'],
             language=', '.join(v['name'] for v in langs.values()),lang=next(iter(langs.values()))['tag'],
             languages=[tag for row in langs.values() for tag in row['tags']],
-            quality='Flash, three language variants' if len(langs)>1 else 'Tiny, default Vocos filter',
+            quality='74 fixed voices, alternate Apptor frontend'if spec['pipeline']=='erdapfel_apptor_onnx'else'Tiny Austrian, raw two-graph CPU'if spec['pipeline']=='apptor_at_onnx'else'Flash, three language variants' if len(langs)>1 else 'Tiny, default Vocos filter',
             speakers=len(names),speaker_names=names,lightweight_native=True,
             model_revision=spec['revision'],required_components={'lightweight':spec['revision']},
             required_files=required,url=spec['url'],source=spec['source'],license=spec['license'],
-            notes='CPU ONNX; no PyTorch. Language is selected in Variant, fixed voice in Speaker.' if len(langs)>1 else 'CPU ONNX; no PyTorch. Select F2 or M2 in Speaker.'))
+            notes='CPU ONNX; alternate Apache Apptor frontend, Austrian style 1.0; AT is not a speaker.'if spec['pipeline']=='erdapfel_apptor_onnx'else'CPU ONNX; no PyTorch. Language is selected in Variant, fixed voice in Speaker.' if len(langs)>1 else 'CPU ONNX; no PyTorch. Select F2 or M2 in Speaker.'))
     return result
 
 def profile(identity,language):
@@ -24,7 +24,7 @@ def profile(identity,language):
     return dict(id=identity+'-'+language,catalog_id=identity,catalog_engine=spec['engine'],name=spec['name'],
         engine='phoonnx',pipeline=spec['pipeline'],language=row['tag'],languages=row['tags'],
         display_language=row['name'],lightweight_language=language,language_switch_group=identity,
-        model='encoder.onnx' if spec['pipeline']=='klein_onnx' else 'model.onnx',model_config='model.json',
-        sample_rate=24000,speakers=row['speakers'],default_speaker=int(next(iter(row['speakers']))),
+        model='encoder.onnx' if spec['pipeline']in('klein_onnx','erdapfel_apptor_onnx') else 'model.onnx',model_config='model.json',
+        sample_rate=24000,speakers=row['speakers'],default_speaker=spec.get('default_speaker',int(next(iter(row['speakers'])))),
         model_revision=spec['revision'],components={'lightweight':spec['revision']},
         quality=row['name'],source=spec['source'],license=spec['license'])

@@ -7,6 +7,7 @@ Torch, independent eSpeak lifetime, or second number-normalization layer.
 import hashlib
 import json
 from pathlib import Path
+import re
 import threading
 import time
 import unicodedata
@@ -15,8 +16,16 @@ import numpy as np
 import onnxruntime as ort
 from ipa_frontend import IPAFrontend
 from sonata_kitsune import REVISION, ASSETS, SPEAKERS, SYMBOLS
+from text_boundaries import TextBoundaryError, safe_cut
 
 _IDS = {symbol: index for index, symbol in enumerate(SYMBOLS)}
+_TOKEN_LIMIT = 1200
+_SENTENCE_BREAK = re.compile(r'(?<=[.!?…])\s+')
+_SPACE = re.compile(r'\s')
+
+
+class _TokenBudgetExceeded(TextBoundaryError):
+    """The complete text needs more than one Kitsune graph call."""
 
 
 def sequence(frontend, text):
@@ -40,9 +49,49 @@ def sequence(frontend, text):
     if unknown:
         raise ValueError('Kitsune received unsupported speech sounds')
     ids = [_IDS[ch] for ch in phones if ch in _IDS]
-    if not 1 <= len(ids) <= 1200:
+    if not ids:
         raise ValueError('Kitsune token budget exceeded')
+    if len(ids) > _TOKEN_LIMIT:
+        raise _TokenBudgetExceeded('Kitsune token budget exceeded')
     return ids
+
+
+def _split_for_tokens(text):
+    midpoint = len(text) // 2
+    if midpoint == 0:
+        raise _TokenBudgetExceeded('Kitsune token budget exceeded')
+    # Prefer a sentence near the middle. Keep a single long first word
+    # intact when its first usable boundary lies after the midpoint.
+    sentences = _SENTENCE_BREAK.finditer(text, midpoint // 2, midpoint + midpoint // 2)
+    sentence = min(sentences, key=lambda m: abs(m.start() - midpoint), default=None)
+    if sentence is not None:
+        return safe_cut(text, sentence.start())
+    try:
+        return safe_cut(text, midpoint)
+    except TextBoundaryError:
+        next_space = _SPACE.search(text, midpoint)
+        if next_space is None:
+            raise
+        return safe_cut(text, next_space.start())
+
+
+def _token_batches(frontend, text, stopped):
+    """Preflight all batches before PCM so an unsplittable unit can recover."""
+    batches = []
+    pending = [text]
+    while pending:
+        if stopped():
+            return []
+        part = pending.pop()
+        try:
+            ids = sequence(frontend, part)
+        except _TokenBudgetExceeded:
+            cut = _split_for_tokens(part)
+            pending.extend((part[cut:], part[:cut]))
+            continue
+        if ids:
+            batches.append(ids)
+    return batches
 
 
 class KitsuneEngine:
@@ -93,9 +142,12 @@ class KitsuneEngine:
         speaker = 1 if speaker is None else int(speaker)
         if speaker not in range(5):
             raise ValueError('Unknown Kitsune speaker')
-        ids = sequence(self.frontend, text)
-        if not ids or stopped():
-            return
+        for ids in _token_batches(self.frontend, str(text), stopped):
+            if stopped():
+                return
+            yield from self._stream_batch(ids, stopped, speaker)
+
+    def _stream_batch(self, ids, stopped, speaker):
         feed = dict(x=np.array([ids], np.int64), x_lengths=np.array([len(ids)], np.int64),
                     sid=np.array([speaker], np.int64), noise_scale=np.array([.667], np.float32),
                     length_scale=np.array([1.], np.float32))

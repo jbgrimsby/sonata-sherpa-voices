@@ -29,7 +29,7 @@ li { margin: .3rem 0; }
 <h1>Sonata Sherpa Voices</h1>
 <h2>使用者指南</h2>
 <p> (Raquel Vega)<strong>致敬已故拉基爾維加.</strong></p>
-<p><strong>開發版：</strong>本指南介紹正在為 2026.4 準備的已接受更改。目前公開發布的版本為 2026.3；以下部分功能尚不包含在該版本中。差異見<a href="#whats-new-2026-4">2026.4 新增內容</a>。</p><p id="translation-review-status"><strong>翻譯審核：</strong> 先前荷蘭語和土耳其語的母語審閱致謝維持不變。本次文件更新已翻譯並經代理審閱，未經母語人士審閱。用語有差異時以英語為準。</p><p>歡迎來到 Sonata Sherpa Voices. 這個附加程式讓 NVDA 用戶在自己的電腦上運行的廣泛的聲音,從適合日常屏幕讀者使用的快速聲音到更高質量的聲音,以便持續閱讀.</p>
+<p id="translation-review-status"><strong>翻譯審核：</strong> 先前荷蘭語和土耳其語的母語審閱致謝維持不變。本次文件更新已翻譯並經代理審閱，未經母語人士審閱。用語有差異時以英語為準。</p><p>歡迎來到 Sonata Sherpa Voices. 這個附加程式讓 NVDA 用戶在自己的電腦上運行的廣泛的聲音,從適合日常屏幕讀者使用的快速聲音到更高質量的聲音,以便持續閱讀.</p>
 <p>索納塔包括一個可访问的模型管理器,一個 Pocket 聲管理器,獨立的速度和音速控制,自動的語言切換,以及一個獨立的語音助手,旨在保持NVDA的反應.</p>
 <p>在下載模型後,所有說話都是本地生成的,並不需要網路連接. 網路連接只需要覽模型目錄,下載模型和預覽,獲得 Pocket 聲音,或安裝可選的 AI 恢復元件.</p>
 <h2>要求</h2>
@@ -58,12 +58,13 @@ li { margin: .3rem 0; }
 <li>移動到 <strong>可下載的聲音</strong> 該類別.</li>
 <li>請等待目錄加載.</li>
 <li>選取一個模型 <strong>可用的模型</strong> 列表.</li>
-<li>按 Enter 或選擇 <strong>裝置</strong>.</li>
+<li>按 Enter 或選擇 <strong>安裝</strong>.</li>
 <li>請等待下載和安裝完成.</li>
 <li>模型的狀況欄位從可用到安裝變更.</li>
 <li>安裝所需的其他模型，然後選擇關閉（Close）。</li>
-<li>如果聲音變更需要重新啟動, Sonata 請問是否重新啟動 NVDA.</li>
+<li>安裝或更新模型後無需重新啟動 NVDA。 如果已選用 Sonata，其語音清單會自動重新整理。</li>
 </ol>
+<p id="first-model-activation"><q>您的第一個語音已準備就緒。要立即開始使用 Sonata Sherpa Voices 嗎？</q> 選擇「是」以啟用 Sonata Sherpa Voices，或選擇「否」以保留目前的合成器，稍後再選擇 Sonata。首次成功安裝模型後會出現此選項，移除最後一個模型後重新安裝時也會出現；額外安裝或更新時不會重複詢問。</p>
 <p>在可用模型列表中, 報告目前顯示的模型數量和目錄中的總數. 每一行包含模型名稱,語言,模型家族,品質,音箱數量和安裝狀態.</p>
 <h3>找一個模型</h3>
 <p>這裡有三種方式縮小目錄:</p>
@@ -82,7 +83,7 @@ li { margin: .3rem 0; }
 </ol>
 <p>預覽器不會安裝模型. 在預覽器播放時,同樣的 Alt+P 命令會成為預覽停止. 在聽的時候,您可以選擇另一種模型; 按 Alt+P一次停止當前的預覽器, 再一次預覽新的選擇. 如果沒有兼容的預覽器,按鍵會被禁用.</p>
 <h3>查看模型的細節</h3>
-<p>選擇模型,然後選擇 <strong>細節</strong> 查看其目錄所提供的資訊. 這可能包括其語言,家庭,質量,語音人數,來源,授權和其他技術細節.</p>
+<p>選擇模型,然後選擇 <strong>細節</strong> 查看其目錄所提供的資訊.</p>
 <h3>在聲音管理器中使用鍵盤</h3>
 <ul>
 <li>使用Tab和Shift+Tab在控制器之間移動.使用Control+Tab或Control+Shift+Tab在對話區域任何地方,</li>
@@ -106,8 +107,8 @@ li { margin: .3rem 0; }
 <li>選擇 <strong>取消安裝</strong>或按 Enter.</li>
 <li>確認移除.</li>
 </ol>
-<p>在您關閉管理器時, NVDA 提供重新啟動,</p>
-<p>在 Sonata Sherpa Voices 是您的活跃合成器時,不要移除每個模型.</p>
+<p>成功移除模型後，清單會自動重新整理。無需重新啟動 NVDA。</p>
+<p id="last-model-removal">如果在 Sonata Sherpa Voices 啟用時解除安裝最後一個已安裝的模型，NVDA 會自動切換至 Windows OneCore；若 OneCore 無法使用，則切換至 eSpeak。 選擇「是」以啟用 Sonata Sherpa Voices，或選擇「否」以保留目前的合成器，稍後再選擇 Sonata。首次成功安裝模型後會出現此選項，移除最後一個模型後重新安裝時也會出現；額外安裝或更新時不會重複詢問。</p>
 <h2>選擇 Sonata 為你的合成器</h2>
 <p>在至少安裝一個模型後:</p>
 <ol>
@@ -120,17 +121,19 @@ li { margin: .3rem 0; }
 </ol>
 <p>您可以從 NVDA 的 Speech 設定或合成器設定環中選擇模型和聲器.</p>
 <h2>了解聲音,變體和語音者</h2>
-<p>索納塔集團與 NVDA 的安裝模型相關,</p>
+<p>Sonata 將同一模型系列的相容大小歸為一組，而非合併同一引擎的所有模型。</p>
 <ul>
-<li id="voice-selection"><strong>聲音</strong> — 選擇已安裝的語音群組，可能按模型系列、語言、朗讀者或世代分組，視模型而定。</li>
-<li><strong>變量</strong> 在該家庭內選擇特定的語言,模型版本,質量水平,模型類型或音質選擇.</li>
-<li>說話者（Speaker）選擇目前變體提供的某個聲音。對 Pocket 而言，包括已安裝和複製的聲庫。</li>
+<li id="voice-selection"><strong>語音 (Voice)</strong> — 選擇特定的模型系列。例如，Pocket English 與 Pocket French 是兩個獨立選項。</li>
+<li><strong>變聲 (Variant)</strong> — 選擇該系列已安裝的大小、品質或建置版本；對於 Supertonic、Kokoro Full 或 Silero 等真正的多語言模型，則選擇語言。美式英語與英式英語不是不同的語言變體；口音由說話者決定。</li>
+<li>說話者 (Speaker) — 選擇目前變體提供的聲音。Pocket 也包括已安裝及複製的聲音庫。</li>
 </ul>
 <p>取決於您安裝的產品. 變更聲音可以更改可用的變量,更改變量可以更改可用的發音機.</p>
-<p><strong>Pocket English</strong> 在一種型號安裝中提供五種變體，共用一份已安裝語音庫清單。 <strong>Big</strong>採用標準April轉換和原廠解碼器。 <strong>Big Fast</strong>使用我們優化的April轉換和原始解碼器。 <strong>Big Very Fast</strong> 將同一最佳化後的模型轉換與 FastDec 配合使用。 <strong>Small</strong> (6.9M) 和 <strong>Very small</strong> (1.9M) 也可供選擇。所有三個 Big 選擇都使用四月一代，而不是不同的英文檢查點。現有的 Big Fast 選擇保留了該身分及其原始解碼器；Very Fast 是單獨的選擇。克隆運行一次；較小的變體在需要時派生並緩存相容的語音資料。系統會自動為處理器選擇其本機運作時，在支援的電腦上保留最佳化版本，並在較舊的支援處理器上使用基準 x64 版本。沒有可恢復嵌入的遺留狀態保存庫必須先從其原始記錄重建，然後較小的變體才能使用它；所有三個 Big 變體都保留保存狀態支援。其他 Pocket 目錄條目是單獨的語音選擇，而不是英語變體。</p>
-<p id="pocket-fastdec">英文Big Very Fast、Small和Very small使用更快的FastDec音訊解碼器。 Small也使用原生Q8精度來減少記憶體使用量；Very small 仍然未量化。 Big和Big Fast保留了原廠的解碼器。兩個優化的 Big 選擇共享其模型圖，其中檔案系統支援硬連結；否則使用本地驗證的副本。升級附加元件會在本機安裝或還原所需的解碼器檔案：無需再次下載或建立未變更的模型檔案、錄音、語音庫和儲存的每個變體選擇。</p><p id="pocket-variant-bank-selection">每個 Pocket English 變體在 NVDA 配置中分別記住所選聲庫。這是有意設計的：適合某個變體的聲庫，在另一個變體上可能不可靠。首次使用時，沒有已保存選擇的變體會沿用當前選中的兼容聲庫；之后返回該變體時，會恢復它自己的已保存聲庫。可通過說話人控件更改各變體的選擇，無需為每種模型大小分別克隆同一個聲音。</p>
+
+<p id="pocket-model-update">請透過語音管理員更新 Pocket English。Sonata 會暫時使用其他已安裝的模型，必要時使用 Windows OneCore 或 eSpeak，並在更新成功或安全處理失敗後還原語音及設定。更新期間您作出的新選擇優先。如果無法啟動暫時語音，更新會停止。語音庫及錄音會保留；若管理員提示舊庫不受支援，請先重新建立或匯入。無需保留重複的 April 語音庫。</p>
+<p id="pocket-variant-bank-selection">若變體支援同一說話者或相容聲音庫，目前選擇會在雙向切換時保留。在 Big Fast 選擇 Bob，再切換到 Small，Bob 仍會被選取。在 Small 改選另一個共用聲音庫，再返回 Big Fast，會保留新選擇，而非還原該大小的舊選擇。請使用「說話者 (Speaker)」設定。單純切換變體不會重建或刪除聲音庫；另行明確啟動的模型更新可按其移轉程序轉換相容聲音庫。顯示名稱相同不代表同一聲音庫。獨立模型系列及不同語言的說話者群組保留各自有效的選擇。</p>
+
 <p id="pocket-small-reliability">Small 和 Very small 的可靠性：結果取決于聲庫，而不僅僅是模型大小。有些聲庫表現良好，另一些可能漏字、重復、出現意外口音或輸出不穩定。適合 Big 的聲庫不保證同樣適合較小變體，錄音長度本身也不能預測兼容性。請逐一試聽各聲庫與變體在代表性閱讀和導航中的表現。較小變體不可靠時，可嘗試其他聲庫或使用 Big 或 Big Fast。較小變體始終是可選的。</p>
-<p>安裝或升級插件時，Sonata 會檢查已安裝目錄模型的修訂版變更、必需組件版本和缺失文件。必要更新通過常規語音管理器提供。拒絕或失敗的更新仍待處理；僅下載模型不會使未完成的安裝被標記為最新。Pocket 聲庫和原始錄音會保留，暫存替換也會保留舊模型用于回滾。需要網絡連接及足夠存儲空間。完成更新后請重啟 NVDA。</p>
+<p>安裝或升級插件時，Sonata 會檢查已安裝目錄模型的修訂版變更、必需組件版本和缺失文件。必要更新通過常規語音管理器提供。拒絕或失敗的更新仍待處理；僅下載模型不會使未完成的安裝被標記為最新。Pocket 聲庫和原始錄音會保留，暫存替換也會保留舊模型用于回滾。需要網絡連接及足夠存儲空間。 安裝或更新模型後無需重新啟動 NVDA。</p>
 <p>安裝每個英文變體並不會將每個變體保留在記憶體中。現有的熱模型保留設定控制保持載入的非活動模型數量。用於調整語音庫的附加檔案是隱藏的，自動產生的數據，而不是額外的語音。取代、重新命名或刪除語音庫會使這些衍生檔案失效或刪除。來源 WAV 錄音永遠不會顯示為已安裝的聲音。</p><p>啟用模型保溫后，Sonata 還可根據 NVDA 已排隊的語音，預先準備即將使用的已安裝語言模型。準備在當前語音生成完成后、緩沖音頻播放期間開始，沿用現有保留數量，不改變所選語音或說話人，也不會下載模型。默認仍為關閉。若下一語言未能足夠早確定，切換仍可能停頓。取消會丟棄過期的準備結果，但原生加載器可能仍需要時間才能完成。</p>
 <p>對于符合條件的下一語言片段，Sonata 還可在該播放窗口內生成語音，無需等到切換時才開始合成。僅提前生成一個后續片段，不會提前播放或報告。未來音頻有固定內存上限，取消時會丟棄。較大片段或超過緩沖上限時使用常規按需合成。這可縮短切換模型的合成延遲，但無法消除語音音頻本身的靜音，也不保證下一片段總能及時準備好。</p>
 <p>全文朗讀的起始位置標記會在其排隊語音開始時報告，其他標記使用現有語音/模型播放邊界，而非全部等到整批多語言語音結束。此設計保留模型文本批處理和提前語音生成。單個合并語音塊內部的標記仍等到該塊結束；這并非逐字或采樣精度的跟蹤。</p>
@@ -158,12 +161,12 @@ li { margin: .3rem 0; }
 <p>當文件返回原始語言時, Sonata會返回手動選定的聲音. 這些暫時變更並不取代在 Speech 設定中顯示的聲音和變量.</p>
 <p>某些模型無法朗讀本族語文本中嵌入的拉丁字母。對于這些受限輸入路徑，Sonata 將本族語文本交給原模型，將拉丁片段交給有能力的已選基礎語音；否則依次使用有能力的已安裝英語語音、其他有能力的已安裝語音或 NVDA 的 eSpeak。這不會改變已保存語音、下載模型或移除語音預生成。發音仍取決于模型；接受拉丁輸入并不保證英語發音正確。</p>
 <p>切換依據 NVDA 提供的語言資訊，並非對未標記文字中所有語言的通用檢測。文件語言標籤錯誤或缺失可能導致意外選擇。模型發音和語音質量與切換機制是不同問題；接受某種輸入語言並不保證每個詞都自然。</p><p>選擇 NVDA <strong>在處理字符和符號時, 相信聲音的語言</strong> 這樣的禁用不應該導致索納塔失語.</p>
-<h3>字母、數字和不支援的文字</h3><p>向需要口語詞語的模型發送文字前，Sonata 會預處理所支援的字母和數字。覆蓋範圍取決於語言和表達類型，並不涵蓋所有 Unicode 字元、日期、貨幣或數字格式。一些罕見字母採用有來源依據的描述性讀法，而非傳統字母名稱。若當前處理路徑無法處理某項內容，現有的已安裝語音或臨時 eSpeak 回退可朗讀它，然後返回所選模型。</p><p>對於 Silero 的西伯利亞韃靼語和察胡爾語處理路徑，本地零的說法尚未經核實。在缺乏該證據期間，含零的數字使用已安裝英語語音或臨時 eSpeak；周圍本地文字及保存的選擇保持不變。經過核實的本地數字資料優先。</p><p>ViFastTts 將越南語文字和數字詞交給越南語前端。此前端之外識別出的英語片段優先使用已安裝英語語音，沒有合適模型時使用英語 eSpeak。其他不支援的文字使用現有恢復路徑，而非中斷全文朗讀。這並不意味著能完美檢測英語，也不表示會翻譯文字。</p><h3>Africa TTS Big Fast</h3>
-<p id="africa-english-dictionary">非洲模型還使用捆綁詞典來支援混合到非洲語言文本中的英語單字和短語。他們保留選定的非洲聲音；不需要英文模型。未列出的單字保留正常的語言發音。匹配不跨越標點符號、換行符或單獨的語音區塊，並且不保證每個名稱或借用單字的正確發音。</p>
-<p id="africa-tts-workflow">Africa TTS Big Fast 在 92 種非洲語言變體中共享一個模型和編碼器。每個都有自己的入門語音和語音庫；克隆之前在 Pocket 管理器中選擇語言。 Pocket English 的語音庫保持獨立。發音和停止設定因型號而異。選定的變體使用提供的起始語音錄音來記錄不可靠的獨立數字，逐位讀取並保留前導零。某些變體僅覆蓋部分數字：如果任何數字不可用，則整個數字將使用回退而不是丟失其部分值。缺少的字母或數字讀數遵循 NVDA 的介面語言，使用匹配的已安裝語音或臨時 eSpeak。如果所需的閱讀或語音不可用，Sonata 會嘗試支援的基本語言，然後嘗試英語。原生閱讀優先。八個變體還在普通段落中準備有界的母語計數詞。普通語音保留您選擇的聲音。選定的 Hausa 和 Yoruba 字母名稱僅在字元回顯或拼字期間使用共享錄音，不適用於普通的單字母單字。這不是完整的數字或字母覆蓋範圍。型號術語保留在 <strong>細節</strong> 中。</p>
-<h3>Ghana Nano Twi</h3><p><strong>Ghana Nano Twi</strong> 位於 <strong>Matcha</strong> 下，支援契維語（加納）。一次下載包含一個固定聲音，提供“<strong>4 步</strong>”（預設）和更快的“<strong>2 步</strong>”變體。數字逐位用契維語朗讀，並非完整的數字、日期或貨幣語法。孤立的本地字母採用語音讀法，而非經過核實的傳統字母名稱。模型條款和聲明見語音管理器的“<strong>細節</strong>”及下載模型資料夾。</p>
+<h3>字母、數字和不支援的文字</h3><p>向需要口語詞語的模型發送文字前，Sonata 會預處理所支援的字母和數字。覆蓋範圍取決於語言和表達類型，並不涵蓋所有 Unicode 字元、日期、貨幣或數字格式。一些罕見字母採用有來源依據的描述性讀法，而非傳統字母名稱。若當前處理路徑無法處理某項內容，現有的已安裝語音或臨時 eSpeak 回退可朗讀它，然後返回所選模型。</p>
+
+
+
 <h2>Pocket 聲音管理員</h2>
-<p>只有在安裝兼容的 PocketTTS 模型並重新啟動 NVDA後才會出現 Pocket Voice Manager.</p>
+<p>安裝相容的 PocketTTS 模型後即可使用 Pocket 語音管理員。 安裝或更新模型後無需重新啟動 NVDA。</p>
 <p>打開它:</p>
 <ol>
 <li>打開NVDA菜單.</li>
@@ -177,7 +180,7 @@ li { margin: .3rem 0; }
 <p id="pocket-reference-windows">對於無法可靠處理長參考的模型，管理器會自動使用較短的參考視窗。英文持續使用最多 30 秒。其他型號可能需要 15 秒、6 秒或 5 秒；匯入對話方塊顯示所選模型的限制，記錄在該限制處停止。相同的特定於型號的視窗適用於目錄錄音和現有語音庫。原始媒體和保存的庫不會被縮短或替換，您無需再次下載模型或克隆聲音。</p>
 <p id="local-audio-preparation">請使用單人錄音。WAV、FLAC、Ogg、MP3、M4A/AAC 及支援的單音軌 WebM/Opus 使用現有解碼器。本機檔案不設整體大小上限：Sonata 只將有限片段讀入記憶體，而非整段錄音。它在開頭 30 秒內尋找聲音，去掉開頭的靜音或近靜音並保留短暫前導，再取最多 30 秒；模型自身較短的限制仍然適用。較輕的片段會在保留餘裕的情況下提高音量，不削波，也不改變內部停頓。原始檔案不變。MP3/M4A 需要 Windows 音訊支援。網路下載、完整性和處理保護仍然保留。目錄匯入仍是獨立的 WAV/FLAC/OGG 批次流程。 目錄按需要取得所選錄音，不會下載整個集合。沒有來源音訊的已儲存語音庫保留產生的預覽及原有安裝流程。</p>
 <p>在運行的驅動程式內, Pocket 聲聲的變更會刷新. 加入,安裝,更名或删除 Pocket 聲後,通常不需要重新啟動 NVDA.</p>
-<p>添加或管理語音前先選擇“<strong>語言</strong>”。系統自動選擇匹配的已安裝編碼器和聲庫，沒有獨立模型選擇器。每種語言有自己的聲庫；英語 Big、Big Fast、Big Very Fast、Small 和 Very small 共享一個聲庫。英語語音只需建立一次，五個變體即可使用。其他語言使用各自編碼器，因此不同模型保存的語音狀態不可互換。</p><p>英語管理器使用 Big Fast 進行複製及生成試聽。這不會更改 NVDA 朗讀所選的變體或說話者。</p><p><strong>Pocket Mandarin</strong> 是獨立的四層模型，擁有自己的聲庫和複製編碼器。它使用現有 Pocket 管理器，無需 PyTorch。拉丁文字使用正常的語言回退。短句可能漏詞或重複；請用所選聲庫測試有代表性的朗讀。英語 Pocket 保持不變。</p><p>其他六層 Pocket 語言模型分別下載。<strong>Big</strong> 是該語言檢查點的標準轉換，<strong>Big Fast</strong> 是優化轉換。安裝後可在“<strong>變體</strong>”中看到可用選項；韓語現在包含兩者，巴斯克語僅提供 Big。同一檢查點的兩種轉換共享聲庫。英語 Big 和 Big Fast 仍使用四月版本。與較小英語模型類似，某些語言檢查點搭配特定聲庫時可能漏詞或重複；不要假定兩種轉換必然表現相同，可先嘗試其他聲庫。</p><p>當更新引入不同檢查點時，Sonata 會將舊檢查點已安裝的聲庫分開保留，而不將其視為相容。請下載語音，或用新模型的編碼器複製源錄音。同一檢查點的更新會保留聲庫及有意刪除的結果。“<strong>語言</strong>”控制項自動選擇相容的已安裝編碼器，無需手動選擇編碼器檔案。</p><p>波斯語使用自己的短文字分塊和規範化。請使用乾淨的兩到五秒參考聲音；其複製編碼器最多使用前五秒，不修改原錄音。</p><p>全新安裝模型時會提供該語言的初始語音。可公開下載的目錄錄音是可選項，而非額外內建初始語音。若沒有剩餘初始語音，安裝程式會下載一段經過核查的目錄錄音並建立聲庫。已隨 Sonata 提供但無法公開下載的錄音仍然內建。更新保留現有語音，不恢復已刪除的初始語音。仍可複製其他語言的錄音；所選目標模型決定新語音保存的位置及試聽語言。</p><h2>建立複製的 Pocket 聲音</h2>
+<p>英語管理器使用 Big Fast 進行複製及生成試聽。這不會更改 NVDA 朗讀所選的變體或說話者。</p><p>全新安裝模型時會提供該語言的初始語音。可公開下載的目錄錄音是可選項，而非額外內建初始語音。若沒有剩餘初始語音，安裝程式會下載一段經過核查的目錄錄音並建立聲庫。已隨 Sonata 提供但無法公開下載的錄音仍然內建。更新保留現有語音，不恢復已刪除的初始語音。仍可複製其他語言的錄音；所選目標模型決定新語音保存的位置及試聽語言。</p><h2>建立複製的 Pocket 聲音</h2>
 <p>選擇 <strong>Add voice</strong>然後選擇 <strong>Record a voice</strong>, <strong>Add from audio file</strong>或是 <strong>Add voices from directory</strong>.</p>
 <h3>錄取一個聲音</h3>
 <ol>
@@ -250,9 +253,11 @@ li { margin: .3rem 0; }
 <h2>袋子參數</h2>
 <p>打開 <strong>Sonata Pocket Voice Manager</strong> 並選擇 <strong>參數</strong>.</p>
 <p>這裡提供:</p>
+<p id="pocket-model-parameters">選擇<strong>變聲</strong>可修改該模型或大小的參數，而不會切換目前的語音。<strong>恢復預設設定</strong>只重設所選變體。<strong>確定</strong>儲存本次編輯的所有變體；<strong>Cancel</strong>放棄本次全部修改。原有共用設定保留給手動選擇的模型；其他模型在編輯前使用各自的預設值。</p>
+<p id="pocket-model-defaults"><strong>Pocket English</strong>: <code dir="ltr">Big / Big Fast</code> — 溫度: <code dir="ltr">0.3</code>; 語音結束閾值: <code dir="ltr">-4.0</code>. <code dir="ltr">Small / Very small</code> — 溫度: <code dir="ltr">0.3</code>; 語音結束閾值: <code dir="ltr">-1.0</code>.</p>
 <ul>
-<li>Temperature（溫度），範圍 0.0 到 2.0。較低值通常產生較一致、可預測的語音；0.0 停用取樣隨機性。預設值為 0.1。</li>
-<li>End-of-speech threshold（語音結束閾值），範圍 -10.0 到 0.0。此參數控制 Pocket 何時判定語音結束。預設值為 -2.0。</li>
+<li>Temperature（溫度），範圍 0.0 到 2.0。較低值通常產生較一致、可預測的語音；0.0 停用取樣隨機性。</li>
+<li>End-of-speech threshold（語音結束閾值），範圍 -10.0 到 0.0。此參數控制 Pocket 何時判定語音結束。</li>
 <li><strong>恢復預設的情況</strong>還原了目前的預設情況.</li>
 </ul>
 <p>在任何編輯欄位中使用上下箭頭以0.1改變值.</p>
@@ -266,13 +271,13 @@ li { margin: .3rem 0; }
 <h3>在合成器列表中沒有 Sonata</h3>
 <ul>
 <li>確保至少安裝了一個模型.</li>
-<li>關閉聲管理器,並重新啟動NVDA.</li>
+<li>關閉語音管理員，然後重新開啟合成器清單。 安裝或更新模型後無需重新啟動 NVDA。</li>
 <li>確認您正在使用 NVDA 2026.1 或以后的版本.</li>
 </ul>
 <h3>沒有顯示 Pocket Voice Manager</h3>
 <ul>
 <li>透過 Sonata Sherpa 聲管理器安裝兼容的 PocketTTS 模型.</li>
-<li>關閉管理器並重新啟動NVDA.</li>
+<li>關閉管理員。 安裝或更新模型後無需重新啟動 NVDA。</li>
 <li>重新打開NVDA 設定,並搜尋 <strong>Sonata Pocket Voice Manager</strong>.</li>
 </ul>
 <h3>模型不會安裝</h3>
@@ -317,9 +322,7 @@ li { margin: .3rem 0; }
 <p>要複製,下載,預覽,更名或删除 Pocket 聲:</p>
 <p><strong>NVDA 菜單 &gt; 偏好 &gt; 設定 &gt; Sonata Pocket Voice Manager</strong></p>
 <p>只有在安裝相容的 Pocket 模型時才會顯示 Pocket 類別.</p>
-<section id="whats-new-2026-4"><h2>2026.4 新增內容（開發中）</h2>
-<p class="new-model-families">Inflect v3; KittenTTS 2; Junco; Kitsune TTS V1; Tiny-Voca Luganda; Klein Flash; Apptor Tiny TTS.</p><p><strong>新模型和語音：</strong> Ninada增加了11種語言的22種手機語音。還新增了 ViFastTts Vietnamese Small 和 BASE、EMA Lightning Turkish、Leokani 英語、Ghana Nano Twi 和 Arbo MCU 英語和印尼語。 Paradee 1.3 支援英語、印地語、法語和西班牙語，共有八種說話者聲音。現有的英語說話者選擇會保留。</p><p><strong>Pocket：</strong>更多按語言區分的模型支援複製，並提供匹配的初始語音和獨立聲庫。“獲取語音”按已安裝語言分組顯示可用錄音。英語提供 Big、Big Fast、Big Very Fast、Small 和 Very small，共享一個聲庫；各變體記住自己的聲庫選擇。韓語包含 Big 和 Big Fast，普通話有自己的模型和複製流程。更新保留現有聲庫及有意刪除的結果。</p><p><strong>重要修復：</strong>修正 Pocket 非英語文字處理、初始語音選擇及愛沙尼亞語初始音訊音量低的問題；改進 Pocket 目錄焦點和安裝提示。ViFastTts 能從不支援的文字恢復，並在適當時使用已安裝英語語音，而非中斷朗讀。擴充有來源依據的字元描述，修正 sanoTTS 中含義明確的英語 live/lived 發音，並恢復 SupraTTS 與共享發音詞典的相容性。保留現有語言切換、取消和語音提前生成。</p><p id="latest-maintenance-fixes">預覽停止後可直接重播，無需重新選擇來源；<strong>安裝</strong> 可停止預覽並開啟命名及選用 AI 修復對話框。<strong>取得聲音</strong> 會建議已知姓名，並在覆寫前要求確認。安裝不改變目前說話者；重新命名和刪除保留清單位置。包含相容處理器執行階段選擇、有限本機音訊準備，以及解碼取消和逾時保護。修正了小模型標點、數字正負號及精度、關閉時的錯誤警告。</p>
-</section><section id="whats-new-2026-3"><h2>2026.3 新增內容</h2><p id="whats-new-models">新模型系列和語音：Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS, AuroraTTS; Kokoro 7M English, Nabra Arabic, Noa Hebrew；新增 sanoTTS 語音，以及官方托管的印地語和印度尼西亞語 Pocket 模型。請查閱各模型的詳細信息，了解可用性、硬件要求和許可證限制。</p><p id="whats-new-features">新功能：Pocket English 提供三種模型大小，共享一個聲庫資料庫，并分別保存所選聲庫。可選模型保溫與提前準備語言/語音功能可減少切換停頓。AI 修復不再需要 PyTorch。新的 Pocket 語音無需重啟 NVDA 即可出現在語音設置環中，簡短的輸入和導航語音也能更早開始。上文相關章節說明這些功能，以及較小 Pocket 模型的可靠性限制。</p><p id="whats-new-fixes">重要修復：修復缺失的模型下載及安裝/更新結果報告；更正 Pocket 說話人切換以及語音重命名/刪除；改進混合語言文本、不可見格式及無空格語言的詞邊界處理。在保留提前生成功能的同時，改進語音恢復和全文朗讀的位置報告。下載使用 Windows 的證書和主機名驗證。</p></section><section id="release-project-information"><h2>專案資訊</h2><p><strong>作者及聯絡方式: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>執照: </strong>Sonata Sherpa Voices 是根據 GNU 通用公共授權版本 3 或任何更高版本發布的免費軟體。 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
+<section id="release-project-information"><h2>專案資訊</h2><p><strong>作者及聯絡方式: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>執照: </strong>Sonata Sherpa Voices 是根據 GNU 通用公共授權版本 3 或任何更高版本發布的免費軟體。 <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
 <p><a href="credits.html">學分和許可證</a></p></main>
 </body>
 </html>

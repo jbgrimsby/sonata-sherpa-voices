@@ -31,7 +31,7 @@ li { margin: .3rem 0; }
 <h1>Sonata Sherpa Voices</h1>
 <h2>Guia d'usuari</h2>
 <p><strong>Dedicada a la fallecida Raquel Vega.</strong></p>
-<p><strong>Edició de desenvolupament:</strong> Aquesta guia descriu els canvis acceptats que es preparen per a 2026.4. La versió publicada és 2026.3; algunes funcions encara no hi són. Vegeu <a href="#whats-new-2026-4">Novetats de 2026.4</a> per a les diferències.</p>
+
 <p id="translation-review-status"><strong>Revisió de traduccions:</strong> Es mantenen els crèdits anteriors de revisió nativa del neerlandès i el turc. Aquests darrers canvis documentals estan traduïts i revisats per l’agent, no per parlants natius. En cas de diferències preval l’anglès.</p>
 <p>Benvinguts a Sonata Sherpa Voices. Aquest complement ofereix als usuaris de NVDA una àmplia gamma de veu que s'executen en els seus propis ordinadors, des de veu ràpida adequada per a l'ús quotidià del lector d'escriptes fins a veu de més qualitat per a la lectura contínua. També li permet crear veu de bolsa a partir d'enregistraments de la seva elecció.</p>
 <p>Sonata inclou un gestor de models accessible, un gestor de veu Pocket, controls independents de ritme i pitch, canvi automàtic de llenguatge i un auxiliar de veu separat dissenyat per mantenir NVDA responsiva.</p>
@@ -63,12 +63,13 @@ li { margin: .3rem 0; }
 <li>Passa a la <strong>Voces descarregables</strong> categoria.</li>
 <li>Esperem que el catàleg s'encarregueixi.</li>
 <li>Seleccioneu un model de la <strong>Modells disponibles</strong> la llista.</li>
-<li>Premere Enter o triar <strong>Installació</strong>.</li>
+<li>Premere Enter o triar <strong>instal·lar</strong>.</li>
 <li>Esperem que la descarga i instal·lació s'acabin.</li>
 <li>La columna d'estat del model cambia de Disponible a Installada.</li>
 <li>Instal·leu els models addicionals que vulgueu i després trieu Tanca (Close).</li>
-<li>Si els canvis de veu requereixen una reiniciació, Sonata pregunta si NVDA ha de reiniciar.</li>
+<li>Instal·lar o actualitzar models no requereix reiniciar l'NVDA. Si Sonata està seleccionat, la llista de veus s'actualitza automàticament.</li>
 </ol>
+<p id="first-model-activation"><q>La vostra primera veu ja està preparada. Voleu començar a utilitzar Sonata Sherpa Voices ara?</q> Trieu Sí per activar Sonata Sherpa Voices, o No per mantenir el sintetitzador actual i seleccionar Sonata més endavant. Aquesta opció apareix després d'instal·lar correctament el primer model, també després d'haver eliminat l'últim, però no en instal·lacions addicionals ni actualitzacions.</p>
 <p>La llista de models disponibles informa quants models estan presentament mostrats i el nombre total en el catàleg. Cada fila inclou el nom del model, la llengua, la família del model, la qualitat, el nombre de parlants i l'estat d'instal·lació.</p>
 <h3>Trobar un model</h3>
 <p>La categoria de voces descarregades proporciona tres maneres de restringir el catàleg:</p>
@@ -87,7 +88,7 @@ li { margin: .3rem 0; }
 </ol>
 <p>Una vista previa no instal·la el model. Mentre una vista previa està jugant, el mateix comandament Alt+P es converteix en Preview stop. Pots seleccionar un altre model mentre escoltes; prem Alt+P una vegada per aturar la vista previa actual i una altra vegada per veure la nova selecció. El botó està desactivat quan no està disponible una vista previa compatible.</p>
 <h3>Visualizació de detalls del model</h3>
-<p>Seleccionar un model i triar <strong>Detalls</strong> per veure la informació proporcionada per la seva entrada en el catàleg. Això pot incloure la seva llengua, família, qualitat, nombre de parlants, font, llicència i altres detalls tècnics.</p>
+<p>Seleccionar un model i triar <strong>Detalls</strong> per veure la informació proporcionada per la seva entrada en el catàleg.</p>
 <h3>Utilització de teclat en el gestor de veu</h3>
 <ul>
 <li>Utilitzeu Tab i Shift+Tab per desplaçar-se entre els controls. Utilitzeu Control+Tab o Control+Shift+Tab per canviar entre les categories de veu instal·lada i de veu descarregada des de qualsevol lloc del diàleg.</li>
@@ -123,8 +124,8 @@ li { margin: .3rem 0; }
 <li>Escollir <strong>Desinstalar</strong>, o premeu Enter.</li>
 <li>Confirma la retirada.</li>
 </ol>
-<p>La llista s'actualitza després de la eliminació. Quan tanques el gestor, NVDA ofereix reiniciar si és necessari per a que el canvi entre en vigor.</p>
-<p>No elimines tots els models mentre Sonata Sherpa Voices sigui el teu sintetitzador actiu. Seleccioneu un altre sintetitzador primer o deixeu instal·lat almenys un model utilitzable.</p>
+<p>Després d'eliminar un model correctament, les llistes s'actualitzen automàticament. No cal reiniciar l'NVDA.</p>
+<p id="last-model-removal">Si elimineu l'últim model que queda instal·lat mentre Sonata Sherpa Voices és actiu, NVDA canvia automàticament a Windows OneCore, o a eSpeak si OneCore no està disponible. Trieu Sí per activar Sonata Sherpa Voices, o No per mantenir el sintetitzador actual i seleccionar Sonata més endavant. Aquesta opció apareix després d'instal·lar correctament el primer model, també després d'haver eliminat l'últim, però no en instal·lacions addicionals ni actualitzacions.</p>
 <h2>Seleccionant Sonata com a sintetitzador</h2>
 <p>Després d'instal·lar almenys un model:</p>
 <ol>
@@ -137,18 +138,20 @@ li { margin: .3rem 0; }
 </ol>
 <p>Després pots seleccionar el model i el locutor a la configuració de parla de NVDA o a l'anell de configuració del sintetitzador.</p>
 <h2>Entendre la veu, la variant i l'orador</h2>
-<p>Sonata grups relacionats models instal·lats per tal que els controls de NVDA es mantinguin gestionables.</p>
+<p>Sonata agrupa les mides compatibles d&#x27;una mateixa línia de models, no tots els models d&#x27;un motor.</p>
 <ul>
-<li id="voice-selection"><strong>Veu</strong> — Selecciona un grup de veus instal·lat: família, llengua, lector o generació, segons el model.</li>
-<li><strong>Variant</strong> Selecciona una llengua determinada, una versió de model, un nivell de qualitat, un tipus de model o una opció de qualitat sonora dins d'aquesta família.</li>
-<li>Locutor (Speaker) selecciona una de les veus de la variant triada. A Pocket, inclou els bancs de veu instal·lats i clonats.</li>
+<li id="voice-selection"><strong>Veu (Voice)</strong> — Tria una línia de models. Per exemple, Pocket English i Pocket French són opcions separades.</li>
+<li><strong>Variant</strong> — Tria una mida, qualitat o compilació instal·lada de la línia, o una llengua d&#x27;un model multilingüe com Supertonic, Kokoro Full o Silero. L&#x27;anglès dels EUA i el britànic no són variants de llengua separades; l&#x27;accent depèn del locutor.</li>
+<li>Locutor (Speaker) — Tria una veu de la variant seleccionada. A Pocket també inclou els bancs de veu instal·lats i clonats.</li>
 </ul>
 <p>Les entrades exactes depenen del que has instal·lat. Canviar la veu pot canviar les variants disponibles, i canviar la variant pot canviar els parlants disponibles.</p>
-<p><strong>Pocket English</strong> ofereix cinc variants en un model d'instal·lació, compartint una llista de bancs de veu instal·lats. <strong>Big</strong> utilitza la conversió estàndard d'abril i el descodificador original. <strong>Big Fast</strong> utilitza la nostra conversió optimitzada d'abril i el descodificador original. <strong>Big Very Fast</strong> utilitza la mateixa conversió optimitzada amb FastDec. <strong>Small</strong> (6,9 M) i <strong>Very small</strong> (1,9 M) també estan disponibles. Les tres opcions Big utilitzen la generació d'abril, no diferents punts de control anglesos. Les seleccions Big Fast existents mantenen aquesta identitat i el seu descodificador original; Very Fast és una opció independent. La clonació s'executa una vegada; les variants més petites obtenen i emmagatzemen a la memòria cau dades de veu compatibles quan cal. El seu temps d'execució natiu es selecciona automàticament per al processador, conservant la versió optimitzada en ordinadors capaços i utilitzant una versió de base x64 en processadors compatibles més antics. Un banc d'estat salvat heretat sense una incrustació recuperable s'ha de reconstruir a partir del seu enregistrament original abans que les variants més petites puguin utilitzar-lo; les tres variants de Big conserven el suport de l'estat desat. Altres entrades del catàleg Pocket són opcions de veu independents, no variants en anglès.</p>
-<p id="pocket-fastdec">Anglès Big Very Fast, Small i Very small utilitzen el descodificador d'àudio FastDec més ràpid. Small també utilitza la precisió nativa Q8 per reduir l'ús de memòria; Very small roman sense quantificar. Big i Big Fast conserven els seus descodificadors originals. Les dues opcions Big optimitzades comparteixen els seus gràfics de model on el sistema de fitxers admet enllaços durs; en cas contrari s'utilitzen còpies locals verificades. L'actualització del complement s'instal·la o restaura els fitxers descodificadors necessaris localment: els fitxers de model sense canvis, les gravacions, els bancs de veu i les opcions per variant desades no s'han de descarregar ni crear de nou.</p>
-<p id="pocket-variant-bank-selection">Cada variant anglesa de Pocket recorda el seu propi banc de veu al perfil de configuració NVDA. És deliberat: un banc fiable amb una variant pot ser menys fiable amb una altra. En el primer ús sense una tria desada, hereta el banc compatible seleccionat actualment. Després restaura el seu banc desat quan hi torneu. Podeu canviar cada tria amb el control de parlant; no cal clonar la mateixa veu per separat per a cada mida del model.</p>
+
+
+<p id="pocket-model-update">Actualitzeu Pocket English des del gestor de veus. Sonata utilitza temporalment un altre model instal·lat o, si cal, Windows OneCore o eSpeak, i després restaura la veu i els paràmetres en acabar o després d'un error gestionat amb seguretat. Qualsevol tria que feu durant l'actualització té prioritat. Si no pot iniciar la parla temporal, l'actualització s'atura. Es conserven els bancs i les gravacions; si el gestor identifica una biblioteca antiga no compatible, reconstruïu-la o importeu-la abans. No calen còpies duplicades dels bancs April.</p>
+<p id="pocket-variant-bank-selection">Si les variants admeten el mateix locutor o banc compatible, la selecció actual es conserva en tots dos sentits. Trieu Bob a Big Fast i passeu a Small: Bob continua seleccionat. Trieu un altre banc compartit a Small i torneu a Big Fast: es conserva la nova selecció, no l&#x27;antiga d&#x27;aquella mida. Feu servir Locutor (Speaker). Canviar només de variant no recrea ni elimina bancs; una actualització de model separada, iniciada explícitament, pot convertir bancs compatibles segons el seu procediment de migració. El mateix nom visible no prova que sigui el mateix banc. Les línies de models i els grups de locutors per llengua conserven les seves seleccions vàlides.</p>
+
 <p id="pocket-small-reliability"><strong>Fiabilitat de Small i Very small:</strong> Depèn del banc de veu, no només de la mida. Alguns funcionen bé; altres poden ometre o repetir paraules, produir accents inesperats o una locució inestable. Funcionar amb una Big no garanteix el mateix amb les petites, i la durada de la gravació no prediu tota sola la compatibilitat. Escolteu lectura i navegació representatives amb cada banc i variant. Si una petita falla, proveu un altre banc o Big o Big Fast. Les petites continuen sent opcionals.</p>
-<p id="maintenance">En instal·lar o actualitzar el complement, Sonata comprova revisions canviades, versions necessàries de components i fitxers obligatoris absents dels models instal·lats del catàleg. El gestor de veus habitual presenta les actualitzacions necessàries. Les rebutjades o fallides continuen pendents; baixar un model no marca com a actual una instal·lació incompleta. Es conserven bancs Pocket i gravacions originals; les substitucions preparades mantenen el model anterior per poder tornar enrere. Cal Internet i prou espai lliure. Reinicieu NVDA després de les actualitzacions.</p>
+<p id="maintenance">En instal·lar o actualitzar el complement, Sonata comprova revisions canviades, versions necessàries de components i fitxers obligatoris absents dels models instal·lats del catàleg. El gestor de veus habitual presenta les actualitzacions necessàries. Les rebutjades o fallides continuen pendents; baixar un model no marca com a actual una instal·lació incompleta. Es conserven bancs Pocket i gravacions originals; les substitucions preparades mantenen el model anterior per poder tornar enrere. Cal Internet i prou espai lliure. Instal·lar o actualitzar models no requereix reiniciar l'NVDA.</p>
 <p>La instal·lació de totes les variants en anglès no conserva totes les variants a la memòria. La configuració existent de retenció de models càlids controla quants models inactius queden carregats. Els fitxers addicionals que s'utilitzen per adaptar un banc de veus s'oculten, dades generades automàticament, no veus addicionals. La substitució, el canvi de nom o la supressió d'un banc de veu invalida o elimina aquests fitxers derivats. Les gravacions WAV d'origen mai apareixen com a veus instal·lades.</p>
 <p id="prepare">Amb la retenció de models carregats activada, Sonata pot preparar un proper model de llengua instal·lat a partir de la parla que NVDA ja ha posat a la cua. Comença després de la generació actual, mentre es reprodueix l’àudio emmagatzemat. Usa el nombre de reserves existent, no canvia la veu ni el parlant seleccionat i mai no baixa models. L’opció continua desactivada per defecte. Un canvi encara pot provocar una pausa si no es coneixia prou aviat la llengua següent; la cancel·lació descarta un resultat de preparació caducat, encara que el carregador natiu pot trigar a acabar.</p>
 <p id="lookahead">Per a un proper segment de llengua apte, Sonata també pot generar la parla durant aquesta reproducció, sense esperar al canvi. Només es genera un segment per endavant; no es reprodueix ni s’anuncia abans d’hora. L’àudio futur té un límit fix de memòria i es descarta en cancel·lar. Els segments més grans o que superen el límit usen la síntesi normal a demanda. Pot reduir el retard de síntesi en canviar de model, però no elimina silencis ja presents a l’àudio ni garanteix que tots els segments següents estiguin preparats.</p>
@@ -180,15 +183,15 @@ li { margin: .3rem 0; }
 <p id="latin-fallback">Alguns models no poden pronunciar lletres llatines inserides al seu text natiu. En aquestes rutes restringides, Sonata manté el text natiu amb el seu model i envia els trams llatins a la veu base seleccionada si és capaç; si no, a una veu anglesa instal·lada capaç, una altra veu instal·lada capaç o eSpeak de NVDA. No canvia la veu desada, no baixa models ni elimina la generació anticipada. La pronunciació continua depenent del model; acceptar caràcters llatins no garanteix una pronunciació anglesa correcta.</p>
 <h3>Lletres, nombres i text no compatible</h3>
 <p>Sonata prepara lletres i nombres compatibles per als models que necessiten paraules parlades. La cobertura depèn de llengua i expressió; no abasta tots els caràcters Unicode, dates, monedes o formats numèrics. Algunes lletres inusuals usen lectures descriptives documentades en lloc de noms convencionals. Si la ruta actual no pot tractar un element, una veu instal·lada de reserva o l'eSpeak temporal el pot llegir i tornar al model triat.</p>
-<p>Als camins de tàtar siberià i tsakhur de Silero, les paraules natives per a zero continuen sense verificar. Mentre faltin proves, un nombre amb zero usa una veu anglesa instal·lada o l'eSpeak temporal; es conserven el text natiu circumdant i la selecció desada. Les dades natives de dígits verificades tenen prioritat.</p>
-<p>ViFastTts manté el text i les paraules numèriques vietnamites al seu frontal vietnamita. Els fragments anglesos reconeguts fora d'aquest usen primer una veu anglesa instal·lada, o l'eSpeak anglès si no hi ha model adequat. L'altre text no compatible usa la recuperació existent en lloc d'aturar Llegeix-ho tot. Això no promet detecció perfecta de l'anglès ni traducció.</p>
-<h3>Africa TTS Big Fast</h3>
-<p id="africa-english-dictionary">El model africà també utilitza un diccionari integrat per a paraules i frases en anglès compatibles barrejades amb text en llengua africà. Es queden en la veu africana seleccionada; no es requereix cap model anglès. Les paraules no incloses al diccionari mantenen la pronunciació normal del llenguatge. La concordança no inclou signes de puntuació, noves línies ni fragments de parla separats i no garanteix la pronunciació correcta de cada nom o paraula manllevada.</p>
-<p id="africa-tts-workflow">Africa TTS Big Fast comparteix un model i codificador en 92 variants en llengua africana. Cadascun té la seva pròpia biblioteca de veu i veu inicial; seleccioneu l'idioma al gestor Pocket abans de clonar. Els bancs de veu per a Pocket English romanen separats. Les configuracions de pronunciació i parada són específiques del model. Les variants seleccionades utilitzen enregistraments de veu inicials subministrats per a números autònoms no fiables, llegint dígit per dígit i conservant els zeros inicials. Algunes variants només tenen una cobertura de dígits parcial: si algun dígit no està disponible, el nombre sencer fa servir una alternativa en lloc de perdre part del seu valor. Les lectures de lletres o números que falten segueixen l'idioma de la interfície de NVDA, utilitzant una veu instal·lada coincident o eSpeak temporal. Si la lectura o la veu requerides no estan disponibles, Sonata prova l'idioma base compatible i després l'anglès. Les lectures natives tenen prioritat. Vuit variants també preparen paraules de recompte natives acotades en passatges ordinaris. El discurs normal manté la veu seleccionada. Els noms de lletres Hausa i Yoruba seleccionats utilitzen enregistraments compartits només durant l'eco de caràcters o l'ortografia, no per a paraules normals d'una lletra. Això no és una cobertura completa de números o alfabets. Els termes del model es mantenen a <strong>Detalls</strong>.</p>
-<h3>Ghana Nano Twi</h3>
-<p><strong>Ghana Nano Twi</strong> és a <strong>Matcha</strong> per a twi (Ghana). Una descàrrega inclou una veu fixa amb variants de <strong>4 passos</strong> (predeterminada) i <strong>2 passos</strong>, més ràpida. Els dígits es llegeixen individualment en twi; no és gramàtica completa de nombres, dates o monedes. Les lletres natives aïllades utilitzen lectures fonètiques en lloc de noms convencionals verificats. Els termes i avisos són a <strong>Detalls</strong> i a la carpeta del model descarregat.</p>
+
+
+
+
+
+
+
 <h2>El gerent de la veu de la màquina</h2>
-<p>El Pocket Voice Manager apareix només després que s'ha instal·lat un model PocketTTS compatible i que s'ha reiniciat NVDA.</p>
+<p>El gestor de veus Pocket està disponible després d'instal·lar un model PocketTTS compatible. Instal·lar o actualitzar models no requereix reiniciar l'NVDA.</p>
 <p>Per obrir-lo:</p>
 <ol>
 <li>Abrir el menú NVDA.</li>
@@ -203,12 +206,12 @@ li { margin: .3rem 0; }
 <li><strong>Paràmetres</strong> ajusta la generació de parla de Pocket.</li>
 </ul>
 <p>Els canvis de veu Pocket es refresquen a l'interior del controlador en curs. Normalment no cal reiniciar NVDA després d'ajustar, instal·lar, canviar el nom o eliminar una veu Pocket.</p>
-<p>Trieu <strong>Llengua</strong> abans d'afegir o gestionar veus. El codificador instal·lat i la biblioteca compatibles es trien automàticament; no hi ha selector de model separat. Cada llengua té biblioteca pròpia; Big, Big Fast, Big Very Fast, Small i Very small anglesos en comparteixen una. Crear una veu anglesa una vegada la fa disponible a totes cinc. Les altres llengües usen codificadors propis; els estats desats de models diferents no són intercanviables.</p>
+
 <p>El gestor anglès usa Big Fast per clonar i generar previsualitzacions. Això no canvia la variant ni el parlant seleccionats per a la parla de l'NVDA.</p>
-<p><strong>Pocket Mandarin</strong> és un model separat de quatre capes amb biblioteca i codificador propis. Utilitza el gestor Pocket existent sense PyTorch. El text llatí usa la substitució lingüística normal. Frases curtes poden ometre o repetir paraules; proveu lectura representativa amb el banc triat. Pocket English no canvia.</p>
-<p>Les altres llengües Pocket de sis capes són descàrregues separades. <strong>Big</strong> és la conversió estàndard i <strong>Big Fast</strong> l'optimitzada del punt de control d'aquella llengua. Les opcions apareixen a <strong>Variant</strong> després d'instal·lar; el coreà té totes dues i el basc només Big. Ambdues conversions d'un punt comparteixen biblioteca. L'anglès continua a l'abril. Com les petites angleses, alguns punts lingüístics poden ometre o repetir paraules amb certs bancs; proveu-ne un altre abans de pressuposar comportament idèntic.</p>
-<p>Si una actualització introdueix un altre punt de control, Sonata separa els bancs instal·lats de l'anterior en lloc de considerar-los compatibles. Descarregueu una veu o cloneu-ne la gravació amb el codificador nou. Les actualitzacions del mateix punt preserven bancs i supressions deliberades. <strong>Llengua</strong> tria automàticament un codificador compatible instal·lat; no cal triar-ne el fitxer.</p>
-<p>El persa utilitza fragments curts i normalització propis. Useu una referència neta de dos a cinc segons; el codificador en fa servir com a màxim els primers cinc sense canviar l'original.</p>
+
+
+
+
 
 <p>Les instal·lacions noves comencen amb veus de la llengua. Les gravacions públiques del catàleg són opcions voluntàries, no veus inicials addicionals incloses. Si no en queda cap d'inicial, es descarrega una gravació verificada i se'n crea el banc. Les gravacions ja incloses amb Sonata sense descàrrega pública continuen incloses. Les actualitzacions conserven les veus i no restauren les inicials que heu suprimit. Encara podeu clonar gravacions pròpies en una altra llengua; el model de destinació determina on es desen i la llengua de previsualització.</p>
 
@@ -318,9 +321,11 @@ li { margin: .3rem 0; }
 <h2>Parametres de bols</h2>
 <p>Apert <strong>Sonata Pocket Voice Manager</strong> i escollir <strong>Parametres</strong>.</p>
 <p>El diàleg proporciona:</p>
+<p id="pocket-model-parameters">Trieu <strong>Variant</strong> per editar els paràmetres d&#x27;aquell model/mida exacte sense canviar la veu activa. <strong>Restaura els valors predeterminats</strong> només restableix aquella variant. <strong>D&#x27;acord</strong> desa totes les variants editades; <strong>Cancel·la</strong> descarta tots els canvis. Els paràmetres globals anteriors es conserven per al model seleccionat manualment. Els altres models fan servir els seus valors predeterminats fins que els editeu.</p>
+<p id="pocket-model-defaults"><strong>Pocket English</strong>: <code dir="ltr">Big / Big Fast</code> — Temperatura: <code dir="ltr">0.3</code>; Llindar de finalització del discurs: <code dir="ltr">-4.0</code>. <code dir="ltr">Small / Very small</code> — Temperatura: <code dir="ltr">0.3</code>; Llindar de finalització del discurs: <code dir="ltr">-1.0</code>.</p>
 <ul>
-<li>Temperatura (Temperature), de 0.0 a 2.0. Els valors baixos solen donar una parla més coherent i previsible; 0.0 desactiva l’aleatorietat del mostreig. El valor predeterminat és 0.1.</li>
-<li>Llindar de final de parla (End-of-speech threshold), de -10.0 a 0.0. Controla quan Pocket considera que la parla ha acabat. El valor predeterminat és -2.0.</li>
+<li>Temperatura (Temperature), de 0.0 a 2.0. Els valors baixos solen donar una parla més coherent i previsible; 0.0 desactiva l’aleatorietat del mostreig.</li>
+<li>Llindar de final de parla (End-of-speech threshold), de -10.0 a 0.0. Controla quan Pocket considera que la parla ha acabat.</li>
 <li>Restaura els valors predeterminats (Restore defaults) recupera aquests valors predeterminats actuals.</li>
 </ul>
 <p>Utilitzeu Arrow Up i Down en qualsevol dels camps de modificació per canviar el valor per 0.1.</p>
@@ -334,13 +339,13 @@ li { margin: .3rem 0; }
 <h3>Sonata no està disponible en la llista de sintetitzadors</h3>
 <ul>
 <li>Assegureu-vos d'haver instal·lat almenys un model.</li>
-<li>Tanqueu el Gestor de veu i reinicieu NVDA quan s'ofereix.</li>
+<li>Tanqueu el gestor de veus i torneu a obrir la llista de sintetitzadors. Instal·lar o actualitzar models no requereix reiniciar l'NVDA.</li>
 <li>Confirmeu que utilitzeu NVDA 2026.1 o posterior.</li>
 </ul>
 <h3>No apareix el gestor de veu de la màquina</h3>
 <ul>
 <li>Instalar un model PocketTTS compatible a través del Sonata Sherpa Voice Manager.</li>
-<li>Tanca el gestor i reinicia NVDA.</li>
+<li>Tanqueu el gestor. Instal·lar o actualitzar models no requereix reiniciar l'NVDA.</li>
 <li>Reobrir les configuracions NVDA i buscar <strong>Sonata Pocket Voice Manager</strong>.</li>
 </ul>
 <h3>Un model no instal·larà</h3>
@@ -387,15 +392,8 @@ li { margin: .3rem 0; }
 <p>Per clonar, descarregar, veure abans, canviar de nom o eliminar les veus de Pocket:</p>
 <p><strong>Menú NVDA &gt; Preferències &gt; Configuracions &gt; Sonata Pocket Voice Manager</strong></p>
 <p>La categoria Pocket es mostra només quan s'instal·la un model Pocket compatible.</p>
-<section id="whats-new-2026-4">
-<h2>Novetats de 2026.4 (en desenvolupament)</h2>
-<p class="new-model-families">Inflect v3; KittenTTS 2; Junco; Kitsune TTS V1; Tiny-Voca Luganda; Klein Flash; Apptor Tiny TTS.</p>
-<p><strong>Models i veus nous:</strong> Ninada afegeix 22 veus mòbils en 11 idiomes. També s'han afegit ViFastTts Vietnamese Small i BASE, EMA Lightning Turkish, Leokani anglès, Ghana Nano Twi i Arbo MCU anglès i indonesi. Paradee 1.3 admet anglès, hindi, francès i castellà amb vuit veus. Es conserven les seleccions de veu anglesa existents.</p>
-<p><strong>Pocket:</strong> Més models específics per llengua permeten clonar amb veus inicials compatibles i biblioteques separades. Obtén veus agrupa gravacions per llengua instal·lada. L'anglès té Big, Big Fast, Big Very Fast, Small i Very small amb biblioteca comuna; cada variant recorda el seu banc. El coreà inclou Big i Big Fast, i el mandarí té model i clonació propis. Les actualitzacions conserven bancs i supressions deliberades.</p>
-<p><strong>Correccions importants:</strong> S'han corregit el text Pocket no anglès, la selecció de veus inicials i el volum baix de la veu inicial estoniana; s'han millorat el focus del catàleg i els anuncis d'instal·lació. ViFastTts recupera text no compatible i usa una veu anglesa instal·lada quan convé en lloc d'aturar la lectura. S'amplien les descripcions documentades de caràcters, es corregeixen pronunciacions angleses clares de live/lived a sanoTTS i es restaura la compatibilitat SupraTTS amb el diccionari compartit. Es mantenen canvi de llengua, cancel·lació i generació anticipada.</p>
-<p id="latest-maintenance-fixes">La previsualització aturada pot tornar a començar sense seleccionar de nou la font; <strong>instal·lar</strong> pot aturar-la i obrir el diàleg de nom i restauració opcional amb IA. <strong>Obteniu veus</strong> proposa noms coneguts i demana confirmar la sobreescriptura. Instal·lar conserva el parlant actiu; canviar el nom/suprimir conserva la posició a la llista. S’inclouen la tria automàtica de l’entorn compatible amb la CPU, la preparació local acotada i la cancel·lació o temps límit del descodificador. S’han corregit la puntuació dels models petits, els signes/precisió numèrics i els avisos falsos de tancament.</p>
-</section>
-<section id="whats-new-2026-3"><h2>Novetats de 2026.3</h2><p id="whats-new-models">Noves famílies i veus: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS i AuroraTTS; Kokoro 7M English, Nabra Arabic i Noa Hebrew; veus sanoTTS addicionals i models Pocket hindi i indonesi allotjats oficialment. Consulteu els detalls de cada model per a disponibilitat, requisits de maquinari i restriccions de llicència.</p><p id="whats-new-features">Noves funcions: Pocket English ofereix tres mides que comparteixen una biblioteca de bancs de veu, amb tries desades per separat. La retenció opcional de models carregats i la preparació anticipada de llengua i parla redueixen les pauses en canviar. La restauració amb IA ja no necessita PyTorch. Les veus Pocket noves apareixen a l’anell de veus sense reiniciar NVDA; la parla breu d’escriptura i navegació comença abans. Les seccions anteriors expliquen les funcions i els límits de fiabilitat dels models Pocket petits.</p><p id="whats-new-fixes">Correccions importants: baixades de models absents i informes d’instal·lació/actualització reparats; canvi de parlant Pocket i canvi de nom/eliminació de veus corregits; millores de text multilingüe, format invisible i límits de paraula en llengües sense espais. Milloren la recuperació de parla i les posicions de Llegeix-ho tot sense eliminar la generació anticipada. Les baixades usen la verificació Windows de certificats i noms de servidor.</p></section>
+
+
 <section id="release-project-information"><h2>Informació del projecte</h2><p><strong>Autor i contacte: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>llicència: </strong>Sonata Sherpa Voices és programari lliure publicat sota la Llicència Pública General GNU versió 3 o qualsevol versió posterior. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
 <p><a href="credits.html">Crèdits i llicències</a></p></main>
 </body>

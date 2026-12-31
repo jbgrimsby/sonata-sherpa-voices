@@ -104,11 +104,27 @@ def _parts(token):
     return token[:start],token[start:end],token[end:]
 
 
+def _native_ipa(text,code):
+    if code!='tir' or 'መሰ፟ለ' not in text:
+        from africa_g2p import g2p
+        return g2p(text,code,output='ipa')
+    from africa_g2p import G2P
+    engine=G2P(code,output='ipa')
+    # Teferra,Current Trends in Tigrinya Punctuation (2021),printed p31:
+    # this exact marked word contrasts with unmarked መሰለ. Only the medial
+    # consonant is geminated;never duplicate the syllable or name a bare mark.
+    # The retained AfriSpeech tokenizer supports repeated s without UNK.
+    # Keep the upstream G2P/data intact;do not extrapolate other marked words.
+    from africa_g2p.normalizer import normalize_text,tokenize
+    return ''.join('mɐssɐlɐ' if token.is_word and token.text=='መሰ፟ለ'
+                   else engine.convert_word(token.text) if token.is_word else token.text
+                   for token in tokenize(normalize_text(text)))
+
+
 def convert(text,code,*,lookup=None,native=None,guards=None):
     if len(text)>MAX_TEXT:raise ValueError('African code-switch chunk is too long')
     if native is None:
-        from africa_g2p import g2p
-        native=lambda value:g2p(value,code,output='ipa')
+        native=lambda value:_native_ipa(value,code)
     if lookup is None:
         lookup=lexicon()
         guards=_guards.get(code,())

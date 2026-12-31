@@ -1,0 +1,12 @@
+Sonata-owned WASAPI playback, derived from NVDA.
+Upstream https://github.com/nvaccess/nvda
+NVDA source revision 7eb1738dd1556775145453fdd8b6b7ca6b397693.
+nvwave.py and wasapi.py upstream copyright contributors and GPL notices retained.
+Native wasapi.cpp: Copyright (C) 2023-2025 NV Access Limited, James Teh.
+common/log.h and common/lock.h and silenceDetect.h retain original notices.
+GNU GPL version 2 or later with the NVDA license exceptions; see COPYING.txt.
+Sonata modifications: per-player generation ownership and stop/publication
+serialization, private ABI and Python consumer. No installed NVDA files replaced.
+Corresponding modified native source: native/sonata_audio in Sonata source.
+Build script: tools/build_owned_audio1221.py. No network/build dependencies fetched.
+Testing-only interleaving exports are absent from the production build.

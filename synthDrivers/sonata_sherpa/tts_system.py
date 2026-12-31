@@ -5,6 +5,7 @@
 
 import copy
 import json
+import logging
 import operator
 import os
 import re
@@ -26,6 +27,7 @@ from . import fixed_letter_clips
 from . import african_numbers
 from .const import *
 from .voice_grouping import INFLECT_V3_FAMILY, INFLECT_V3_MODELS, voice_display_name
+from . import selector_policy
 
 _ADDON_ROOT = Path(__file__).resolve().parents[2]
 _LIBS_DIR = _ADDON_ROOT / "libs"
@@ -33,6 +35,7 @@ if os.fspath(_LIBS_DIR) not in sys.path:
     sys.path.insert(0, os.fspath(_LIBS_DIR))
 
 from .text_boundaries import safe_cut
+from sonata_kokoro_japanese import profile_ready as japanese_kokoro_ready, selected as japanese_kokoro
 
 _POCKET_CHUNK_TARGET = 180
 _POCKET_CHUNK_MAX = 220
@@ -40,7 +43,7 @@ _POCKET_BOUNDARY_RE = re.compile(r"(?<=[.!?…;:,])\s+")
 
 _POCKET_PARAMETER_DEFAULTS = {
     "temperature": 0.1,
-    "lsd_steps": 1,
+    "lsd_steps": 4,
     "eos_threshold": -2.0,
 }
 _POCKET_LEGACY_PARAMETER_DEFAULTS = {
@@ -60,28 +63,12 @@ _SUPERTONIC_LANGUAGE_VARIANTS = {
 }
 _POCKET_PARAMETER_FILE = Path(globalVars.appArgs.configPath) / "sonataSherpaVoices" / "pocketParameters.json"
 
-def _load_pocket_parameters(bundle=None):
-    """Load current-model settings while preserving tested legacy defaults."""
+def _load_pocket_parameters(bundle=None, metadata=None):
+    """Load only this exact model/variant's saved generation preferences."""
     if not bundle:
         return dict(_POCKET_LEGACY_PARAMETER_DEFAULTS)
-    values = dict(_POCKET_PARAMETER_DEFAULTS)
-    if bundle:
-        from sonata_pocket_languages import DATA as pocket_languages_data
-        values.update(pocket_languages_data.get('model_defaults',{}).get(bundle,{}))
-        if str(bundle).startswith('africa-tts-'):
-            from sonata_africa import defaults
-            values.update(defaults(bundle))
-    if bundle in {"english_7m_2026-10", "english_2m_2026-10"}:
-        values.update(temperature=0.3, eos_threshold=-1.0)
-    try:
-        with _POCKET_PARAMETER_FILE.open("r", encoding="utf-8") as stream:
-            saved = json.load(stream)
-        values["temperature"] = max(0.0, min(2.0, float(saved.get("temperature", values["temperature"]))))
-        values["lsd_steps"] = max(1, min(20, int(saved.get("lsd_steps", values["lsd_steps"]))))
-        values["eos_threshold"] = max(-10.0, min(0.0, float(saved.get("eos_threshold", values["eos_threshold"]))))
-    except (FileNotFoundError, TypeError, ValueError, OSError, json.JSONDecodeError):
-        pass
-    return values
+    import sonata_pocket_parameters as parameters
+    return parameters.load(_POCKET_PARAMETER_FILE, metadata or dict(engine='pocket_native', pocket_bundle=bundle))
 
 def _split_pocket_text(text, target_chars=_POCKET_CHUNK_TARGET, max_chars=_POCKET_CHUNK_MAX):
     """Split text into PocketTTS-safe requests without making speech choppy.
@@ -149,6 +136,12 @@ def _voice_family_metadata(metadata, key, name, language):
     display_language = str(metadata.get("display_language", language))
     quality = str(metadata.get("quality", "Default"))
     name = voice_display_name(catalog_id, name)
+    selected=selector_policy.metadata(metadata,key,name,language)
+    if selected is not None:return selected
+    if metadata.get('pipeline') == 'kale_nano_onnx' and catalog_id == 'kale-tts-1-nano-en-int8':
+        return catalog_id, name, metadata['kale_variant'], display_language
+    if metadata.get('pipeline') == 'kale_tiny_onnx' and catalog_id == 'kale-tts-1-tiny-en-int8':
+        return catalog_id, name, metadata['kale_variant'], display_language
     if metadata.get('pipeline') == 'klein_onnx':
         return catalog_id, 'Klein Flash', metadata['lightweight_language'], display_language
     if catalog_id in INFLECT_V3_MODELS:
@@ -176,7 +169,7 @@ def _voice_family_metadata(metadata, key, name, language):
             route = metadata["pocket_route"]
             return catalog_id, name, route, {"standard": "Big", "fast": "Big Fast"}[route]
         bundle = str(metadata.get("pocket_bundle") or "")
-        if bundle == "english_2026-04" or metadata.get("pocket_size"):
+        if bundle == "english_2026-04" or (metadata.get("pocket_size") and language.split('_')[0]=='en'):
             size = metadata.get("pocket_size", "big")
             label = {"big-standard": "Big", "big": "Big Fast", "big-very-fast": "Big Very Fast", "small": "Small", "very-small": "Very small"}[size]
             return "pocket-tts-native", "Pocket English", size, label
@@ -184,8 +177,9 @@ def _voice_family_metadata(metadata, key, name, language):
         return catalog_id, name, "default", "Big"
 
     if metadata.get("engine") == "silero":
+        from . import silero_selection
         model = str(metadata.get("shared_model_id") or catalog_id)
-        return model, "Silero " + model.removeprefix("silero-").replace("_", " "), language, display_language
+        return silero_selection.family(metadata), "Silero " + model.removeprefix("silero-").replace("_", " "), language, display_language
 
     if metadata.get("engine") == "supertonic" and metadata.get("language_variant_id"):
         return (
@@ -323,9 +317,9 @@ def _voice_family_metadata(metadata, key, name, language):
             "spanish": "Spanish Fast",
             "spanish-24l": "Spanish Quality 24-layer",
         }.get(bundle, quality)
-        return "pocket-tts-native", "PocketTTS Native", bundle, variant_name
+        return "pocket-tts-native", "PocketTTS", bundle, variant_name
     if catalog_id == "pocket-tts-native-int8":
-        return "pocket-tts-native", "PocketTTS Native", "english-legacy", "English Legacy"
+        return "pocket-tts-native", "PocketTTS", "english-legacy", "English Legacy"
 
     variant_id = re.sub(r"[^a-z0-9]+", "-", quality.casefold()).strip("-") or "default"
     return catalog_id, name, variant_id, quality
@@ -360,13 +354,14 @@ class SilenceProvider(AudioProvider):
 class SpeechProvider(AudioProvider):
     """A pending request to speak some text."""
 
-    __slots__ = ["text", "speech_options", "pocket_low_latency", "fixed_digit"]
+    __slots__ = ["text", "speech_options", "pocket_low_latency", "fixed_digit", "character_mode"]
 
-    def __init__(self, text, speech_options, pocket_low_latency=False, fixed_digit=None):
+    def __init__(self, text, speech_options, pocket_low_latency=False, fixed_digit=None, *, character_mode=False):
         self.text = text
         self.speech_options = speech_options
         self.pocket_low_latency = bool(pocket_low_latency)
         self.fixed_digit = fixed_digit
+        self.character_mode = bool(character_mode)
 
     async def generate_audio(self):
         if self.fixed_digit is not None:
@@ -377,6 +372,7 @@ class SpeechProvider(AudioProvider):
         return await self.speech_options.speak_text(
             self.text,
             pocket_low_latency=self.pocket_low_latency,
+            **({'character_mode': True} if self.character_mode else {}),
         )
 
 
@@ -443,6 +439,7 @@ class EspeakFallbackVoice:
         sentence_silence_ms,
     ):
         nvda_synth_dir = Path(globalVars.appDir) / "synthDrivers"
+        name_profile = getattr(self, "_danish_name_profile", None)
         stream = grpc_client.speak_espeak(
             text=text,
             language=self.language,
@@ -450,9 +447,20 @@ class EspeakFallbackVoice:
             espeak_data_parent=nvda_synth_dir,
             volume=volume,
             appended_silence_ms=sentence_silence_ms,
+            **({"danish_name_profile": name_profile} if name_profile else {}),
         )
         async for result in stream:
             yield result.wav_samples
+
+
+class DanishLetterNameVoice(EspeakFallbackVoice):
+    """Exact Coqui singleton name fallback;ordinary eSpeak stays unchanged."""
+
+    def __init__(self, language, fallback_voice):
+        super().__init__(language, fallback_voice)
+        from .danish_letter_names import PROFILE
+        self._danish_name_profile = PROFILE
+        self.key = "danish-coqui-letter-name"
 
 
 @dataclass
@@ -482,6 +490,8 @@ class SonataVoice:
         metadata = json.loads(config_path.read_text(encoding="utf-8"))
         if metadata_override:
             metadata.update(metadata_override)
+        from ._spokenWords.serbski_dsb_spelling import bind as bind_serbski_spelling
+        bind_serbski_spelling(metadata, path)
         raw_language = metadata.get("language", "en_US")
         catalog_id = str(metadata.get("catalog_id", key))
         if catalog_id == "vits-melo-tts-zh_en":
@@ -502,6 +512,11 @@ class SonataVoice:
                 supported_languages.append(normalized)
         if primary_language not in supported_languages:
             supported_languages.insert(0, primary_language)
+        if metadata.get('engine') == 'silero':
+            from . import silero_selection
+            silero_selection.bind_metadata(metadata, path)
+        from . import tuga_profile
+        tuga_profile.bind(metadata,path)
         family_key, family_name, variant_key, variant_name = _voice_family_metadata(
             metadata,
             key,
@@ -611,12 +626,26 @@ class SonataVoice:
         self.speakers = voice_info.speakers
         self.speaker_names = list(self.speakers.values())
         self.is_multi_speaker = bool(self.speakers)
+        from . import tuga_profile
+        tuga_profile.bind_speakers(self)
         if self.is_multi_speaker:
             self.default_speaker = default_synth_options.speaker
             self._selected_speaker = int(self.default_speaker)
         else:
             self.default_speaker = None
             self._selected_speaker = None
+        from . import phonon_banks
+        if phonon_banks.selected(getattr(self,'metadata',{})):
+            shelf=Path(globalVars.appArgs.configPath)/phonon_banks.SHELF
+            try:
+                result=grpc_client.configure_phonon_banks(self.config_path,shelf)
+                self.speakers={int(k):v for k,v in result['speakers'].items()}
+            except (ValueError,OSError) as error:
+                raise grpc_client.PhononBankRequestError('Phonon bank discovery failed') from error
+            self._phonon_choices={phonon_banks.choice(i):i for i in self.speakers}
+            self.speaker_names=list(self._phonon_choices)
+            self.is_multi_speaker=True;self.default_speaker=0
+            self._selected_speaker=getattr(self,'_phonon_selected',0)
 
     def prepare(self, hint_epoch=None):
         """Hint only: prepare installed weights without selecting this voice."""
@@ -650,15 +679,21 @@ class SonataVoice:
         legacy_user_voices_dir = Path(globalVars.appArgs.configPath) / "pocket_tts" / "voices"
         discovered = {}
         voices_dirs = [package_voices_dir, bundle_voices_dir]
-        if str(metadata.get("pocket_bundle") or "").startswith("english") or not metadata.get("pocket_bundle"):
+        if not metadata.get('pocket_bank_upgrade')and(str(metadata.get("pocket_bundle") or "").startswith("english") or not metadata.get("pocket_bundle")):
             # English model revisions are interchangeable with the user's
             # existing English Pocket banks. Share banks installed with any
             # sibling English variant instead of requiring duplicate copies.
-            voices_dirs.extend(
-                path / "voices"
-                for path in sorted(self.location.parent.glob("catalog-pocket-tts-native-english*-int8"))
-                if path != self.location
-            )
+            import json
+            for path in sorted(self.location.parent.glob("catalog-pocket-tts-native-english*-int8")):
+                if path==self.location:continue
+                descriptor=path/'voice.json'
+                if descriptor.exists():
+                    try:
+                        if descriptor.stat().st_size>1024**2:continue
+                        other=json.loads(descriptor.read_text('utf8'))
+                        if not isinstance(other,dict)or other.get('pocket_bank_upgrade'):continue
+                    except(OSError,ValueError):continue
+                voices_dirs.append(path/'voices')
             voices_dirs.append(legacy_user_voices_dir)
         for voices_dir in voices_dirs:
             if not voices_dir.is_dir():
@@ -734,12 +769,22 @@ class SonataVoice:
         Speaker setting as text. Returning the numeric ID here causes Apply
         and OK to fail config validation after selecting a Kokoro speaker.
         """
+        if hasattr(self,'_phonon_choices'):
+            from .phonon_banks import choice
+            return choice(self._selected_speaker)
         if self.is_multi_speaker:
             return self.speakers.get(self._selected_speaker, FALLBACK_SPEAKER_NAME)
         return FALLBACK_SPEAKER_NAME
 
     @speaker.setter
     def speaker(self, value):
+        if hasattr(self,'_phonon_choices'):
+            selected=self._phonon_choices.get(value) if isinstance(value,str) else value
+            if selected not in self.speakers:raise SpeakerNotFoundError('Selected Phonon speaker unavailable')
+            self._selected_speaker=self._phonon_selected=int(selected)
+            if grpc_client.is_active(self.config_path):
+                grpc_client.set_synth_options(self.remote_id,speaker=selected).result()
+            return
         if self.is_multi_speaker:
             if isinstance(value, str):
                 matches = [speaker_id for speaker_id, name in self.speakers.items() if name == value]
@@ -787,6 +832,7 @@ class SonataVoice:
         speaker=None,
         pocket_low_latency=False,
         fixed_digit=None,
+        *, character_mode=False,
     ):
         if (len(text) < 10) and (set(text.strip()).issubset(IGNORED_PUNCS)):
             return
@@ -794,7 +840,18 @@ class SonataVoice:
         # Reactivate this model after switching among installed model families,
         # then apply the speaker belonging to this voice before generation.
         selected_speaker = self._selected_speaker
-        if self.is_multi_speaker and speaker is not None:
+        if hasattr(self,'_phonon_choices'):
+            requested=self.speaker if speaker is None else speaker
+            if requested not in self._phonon_choices:
+                raise grpc_client.PhononBankRequestError('Selected Phonon bank unavailable;no substitute was used')
+            selected_speaker=self._phonon_choices[requested]
+        elif self.is_multi_speaker and speaker is not None:
+            from sonata_kokoro11_speakers import REMOVED_NAME, removed_speaker
+            if (speaker == REMOVED_NAME and speaker not in self.speaker_names
+                    and removed_speaker(self.metadata, self.location, speaker)):
+                logging.getLogger(__name__).warning(
+                    "Requested Kokoro 1.1 speaker %s is absent from the model.", speaker)
+                return
             selected_speaker = next(
                 (speaker_id for speaker_id, name in self.speakers.items() if name == speaker),
                 selected_speaker,
@@ -808,11 +865,23 @@ class SonataVoice:
         )
         parameters = None
         if self.properties.get("engine") == "pocket_native":
-            parameters = _load_pocket_parameters(getattr(self, "metadata", {}).get("pocket_bundle"))
+            parameters = _load_pocket_parameters(getattr(self, "metadata", {}).get("pocket_bundle"), self.metadata)
             if getattr(self,'metadata',{}).get('pocket_family')=='africa':
+                # Routing is selected-voice metadata,not an editable generation
+                # preference. The shared preferences reader intentionally emits
+                # temperature/steps/EOS only;retain the helper's language contract.
+                from sonata_africa import language as africa_language
+                code=africa_language(self.metadata.get('pocket_bundle'))
+                if not code or code!=self.metadata.get('africa_language'):
+                    raise ValueError('Africa TTS selected language metadata mismatch')
+                parameters['africa_language']=code
                 parameters['africa_bank']=os.fspath(self._pocket_bank_paths[selected_speaker])
         elif self.properties.get("engine") == "supertonic":
             parameters = {"lang": str(getattr(self, "metadata", {}).get("lang") or self.language).replace("_", "-").split("-", 1)[0].casefold()}
+        if character_mode:
+            from .amharic_character_readings import selected as amharic_selected
+            metadata = getattr(self, 'metadata', {})
+            character_mode = japanese_kokoro(metadata) or amharic_selected(metadata, self.language)
         stream = grpc_client.speak(
             voice_id=self.remote_id,
             text=text,
@@ -826,14 +895,21 @@ class SonataVoice:
             model_engine=self.properties.get("engine", "vits"),
             speaker=(
                 selected_speaker
-                if self.properties.get("engine") == "pocket_native"
+                if (self.properties.get("engine") == "pocket_native" or hasattr(self,'_phonon_choices')
+                    or getattr(self,'metadata',{}).get('pipeline')=='phonon_public_native')
                 else None
             ),
             pocket_low_latency=pocket_low_latency,
             **({"fixed_digit": fixed_digit} if fixed_digit is not None else {}),
+            **({'character_mode': True} if character_mode else {}),
         )
-        async for ret in stream:
-            yield ret.wav_samples
+        try:
+            async for ret in stream:
+                yield ret.wav_samples
+        finally:
+            # This generator owns the client stream. Propagate consumer
+            # closure even when paused at yield, rather than waiting for GC.
+            await stream.aclose()
 
 
 class SpeechOptions:
@@ -868,7 +944,7 @@ class SpeechOptions:
     def copy(self):
         return copy.copy(self)
 
-    async def speak_text(self, text, pocket_low_latency=False, fixed_digit=None):
+    async def speak_text(self, text, pocket_low_latency=False, fixed_digit=None, *, character_mode=False):
         arguments = (
             text,
             self.rate,
@@ -882,6 +958,7 @@ class SpeechOptions:
                 speaker=self._speaker,
                 pocket_low_latency=pocket_low_latency,
                 **({"fixed_digit": fixed_digit} if fixed_digit is not None else {}),
+                **({'character_mode': True} if character_mode else {}),
             )
         return self.voice.synthesize(*arguments)
 
@@ -1006,28 +1083,72 @@ class SonataTextToSpeechSystem:
                 FALLBACK_SPEAKER_NAME,
             ]
 
-    def create_speech_provider(self, text, voice=None, pocket_low_latency=False, character_mode=False):
+    def create_speech_provider(self, text, voice=None, pocket_low_latency=False, character_mode=False,
+                               protected_fragment=False, number_language=None):
         options = self.speech_options.copy()
         if voice is not None:
             # Do not load or persist a temporary automatic-language voice here.
             # SonataVoice.synthesize loads the correct helper model when this
             # queued request actually runs.
             options.voice = voice
+            if voice is not self.speech_options.voice and voice.properties.get('engine') == 'silero':
+                # A temporary language span must use that artifact/language's
+                # exact choice, not the manual language's copied speaker name.
+                from . import silero_selection
+                from ._config import SonataConfig
+                options._speaker = silero_selection.saved_speaker(SonataConfig, voice, legacy=True)
+            elif voice is not self.speech_options.voice:
+                from . import phonon_banks
+                if phonon_banks.selected(getattr(voice,'metadata',{})):
+                    # Do not copy another model's speaker label or load a bank
+                    # while planning. None defers to this Phonon voice's own
+                    # validated saved choice at actual synthesis time.
+                    options._speaker = None
         # NVDA/First already decide which punctuation names to speak. Native
         # frontends may retain a dash for prosody even at symbol level NONE;
         # naming it here would override that choice in Pocket and other engines.
         # The strict Silero boundary retains its separately validated protection.
         metadata=getattr(options.voice, "metadata", {})
-        fixed_digit = (fixed_letter_clips.request_token(text,metadata,character_mode=character_mode)
+        # Preserve an explicit numeric-policy veto,not a manually maintained
+        # family list. Compatible renderers and selected symbol policy stay
+        # intact; Africa fixed audio/grammar retains its separate ownership.
+        preparation_language = (options.voice.language if metadata.get('pocket_family') == 'africa'
+            else _spokenWords.numeric_context_language(options.voice.language, number_language))
+        fixed_digit = None if protected_fragment else (fixed_letter_clips.request_token(text,metadata,character_mode=character_mode)
                        or fixed_digit_clips.request_token(text,metadata))
         if fixed_digit is None:
-            text = african_numbers.prepare(text, getattr(options.voice, "metadata", {}))
-            text = _spokenWords.basic(
-                text, options.voice.language,
-                name_symbols=getattr(options.voice, "properties", {}).get("engine") == "silero",
-            )
+            if not protected_fragment:
+                text = african_numbers.prepare(text, getattr(options.voice, "metadata", {}))
+                # This exact model cannot recover decimal/sign meaning after
+                # generic digit fallback. Prepare only its verified finite
+                # fields at the existing original-text owner,not in the helper.
+                if metadata.get('pipeline')=='ovoz_onnx':
+                    from . import ovoz_numbers
+                    if ovoz_numbers.selected(metadata, options.voice.language):
+                        text=ovoz_numbers.prepare(text,preparation_language)
+                if metadata.get('pipeline')=='vekol_onnx':
+                    from . import vekol_text
+                    if vekol_text.selected(metadata,options.voice.language,number_language):
+                        text=vekol_text.prepare_digits(text)
+            # An exact model-scoped dictionary-literal route binds its own
+            # ephemeral renderer to these bytes. protected_fragment alone
+            # is NOT this signal:other numeric-policy fragments retain their
+            # existing digit-spelling safety pass.
+            literal=(protected_fragment and getattr(options.voice,'_sonata_raw_dictionary_literal',None)==text)
+            if not literal:
+                text = _spokenWords.basic(
+                    text, preparation_language,
+                    symbol_language=options.voice.language,
+                    name_symbols=getattr(options.voice, "properties", {}).get("engine") == "silero",
+                    **({'numbers':False} if protected_fragment or
+                       (character_mode and _spokenWords.locale_code(options.voice.language) in ('ha','sa')) else {}),
+                )
+        from . import amharic_character_readings
         return SpeechProvider(text, options, pocket_low_latency=pocket_low_latency,
-                              fixed_digit=fixed_digit)
+                              fixed_digit=fixed_digit,
+                              character_mode=bool(character_mode and not protected_fragment and
+                                  (japanese_kokoro(metadata) or
+                                   amharic_character_readings.selected(metadata, options.voice.language))))
 
     def create_break_provider(self, time_ms, voice=None):
         voice = voice or self.speech_options.voice
@@ -1055,6 +1176,10 @@ class SonataTextToSpeechSystem:
                     continue
                 import json
                 metadata = json.loads(config_path.read_text(encoding="utf-8"))
+                if japanese_kokoro(metadata) and not japanese_kokoro_ready(directory):
+                    logging.getLogger(__name__).warning(
+                        "Update Kokoro 1.0 Full Japanese in Sonata Voice Manager to enable speech")
+                    continue
                 language_variants = metadata.get("language_variants")
                 if metadata.get("engine") == "supertonic" and not language_variants:
                     # Existing English-only installations already contain the
@@ -1106,9 +1231,10 @@ class SonataTextToSpeechSystem:
                         ))
                     continue
                 voice = SonataVoice.from_path(directory)
-            except Exception:
+            except Exception as error:
                 # One damaged or manually edited voice must not hide every
                 # otherwise valid Sonata voice from NVDA's synthesizer list.
+                logging.getLogger(__name__).warning('Skipping invalid Sonata model %s: %s',directory.name,error,exc_info=True)
                 continue
             rv.append(voice)
         return rv

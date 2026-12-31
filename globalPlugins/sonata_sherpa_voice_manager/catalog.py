@@ -32,6 +32,31 @@ SANOTTS_VOICE_RELEASE = "https://github.com/Ampixa/sanoTTS/releases/download/voi
 SANOTTS_NANO_RELEASE = "https://github.com/Ampixa/sanoTTS/releases/download/voices-v2"
 PIPER_SAMPLES_PREFIX = "https://rhasspy.github.io/piper-samples/samples"
 PIPER_RAW_SOURCES = json.loads((Path(__file__).resolve().parents[2] / "resources/piper-model-sources.json").read_text(encoding="utf-8"))
+# Exclude withdrawn offers even when both upstream indexes are cached.
+PIPER_RETIRED_OFFERS = frozenset({
+    'es_ES-carlfm-x_low',
+    'es_ES-mls_10246-low',
+    'es_ES-mls_9972-low',
+    'fr_FR-mls_1840-low',
+    'nl_NL-mls_5809-low',
+    'nl_NL-mls_7432-low',
+    'pl_PL-bass-high',
+    'pl_PL-bass-high-fp16',
+    'pl_PL-bass-high-int8',
+    'pl_PL-mls_6892-low',
+})
+# Keep their metadata for installed voices, but do not offer new downloads
+# or updates. The Persian v1 offer covers both Fast and Standard.
+WITHHELD_DOWNLOAD_IDS = frozenset({
+    'glowtts-larynx-en-us-blizzard-fls-glow-tts',
+    'glowtts-larynx-en-us-blizzard-lessac-glow-tts',
+    'glowtts-larynx-en-us-glados-glow-tts',
+    'glowtts-larynx-en-us-ljspeech-glow-tts',
+    'glowtts-larynx-fr-fr-tom-glow-tts',
+    'glowtts-larynx-sw-biblia-takatifu-glow-tts',
+    'vits-piper-zh_CN-huayan-x_low',
+    'pocket-tts-native-persian-6l-20261029',
+})
 PIPER_PREVIEW_AVAILABILITY = json.loads((Path(__file__).resolve().parents[2] / "resources/piper-preview-availability.json").read_text(encoding="utf-8"))
 SHERPA_TTS_RELEASE_API = "https://api.github.com/repos/k2-fsa/sherpa-onnx/releases/tags/tts-models"
 OPENVOICEOS_PIPER_API = (
@@ -83,6 +108,10 @@ _labels_spec = importlib.util.spec_from_file_location('sonata_voice_display_labe
 _labels_module = importlib.util.module_from_spec(_labels_spec)
 _labels_spec.loader.exec_module(_labels_module)
 voice_display_name = _labels_module.voice_display_name
+voice_display_language = _labels_module.voice_display_language
+speaker_display_name = _labels_module.speaker_display_name
+SERBSKI_ID = _labels_module.SERBSKI_ID
+SERBSKI_DETAILS = _labels_module.SERBSKI_DETAILS
 
 def _pocket_models():
     """Current official PocketTTS languages in the bundle-aware ONNX runtime."""
@@ -280,10 +309,15 @@ def _glowtts_models():
             'vocoder_url': item['vocoder_url'],
             'vocoder_config_url': item['vocoder_config_url'],
             'vocoder_type': item.get('vocoder_type', 'hifigan'),
+            'vocoder_folder': item.get('vocoder_folder'),
             'lang': lang,
-            'url': item['model_url'],
-            'source': 'Hugging Face: OpenVoiceOS/phoonnx-glowtts',
-            'license': 'Phoonnx runtime: Apache-2.0; model weight license not declared in the pinned catalog',
+            'url': item['license_source'],
+            'source': f"Phoonnx export: {item['license_source']}",
+            'license': item.get('license_details') or (
+                f"{item['license']}; see upstream model and vocoder notices"
+                if item.get('license') not in (None, 'other')
+                else 'See upstream model and vocoder notices'
+            ),
         })
     return models
 
@@ -300,7 +334,13 @@ SUPERTONIC_LANGUAGES = {
 }
 FASTPITCH_VCTK_SPEAKERS = [f'Speaker {i + 1}' for i in range(108)]
 
-KOKORO_V11 = ['af_maple','af_sol','bf_vale'] + [f'zf_{i:03d}' for i in [1,2,3,4,5,6,7,8,9,17,18,19,21,22,23,24,26,27,28,32,36,38,39,40,42,43,44,46,47,48,49,51,59,60,67,70,71,72,73,74,75,76,77,78,79,83,84,85,86,87,88,90,92,93,94,99]] + [f'zm_{i:03d}' for i in [9,10,11,12,13,14,15,16,20,25,29,30,31,33,34,35,37,41,45,50,52,53,54,55,56,57,58,61,62,63,64,65,66,68,69,80,81,82,89,91,95,96,97,98,100]]
+_kokoro11_spec = importlib.util.spec_from_file_location(
+    'sonata_kokoro11_speakers',
+    Path(__file__).resolve().parents[2] / 'libs/sonata_kokoro11_speakers.py',
+)
+_kokoro11 = importlib.util.module_from_spec(_kokoro11_spec)
+_kokoro11_spec.loader.exec_module(_kokoro11)
+KOKORO_V11 = _kokoro11.SPEAKERS
 
 KOKORO_LANGUAGE_DEFS = {
     'en': {'name': 'English', 'lang': 'en-us', 'prefixes': ('af_', 'am_', 'bf_', 'bm_')},
@@ -339,21 +379,22 @@ def _kokoro_language_packs(model_id, model_name, quality, url, model, speaker_na
 
 def _phoonnx_frontend_models():
     base='https://huggingface.co/OpenVoiceOS'
-    common={'language':'Portuguese (Portugal)','engine':'Kokoro','quality':'European Portuguese','speakers':1,'phoonnx_native':True,'shared_model_id':'tuga-kokoro-pt','model_url':base+'/phoonnx-styletts2/resolve/main/tuga-kokoro-pt/model.onnx','config_url':base+'/phoonnx-styletts2/resolve/main/tuga-kokoro-pt/config.json','phoneme_type':'tugaphone','alphabet':'ipa','lang':'pt-PT-x-lisbon','url':base+'/phoonnx-styletts2','source':'Phoonnx and Tuga Kokoro','license':'Phoonnx Apache-2.0; see upstream model card'}
-    styles=(
-        ('tuga','Tuga',base+'/phoonnx-styletts2/resolve/main/tuga-kokoro-pt/voices/tuga.bin'),
-        ('alex','Alex','https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/pm_alex.bin'),
-        ('santa','Santa','https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/pm_santa.bin'),
-        ('adam','Adam','https://huggingface.co/onnx-community/Kokoro-82M-v1.0-ONNX/resolve/main/voices/am_adam.bin'),
-    )
-    result=[]
-    for slug,name,url in styles:
-        result.append(dict(common,id='phoonnx-tuga-kokoro-pt-'+slug,name='Tuga Kokoro '+name,style_url=url,style_name=slug+'.bin'))
+    common={'language':'Portuguese (Portugal)','engine':'Kokoro','quality':'European Portuguese','speakers':1,'phoonnx_native':True,'shared_model_id':'tuga-kokoro-pt','phoneme_type':'tugaphone','alphabet':'ipa','lang':'pt-PT-x-lisbon','url':'https://huggingface.co/OpenVoiceOS-Model-Exports/styletts2-pt_pt_x_lisbon-tuga_kokoro-tugaphone','source':'Phoonnx and Tuga Kokoro','license':'Phoonnx Apache-2.0; see upstream model card'}
+    import importlib.util
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/tuga_profile.py'
+    spec=importlib.util.spec_from_file_location('_sonata_tuga_catalog',path)
+    tuga=importlib.util.module_from_spec(spec);spec.loader.exec_module(tuga)
+    result=tuga.offers(common)
     stress_base='https://huggingface.co/TigreGotico/stressonnx-models/resolve/b8ba7afdb78534afa1a7f4794b98d019c3866aef/ru'
     stress_files=('accentor.onnx','embedding.npy','ngram_dict.txt.gz','exceptions.txt.gz','skip_stress_words.txt.gz','skip_yo_words.txt.gz','meta.json')
-    for name in ('irina','natasha','tamara'):
-        root=base+'/phoonnx-vits/resolve/main/vosk__'+name
-        result.append({'id':'phoonnx-vosk-'+name,'name':'Vosk '+name.title(),'language':'Russian','engine':'Vosk','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':'vosk-'+name,'model_url':root+'/model.onnx','config_url':root+'/config.json','stress_urls':{file:stress_base+'/'+file for file in stress_files},'phoneme_type':'vosk','alphabet':'vosk','lang':'ru-RU','url':base+'/phoonnx-vits','source':'Phoonnx, alphacep Vosk TTS, and Silero stress','license':'Phoonnx and stressonnx Apache-2.0; Silero stress MIT; see upstream model cards'})
+    vosk_exports = (
+        ('irina', 'https://huggingface.co/OpenVoiceOS-Model-Exports/vits-ru_ru-irina-vosk', '4781b8cb61d96552b2f7b684397fa2018aae4b70'),
+        ('natasha', 'https://huggingface.co/OpenVoiceOS-Model-Exports/vits-ru_ru-natasha-vosk', 'd0afcfd30fe0ef0857356ad65b3980e5e72d3a71'),
+        ('tamara', 'https://huggingface.co/OpenVoiceOS-Model-Exports/vits-ru_ru-tamara-vosk', '9a43ee9465612f37b77041c60770b84ac84942e1'),
+    )
+    for name, repo, revision in vosk_exports:
+        root = f'{repo}/resolve/{revision}'
+        result.append({'id':'phoonnx-vosk-'+name,'name':'Vosk '+name.title(),'language':'Russian','engine':'Vosk','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':'vosk-'+name,'model_url':root+'/model.onnx','config_url':root+'/config.json','dictionary_url':root+'/dictionary','stress_urls':{file:stress_base+'/'+file for file in stress_files},'phoneme_type':'vosk','alphabet':'vosk','lang':'ru-RU','url':repo,'source':'Phoonnx, alphacep Vosk TTS, and Silero stress','license':'Phoonnx and stressonnx Apache-2.0; Silero stress MIT; see upstream model cards'})
     unicode_voices=(
         ('oc_miro','Occitan Miro','Occitan','oc-FR','miro_oc',True),
         ('oc_dii','Occitan Dii','Occitan','oc-FR','dii_oc',True),
@@ -381,16 +422,34 @@ def _phoonnx_frontend_models():
         ('es-ES_dii_espeak','Spanish Dii','Spanish (Spain)','es-ES','dii_es-ES','espeak','ipa'),
         ('es-CO_miro_espeak','Colombian Spanish Miro','Spanish (Colombia)','es-CO','miro_es-CO','espeak','ipa'),
         ('es-CO_dii_espeak','Colombian Spanish Dii','Spanish (Colombia)','es-CO','dii_es-CO','espeak','ipa'),
-        ('pt-PT_miro_tugaphone','Portuguese Miro Tugaphone','Portuguese (Portugal)','pt-PT','miro_pt-PT','tugaphone','ipa'),
         ('pt-PT_dii_tugaphone','Portuguese Dii Tugaphone','Portuguese (Portugal)','pt-PT','dii_pt-PT','tugaphone','ipa'),
     )
+    colombian_sources = {
+        'es-CO_dii_espeak': ('460347dabc4d572f750ef27aba150379e9c926c9',
+                             '9e00825f52cd0861efff73edbfc169a7f15d21ccd70d0d0c52dbef5b8a87d96e'),
+        'es-CO_miro_espeak': ('0e2f90678e621be72725b206cff14a5512b174c3',
+                              '08b8c319ba49e8d987f6fca57005fcbba893a67c783cc609bb687bc1adff005c'),
+    }
     for repo_slug,name,language,lang,file_slug,phoneme_type,alphabet in frontend_voices:
         repo='phoonnx_'+repo_slug
         root=base+'/'+repo+'/resolve/main/'+file_slug
-        license_text = ('CC BY-NC 2.0; noncommercial use only; attribution required; see upstream model card'
-                        if lang == 'es-CO' else
-                        'CC BY-NC-ND 4.0; noncommercial use only; attribution required; see upstream model card')
-        result.append({'id':'phoonnx-'+repo_slug.replace('_','-'),'name':name,'language':language,'engine':'Phoonnx','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':repo,'model_url':root+'.onnx','config_url':root+'.json','phoneme_type':phoneme_type,'alphabet':alphabet,'lang':lang,'url':base+'/'+repo,'source':'Phoonnx and TigreGotico Lda','license':license_text})
+        source_page=base+'/'+repo
+        license_text = 'CC BY-NC-ND 4.0; noncommercial use only; attribution required; see upstream model card'
+        checksums = {}
+        if repo_slug in colombian_sources:
+            revision, model_sha = colombian_sources[repo_slug]
+            root = f'{base}/{repo}/resolve/{revision}/{file_slug}'
+            source_page = f'{base}/{repo}/blob/{revision}/README.md'
+            license_text = 'CC BY-NC-ND 4.0; credit TigreGotico Lda; see the publisher’s terms for noncommercial use and no derivatives'
+            checksums = {'model_sha256': model_sha,
+                         'model_config_sha256': '27ac1f2a2abf79c9d62811c64085366243abd1237ed60665e08a64acf3626fb5'}
+        if repo_slug == 'pt-PT_dii_tugaphone':
+            # Preserve the original voice; upstream main now holds an unfinished retrain.
+            pinned='https://huggingface.co/Phoonnx/'+repo
+            revision='8457bf5a81586f3d71f3b8d6123b454828dda117'
+            root=pinned+'/resolve/'+revision+'/'+file_slug
+            source_page=pinned+'/blob/'+revision+'/README.md'
+        result.append({'id':'phoonnx-'+repo_slug.replace('_','-'),'name':name,'language':language,'engine':'Phoonnx','quality':'VITS FP32','speakers':1,'phoonnx_native':True,'shared_model_id':repo,'model_url':root+'.onnx','config_url':root+'.json','phoneme_type':phoneme_type,'alphabet':alphabet,'lang':lang,'url':source_page,'source':'Phoonnx and TigreGotico Lda','license':license_text,**checksums})
     return result
 
 def _sanotts_models():
@@ -500,12 +559,54 @@ def _phonon_model():
     return profile.catalog_entry()
 
 
+def _phonon_public_models():
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/phonon_public_profile.py'
+    spec=importlib.util.spec_from_file_location('sonata_public_phonon_catalog',path)
+    profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+    return [item for key in profile.KEYS if (item:=profile.catalog_entry(key)) is not None]
+
+
 def _leokani_model(model_id='leokani-7m-en-int8'):
     path = Path(__file__).resolve().parents[2] / 'synthDrivers/sonata_sherpa/leokani_profile.py'
     spec = importlib.util.spec_from_file_location('sonata_leokani_catalog_profile', path)
     profile = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(profile)
     return profile.catalog_entry(model_id)
+
+
+def _kale_model():
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/kale_profile.py'
+    spec=importlib.util.spec_from_file_location('sonata_kale_catalog_profile',path)
+    profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _pawp_model():
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/pawp_profile.py'
+    spec=importlib.util.spec_from_file_location('sonata_pawp_catalog_profile',path)
+    profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _ovoz_model():
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/ovoz_profile.py'
+    spec=importlib.util.spec_from_file_location('sonata_ovoz_catalog_profile',path)
+    profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _tiny_swara_model():
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/tiny_swara_profile.py'
+    spec=importlib.util.spec_from_file_location('sonata_tiny_swara_catalog',path)
+    profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+    return profile.catalog_entry()
+
+
+def _kale_tiny_model():
+    path=Path(__file__).resolve().parents[2]/'synthDrivers/sonata_sherpa/kale_tiny_profile.py'
+    spec=importlib.util.spec_from_file_location('sonata_kale_tiny_catalog_profile',path)
+    profile=importlib.util.module_from_spec(spec);spec.loader.exec_module(profile)
+    return profile.catalog_entry()
 
 
 def _kokoro_streaming_model():
@@ -601,53 +702,53 @@ NATIVE_MODELS = [
    {'id':'lightweight','name':'Lightweight (Mixer 80)','model_url':'https://huggingface.co/nipponjo/tts-arabic-onnx/resolve/main/mixer80.onnx?download=true'},
   ]},
  {'id':'matcha-cat-multispeaker-wavenext','name':'Catalan Matcha Multispeaker','language':'Catalan','engine':'Matcha','quality':'Fused WaveNeXt FP32','speakers':47,'speaker_names':[f'Speaker {index}' for index in range(1,48)],'matcha_fused_native':True,
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/cat-multispeaker-wavenext/model.onnx',
-  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/cat-multispeaker-wavenext/config.json',
-  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'ca','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original model by projecte-aina/matxa-tts-cat-multispeaker','license':'GPL-3.0'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-ca-multispeaker_wavenext-espeak/resolve/b74da5013cec26a105eec1df65b1139d23a7fad2/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-ca-multispeaker_wavenext-espeak/resolve/b74da5013cec26a105eec1df65b1139d23a7fad2/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-ca-multispeaker_wavenext-espeak','lang':'ca','source':'OpenVoiceOS Model Exports; original model by projecte-aina/matxa-tts-cat-multispeaker','license':'GPL-3.0'},
  {'id':'matcha-cat-central-graphemes-v2','name':'Catalan Matcha Central','language':'Catalan','engine':'Matcha','quality':'Fused grapheme FP32','speakers':80,'speaker_names':[f'Speaker {index}' for index in range(1,81)],'matcha_fused_native':True,'phoneme_type':'graphemes',
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/cat-central-graphemes-v2/model.onnx',
-  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/cat-central-graphemes-v2/config.json',
-  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'ca','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original model by BSC-LT/matxa-tts-v2-ca-central-graphemes','license':'Apache-2.0'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-ca-central-v2-graphemes/resolve/405fa05ecf91af3684229f87e77e981a53b7b9b2/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-ca-central-v2-graphemes/resolve/405fa05ecf91af3684229f87e77e981a53b7b9b2/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-ca-central-v2-graphemes','lang':'ca','source':'OpenVoiceOS Model Exports; original model by BSC-LT/matxa-tts-v2-ca-central-graphemes','license':'Export: GPL-3.0-only; see upstream model card'},
  {'id':'matcha-gl-icia','name':'Galician Matcha Icia','language':'Galician','engine':'Matcha','quality':'Phoneme FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'cotovia',
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-matcha-phonemes/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-matcha-phonemes/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_phonemes-cotovia/resolve/64948a1b5436347f5981c4f3445c618f330b4a3d/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_phonemes-cotovia/resolve/64948a1b5436347f5981c4f3445c618f330b4a3d/config.json','url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_phonemes-cotovia','lang':'gl-ES','source':'OpenVoiceOS Model Exports; original voice by Proxecto Nos','license':'See upstream model repository'},
  {'id':'matcha-gl-icia-extended','name':'Galician Matcha Icia Extended','language':'Galician','engine':'Matcha','quality':'Extended phoneme FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'cotovia',
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-extended-matcha-phonemes/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-extended-matcha-phonemes/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_extended_phonemes-cotovia/resolve/f07ba35eea33f5a795ce3e0678d0bfb9921b7dfa/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_extended_phonemes-cotovia/resolve/f07ba35eea33f5a795ce3e0678d0bfb9921b7dfa/config.json','url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_extended_phonemes-cotovia','lang':'gl-ES','source':'OpenVoiceOS Model Exports; original voice by Proxecto Nos','license':'See upstream model repository'},
  {'id':'matcha-gl-icia-ljspeech','name':'Galician Matcha Icia LJSpeech','language':'Galician','engine':'Matcha','quality':'Phoneme LJSpeech FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'cotovia',
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-matcha-phonemes-ljspeech/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-matcha-phonemes-ljspeech/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_phonemes_ljspeech-cotovia/resolve/28950eafa9dd3cd077085f47609bba20a2c54aa1/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_phonemes_ljspeech-cotovia/resolve/28950eafa9dd3cd077085f47609bba20a2c54aa1/config.json','url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_phonemes_ljspeech-cotovia','lang':'gl-ES','source':'OpenVoiceOS Model Exports; original voice by Proxecto Nos','license':'See upstream model repository'},
  {'id':'matcha-gl-icia-extended-ljspeech','name':'Galician Matcha Icia Extended LJSpeech','language':'Galician','engine':'Matcha','quality':'Extended phoneme LJSpeech FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'cotovia',
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-extended-matcha-phonemes-ljspeech/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__icia-extended-matcha-phonemes-ljspeech/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_extended_phonemes_ljspeech-cotovia/resolve/01c41a294774f1cda4cdc522e89e81938d0f5dfa/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_extended_phonemes_ljspeech-cotovia/resolve/01c41a294774f1cda4cdc522e89e81938d0f5dfa/config.json','url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-icia_extended_phonemes_ljspeech-cotovia','lang':'gl-ES','source':'OpenVoiceOS Model Exports; original voice by Proxecto Nos','license':'See upstream model repository'},
  {'id':'matcha-gl-brais','name':'Galician Matcha Brais','language':'Galician','engine':'Matcha','quality':'Grapheme FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'graphemes',
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__brais-matcha-graphemes/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__brais-matcha-graphemes/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-brais-graphemes/resolve/76849c8b2b92a87f7a0a9a0e22e7a4253fc9a42b/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-brais-graphemes/resolve/76849c8b2b92a87f7a0a9a0e22e7a4253fc9a42b/config.json','url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-brais-graphemes','lang':'gl-ES','source':'OpenVoiceOS Model Exports; original voice by Proxecto Nos','license':'See upstream model repository'},
  {'id':'matcha-gl-celtia','name':'Galician Matcha Celtia','language':'Galician','engine':'Matcha','quality':'Grapheme FP32','speakers':1,'matcha_fused_native':True,'phoneme_type':'graphemes',
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__celtia-matcha-graphemes/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha/resolve/main/proxectonos__celtia-matcha-graphemes/config.json','url':'https://huggingface.co/OpenVoiceOS/phoonnx-matcha','lang':'gl-ES','source':'Hugging Face: OpenVoiceOS/phoonnx-matcha; original voice by Proxecto Nos','license':'See upstream model repository'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-celtia-graphemes/resolve/abd231af7b6f3dc86216e7049d5ae9d3b6ab2e30/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-celtia-graphemes/resolve/abd231af7b6f3dc86216e7049d5ae9d3b6ab2e30/config.json','url':'https://huggingface.co/OpenVoiceOS-Model-Exports/matcha-gl_es-celtia-graphemes','lang':'gl-ES','source':'OpenVoiceOS Model Exports; original voice by Proxecto Nos','license':'See upstream model repository'},
  {'id':'fastpitch-ljspeech-en-us','name':'FastPitch LJSpeech','language':'English (United States)','engine':'FastPitch','quality':'Standard / Speedy','speakers':1,'fastpitch_native':True,
-  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch','lang':'en-us','source':'Hugging Face: OpenVoiceOS/phoonnx-fastpitch; original models by Coqui','license':'Apache-2.0',
+  'url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-en_us-ljspeech-gruut','lang':'en-us','source':'OpenVoiceOS Model Exports; original models by Coqui','license':'Apache-2.0',
   'variants':[
-   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-ljspeech-fastpitch/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-ljspeech-fastpitch/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/coqui-ljspeech-hifigan-v2/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/coqui-ljspeech-hifigan-v2/vocoder.json','vocoder_folder':'coqui-ljspeech-hifigan-v2'},
-   {'id':'speedy','name':'Speedy','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-ljspeech-speedyspeech/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-ljspeech-speedyspeech/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/vocos-mel-22khz-univ/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/vocos-mel-22khz-univ/vocoder.json','vocoder_folder':'vocos-mel-22khz-univ','minimum_tokens':13},
+   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-en_us-ljspeech-gruut/resolve/857b16e8c6309eaea6ac7b0501f73fd64d385224/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-en_us-ljspeech-gruut/resolve/857b16e8c6309eaea6ac7b0501f73fd64d385224/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/hifigan-en_us-ljspeech-v2/resolve/b0ea6ad595018aa3003c89eb6840346f783f28b8/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/hifigan-en_us-ljspeech-v2/resolve/b0ea6ad595018aa3003c89eb6840346f783f28b8/vocoder.json','vocoder_folder':'coqui-ljspeech-hifigan-v2'},
+   {'id':'speedy','name':'Speedy','model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-en_us-ljspeech_speedyspeech-gruut/resolve/7675c8062dbdc76f29011f4bcf9463c45cc7865c/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-en_us-ljspeech_speedyspeech-gruut/resolve/7675c8062dbdc76f29011f4bcf9463c45cc7865c/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/vocos-multi-alvocat-22khz/resolve/fa91e904074f4412a09a689fce2893dc371c2363/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/vocos-multi-alvocat-22khz/resolve/fa91e904074f4412a09a689fce2893dc371c2363/vocoder.json','vocoder_folder':'vocos-mel-22khz-univ','minimum_tokens':13},
   ]},
  {'id':'fastpitch-vctk-en-us','name':'FastPitch VCTK','language':'English (United Kingdom)','engine':'FastPitch','quality':'Standard','speakers':108,'speaker_names':FASTPITCH_VCTK_SPEAKERS,'fastpitch_native':True,
-  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch','lang':'en-gb','source':'Hugging Face: OpenVoiceOS/phoonnx-fastpitch; original model by Coqui','license':'CC BY-NC-ND 4.0; noncommercial use only',
+  'url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-en_us-vctk-gruut','lang':'en-gb','source':'OpenVoiceOS Model Exports; original model by Coqui','license':'CC BY-NC-ND 4.0; noncommercial use only',
   'variants':[
-   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-vctk-fastpitch/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/coqui-vctk-fastpitch/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/vocos-mel-22khz-univ/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/vocos-mel-22khz-univ/vocoder.json','vocoder_folder':'vocos-mel-22khz-univ'},
+   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-en_us-vctk-gruut/resolve/eaf8b6e084160f35aa554202b362e8ff81756073/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-en_us-vctk-gruut/resolve/eaf8b6e084160f35aa554202b362e8ff81756073/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/vocos-multi-alvocat-22khz/resolve/fa91e904074f4412a09a689fce2893dc371c2363/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/vocos-multi-alvocat-22khz/resolve/fa91e904074f4412a09a689fce2893dc371c2363/vocoder.json','vocoder_folder':'vocos-mel-22khz-univ'},
   ]},
  {'id':'fastpitch-arabic-ar','name':'Arabic FastPitch','language':'Arabic','engine':'FastPitch','quality':'Standard','speakers':4,'speaker_names':['Speaker 1','Speaker 2','Speaker 3','Speaker 4'],'fastpitch_native':True,
-  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch','lang':'ar','source':'Hugging Face: OpenVoiceOS/phoonnx-fastpitch; original model by Lars Nippert (nipponjo/tts_arabic)','license':'Model and frontend include noncommercial components; see upstream notices',
+  'url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-ar-nipponjo-mantoq','lang':'ar','source':'OpenVoiceOS Model Exports; original model by Lars Nippert (nipponjo/tts_arabic)','license':'Model and frontend include noncommercial components; see upstream notices',
   'variants':[
-   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/nipponjo-arabic-fastpitch/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-fastpitch/resolve/main/nipponjo-arabic-fastpitch/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/tts-arabic-hifigan/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-vocoders/resolve/main/tts-arabic-hifigan/vocoder.json','vocoder_folder':'tts-arabic-hifigan','phoneme_type':'mantoq'},
+   {'id':'standard','name':'Standard','model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-ar-nipponjo-mantoq/resolve/fadaf746a1eb089f303257cc50f5f08522bf1938/model.onnx','config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/fastpitch-ar-nipponjo-mantoq/resolve/fadaf746a1eb089f303257cc50f5f08522bf1938/config.json','vocoder_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/hifigan-ar-nipponjo/resolve/c93a80616dee828de265d456989a365050728868/model.onnx','vocoder_config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/hifigan-ar-nipponjo/resolve/c93a80616dee828de265d456989a365050728868/vocoder.json','vocoder_folder':'tts-arabic-hifigan','phoneme_type':'mantoq'},
   ]},
  {'id':'optispeech-lightspeech-en-us-emily','name':'OptiSpeech LightSpeech Emily','language':'English (United States)','engine':'OptiSpeech','quality':'LightSpeech FP32','speakers':1,'optispeech_native':True,
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-lightspeech-en-us-emily/model.onnx',
-  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-lightspeech-en-us-emily/config.json',
-  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech','lang':'en-us','source':'Hugging Face: OpenVoiceOS/phoonnx-optispeech; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-lightspeech_emily-espeak/resolve/6ece5e7116c1a99d06e8db22c40960de8fcfe76e/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-lightspeech_emily-espeak/resolve/6ece5e7116c1a99d06e8db22c40960de8fcfe76e/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-lightspeech_emily-espeak','lang':'en-us','source':'OpenVoiceOS Model Exports; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
  {'id':'optispeech-lightspeech-en-us-mike','name':'OptiSpeech LightSpeech Mike','language':'English (United States)','engine':'OptiSpeech','quality':'LightSpeech FP32','speakers':1,'optispeech_native':True,
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-lightspeech-en-us-mike/model.onnx',
-  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-lightspeech-en-us-mike/config.json',
-  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech','lang':'en-us','source':'Hugging Face: OpenVoiceOS/phoonnx-optispeech; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-lightspeech_mike-espeak/resolve/966146767f7f16bd7d0649281c0d954fa3000645/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-lightspeech_mike-espeak/resolve/966146767f7f16bd7d0649281c0d954fa3000645/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-lightspeech_mike-espeak','lang':'en-us','source':'OpenVoiceOS Model Exports; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
  {'id':'optispeech-convnext-en-us-emily','name':'OptiSpeech ConvNeXt Emily','language':'English (United States)','engine':'OptiSpeech','quality':'ConvNeXt FP32','speakers':1,'optispeech_native':True,
-  'model_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-convnext-en-us-emily/model.onnx',
-  'config_url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech/resolve/main/mush42__optispeech-convnext-en-us-emily/config.json',
-  'url':'https://huggingface.co/OpenVoiceOS/phoonnx-optispeech','lang':'en-us','source':'Hugging Face: OpenVoiceOS/phoonnx-optispeech; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
+  'model_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-convnext_emily-espeak/resolve/ef453a6a81ae477d08393596f8a7650457b8c428/model.onnx',
+  'config_url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-convnext_emily-espeak/resolve/ef453a6a81ae477d08393596f8a7650457b8c428/config.json',
+  'url':'https://huggingface.co/OpenVoiceOS-Model-Exports/optispeech-en_us-convnext_emily-espeak','lang':'en-us','source':'OpenVoiceOS Model Exports; original model by mush42','license':'OptiSpeech software: MIT; mirrored model card does not declare a weight license'},
  {'id':'piper-community-ar_AE-emirati-female','name':'Emirati Female','language':'Arabic (United Arab Emirates)','engine':'VITS / Piper','quality':'Community','speakers':1,'raw_piper':True,
   'model_url':'https://huggingface.co/vadimbelsky/arabic-emirati-female-piper/resolve/main/arabic-emirati-female-model.onnx',
   'config_url':'https://huggingface.co/vadimbelsky/arabic-emirati-female-piper/resolve/main/arabic-emirati-female-model.onnx.json',
@@ -670,6 +771,7 @@ NATIVE_MODELS = [
  {'id':'vits-melo-tts-zh_en','name':'Melo Chinese-English','language':'Chinese / English','engine':'Melo','quality':'Full precision','speakers':1,'url':f'{PIPER_PREFIX}/vits-melo-tts-zh_en.tar.bz2','model':'model.onnx','lang':'zh-cn','languages':['zh-cn','en-us'],'source':'Hugging Face: myshell-ai/MeloTTS-Chinese'},
 ]
 NATIVE_MODELS += _phoonnx_frontend_models()
+NATIVE_MODELS += _phonon_public_models()
 _VANIQ_REVISION = 'b44ba2107983b7bc0704ffe52f4a3c3ef2a7ca86'
 _VANIQ_SOURCE = 'https://huggingface.co/Abiray/Vaniq-Edge'
 _VANIQ_FILES = (
@@ -689,6 +791,9 @@ NATIVE_MODELS.append({
              for name,remote,digest in _VANIQ_FILES],
 })
 NATIVE_MODELS += _kokoro_language_packs('kokoro-multi-lang-v1_0','Kokoro 1.0 Full','Full precision',f'{PIPER_PREFIX}/kokoro-multi-lang-v1_0.tar.bz2','model.onnx',KOKORO_V10)
+for item in NATIVE_MODELS:
+    if item['id'] == 'kokoro-multi-lang-v1_0-ja':
+        item['required_components'] = {'kokoro_japanese_readings': 1}
 NATIVE_MODELS += _kokoro_language_packs('kokoro-multi-lang-v1_1','Kokoro 1.1 Full','Full precision',f'{PIPER_PREFIX}/kokoro-multi-lang-v1_1.tar.bz2','model.onnx',KOKORO_V11)
 NATIVE_MODELS += _glowtts_models()
 
@@ -790,7 +895,31 @@ def _language_name(meta):
     country = lang.get('country_english') or lang.get('country')
     return f"{name} ({country})" if country else name
 
+def _preserved_piper_archive(key):
+    """Exact older archive contracts, never inferred from a reused feed name."""
+    matches=[source['preserved_archive_offers'][key]
+             for source in PIPER_RAW_SOURCES.values()
+             if key in source.get('preserved_archive_offers',{})]
+    if not matches:
+        return None
+    if len(matches)!=1:
+        raise ValueError('Ambiguous preserved Piper archive: '+key)
+    value=matches[0];metadata=value['catalog_metadata']
+    count=int(metadata['num_speakers']);ids=list(metadata.get('speaker_id_map',{}).values())
+    if metadata['key']!=key or count<1 or (ids and sorted(ids)!=list(range(count))) or (not ids and count!=1):
+        raise ValueError('Invalid preserved Piper speaker contract: '+key)
+    return value
+
+
 def _piper_item(key, meta):
+    source = PIPER_RAW_SOURCES.get(key)
+    if source and source.get('catalog_metadata'):
+        # The displayed speakers/language must describe the pinned graph,not a
+        # newer or stale same-key feed. Installed profiles still own their data.
+        meta = source['catalog_metadata']
+    preserved=_preserved_piper_archive(key) if key not in PIPER_RAW_SOURCES else None
+    if preserved is not None:
+        meta=preserved['catalog_metadata']
     # sherpa release archive names use the Piper catalog key after vits-piper-.
     model_id = 'vits-piper-' + key
     num_speakers = int(meta.get('num_speakers') or 1)
@@ -824,6 +953,11 @@ def _piper_item(key, meta):
         'piper_key': key,
         'lang': language_code or language_family or 'und',
     }
+    if model_id == SERBSKI_ID:
+        item['name'] = voice_display_name(model_id,voice_name)
+        item['language'] = voice_display_language(model_id,item['language'])
+        item['speaker_languages'] = ['dsb','hsb']
+        item['limitations'] = SERBSKI_DETAILS
     if key == 'pt_PT-tugão-medium':
         # The original display/catalog name is Unicode; Sherpa's asset alias
         # is ASCII. Encoding alone cannot repair a differently named archive.
@@ -834,6 +968,10 @@ def _piper_item(key, meta):
         item['preview_speaker_ids'] = PIPER_PREVIEW_AVAILABILITY[key]
         if not item['preview_speaker_ids']:
             item['preview_base'] = None
+    if preserved is not None:
+        for field in ('name','preview_base','source','license','limitations'):
+            if field in preserved:
+                item[field]=preserved[field]
     if key in PIPER_RAW_SOURCES:
         source = PIPER_RAW_SOURCES[key]
         item.update(source)
@@ -968,6 +1106,10 @@ def _load_openvoiceos_piper_catalog(piper_cache_path, refresh=False):
             pass
     return _read_openvoiceos_piper_cache(cache_path) if cache_path.exists() else []
 
+def downloadable_offers(items):
+    return [item for item in items if item['id'] not in WITHHELD_DOWNLOAD_IDS]
+
+
 def load_catalog(cache_path: Path, refresh=False):
     piper = None
     if refresh or not cache_path.exists():
@@ -1004,15 +1146,19 @@ def load_catalog(cache_path: Path, refresh=False):
         for key,source in PIPER_RAW_SOURCES.items():
             if source.get('catalog_metadata'):
                 piper.setdefault(key,source['catalog_metadata'])
+            for archive_key,archive in source.get('preserved_archive_offers',{}).items():
+                piper.setdefault(archive_key,archive['catalog_metadata'])
         available = _piper_archive_names(cache_path)
         for key, value in sorted(piper.items()):
+            if key in PIPER_RETIRED_OFFERS:
+                continue
             item = _piper_item(key, value)
             if item.get('raw_piper') or item['url'].rsplit('/', 1)[-1] in available:
                 result.append(item)
             else:
                 import logging
                 logging.getLogger(__name__).warning('Withholding Piper offer without a verified compatible download: %s', key)
-    return result
+    return downloadable_offers(result)
 
 
 # Also expose these offers to startup reconciliation, not just the manager list.
@@ -1054,5 +1200,41 @@ _compact_spec.loader.exec_module(_compact_module)
 _compact_items=_compact_module.offers()
 _compact_ids={item['id'] for item in _compact_items}
 NATIVE_MODELS=[item for item in NATIVE_MODELS if item['id'] not in _compact_ids]+_compact_items
+_language_backend_path=Path(__file__).resolve().parents[2]/'libs/sonata_language_backends1211.py'
+_language_backend_spec=importlib.util.spec_from_file_location('sonata_language_backends_catalog',_language_backend_path)
+_language_backend_module=importlib.util.module_from_spec(_language_backend_spec)
+_language_backend_spec.loader.exec_module(_language_backend_module)
+NATIVE_MODELS.extend(_language_backend_module.offers())
 for _offer in NATIVE_MODELS:
     _offer['name'] = voice_display_name(_offer['id'], _offer['name'])
+NATIVE_MODELS.append(_kale_model())
+NATIVE_MODELS.append(_pawp_model())
+NATIVE_MODELS.append(_kale_tiny_model())
+NATIVE_MODELS.append(_ovoz_model())
+NATIVE_MODELS.append(_tiny_swara_model())
+# Same English installation identity:explicit Manager update owns migration.
+# Historical April route helpers remain for existing installed profiles only.
+def _english_update_offer():
+    # Preserve catalog's existing pure-file import entry point;do not load the
+    # parent NVDA UI package merely to inspect a download offer.
+    import types,importlib
+    folder=Path(__file__).resolve().parent
+    package='_sonata_english_contract_'+str(abs(hash(str(folder))))
+    if package not in _https_sys.modules:
+        namespace=types.ModuleType(package);namespace.__path__=[str(folder)]
+        _https_sys.modules[package]=namespace
+    return importlib.import_module(package+'.pocket_english_upgrade').release_entry()
+_english_offer = _english_update_offer()
+NATIVE_MODELS = [m for m in NATIVE_MODELS if m['id'] != _english_offer['id']] + [_english_offer]
+# Exact public Coqui exports admitted only after isolated Manager/helper proof.
+NATIVE_MODELS.extend(json.loads((Path(__file__).resolve().parents[2] / 'resources/coqui-public-models.json').read_text(encoding='utf8')))
+
+_mesm_path=Path(__file__).resolve().parents[2]/'libs/sonata_mesm_tts.py'
+_mesm_spec=importlib.util.spec_from_file_location('sonata_mesm_catalog',_mesm_path)
+_mesm_contract=importlib.util.module_from_spec(_mesm_spec);_mesm_spec.loader.exec_module(_mesm_contract)
+NATIVE_MODELS.extend(_mesm_contract.offers())
+
+_linnet_path=Path(__file__).resolve().parents[2]/'libs/sonata_linnet.py'
+_linnet_spec=importlib.util.spec_from_file_location('sonata_linnet_catalog',_linnet_path)
+_linnet_contract=importlib.util.module_from_spec(_linnet_spec);_linnet_spec.loader.exec_module(_linnet_contract)
+NATIVE_MODELS.extend(_linnet_contract.offers())

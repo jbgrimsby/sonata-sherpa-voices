@@ -31,7 +31,7 @@ li { margin: .3rem 0; }
 <h1>Sonata Sherpa Voices</h1>
 <h2>Käyttäjäohje</h2>
 <p><strong>Omistettu edesmenneelle Raquel Vega. Kaipaamme sinua syvästi.</strong></p>
-<p><strong>Kehitysversio:</strong> Tämä opas kuvaa versioon 2026.4 valmisteltavia hyväksyttyjä muutoksia. Julkaistu versio on 2026.3; kaikkia alla kuvattuja toimintoja ei vielä ole siinä. Erot ovat kohdassa <a href="#whats-new-2026-4">Uutta versiossa 2026.4</a>.</p>
+
 <p id="translation-review-status"><strong>Käännösten tarkistus:</strong> Aiemmat hollannin ja turkin äidinkielisen tarkistuksen tekijätiedot säilyvät. Nämä uusimmat dokumentaatiomuutokset on käännetty ja agentin tarkistamia, eivät äidinkielisesti tarkistettuja. Eroissa englanti on määräävä.</p>
 <p>Tervetuloa Sonata Sherpa Voices:hen. Tämä lisäkokonaisuus tarjoaa NVDA-käyttäjille laajan valikoiman ääniä, jotka toimivat omilla tietokoneillaan, nopeista ääniä, jotka sopivat jokapäiväiselle näytön lukijan käyttöön, korkealaatuisempiin ääniin jatkuvaa lukemista varten.</p>
 <p>Sonatassa on saatavilla oleva mallihallinta, Pocket-äänenhallinta, riippumattomat nopeus- ja äänivalvontatoimet, automaattinen kieleenvaihto ja erillinen puheluapuaja, joka on suunniteltu NVDA:n vastavuoroiseksi.</p>
@@ -63,12 +63,13 @@ li { margin: .3rem 0; }
 <li>Siirtykää <strong>Ladattavissa olevat äänet</strong> luokka.</li>
 <li>Odottakaa, että kataloogi latautuu.</li>
 <li>Valitse malli <strong>Käytettävissä olevat mallit</strong> Luettelo.</li>
-<li>Paina Enter tai valitse <strong>Asennus</strong>.</li>
+<li>Paina Enter tai valitse <strong>Asenna</strong>.</li>
 <li>Odottakaa, että lataus ja asennus päättyvät.</li>
 <li>Modellin Status- sarakkeessa vaihtuu käytettävissä oleva asennettu.</li>
 <li>Asenna haluamasi lisämallit ja valitse sitten Sulje (Close).</li>
-<li>Jos äänenmuutokset vaativat uudelleen käynnistämistä, Sonata kysyy, pitäisikö NVDA käynnistää uudelleen. Valitse Kyllä, jotta uudet mallit saataisiin välittömästi.</li>
+<li>Mallien asentaminen ja päivittäminen ei edellytä NVDA:n uudelleenkäynnistystä. Jos Sonata on valittuna, sen ääniluettelo päivittyy automaattisesti.</li>
 </ol>
+<p id="first-model-activation"><q>Ensimmäinen äänesi on valmis. Haluatko aloittaa Sonata Sherpa Voicesin käytön nyt?</q> Valitse Kyllä ottaaksesi Sonata Sherpa Voicesin käyttöön tai Ei säilyttääksesi nykyisen syntetisaattorin ja valitaksesi Sonatan myöhemmin. Valinta tarjotaan ensimmäisen onnistuneen malliasennuksen jälkeen, myös viimeisen mallin poistamisen jälkeen, mutta ei lisäasennuksissa tai päivityksissä.</p>
 <p>Käytettävissä olevien mallien luettelo ilmoittaa, kuinka monta mallia on tällä hetkellä nähtävissä ja katalogiin sisältyvä kokonaismäärä. Jokaisessa rivussa on mallien nimi, kieli, mallien perhe, laatu, äänien määrä ja asennusstatus.</p>
 <h3>Modellin löytäminen</h3>
 <p>Käännyttävät äänet -luokassa on kolme tapaa supistaa luettelon:</p>
@@ -87,7 +88,7 @@ li { margin: .3rem 0; }
 </ol>
 <p>Ennakkoratka ei aseta mallia. Kun ennakkoratka pelaa, sama Alt+P-kommentti tulee ennakkoratka. Voit valita toisen mallia kuuntelemalla; paina Alt+P kerran lopettamaan nykyisen ennakkoratkauksen ja uudelleen ennakkoratkaamaan uuden valinnan.</p>
 <h3>Näytä mallien yksityiskohdat</h3>
-<p>Valitse malli ja valitse <strong>Yksityiskohdat</strong> Se voi sisältää kieleen, perheen, laadun, puhujien lukumäärän, lähteen, lisenssin ja muiden teknisten yksityiskohtien.</p>
+<p>Valitse malli ja valitse <strong>Tiedot</strong> Se voi sisältää kieleen, perheen, laadun, puhujien lukumäärän, lähteen, lisenssin ja muiden teknisten yksityiskohtien.</p>
 <h3>Avainkäyttö äänenhallinnassa</h3>
 <ul>
 <li>Käytä Tab- ja Shift+Tab-näppäimiä siirtyäksesi säädinten välillä. Käytä Control+Tab- tai Control+Shift+Tab-näppäinyhdistelmää vaihtaaksesi asennettujen ja ladattavien äänten luokkien välillä mistä tahansa valintaikkunassa.</li>
@@ -123,8 +124,8 @@ li { margin: .3rem 0; }
 <li>Valitse <strong>Poista asennus</strong>, tai paina Enter.</li>
 <li>Vahvista siirto.</li>
 </ol>
-<p>Luettelo päivitetään poistamisen jälkeen. Kun meneri suljetaan, NVDA tarjoaa uudelleen käynnistämistä, jos se on tarpeen muutoksen voimaantulosta.</p>
-<p>Älä poista kaikkia malleja, kun Sonata Sherpa Voices on aktiivinen synteesi. Valitse ensin toinen synteesi tai jätä vähintään yksi käytettävissä oleva malli asennettuna.</p>
+<p>Kun malli on poistettu onnistuneesti, luettelot päivittyvät automaattisesti. NVDA:ta ei tarvitse käynnistää uudelleen.</p>
+<p id="last-model-removal">Jos poistat viimeisen jäljellä olevan asennetun mallin Sonata Sherpa Voicesin ollessa käytössä, NVDA vaihtaa automaattisesti Windows OneCoreen tai eSpeakiin, jos OneCore ei ole käytettävissä. Valitse Kyllä ottaaksesi Sonata Sherpa Voicesin käyttöön tai Ei säilyttääksesi nykyisen syntetisaattorin ja valitaksesi Sonatan myöhemmin. Valinta tarjotaan ensimmäisen onnistuneen malliasennuksen jälkeen, myös viimeisen mallin poistamisen jälkeen, mutta ei lisäasennuksissa tai päivityksissä.</p>
 <h2>Synteesiä varten Sonatan valinta</h2>
 <p>Kun vähintään yksi malli on asennettu:</p>
 <ol>
@@ -137,18 +138,20 @@ li { margin: .3rem 0; }
 </ol>
 <p>Voit sitten valita mallin ja äänenpuhelin NVDA:n Speech-asetuksista tai synteesiasetusten soinnista.</p>
 <h2>Ymmärtää ääni, variantti ja puhuja</h2>
-<p>Sonatoryhmät liittyvät asennettuihin malleihin, jotta NVDA:n ohjaukset pysyvät hallitsemattomina.</p>
+<p>Sonata ryhmittelee tietyn mallisarjan yhteensopivat koot, ei kaikkia saman puhesyntetisaattorimoottorin malleja.</p>
 <ul>
-<li id="voice-selection"><strong>Ääni</strong> — Valitsee asennetun ääniryhmän: mallista riippuen perheen, kielen, lukijan tai sukupolven.</li>
-<li><strong>Variaatio</strong> valitsee kyseisessä perheessä tietty kieli, malliversiota, laaduntason, mallityypin tai äänenlaadun vaihtoehto.</li>
-<li>Puhuja (Speaker) valitsee yhden valitun muunnelman tarjoamista äänistä. Pocketissa tähän kuuluvat asennetut ja kloonatut äänipankit.</li>
+<li id="voice-selection"><strong>Puheääni</strong> — Valitsee tietyn mallisarjan. Esimerkiksi Pocket English ja Pocket French ovat erillisiä valintoja.</li>
+<li><strong>Muunnelma</strong> — Valitsee mallisarjan asennetun koon tai laatuversion tai aidosti monikielisen mallin, kuten Supertonicin, Kokoro Fullin tai Sileron, kielen. Amerikanenglanti ja brittienglanti eivät ole erillisiä kielimuunnelmia, vaan aksentti kuuluu puhujalle.</li>
+<li>Puhuja (Speaker) — Valitsee yhden valitun muunnelman äänistä. Pocketissa niihin kuuluvat asennetut ja kloonatut äänipankit.</li>
 </ul>
 <p>Tarkka merkit riippuvat siitä, mitä olet asentanut. Äänen muuttaminen voi muuttaa käytettävissä olevia Varianteja ja Variantin muuttaminen voi muuttaa käytettävissä olevia puhujia.</p>
-<p><strong>Pocket English</strong> tarjoaa viisi versiota yhden mallin asennuksessa ja jakaa yhden luettelon asennetuista äänipankeista. <strong>Big</strong> käyttää vakiomuotoista huhtikuun muuntamista ja alkuperäistä dekooderia. <strong>Big Fast</strong> käyttää optimoitua huhtikuun muunnostamme ja alkuperäistä dekooderiamme. <strong>Big Very Fast</strong> käyttää samaa optimoitua muuntamista FastDec:n kanssa. <strong>Small</strong> (6,9M) ja <strong>Very small</strong> (1,9M) ovat myös saatavilla. Kaikki kolme Big-vaihtoehtoa käyttävät huhtikuun sukupolvea, eivät erilaisia ​​​​englanninkielisiä tarkistuspisteitä. Nykyiset Big Fast-valinnat säilyttävät tämän identiteetin ja sen alkuperäisen dekooderin; Very Fast on erillinen valinta. Kloonaus suoritetaan kerran; pienemmät versiot tuottavat ja tallentavat yhteensopivaa äänidataa tarvittaessa. Niiden alkuperäinen ajonaika valitaan automaattisesti prosessorille, säilyttäen optimoidun version kyvykkäissä tietokoneissa ja käyttämällä perustason x64-versiota vanhemmissa tuetuissa prosessoreissa. Vanha tallennetun tilan pankki, jossa ei ole palautettavaa upotusta, on rakennettava uudelleen alkuperäisestä tallenteestaan, ennen kuin pienemmät versiot voivat käyttää sitä. kaikki kolme Big-versiota säilyttävät tallennetun tilan tuen. Muut Pocket-luettelomerkinnät ovat erillisiä äänivaihtoehtoja, eivät englanninkielisiä variantteja.</p>
-<p id="pocket-fastdec">Englanninkieliset Big Very Fast, Small ja Very small käyttävät nopeampaa FastDec-äänidekooderia. Small käyttää myös alkuperäistä Q8-tarkkuutta vähentääkseen muistin käyttöä; Very small pysyy kvantisoimattomana. Big ja Big Fast säilyttävät alkuperäiset dekooderinsa. Kaksi optimoitua Big-vaihtoehtoa jakavat mallikaavionsa, joissa tiedostojärjestelmä tukee kiintolinkkejä; muuten käytetään paikallisia vahvistettuja kopioita. Lisäosan päivittäminen asentaa tai palauttaa tarvittavat dekooderitiedostot paikallisesti: muuttumattomia mallitiedostoja, äänitteitä, äänipankkeja ja tallennettuja varianttikohtaisia ​​valintoja ei tarvitse ladata tai luoda uudelleen.</p>
-<p id="pocket-variant-bank-selection">Jokainen englannin Pocket-muunnelma muistaa oman äänipankkinsa NVDA-asetusprofiilissa. Tämä on tarkoituksellista: samalla pankilla voi olla eri luotettavuus eri muunnelmissa. Ensikäytössä ilman tallennettua valintaa muunnelma perii nykyisen yhteensopivan pankin. Sen jälkeen paluu palauttaa sen oman tallennetun pankin. Vaihda kunkin muunnelman valintaa Puhuja-säätimellä; samaa ääntä ei tarvitse kloonata jokaista mallikokoa varten.</p>
+
+
+<p id="pocket-model-update">Päivitä Pocket English ääntenhallinnasta. Sonata käyttää tilapäisesti toista asennettua mallia tai tarvittaessa Windows OneCorea tai eSpeakiä ja palauttaa äänen ja asetukset onnistumisen tai turvallisesti käsitellyn virheen jälkeen. Päivityksen aikana tekemäsi uusi valinta on etusijalla. Ellei tilapäinen puhe käynnisty, päivitys pysähtyy. Äänipankit ja tallenteet säilyvät; jos hallinta ilmoittaa vanhan kirjaston tukemattomaksi, luo tai tuo se ensin uudelleen. April-pankkien kaksoiskappaleita ei tarvita.</p>
+<p id="pocket-variant-bank-selection">Kun muunnelmat tukevat samaa puhujaa tai yhteensopivaa pankkia, puhujavalinta säilyy vaihdettaessa kumpaankin suuntaan. Valitse Bob Big Fastissa ja vaihda Smalliin: Bob pysyy valittuna. Valitse toinen yhteinen pankki Smallissa ja palaa Big Fastiin: uusi valinta seuraa mukana sen sijaan, että koon vanha valinta palautettaisiin. Käytä Puhuja (Speaker)-asetusta. Pelkkä muunnelman vaihtaminen ei luo pankkeja uudelleen eikä poista niitä; erikseen nimenomaisesti käynnistetty mallipäivitys voi muuntaa yhteensopivat pankit siirtomenettelynsä mukaisesti. Sama näyttönimi ei todista pankin olevan sama. Erilliset mallisarjat ja kielikohtaiset puhujajoukot säilyttävät omat kelvolliset valintansa.</p>
+
 <p id="pocket-small-reliability"><strong>Smallin ja Very smallin luotettavuus:</strong> Tulos riippuu äänipankista, ei vain mallikoosta. Jotkin toimivat hyvin; toiset voivat jättää tai toistaa sanoja, tuottaa odottamattomia aksentteja tai epävakaata puhetta. Toimivuus Big-muunnelmalla ei takaa samaa pienillä, eikä tallenteen pituus yksin ennusta yhteensopivuutta. Kuuntele tyypillistä lukemista ja navigointia kullakin pankilla ja muunnelmalla. Kokeile toista pankkia tai Big- tai Big Fast -muunnelmaa, jos pieni on epäluotettava. Pienet muunnelmat ovat valinnaisia.</p>
-<p id="maintenance">Lisäosan asennuksessa tai päivityksessä Sonata tarkistaa asennettujen luettelomallien muuttuneet versiot, vaaditut komponenttiversiot ja puuttuvat pakolliset tiedostot. Tarvittavat päivitykset näkyvät tavallisessa ääntenhallinnassa. Hylätyt tai epäonnistuneet päivitykset jäävät odottamaan; lataaminen ei merkitse puutteellista asennusta ajantasaiseksi. Pocket-pankit ja lähdetallenteet säilyvät; valmisteltu korvaus säilyttää aiemman mallin palautusta varten. Internet-yhteys ja riittävästi vapaata tilaa tarvitaan. Käynnistä NVDA uudelleen päivitysten jälkeen.</p>
+<p id="maintenance">Lisäosan asennuksessa tai päivityksessä Sonata tarkistaa asennettujen luettelomallien muuttuneet versiot, vaaditut komponenttiversiot ja puuttuvat pakolliset tiedostot. Tarvittavat päivitykset näkyvät tavallisessa ääntenhallinnassa. Hylätyt tai epäonnistuneet päivitykset jäävät odottamaan; lataaminen ei merkitse puutteellista asennusta ajantasaiseksi. Pocket-pankit ja lähdetallenteet säilyvät; valmisteltu korvaus säilyttää aiemman mallin palautusta varten. Internet-yhteys ja riittävästi vapaata tilaa tarvitaan. Mallien asentaminen ja päivittäminen ei edellytä NVDA:n uudelleenkäynnistystä.</p>
 <p>Jokaisen englanninkielisen version asentaminen ei säilytä kaikkia versioita muistissa. Nykyinen lämpimän mallin säilytysasetus määrittää, kuinka monta passiivista mallia jää ladatuksi. Äänipankin mukauttamiseen käytetyt lisätiedostot ovat piilotettuja, automaattisesti luotuja tietoja, eivät ylimääräisiä ääniä. Äänipankin korvaaminen, uudelleennimeäminen tai poistaminen mitätöi tai poistaa nämä johdetut tiedostot. Lähde-WAV-tallenteet eivät koskaan näy asennettuina ääninä.</p>
 <p id="prepare">Kun mallien muistisäilytys on käytössä, Sonata voi valmistella seuraavan asennetun kielimallin NVDA:n jo jonottamasta puheesta. Se aloittaa nykyisen puheentuoton päätyttyä puskuroidun äänen soidessa, käyttää nykyistä varamallien määrää, ei muuta valittua ääntä tai puhujaa eikä lataa mallia verkosta. Asetus on oletusarvoisesti pois käytöstä. Vaihto voi silti viipyä, jos seuraavaa kieltä ei tiedetty ajoissa. Peruutus hylkää vanhentuneen valmistelutuloksen, vaikka natiivi lataaja voi tarvita aikaa loppuun.</p>
 <p id="lookahead">Sopivan seuraavan kielijakson puhe voidaan myös tuottaa tämän toiston aikana odottamatta vaihtoa. Vain yksi tuleva jakso tuotetaan etukäteen, eikä sitä toisteta tai ilmoiteta liian aikaisin. Tulevalla äänellä on kiinteä muistiraja ja se hylätään peruutuksessa. Suuremmat jaksot tai puskurirajan ylitys käyttävät tavallista tarvittaessa tapahtuvaa tuotantoa. Tämä voi lyhentää mallinvaihdon synteesiviivettä, mutta ei poista äänessä jo olevaa hiljaisuutta eikä takaa jokaisen seuraavan jakson valmiutta.</p>
@@ -180,15 +183,15 @@ li { margin: .3rem 0; }
 <p id="latin-fallback">Osa malleista ei osaa lausua omaan kieleensä upotettuja latinalaisia kirjaimia. Rajoitetuilla syötepoluilla Sonata pitää alkuperäiskielisen tekstin mallillaan ja lähettää latinalaiset osuudet valitulle perusäänelle, jos se osaa; muuten sopivalle asennetulle englannin äänelle, muulle sopivalle asennetulle äänelle tai NVDA:n eSpeakille. Tallennettu ääni ei muutu, mallia ei ladata eikä ennakkotuotanto poistu. Ääntäminen riippuu yhä mallista; latinalaisen syötteen hyväksyminen ei takaa oikeaa englannin ääntämistä.</p>
 <h3>Kirjaimet, numerot ja tukematon teksti</h3>
 <p>Sonata valmistelee tuetut kirjaimet ja numerot malleille, jotka tarvitsevat puhuttuja sanoja. Kattavuus riippuu kielestä ja ilmaisusta; se ei kata kaikkia Unicode-merkkejä, päivämääriä, valuuttoja tai lukumuotoja. Osa epätavallisista kirjaimista käyttää lähteisiin perustuvia kuvauksia tavallisten aakkosnimien sijaan. Ellei nykyinen käsittely tue jotakin, asennettu varaääni tai tilapäinen eSpeak voi lukea sen ja palata valittuun malliin.</p>
-<p>Sileron siperiantataarin ja tsahurin käsittelyssä oman kielen nollasanat ovat vielä varmentamatta. Kun näyttö puuttuu, nollan sisältävä luku käyttää asennettua englannin ääntä tai tilapäistä eSpeakia; ympäröivä oman kielen teksti ja tallennettu valinta säilyvät. Varmennetut oman kielen numerotiedot ovat etusijalla.</p>
-<p>ViFastTts pitää vietnamin tekstin ja lukusanat vietnamin käsittelyssään. Sen ulkopuolella tunnistetut englannin osuudet käyttävät ensin asennettua englannin ääntä tai englannin eSpeakia, ellei sopivaa mallia ole. Muu tukematon teksti käyttää nykyistä palautumispolkua eikä pysäytä Lue kaikki -toimintoa. Tämä ei lupaa täydellistä englannin tunnistusta tai tekstin kääntämistä.</p>
-<h3>Africa TTS Big Fast</h3>
-<p id="africa-english-dictionary">Afrikkalainen malli käyttää myös mukana toimitettua sanakirjaa tuetuille englanninkielisille sanoille ja ilmauksille, joita on sekoitettu afrikankieliseen tekstiin. Ne luetaan valitulla afrikkalaisella äänellä, eikä englanninkielistä mallia tarvita. Sanakirjasta puuttuvat sanat säilyttävät kielen tavallisen ääntämisen. Vastaavuutta ei haeta välimerkkien, rivinvaihtojen tai erillisten puhejaksojen yli. Sanakirja ei takaa jokaisen nimen tai lainasanan oikeaa ääntämistä.</p>
-<p id="africa-tts-workflow">Africa TTS Big Fast jakaa yhden mallin ja kooderin 92 afrikankielisessä versiossa. Jokaisella on oma aloitusääni ja äänikirjasto; valitse kieli Pocket-hallinnassa ennen kloonausta. Pocket English:n puhepankit pysyvät erillisinä. Ääntämis- ja lopetusasetukset ovat mallikohtaisia. Tietyt versiot käyttävät mukana toimitettuja aloitusäänitallenteita muutoin epäluotettavia itsenäisiä numeroita varten, lukevat numero numerolta ja säilyttävät etunollat. Joissakin versioissa on vain osittainen numeropeitto: jos jokin numero ei ole käytettävissä, koko luku käyttää varaa sen sijaan, että menettäisi osan arvostaan. Puuttuvat kirjaimet tai numerot noudattavat NVDA:n käyttöliittymäkieltä käyttämällä vastaavaa asennettua ääntä tai väliaikaista eSpeakia. Jos vaadittu luku tai ääni ei ole käytettävissä, Sonata yrittää tuettua peruskieltä ja sitten englantia. Alkuperäiset lukemat ovat etusijalla. Kahdeksan muunnelmaa valmistaa myös rajattuja alkuperäisiä laskentasanoja tavallisiin kohtiin. Tavallinen puhe säilyttää valitsemasi äänen. Tietyt Hausa ja Yoruba kirjainten nimet käyttävät jaettuja tallenteita vain merkkien kaiun tai oikeinkirjoituksen aikana, eivät tavallisten yksikirjaimien sanojen kohdalla. Tämä ei ole täysi numero tai aakkosten kattavuus. Malliehdot säilyvät <strong>Tiedot</strong>:ssä.</p>
-<h3>Ghana Nano Twi</h3>
-<p><strong>Ghana Nano Twi</strong> on <strong>Matcha</strong>-perheessä twille (Ghana). Yksi lataus sisältää kiinteän äänen <strong>4 askeleen</strong> (oletus) ja nopeampana <strong>2 askeleen</strong> muunnelmana. Numerot luetaan yksitellen twiksi; tämä ei kata lukujen, päivämäärien tai valuuttojen täydellistä kielioppia. Yksittäiset oman kielen kirjaimet luetaan foneettisesti, ei varmennettuina tavallisina kirjainten niminä. Ehdot ja ilmoitukset ovat äänihallinnan <strong>Tiedot</strong>-kohdassa ja ladatun mallin kansiossa.</p>
+
+
+
+
+
+
+
 <h2>Tasku-äänen johtaja</h2>
-<p>Pocket Voice Manager ilmestyy vasta, kun yhteensopiva PocketTTS-malli on asennettu ja NVDA on käynnistetty uudelleen.</p>
+<p>Pocket-äänten hallinta on käytettävissä yhteensopivan PocketTTS-mallin asentamisen jälkeen. Mallien asentaminen ja päivittäminen ei edellytä NVDA:n uudelleenkäynnistystä.</p>
 <p>Avaamaan se:</p>
 <ol>
 <li>Avaa NVDA-luettelo.</li>
@@ -200,12 +203,12 @@ li { margin: .3rem 0; }
 <p>Paina Esikatselu tai Alt+P. Sonata ilmoittaa Lähdetallenne ja toistaa lähteen, sitten ilmoittaa Pocket-esikatselu ja lukee kielen mukaisen esimerkkitekstin. Pocket valmistellaan taustalla lähteen soidessa; hyvin lyhyt lähde voi silti loppua ennen valmistumista. Molemmat osat kuuluvat keskitetysti molemmissa korvissa. Alt+P pysäyttää toiston ja taustavalmistelun. Kun lähde pysäytetään, Pocket-ääni ei ala sen jälkeen. Esikatselu ei avaa nimeämisikkunaa eikä tallenna ääntä. Asenna avaa normaalin kloonausikkunan, jossa voi muokata ehdotettua nimeä ja valita tekoälypuhdistuksen. Peruuta ei asenna mitään. Muuttumaton esikatselukoodaus käytetään uudelleen; palautuksen valinta koodaa puhdistetun lähteen uudelleen. Alkuperäinen tiedosto ei muutu.</p>
 
 <p>Käynnistävän ohjaajan sisällä päivitetään taskuvuotevaihtoehdot. NVDA Pocket- äänen lisäämisen, asennuksen, nimityksen muuttamisen tai poistamisen jälkeen.</p>
-<p>Valitse <strong>Kieli</strong> ennen äänten lisäämistä tai hallintaa. Sopiva asennettu kooderi ja kirjasto valitaan automaattisesti; erillistä mallivalitsinta ei ole. Jokaisella kielellä on oma äänikirjasto; englannin Big, Big Fast, Big Very Fast, Small ja Very small jakavat yhden. Kerran luotu englannin ääni on kaikkien viiden käytössä. Muilla kielillä on omat kooderit, joten eri mallien tallennetut äänitilat eivät ole vaihdettavissa keskenään.</p>
+
 <p>Englannin hallinta käyttää Big Fastia kloonaukseen ja tuotettuihin esikuunteluihin. Tämä ei vaihda NVDA-puheeseen valittua muunnelmaa tai puhujaa.</p>
-<p><strong>Pocket Mandarin</strong> on erillinen nelikerroksinen malli, jolla on oma kirjasto ja kloonauskooderi. Se käyttää nykyistä Pocket-hallintaa ilman PyTorchia. Latinalainen teksti käyttää normaalia kielikohtaista varapolkua. Lyhyet ilmaukset voivat jättää tai toistaa sanoja; kokeile tyypillistä lukemista valitulla pankilla. Englannin Pocket ei muutu.</p>
-<p>Muut kuusikerroksiset Pocket-kielet ladataan erillisinä malleina. <strong>Big</strong> on tavallinen ja <strong>Big Fast</strong> optimoitu muunnos kyseisen kielen mallin tarkistuspisteestä. Asennuksen jälkeen saatavilla olevat valinnat näkyvät <strong>Muunnelma</strong>-kohdassa; korea tarjoaa nyt molemmat, baski vain Bigin. Saman tarkistuspisteen muunnokset jakavat kirjaston. Englannin Big ja Big Fast pysyvät huhtikuussa. Kuten pienet englannin mallit, jotkin kieliversiot voivat jättää tai toistaa sanoja tietyillä pankeilla; kokeile toista pankkia ennen kuin oletat muunnosten toimivan samoin.</p>
-<p>Jos päivitys tuo eri tarkistuspisteen, Sonata pitää vanhan asennetut pankit erillään eikä oleta niitä yhteensopiviksi. Lataa ääni tai kloonaa sen lähdetallenne uuden mallin kooderilla. Saman tarkistuspisteen päivitykset säilyttävät pankit ja tarkoitukselliset poistot. <strong>Kieli</strong> valitsee yhteensopivan asennetun kooderin automaattisesti; sen tiedostoa ei tarvitse valita itse.</p>
-<p>Persia käyttää omia lyhyitä tekstijaksoja ja normalisointia. Käytä puhdasta 2–5 sekunnin ääninäytettä; kooderi käyttää korkeintaan ensimmäiset viisi sekuntia ja jättää alkuperäisen tallenteen ennalleen.</p>
+
+
+
+
 
 <p>Uusi asennus alkaa kyseisen kielen aloitusäänillä. Julkisesti ladattavat luettelotallenteet ovat valinnaisia, eivät ylimääräisiä mukana tulevia aloitusääniä. Ellei aloitusääntä ole jäljellä, asennus lataa yhden tarkistetun luettelotallenteen ja luo sen pankin. Sonatan mukana jo tulevat tallenteet, joilla ei ole julkista latausta, pysyvät mukana. Päivitykset säilyttävät äänet eivätkä palauta poistamiasi aloitusääniä. Voit yhä kloonata oman tallenteen toisella kielellä; kohdemalli määrää tallennuspaikan ja esikuuntelun kielen.</p>
 <h2>Klononattu Pocket-äänen luominen</h2>
@@ -310,9 +313,11 @@ li { margin: .3rem 0; }
 <h2>Taskuparametrit</h2>
 <p>Avaa <strong>Sonata Pocket Voice Manager</strong> ja valita <strong>Parametrit</strong>.</p>
 <p>Dialogi sisältää:</p>
+<p id="pocket-model-parameters">Valitse <strong>Muunnelma</strong>, kun haluat muokata juuri kyseisen mallin/koon asetuksia vaihtamatta aktiivista ääntä. <strong>Palauta oletusasetukset</strong> palauttaa vain kyseisen muunnelman oletukset. <strong>OK</strong> tallentaa kaikki muokatut muunnelmat; <strong>Peruuta</strong> hylkää kaikki muutokset. Aiemmat yhteiset asetukset säilyvät käsin valitulla mallilla. Muut mallit käyttävät omia oletusarvojaan, kunnes muokkaat niitä.</p>
+<p id="pocket-model-defaults"><strong>Pocket English</strong>: <code dir="ltr">Big / Big Fast</code> — Lämpötila: <code dir="ltr">0.3</code>; Puheen lopun kynnys: <code dir="ltr">-4.0</code>. <code dir="ltr">Small / Very small</code> — Lämpötila: <code dir="ltr">0.3</code>; Puheen lopun kynnys: <code dir="ltr">-1.0</code>.</p>
 <ul>
-<li>Lämpötila (Temperature), 0.0–2.0. Pienemmät arvot tuottavat yleensä johdonmukaisempaa ja ennustettavampaa puhetta; 0.0 poistaa näytteenoton satunnaisuuden käytöstä. Oletusarvo on 0.1.</li>
-<li>Puheen päättymiskynnys (End-of-speech threshold), -10.0–0.0. Määrittää, milloin Pocket katsoo puheen päättyneen. Oletusarvo on -2.0.</li>
+<li>Lämpötila (Temperature), 0.0–2.0. Pienemmät arvot tuottavat yleensä johdonmukaisempaa ja ennustettavampaa puhetta; 0.0 poistaa näytteenoton satunnaisuuden käytöstä.</li>
+<li>Puheen päättymiskynnys (End-of-speech threshold), -10.0–0.0. Määrittää, milloin Pocket katsoo puheen päättyneen.</li>
 <li>Palauta oletukset (Restore defaults) palauttaa nämä nykyiset oletusarvot.</li>
 </ul>
 <p>Käytä ylöspäin ja alapuolella olevaa nuolta molemmissa muokkauskenttissä, jotta voit muuttaa arvoa 0,1:llä.</p>
@@ -326,13 +331,13 @@ li { margin: .3rem 0; }
 <h3>Sonata ei ole synteesien luettelossa.</h3>
 <ul>
 <li>Varmista, että vähintään yksi malli on asennettu.</li>
-<li>Sulje äänihallinta ja käynnistä NVDA uudelleen, kun se tarjotaan.</li>
+<li>Sulje ääntenhallinta ja avaa syntetisaattoriluettelo uudelleen. Mallien asentaminen ja päivittäminen ei edellytä NVDA:n uudelleenkäynnistystä.</li>
 <li>Vahvista, että käytät NVDA 2026.1 tai uudempi.</li>
 </ul>
 <h3>Pocket Voice Manager ei näkyy</h3>
 <ul>
 <li>Aseta yhteensopiva PocketTTS-malli Sonata Sherpa Voice Managerin kautta.</li>
-<li>Sulje johtaja ja käynnistä NVDA uudelleen.</li>
+<li>Sulje hallinta. Mallien asentaminen ja päivittäminen ei edellytä NVDA:n uudelleenkäynnistystä.</li>
 <li>Avaa uudelleen NVDA-asetukset ja etsi <strong>Sonata Pocket Voice Manager</strong>.</li>
 </ul>
 <h3>Mudeeli ei asenneta</h3>
@@ -379,15 +384,8 @@ li { margin: .3rem 0; }
 <p>Kloonaaminen, lataaminen, ennakointi, nimittäminen tai pocket- äänen poistaminen:</p>
 <p><strong>NVDA menuu &gt; Asetukset &gt; Asetukset &gt; Sonata Pocket Voice Manager</strong></p>
 <p>Pocket-luokka näkyy vain, kun on asennettu yhteensopiva Pocket-malli.</p>
-<section id="whats-new-2026-4">
-<h2>Uutta versiossa 2026.4 (kehitteillä)</h2>
-<p class="new-model-families">Inflect v3; KittenTTS 2; Junco; Kitsune TTS V1; Tiny-Voca Luganda; Klein Flash; Apptor Tiny TTS.</p>
-<p><strong>Uudet mallit ja äänet:</strong> Ninada lisää 22 mobiiliääntä 11 kielellä. Lisätty myös ViFastTts Vietnamese Small ja BASE, EMA Lightning Turkish, Leokani englanti, Ghana Nano Twi ja Arbo MCU englanti ja indonesia. Paradee 1.3 tukee englantia, hindiä, ranskaa ja espanjaa kahdeksalla äänellä. Nykyiset englanninkielisten puhujien valinnat säilytetään.</p>
-<p><strong>Pocket:</strong> Useammat kielikohtaiset mallit tukevat kloonausta sopivilla aloitusäänillä ja erillisillä kirjastoilla. Hanki ääniä ryhmittelee tallenteet asennetun kielen mukaan. Englannissa ovat Big, Big Fast, Big Very Fast, Small ja Very small yhteisellä kirjastolla; kukin muistaa oman pankkinsa. Korea sisältää Bigin ja Big Fastin; mandariinilla on oma malli ja kloonausmenettely. Päivitykset säilyttävät pankit ja tarkoitukselliset poistot.</p>
-<p><strong>Tärkeät korjaukset:</strong> Muun kuin englannin Pocket-tekstinkäsittely, aloitusäänten valinta ja viron hiljainen aloitusääni on korjattu; luettelon kohdistusta ja asennusilmoituksia on parannettu. ViFastTts toipuu tukemattomasta tekstistä ja käyttää tarvittaessa asennettua englannin ääntä pysäyttämättä lukemista. Lähteisiin perustuvia merkkikuvauksia on lisätty, selvät englannin live/lived-ääntämiset korjattu sanoTTS:ssä ja SupraTTS:n yhteensopivuus yhteisen ääntämissanakirjan kanssa palautettu. Kielenvaihto, keskeytys ja puheen ennakkotuotto säilyvät käytössä.</p>
-<p id="latest-maintenance-fixes">Pysäytetty esikuuntelu voidaan aloittaa uudelleen valitsematta lähdettä uudestaan; <strong>Asenna</strong> voi pysäyttää sen ja avata nimi- ja valinnaisen tekoälyrestauroinnin valintaikkunan. <strong>Hanki ääniä</strong> ehdottaa tunnettuja nimiä ja pyytää vahvistuksen korvaamiseen. Asennus säilyttää aktiivisen puhujan; nimeäminen/poistaminen säilyttää luettelokohdan. Automaattinen suoritinyhteensopivan ajoympäristön valinta, rajattu paikallinen äänen valmistelu sekä dekooderin peruutus/aikakatkaisu sisältyvät. Pienten mallien välimerkit, lukujen etumerkit/tarkkuus ja virheelliset sammutusvaroitukset on korjattu.</p>
-</section>
-<section id="whats-new-2026-3"><h2>Uutta versiossa 2026.3</h2><p id="whats-new-models">Uudet malliperheet ja äänet: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS ja AuroraTTS; Kokoro 7M English, Nabra Arabic ja Noa Hebrew; lisää sanoTTS-ääniä sekä virallisesti ylläpidetyt hindin ja indonesian Pocket-mallit. Tarkista saatavuus, laitevaatimukset ja lisenssirajoitukset kunkin mallin tiedoista.</p><p id="whats-new-features">Uudet ominaisuudet: Pocket English tarjoaa kolme kokoa, yhteisen äänipankkikirjaston ja erikseen tallennetut pankkivalinnat. Valinnainen mallien muistisäilytys ja kielen/puheen ennakkovalmistelu vähentävät vaihtotaukoja. Tekoälypalautus ei enää tarvitse PyTorchia. Uudet Pocket-äänet tulevat äänirenkaaseen ilman NVDA:n uudelleenkäynnistystä; lyhyt kirjoitus-/navigointipuhe alkaa aiemmin. Edellä olevat osiot selittävät ominaisuudet ja pienempien Pocket-mallien luotettavuusrajat.</p><p id="whats-new-fixes">Tärkeät korjaukset: puuttuvat mallilataukset ja asennus-/päivitysraportointi; Pocket-puhujan vaihto sekä äänen nimeäminen/poisto; parannettu monikielinen teksti, näkymätön muotoilu ja sanarajat kielissä ilman välilyöntejä. Puheen palautuminen ja Jatkuvan luvun sijaintiraportointi paranevat ennakkotuotanto säilyttäen. Lataukset käyttävät Windowsin varmenne- ja palvelinnimitarkistusta.</p></section>
+
+
 <section id="release-project-information"><h2>Hankkeen tiedot</h2><p><strong>Tekijä ja yhteyshenkilö: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Lisenssi: </strong>Sonata Sherpa Voices on ilmainen ohjelmisto, joka on julkaistu GNU General Public License -lisenssin versiolla 3 tai millä tahansa uudemmalla versiolla. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
 <p><a href="credits.html">Krediitit ja lisenssit</a></p></main>
 </body>

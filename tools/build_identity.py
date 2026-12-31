@@ -113,7 +113,15 @@ def prepare(root, kind):
             shared["counters"][base] = state["internal_number"]
         elif kind == 'rc':
             base = state['target_version'] + '.RC'
-            state['rc_number'] = max(state.get('rc_number', 0), shared['counters'].get(base, 0)) + 1
+            # Legacy non-RC states carried the previous release's counter.
+            # Only reuse a local counter when its release scope is known;
+            # the shared per-target ledger remains authoritative across worktrees.
+            scope = state.get('rc_target_version')
+            if scope is None and state['kind'] == 'rc':
+                scope = state['target_version']
+            local = state.get('rc_number', 0) if scope == state['target_version'] else 0
+            state['rc_number'] = max(local, shared['counters'].get(base, 0)) + 1
+            state['rc_target_version'] = state['target_version']
             shared['counters'][base] = state['rc_number']
         state["kind"] = kind
         result = identity(state)
@@ -171,6 +179,12 @@ def check_archive(package, expected):
         if any("\0" in name or name.startswith(("/", "\\", "./")) or "\\" in name or
                ":" in name or ".." in name.split("/") for name in names):
             raise ValueError("Unsafe package member")
+        internal_docs = [entry.filename for entry in entries
+                         if not entry.is_dir() and entry.filename.startswith('doc/')
+                         and entry.filename != 'doc/style.css'
+                         and not re.fullmatch(r'doc/[^/]+/(?:readme|credits)\.html', entry.filename)]
+        if internal_docs:
+            raise ValueError('Internal or unapproved documentation in package: ' + ', '.join(internal_docs))
         if manifest_version(archive.read("manifest.ini")) != expected["version"]:
             raise ValueError("Archived manifest differs from allocated version")
         if archive.comment.decode("ascii") != expected["source_commit"]:

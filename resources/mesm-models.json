@@ -1,0 +1,164 @@
+{
+  "repo": "mesmertech/mesm-tts",
+  "revision": "40a3b2aa25ac9f1eea64b7ecb1da39891590820e",
+  "common": {
+    "config.json": {
+      "url": "https://huggingface.co/mesmertech/mesm-tts/resolve/40a3b2aa25ac9f1eea64b7ecb1da39891590820e/config.json",
+      "bytes": 3340,
+      "sha256": "71b96af95a78f3519e99501a936985bcd3804fd99a464316aceaf1378929f6b9",
+      "gitBlob": "da7127997eaef89c952f5c4f5331b398a123486c"
+    },
+    "tokenizer.json": {
+      "url": "https://huggingface.co/mesmertech/mesm-tts/resolve/40a3b2aa25ac9f1eea64b7ecb1da39891590820e/tokenizer.json",
+      "bytes": 3497,
+      "sha256": "77a02c8e164413299b4b4c403b14f8e0e1c1b727db4d46a09d6327b861060a34",
+      "gitBlob": "4280f55fc1c32211bc9bb4d55545759a00054ecd"
+    },
+    "voices.json": {
+      "url": "https://huggingface.co/mesmertech/mesm-tts/resolve/40a3b2aa25ac9f1eea64b7ecb1da39891590820e/voices.json",
+      "bytes": 19931,
+      "sha256": "ca63bf5af72d96d3aaa6d5c1302aee70a9ac49bb629ca77a4f995946e376b4b6",
+      "gitBlob": "d5b3fdbf6f2eeda130b3287033aacd83fd2fa4b5"
+    },
+    "README.md": {
+      "url": "https://huggingface.co/mesmertech/mesm-tts/resolve/40a3b2aa25ac9f1eea64b7ecb1da39891590820e/README.md",
+      "bytes": 24653,
+      "sha256": "f20a5c977f238ed646b710ed7b506fc80c43b7742e25cf807d8ba5c12197a158",
+      "gitBlob": "629ceb6bdc06aaf61b9159616b45daabce9bab2e"
+    },
+    "LICENSE": {
+      "url": "https://huggingface.co/mesmertech/mesm-tts/resolve/40a3b2aa25ac9f1eea64b7ecb1da39891590820e/LICENSE",
+      "bytes": 11358,
+      "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30",
+      "gitBlob": "d645695673349e3947e8e5ae42332d0ac3164cd7"
+    },
+    "NOTICE": {
+      "url": "https://huggingface.co/mesmertech/mesm-tts/resolve/40a3b2aa25ac9f1eea64b7ecb1da39891590820e/NOTICE",
+      "bytes": 1886,
+      "sha256": "1df35dd3f7517ba2932c6c56e837ed55c8bc59a4173966b341e95bc5d39c545d",
+      "gitBlob": "309cc1460c28976826a9f2f1355e1542b77aec05"
+    }
+  },
+  "models": {
+    "heart-v2g": {
+      "path": "onnx/heart/v2g.onnx",
+      "bytes": 2320277,
+      "sha256": "3194a5d447e4f34333f1764d3da4ffab546acee728d57539c887c5b6b4e8eb1a",
+      "speaker": "Heart",
+      "accent": "us",
+      "gain_db": 2.4,
+      "params": 2909904,
+      "teacher": "hexgrad/Kokoro-82M (af_heart)"
+    },
+    "heart-v2f": {
+      "path": "onnx/heart/v2f.onnx",
+      "bytes": 3424978,
+      "sha256": "542e0439dbbeee7041c8139c0cf7ce31f01f9fb52d81cf7661cee285abd6b27e",
+      "speaker": "Heart",
+      "accent": "us",
+      "gain_db": 2.4,
+      "params": 4097892,
+      "teacher": "hexgrad/Kokoro-82M (af_heart)"
+    },
+    "heart-v2f_lite": {
+      "path": "onnx/heart/v2f_lite.onnx",
+      "bytes": 2642629,
+      "sha256": "35a9dd81e2ac0d52e14786a35935f6e4183dc9dd3b63b168831be2eefba5121d",
+      "speaker": "Heart",
+      "accent": "us",
+      "gain_db": 2.4,
+      "params": 3249540,
+      "teacher": "hexgrad/Kokoro-82M (af_heart)"
+    },
+    "wren": {
+      "path": "onnx/voices/wren.onnx",
+      "bytes": 5340533,
+      "sha256": "3b9485e8d546b437ede4c1b31d04879d0378e2167585647775e146ebf0522e93",
+      "speaker": "Wren",
+      "accent": "us",
+      "gain_db": 1.4,
+      "params": 5939560,
+      "teacher": "gradium/phonon-31m-en (built-in voice)"
+    },
+    "everly": {
+      "path": "onnx/voices/everly.onnx",
+      "bytes": 5340541,
+      "sha256": "5f3240766efd56333f4be0c3a52bddc8e9c3438d37707abf96ed5c8e770875ca",
+      "speaker": "Everly",
+      "accent": "us",
+      "gain_db": 1.7,
+      "params": 5939560,
+      "teacher": "gradium/phonon-31m-en + gradium/phonon-voices (Everly)"
+    },
+    "hadley": {
+      "path": "onnx/voices/hadley.onnx",
+      "bytes": 5340541,
+      "sha256": "045069a58980ad74e141f6f61eb2a0611841dbba5a45a1fa7aac8eed17a4b2dc",
+      "speaker": "Hadley",
+      "accent": "us",
+      "gain_db": 2.2,
+      "params": 5939560,
+      "teacher": "gradium/phonon-31m-en + gradium/phonon-voices (Hadley)"
+    },
+    "bryony": {
+      "path": "onnx/voices/bryony.onnx",
+      "bytes": 5340541,
+      "sha256": "80c0f9e939e64220806622bf9c86d35330fde1dd72bbdb8e535094d94f57d1ab",
+      "speaker": "Bryony",
+      "accent": "uk",
+      "gain_db": 0.1,
+      "params": 5939560,
+      "teacher": "gradium/phonon-31m-en + gradium/phonon-voices (Bryony)"
+    },
+    "maeve": {
+      "path": "onnx/voices/maeve.onnx",
+      "bytes": 5340540,
+      "sha256": "c690e522715d142f37f99bec07e1dbe8b7a2f2197b15a55514ee66910f2eeeb1",
+      "speaker": "Maeve",
+      "accent": "uk",
+      "gain_db": 1.4,
+      "params": 5939560,
+      "teacher": "gradium/phonon-31m-en + gradium/phonon-voices (Maeve)"
+    },
+    "miles": {
+      "path": "onnx/voices/miles.onnx",
+      "bytes": 5340540,
+      "sha256": "ef9d59b43885b8806b100773fae52c086abc2d5afb59c4fcf3e93644856f22b6",
+      "speaker": "Miles",
+      "accent": "us",
+      "gain_db": 2.8,
+      "params": 5939560,
+      "teacher": "gradium/phonon-31m-en + gradium/phonon-voices (Miles)"
+    },
+    "trevor": {
+      "path": "onnx/voices/trevor.onnx",
+      "bytes": 5340541,
+      "sha256": "ff8f8fba5fc1f2436e37d54c3cc7fe40499d35c5e3373dfe55e25168573cba1f",
+      "speaker": "Trevor",
+      "accent": "us",
+      "gain_db": 1.2,
+      "params": 5939560,
+      "teacher": "gradium/phonon-31m-en + gradium/phonon-voices (Trevor)"
+    },
+    "edwin": {
+      "path": "onnx/voices/edwin.onnx",
+      "bytes": 6503216,
+      "sha256": "4a6953592d78f0b23dda16c96a7f343d919bfc6cf84baa1cccf661b9bf25e234",
+      "speaker": "Edwin",
+      "accent": "uk",
+      "gain_db": -1.8,
+      "params": 7885960,
+      "teacher": "gradium/phonon-31m-en + gradium/phonon-voices (Edwin)"
+    },
+    "hugh": {
+      "path": "onnx/voices/hugh.onnx",
+      "bytes": 5340539,
+      "sha256": "36db3b18dcdfe1e5bf7e0bd4828a0d2e7cd80556e2b8cdd03ca3026434457232",
+      "speaker": "Hugh",
+      "accent": "uk",
+      "gain_db": -1.8,
+      "params": 5939560,
+      "teacher": "gradium/phonon-31m-en + gradium/phonon-voices (Hugh)"
+    }
+  }
+}

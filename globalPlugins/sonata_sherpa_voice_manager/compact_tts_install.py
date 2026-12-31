@@ -4,8 +4,11 @@ import json
 from pathlib import Path
 import shutil
 import tempfile
-from sonata_compact_tts import (PARADEE_ID,JUNCO_ID,PARADEE_BASE,JUNCO_BASE,
-    PARADEE_ASSETS,JUNCO_ASSETS,PARADEE_NAMES,PARADEE_LANGUAGES,paradee_profile,junco_profile)
+from .provider_contracts import load
+_contract=load('sonata_compact_tts')
+PARADEE_ID,JUNCO_ID,PARADEE_BASE,JUNCO_BASE=(_contract.PARADEE_ID,_contract.JUNCO_ID,_contract.PARADEE_BASE,_contract.JUNCO_BASE)
+PARADEE_ASSETS,JUNCO_ASSETS,PARADEE_NAMES,PARADEE_LANGUAGES=(_contract.PARADEE_ASSETS,_contract.JUNCO_ASSETS,_contract.PARADEE_NAMES,_contract.PARADEE_LANGUAGES)
+paradee_profile,junco_profile=_contract.paradee_profile,_contract.junco_profile
 from .model_updates import promote_model_staging
 
 

@@ -2,6 +2,8 @@
 # Copyright (c) 2003, Taro Ogawa.  All Rights Reserved.
 # Copyright (c) 2013, Savoir-faire Linux inc.  All Rights Reserved.
 # Copyright (c) 2017, Tufan Kaynak, Framras.  All Rights Reserved.
+# Local modification for Sonata, 2026-11-29: retain cardinal triplet
+# coefficient values; existing joined spelling and other methods unchanged.
 
 # This library is free software; you can redistribute it and/or
 # modify it under the terms of the GNU Lesser General Public
@@ -314,11 +316,11 @@ class Num2Word_TR(Num2Word_Base):
                     wrd += self.CARDINAL_TENS.get(
                         self.integers_to_read[0][1], ""
                     )
-                    if not (self.total_triplets_to_read == 2 and
-                            self.integers_to_read[0][2] == "1"):
-                        wrd += self.CARDINAL_ONES.get(
-                            self.integers_to_read[0][2], ""
-                        )
+                    # Only an entire coefficient of one is omitted before
+                    # bin. The final one of 101/201/etc. still carries value.
+                    wrd += self.CARDINAL_ONES.get(
+                        self.integers_to_read[0][2], ""
+                    )
                     wrd += self.CARDINAL_TRIPLETS[
                         self.total_triplets_to_read - 1
                     ]
@@ -413,31 +415,16 @@ class Num2Word_TR(Num2Word_Base):
                                 wrd += self.CARDINAL_TRIPLETS[i - 1]
                                 return "%s%s" % (pre_word, wrd)
                         else:
-                            if not self.integers_to_read[0][
+                            # Do not drop a small interior coefficient at a
+                            # million-or-higher scale before a nonzero tail.
+                            # The sole exception is unmodified 001 before bin.
+                            if not (i == 2 and self.integers_to_read[0][
                                     last_read_digit_order:
-                                    last_read_digit_order + 2
-                            ] == "00":
+                                    last_read_digit_order + 3] == "001"):
                                 wrd += self.CARDINAL_ONES.get(
                                     self.integers_to_read[0][
                                         last_read_digit_order + 2], ""
                                 )
-                            else:
-                                if i == 2:
-                                    if not self.integers_to_read[0][
-                                           last_read_digit_order:
-                                           last_read_digit_order + 2
-                                    ] == "00":
-                                        wrd += self.CARDINAL_ONES.get(
-                                            self.integers_to_read[0][
-                                                last_read_digit_order + 2], ""
-                                        )
-                                    elif not self.integers_to_read[0][
-                                                last_read_digit_order + 2
-                                    ] == "1":
-                                        wrd += self.CARDINAL_ONES.get(
-                                            self.integers_to_read[0][
-                                                last_read_digit_order + 2], ""
-                                        )
 
                     wrd += self.CARDINAL_TRIPLETS[i - 1]
 

@@ -1,4 +1,5 @@
 """Helper-side bridge for Phoonnx models with non-Sherpa frontends."""
+import hashlib
 import json
 import os
 import sys
@@ -32,10 +33,92 @@ class PhoonnxEngine:
         self.kitsune = None
         self.klein = None
         self.apptor = None
+        self.zero_nara = None
+        self.opentts_uk = None
+        self.persian_v2 = None
+        self.kale = None
+        self.phonon_compact = None
+        self.phonon_public = None
+        self.pawp = None
+        self.kale_tiny = None
+        self.ovoz = None
+        self.vekol = None
+        self.tiny_swara = None
+        self.linnet = None
+        if self.config.get('pipeline') == 'linnet_native':
+            from linnet_engine import LinnetEngine
+            self.linnet=LinnetEngine(config_path)
+            self.sample_rate=self.linnet.sample_rate
+            return
+        if self.config.get('pipeline') == 'tiny_swara_onnx':
+            from tiny_swara_engine import TinySwaraEngine
+            self.tiny_swara=TinySwaraEngine(config_path,espeak_data_parent=espeak_data_parent)
+            self.sample_rate=self.tiny_swara.sample_rate
+            return
+        if self.config.get('pipeline') == 'vekol_onnx':
+            from vekol_engine import VekolEngine
+            self.vekol=VekolEngine(config_path)
+            self.sample_rate=self.vekol.sample_rate
+            return
+        if self.config.get('pipeline') == 'ovoz_onnx':
+            from ovoz_engine import OvozEngine
+            self.ovoz=OvozEngine(config_path)
+            self.sample_rate=self.ovoz.sample_rate
+            return
+        if self.config.get('pipeline') == 'kale_tiny_onnx':
+            from kale_tiny_engine import KaleTinyEngine
+            self.kale_tiny=KaleTinyEngine(config_path)
+            self.sample_rate=self.kale_tiny.sample_rate
+            return
+        if self.config.get('pipeline') == 'pawp_ne_onnx':
+            from pawp_engine import PawpEngine
+            self.pawp=PawpEngine(config_path)
+            self.sample_rate=self.pawp.sample_rate
+            return
+        if self.config.get('pipeline') == 'phonon_public_native':
+            from phonon_public_engine import PhononPublicEngine
+            self.phonon_public=PhononPublicEngine(config_path)
+            self.sample_rate=self.phonon_public.sample_rate
+            return
+        if self.config.get('pipeline') == 'phonon_compact_native':
+            from phonon_compact_engine import PhononCompactEngine
+            self.phonon_compact=PhononCompactEngine(config_path)
+            self.sample_rate=self.phonon_compact.sample_rate
+            return
+        if self.config.get('pipeline') == 'kale_nano_onnx':
+            from kale_engine import KaleEngine
+            self.kale=KaleEngine(config_path)
+            self.sample_rate=self.kale.sample_rate
+            return
+        if self.config.get('pipeline') == 'pocket_fa_v2_onnx_g2p':
+            from persian_v2_engine import PersianV2Engine
+            self.persian_v2=PersianV2Engine(config_path)
+            self.sample_rate=self.persian_v2.sample_rate
+            return
+        if self.config.get('pipeline') == 'opentts_uk_onnx':
+            from opentts_uk_engine import OpenTtsUkrainianEngine
+            self.opentts_uk=OpenTtsUkrainianEngine(config_path)
+            self.sample_rate=self.opentts_uk.sample_rate
+            return
+        if self.config.get('pipeline') == 'zero_nara_onnx':
+            from zero_nara_engine import ZeroNaraEngine
+            self.zero_nara=ZeroNaraEngine(config_path,espeak_data_parent=espeak_data_parent)
+            self.sample_rate=self.zero_nara.sample_rate
+            return
         if self.config.get('pipeline') == 'klein_onnx':
             from klein_engine import KleinEngine
             self.klein = KleinEngine(config_path, espeak_data_parent=espeak_data_parent)
             self.sample_rate = self.klein.sample_rate
+            return
+        if self.config.get('pipeline') == 'erdapfel_apptor_onnx':
+            from erdapfel_engine import ErdapfelEngine
+            self.apptor = ErdapfelEngine(config_path)
+            self.sample_rate = self.apptor.sample_rate
+            return
+        if self.config.get('pipeline') == 'apptor_at_onnx':
+            from apptor_at_engine import ApptorAustrianEngine
+            self.apptor = ApptorAustrianEngine(config_path)
+            self.sample_rate = self.apptor.sample_rate
             return
         if self.config.get('pipeline') == 'apptor_onnx':
             from apptor_engine import ApptorEngine
@@ -145,10 +228,20 @@ class PhoonnxEngine:
         engine_params = {}
         if self.config.get("style"):
             engine_params["style_path"] = os.fspath(self.root / self.config["style"])
+        model_config = self.root / self.config["model_config"]
+        language_override = self.config.get("language")
+        if (self.config.get("catalog_id") in ("phoonnx-es-CO-dii-espeak", "phoonnx-es-CO-miro-espeak")
+                and language_override == "es_CO" and self.config.get("phoneme_type") == "espeak"
+                and self.config.get("alphabet") == "ipa" and model_config.stat().st_size == 2726
+                and hashlib.sha256(model_config.read_bytes()).hexdigest() ==
+                "27ac1f2a2abf79c9d62811c64085366243abd1237ed60665e08a64acf3626fb5"):
+            # es_CO is the NVDA locale. The publisher's config selects the
+            # training phonemizer (es-419) for these two original profiles.
+            language_override = None
         self.voice = TTSVoice.load(
             model_path=self.root / self.config["model"],
-            config_path=self.root / self.config["model_config"],
-            lang_code=self.config.get("language"),
+            config_path=model_config,
+            lang_code=language_override,
             phoneme_type_str=self.config.get("phoneme_type"),
             alphabet_str=self.config.get("alphabet"),
             engine_params=engine_params or None,
@@ -163,11 +256,82 @@ class PhoonnxEngine:
                 alphabet=self.voice.config.alphabet,
                 model=frontend,
             )
+        self._hungarian_css10_chunks = None
+        if (self.config.get("catalog_id") == "vits-coqui-hu-css10"
+                and self.config.get("model_revision") == "edb1c16076789c628cf60d3d734fc07fb6aebf54"):
+            from hungarian_css10_frontend import configure, text_chunks
+            if configure(self.voice, self.config, self.root / self.config["model_config"]):
+                self._hungarian_css10_chunks = text_chunks
+        elif (self.config.get("catalog_id") == "vits-coqui-el-cv"
+                and self.config.get("model_revision") == "207946a45838cf506ba5aff5bf52a2464e10186a"):
+            from greek_coqui_frontend import configure
+            configure(self.voice, self.config, self.root / self.config["model_config"])
         self.sample_rate = int(self.voice.config.sample_rate)
+        if self.config.get('catalog_id')=='phoonnx-coqui-de-thorsten':
+            from coqui_german_frontend import configure
+            self._coqui_work_chunks=configure(self.voice,self.config,self.root)
+        if self.config.get('catalog_id')=='phoonnx-coqui-en-vctk':
+            from coqui_vctk_frontend import configure
+            self._coqui_work_chunks=configure(self.voice,self.config,self.root,espeak_data_parent)
+        if self.config.get('catalog_id')=='phoonnx-coqui-ca-custom':
+            from coqui_catalan_frontend import configure
+            self._coqui_work_chunks=configure(self.voice,self.config,self.root,espeak_data_parent)
+        if self.config.get('catalog_id')=='phoonnx-coqui-bn-custom-male':
+            from coqui_bengali_frontend import configure
+            self._coqui_work_chunks=configure(self.voice,self.config,self.root)
+        if self.config.get('catalog_id') in ('phoonnx-coqui-uk-mai','phoonnx-coqui-pt-cv',
+                'phoonnx-coqui-it-mai-female','phoonnx-coqui-it-mai-male','phoonnx-coqui-ee-openbible',
+                'phoonnx-coqui-ha-openbible','phoonnx-coqui-ln-openbible','phoonnx-coqui-yo-openbible',
+                'phoonnx-coqui-tw-akuapem-openbible','phoonnx-coqui-tw-asante-openbible'):
+            from coqui_work_bounds import configure
+            self._coqui_work_chunks = configure(self.config, self.root, self.voice)
+
+    def try_reconfigure_tiny(self,config_path,config=None):
+        config=json.loads(Path(config_path).read_text(encoding='utf8')) if config is None else config
+        if self.kale_tiny is None or not self.kale_tiny.activate_profile(config_path,config):return False
+        self.root=Path(config_path).resolve().parent
+        self.config=dict(config)
+        return True
 
     def stream(self, text, cancel_check=None, speaker=None, *, playback_speed=1.0):
+        if self.tiny_swara is not None:
+            yield from self.tiny_swara.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.vekol is not None:
+            yield from self.vekol.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.ovoz is not None:
+            yield from self.ovoz.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.kale_tiny is not None:
+            yield from self.kale_tiny.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.pawp is not None:
+            yield from self.pawp.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.phonon_public is not None:
+            yield from self.phonon_public.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.phonon_compact is not None:
+            yield from self.phonon_compact.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.kale is not None:
+            yield from self.kale.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.persian_v2 is not None:
+            yield from self.persian_v2.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.opentts_uk is not None:
+            yield from self.opentts_uk.stream(text,cancel_check,speaker=speaker)
+            return
+        if self.zero_nara is not None:
+            yield from self.zero_nara.stream(text,cancel_check,speaker=speaker)
+            return
         if self.klein is not None:
             yield from self.klein.stream(text, cancel_check, speaker=speaker)
+            return
+        if self.linnet is not None:
+            yield from self.linnet.stream(text,cancel_check,speaker=speaker)
             return
         if self.apptor is not None:
             yield from self.apptor.stream(text, cancel_check, speaker=speaker)
@@ -234,17 +398,67 @@ class PhoonnxEngine:
         # globally would incorrectly alter frontends which preserve case.
         if self.config.get("lowercase_text"):
             text = text.lower()
-        for chunk in self.voice.synthesize(text):
-            if cancel_check and cancel_check():
+        chunker = (getattr(self, '_coqui_work_chunks', None)
+                   or getattr(self, "_hungarian_css10_chunks", None))
+        texts = chunker(text) if chunker is not None else (text,)
+        for part in texts:
+            if chunker is not None and cancel_check and cancel_check():
                 return
-            pcm = getattr(chunk, "audio_int16_bytes", None)
-            if pcm is None:
-                audio = np.asarray(chunk.audio, dtype=np.float32).reshape(-1)
-                pcm = (np.clip(audio, -1.0, 1.0) * 32767).astype("<i2").tobytes()
-            if pcm:
-                yield pcm
+            if self.config.get('catalog_id')=='phoonnx-coqui-en-vctk':
+                from coqui_vctk_frontend import synthesis_config
+                audio=self.voice.synthesize(part,syn_config=synthesis_config(self.config,speaker))
+            elif self.config.get('catalog_id')=='phoonnx-coqui-ca-custom':
+                from coqui_catalan_frontend import synthesis_config
+                audio=self.voice.synthesize(part,syn_config=synthesis_config(self.config,speaker))
+            else:
+                audio=self.voice.synthesize(part)
+            for chunk in audio:
+                if cancel_check and cancel_check():
+                    return
+                pcm = getattr(chunk, "audio_int16_bytes", None)
+                if pcm is None:
+                    audio = np.asarray(chunk.audio, dtype=np.float32).reshape(-1)
+                    pcm = (np.clip(audio, -1.0, 1.0) * 32767).astype("<i2").tobytes()
+                if pcm:
+                    yield pcm
 
     def close(self):
+        if self.phonon_public is not None:
+            self.phonon_public.close()
+            self.phonon_public=None
+        if self.tiny_swara is not None:
+            self.tiny_swara.close()
+            self.tiny_swara=None
+        if self.vekol is not None:
+            self.vekol.close()
+            self.vekol=None
+        if self.ovoz is not None:
+            self.ovoz.close()
+            self.ovoz=None
+        if self.kale_tiny is not None:
+            self.kale_tiny.close()
+            self.kale_tiny=None
+        if self.pawp is not None:
+            self.pawp.close()
+            self.pawp=None
+        if self.phonon_compact is not None:
+            self.phonon_compact.close()
+            self.phonon_compact=None
+        if self.kale is not None:
+            self.kale.close()
+            self.kale=None
+        if self.persian_v2 is not None:
+            self.persian_v2.close()
+            self.persian_v2=None
+        if self.linnet is not None:
+            self.linnet.close()
+            self.linnet=None
+        if self.opentts_uk is not None:
+            self.opentts_uk.close()
+            self.opentts_uk=None
+        if self.zero_nara is not None:
+            self.zero_nara.close()
+            self.zero_nara=None
         if self.klein is not None:
             self.klein.close()
             self.klein = None
@@ -308,4 +522,7 @@ class PhoonnxEngine:
         if self.hebrew is not None:
             self.hebrew.close()
             self.hebrew = None
+        if self.config.get('catalog_id')in ('phoonnx-coqui-en-vctk','phoonnx-coqui-ca-custom')and getattr(self,'voice',None)is not None:
+            release=getattr(self.voice.phonemizer,'close',None)
+            if release is not None:release()
         self.voice = None

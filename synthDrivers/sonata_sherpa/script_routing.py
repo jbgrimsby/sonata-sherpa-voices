@@ -10,9 +10,11 @@ import unicodedata
 
 import regex
 
+from .glowtts_graphemes import TURKISH_COMMON_VOICE, is_turkish_common_voice, turkish_graphemes
 from .language_switching import select_voice_for_language
 
 _LATIN = regex.compile(r"\p{Script=Latin}")
+_LATIN_WORD = regex.compile(r"(?:(?=\p{Script=Latin})\X)+")
 _LETTER = regex.compile(r"\p{Alphabetic}")
 _GRAPHEME = regex.compile(r"\X")
 _NUMBER_FIELD = regex.compile(r"[+\-\u2212]?\p{Nd}+(?:[.,:/\u066b\u066c\u00a0\u202f\-]\p{Nd}+)*(?:[%‰])?")
@@ -109,12 +111,88 @@ def latin_voice(voices, base_voice):
 
 
 def inspect_native_latin(metadata, location):
-    """Retain native Latin letters from the actual Silero speaker's alphabet.
+    """Retain native Latin letters from a qualified literal alphabet.
 
     Model extension keys use speaker prefixes (aze/uzb), not NVDA language tags
     (az/uz). A native alphabet need not contain all 26 English letters. Inspect
     declarations only; never load weights or invent a transliteration table.
     """
+    if (metadata.get('engine') == 'glowtts'
+            and metadata.get('catalog_id') == TURKISH_COMMON_VOICE):
+        try:
+            path = Path(location) / (metadata.get('model_config') or 'config.json')
+            if path.stat().st_size > 16 * 1024:
+                return frozenset()
+            raw = path.read_bytes()
+            if is_turkish_common_voice(metadata['catalog_id'], raw):
+                return frozenset(ch for ch in json.loads(raw)['phoneme_id_map']
+                                 if _LATIN.fullmatch(ch))
+        except (OSError, TypeError):
+            pass
+        return frozenset()
+    native_coqui={
+        ('phoonnx-coqui-ee-openbible','f7c9c35482ffdf9e12204a6693029f99a605bee0','ee'):
+            '4be2edaef16c24c4467f4496040815af5811754f1d460fe7bb14d9a5c64ccbd6',
+        ('phoonnx-coqui-ha-openbible','d04183ee7b2389c8bad3add8bf5eea63529ca891','ha'):
+            '7f25e29b67cb4652f30d34a60d76db879b9f9b6910d25e843b208896cdaa868b',
+        ('phoonnx-coqui-ln-openbible','46d471ee11714d0a36990cb0bba93fa609ec1e35','ln'):
+            '5b8f40a4aef225c3d093cd142241adee3636a835a339a77c8a3a858a230f3648',
+        ('phoonnx-coqui-yo-openbible','4a9e56ae6d0b2bdd021f27f7d87a549539006a56','yo'):
+            '57fbfe71bb0033edbe9e8d390e6d4a9e3a90ffa2b427a47b98344fa0d768d4da',
+        ('phoonnx-coqui-tw-akuapem-openbible','23bb0b6d9b275868c92831883ce7ee21c98035c7','tw_GH'):
+            '22a97037cf5fe3472f91de8d8564596443915c035338c8dcd216a50acf1c6e7d',
+        ('phoonnx-coqui-tw-asante-openbible','59627f7bdcce396cf1fe2be7e268c35283fb5b3e','tw_GH'):
+            '2e8d2a6bf6d929b4184ebbdc417cc1c85b9cbbd00bb056489f0f3fe2d1a17376',
+    }
+    expected=native_coqui.get((metadata.get('catalog_id'),metadata.get('model_revision'),metadata.get('language')))
+    if (metadata.get('engine') == 'phoonnx'and expected is not None
+            and metadata.get('phoneme_type') == 'graphemes'
+            and metadata.get('alphabet') == 'unicode'):
+        # These native alphabets do not require all English a..z.
+        # Keep only this exact published character capability. This is not a
+        # general English fallback,language guess,transliteration or word map.
+        import hashlib
+        try:
+            path=Path(location)/metadata.get('model_config','config.json')
+            if path.stat().st_size>16*1024:return frozenset()
+            raw=path.read_bytes()
+            if hashlib.sha256(raw).hexdigest()!=expected:
+                return frozenset()
+            data=json.loads(raw.decode('utf8'))
+            if data.get('phoneme_type')!='graphemes'or data.get('lang_code','').replace('-','_')!=metadata.get('language','').replace('-','_'):return frozenset()
+            return frozenset(ch for ch in data['phoneme_id_map']if len(ch)==1
+                and (_LATIN.fullmatch(ch)or unicodedata.category(ch).startswith('M')))
+        except (OSError,UnicodeError,ValueError,KeyError,TypeError):
+            return frozenset()
+    if (metadata.get('engine') == 'phoonnx'
+            and metadata.get('catalog_id') in ('phoonnx-ast-miro-unicode', 'phoonnx-ast-dii-unicode')
+            and metadata.get('language') == 'ast'
+            and metadata.get('phoneme_type') == 'unicode'
+            and metadata.get('alphabet') == 'unicode'
+            and metadata.get('lowercase_text') is True):
+        # This exact 45-token frontend lacks ASCII j, not Asturian support.
+        # Do not declare it a general English/Latin fallback. The retained
+        # tokenizer canonically decomposes a missing precomposed character
+        # only when every constituent is in its vocabulary. Mirror that
+        # capability for the finite reviewed vowels and ordinary ñ; never
+        # rewrite input, manufacture names, or infer another model's alphabet.
+        import hashlib
+        try:
+            path = Path(location) / metadata.get('model_config', 'config.json')
+            if path.stat().st_size > 16 * 1024:return frozenset()
+            raw = path.read_bytes()
+            if hashlib.sha256(raw).hexdigest() != 'f2d95eb3c3164d6e6e77ef9f59dc9de79852785059083701f2f7048b0bcf5103':
+                return frozenset()
+            data = json.loads(raw.decode('utf8'))
+            if data.get('phoneme_type') != 'unicode' or data.get('lang_code') != 'ast':return frozenset()
+            symbols = set(data['phoneme_id_map'])
+            native = {ch for ch in symbols if len(ch) == 1
+                      and (_LATIN.fullmatch(ch) or unicodedata.category(ch).startswith('M'))}
+            native.update(ch for ch in 'áéíóúüñ'
+                          if all(part in symbols for part in unicodedata.normalize('NFD', ch)))
+            return frozenset(native)
+        except (OSError, UnicodeError, ValueError, KeyError, TypeError):
+            return frozenset()
     if metadata.get('engine') != 'silero':
         return frozenset()
     path = Path(location) / metadata.get('model_dir', '.') / 'frontend.json'
@@ -160,12 +238,15 @@ def inspect_native_words(metadata, location):
         return frozenset()
 
 
-def latin_segments(text, voice, base_voice, voices):
+def latin_segments(text, voice, base_voice, voices, *, character_mode=False):
     """Return (voice, exact text) pairs; None requests the existing eSpeak path.
 
     Combining marks stay with their grapheme. Neutral characters between Latin
     runs stay in the same request, as do adjoining identifier digits. Native
     letters and their marks are never assigned to the Latin fallback.
+    Explicit spelling may retain an exact verified canonical letter even when
+    its ordinary lowercase form is outside the literal acoustic alphabet.
+    This request-local capability never changes ordinary reading or input text.
     """
     if supports_latin(voice) or not _LATIN.search(text):
         return [(voice, text)]
@@ -173,10 +254,22 @@ def latin_segments(text, voice, base_voice, voices):
     units = [match[0] for match in matches]
     native_latin = getattr(voice, 'native_latin_letters', frozenset())
     native_words = getattr(voice, 'native_input_words', frozenset())
+    canonical_spelling = frozenset()
+    if character_mode and getattr(voice, 'language', '') == 'az':
+        from ._spokenWords.azerbaijani_cis_routing import spelling_units
+        canonical_spelling = spelling_units(getattr(voice, 'metadata', {}), voice.language)
     protected = {position for word in regex.finditer(r'[^\W\d_]+', text)
                  if word[0].lower() in native_words for position in range(word.start(), word.end())}
-    kinds = [0 if match.start() in protected or (_LATIN.search(unit) and all(ch in native_latin for ch in unit.lower()))
+    kinds = [0 if match.start() in protected or unit in canonical_spelling
+             or (_LATIN.search(unit) and all(ch in native_latin for ch in unit.lower()))
              else 1 if _LATIN.search(unit) else 0 if _LETTER.search(unit) else None for match, unit in zip(matches, units)]
+    if native_latin and getattr(voice, 'metadata', {}).get('catalog_id') == TURKISH_COMMON_VOICE:
+        # Keep an unsupported word together instead of changing voices mid-word.
+        turkish_kinds = {}
+        for word in _LATIN_WORD.finditer(text):
+            needs_fallback = any(ch not in native_latin for ch in turkish_graphemes(word[0]).lower())
+            turkish_kinds.update(dict.fromkeys(range(word.start(), word.end()), int(needs_fallback)))
+        kinds = [turkish_kinds.get(match.start(), kind) for match, kind in zip(matches, kinds)]
     index = 0
     while index < len(units):
         if kinds[index] is not None:
@@ -267,7 +360,8 @@ def _africa_fallback(raw, original, base_voice, voices, interface_language, fact
 
 
 def input_segments(text, voice, base_voice, voices, *, character_mode=False,
-                   interface_language=None, fallback_voice_factory=None):
+                   interface_language=None, fallback_voice_factory=None,
+                   dictionary_literal=False):
     """Retain native coverage; fill African gaps in the user's UI language.
 
     A verified native digit always wins. This limited Silero route covers only
@@ -278,6 +372,81 @@ def input_segments(text, voice, base_voice, voices, *, character_mode=False,
     from . import african_numbers
     from .fixed_digit_clips import request_token, AUDIO_ONLY_LANGUAGES
     from . import fixed_letter_clips
+    from .apptor_g2p_input import requires_owned_words as apptor_requires_owned_words
+    metadata=getattr(voice,'metadata',{})
+    if (dictionary_literal and not character_mode
+            and (metadata.get('catalog_id'),metadata.get('pipeline'),metadata.get('model_revision'))in(
+                ('apptor-tiny-tts-at','apptor_at_onnx','apptor-at-3571b07-sonata1'),
+                ('erdapfel-apptor','erdapfel_apptor_onnx','erdapfel-61e7738f-apptor3571b07-v1'))
+            and metadata.get('language')=='de_AT'
+            and apptor_requires_owned_words(text)):
+        # Only affirmative caller-owned raw dictionary labels bypass the normal
+        # numeric safety pass. This learned G2P cannot encode raw digits/signs;
+        # preserve the exact replacement through a German renderer, not a
+        # second dictionary/number conversion or a guessed acoustic token.
+        import hashlib
+        root=getattr(voice,'location',None)
+        if root is None:raise ValueError('Austrian literal fallback needs verified profile')
+        path=Path(root)/'model.json'
+        expected=(1805,'df90dc8efad9b6aac6b88ae11ceac3b7ff7bb68ed6ccffd665bd3aff10375b88')if metadata['catalog_id']=='erdapfel-apptor'else(987,'d5f41153ab87dfc8ecf151294b168cda82e7179739cb7c95d2e5d4bf39c02f12')
+        if (path.stat().st_size,hashlib.sha256(path.read_bytes()).hexdigest())!=expected:
+            raise ValueError('Austrian literal fallback model configuration mismatch')
+        fallback=fallback_voice_factory('de',voice)if callable(fallback_voice_factory)else None
+        if fallback is None or _spokenWords.locale_code(fallback.language)!='de':
+            raise ValueError('Austrian literal requires an available German renderer')
+        from copy import copy
+        literal=copy(fallback);literal._sonata_raw_dictionary_literal=text
+        return [(literal,text)]
+    if (dictionary_literal and not character_mode
+            and metadata.get('catalog_id')=='phoonnx-coqui-it-mai-female'
+            and metadata.get('model_revision')=='4055ca2b2632e214def5df7f058138d64ddbf926'
+            and metadata.get('language')=='it'
+            and metadata.get('phoneme_type')=='graphemes'
+            and metadata.get('alphabet')=='unicode'
+            and unicodedata.normalize('NFC',text)in ('è','È')):
+        # Only an actual same-pass dictionary label owns this literal. The
+        # trained alphabet lacks è;do not strip its accent,rename it,guess an
+        # acoustic ID,or reinterpret ordinary spelling/prose. Existing Italian
+        # renderer receives the exact replacement through its normal helper.
+        import hashlib
+        root=getattr(voice,'location',None)
+        if root is None:raise ValueError('Italian literal fallback requires its verified profile')
+        path=Path(root)/metadata.get('model_config','config.json')
+        if path.stat().st_size>16384 or hashlib.sha256(path.read_bytes()).hexdigest()!='7d2dcc6463dbd148dba84689eab4b95d58040c7508ef9313d22fbd84f75652c4':
+            raise ValueError('Italian literal fallback configuration mismatch')
+        fallback=fallback_voice_factory('it',voice)if callable(fallback_voice_factory)else None
+        if fallback is None or _spokenWords.locale_code(getattr(fallback,'language',None))!='it':
+            raise ValueError('This Italian model cannot represent the literal;Italian renderer is unavailable')
+        if getattr(fallback,'properties',{}).get('engine')=='espeak':return [(fallback,text)]
+        from copy import copy
+        literal=copy(fallback);literal._sonata_raw_dictionary_literal=text
+        return [(literal,text)]
+    if (dictionary_literal and not character_mode
+            and metadata.get('catalog_id')=='phoonnx-coqui-bn-custom-male'
+            and metadata.get('model_revision')=='b1ab27e6893a2ebaa05c03c8d549e82af346e35c'
+            and metadata.get('language')=='bn'
+            and metadata.get('phoneme_type')=='graphemes'and metadata.get('alphabet')=='unicode'
+            and text in ('৭','৯','7','9')):
+        # Normal spelling/counts already expand to mapped Bengali words. Only
+        # an explicitly bound raw dictionary literal needs this same-language
+        # route. Never add absent acoustic IDs or re-run the dictionary/number
+        # layer to erase the user's replacement.
+        import hashlib
+        root=getattr(voice,'location',None)
+        if root is None:raise ValueError('Bengali literal fallback requires its verified profile')
+        path=Path(root)/metadata.get('model_config','config.json')
+        if path.stat().st_size>16384 or hashlib.sha256(path.read_bytes()).hexdigest()!='114084295bbec4c553b68caa27d14e36405fbd56e3b505700b17bea8b997d1a0':
+            raise ValueError('Bengali literal fallback configuration mismatch')
+        fallback=fallback_voice_factory('bn',voice)if callable(fallback_voice_factory)else None
+        if fallback is None or _spokenWords.locale_code(getattr(fallback,'language',None))!='bn':
+            raise ValueError('This Bengali model cannot represent the literal;Bengali renderer is unavailable')
+        # The shared protected-fragment numeric policy still digit-spells;
+        # an actual dictionary literal is stronger. Bind only this temporary
+        # copy,not the cached language fallback or another source fragment.
+        from copy import copy
+        literal=copy(fallback)
+        literal._sonata_raw_dictionary_literal=text
+        return [(literal,text)]
     if getattr(voice, 'metadata', {}).get('pipeline') == 'tiny_voca_onnx':
         # This exact frontend drops digits/unsupported character names. Keep
         # sourced unsigned counts native; route only the unsupported units via
@@ -294,6 +463,8 @@ def input_segments(text, voice, base_voice, voices, *, character_mode=False,
             return result
         result = []
         start = 0
+        protected = african_numbers.protected_number_positions(text)
+        if protected is None:return [(voice,text)]
         for match in _TINY_NUMBER_FIELD.finditer(text):
             if match[0].isdecimal():
                 continue
@@ -306,11 +477,48 @@ def input_segments(text, voice, base_voice, voices, *, character_mode=False,
         return result
     # A qualified audio unit owns this exact request before generic missing-
     # number fallback. Do not rescue substrings of prose or split cardinals.
+    from .africa_review_readings import standalone_eight
+    if not dictionary_literal and standalone_eight(text, getattr(voice, 'metadata', {})) is not None:
+        # Exact complete incoming field only. Later preparation speaks the
+        # documented generic din word; connected fields keep existing fallback.
+        return [(voice, text)]
     if request_token(text, getattr(voice, 'metadata', {})) is not None:
         return [(voice, text)]
     if fixed_letter_clips.request_token(text,getattr(voice,'metadata',{}),character_mode=character_mode) is not None:
         return [(voice,text)]
-    if character_mode and (voice.properties.get('engine') == 'pocket_native' or
+    if character_mode and _spokenWords.locale_code(voice.language) == 'am':
+        from .amharic_character_readings import request
+        if request(text, getattr(voice, 'metadata', {}), voice.language, character_mode=True):
+            return [(voice, text)]
+    native_coqui_revision={
+        'phoonnx-coqui-ee-openbible':'f7c9c35482ffdf9e12204a6693029f99a605bee0',
+        'phoonnx-coqui-ha-openbible':'d04183ee7b2389c8bad3add8bf5eea63529ca891',
+        'phoonnx-coqui-ln-openbible':'46d471ee11714d0a36990cb0bba93fa609ec1e35',
+        'phoonnx-coqui-yo-openbible':'4a9e56ae6d0b2bdd021f27f7d87a549539006a56',
+        'phoonnx-coqui-tw-akuapem-openbible':'23bb0b6d9b275868c92831883ce7ee21c98035c7',
+        'phoonnx-coqui-tw-asante-openbible':'59627f7bdcce396cf1fe2be7e268c35283fb5b3e'}
+    finite_coqui_native=(getattr(voice,'metadata',{}).get('catalog_id')in native_coqui_revision
+        and getattr(voice,'metadata',{}).get('model_revision')==native_coqui_revision[getattr(voice,'metadata',{}).get('catalog_id')]
+        and bool(getattr(voice,'native_latin_letters',())))
+    if (finite_coqui_native and not character_mode
+            and getattr(voice,'metadata',{}).get('catalog_id')in ('phoonnx-coqui-ln-openbible','phoonnx-coqui-yo-openbible',
+                'phoonnx-coqui-tw-akuapem-openbible','phoonnx-coqui-tw-asante-openbible')):
+        # This exact declared alphabet/normalizer cannot speak residual digits.
+        # Keep the original numeric field and existing single number owner in
+        # an already-supported UI/English fallback. Never invent native names,
+        # re-run dictionaries,or rewrite prepared native words/ordinary prose.
+        result=[];start=0
+        for match in _NUMBER_FIELD.finditer(text):
+            if _fallback_words_available(match[0],voice.language,character_mode=False):continue
+            if match.start()>start:
+                result.extend(latin_segments(text[start:match.start()],voice,base_voice,voices))
+            target=_africa_fallback(match[0],voice,base_voice,voices,interface_language,
+                fallback_voice_factory,character_mode=False)
+            result.append((target,match[0]));start=match.end()
+        if result:
+            if start<len(text):result.extend(latin_segments(text[start:],voice,base_voice,voices))
+            return result
+    if character_mode and (voice.properties.get('engine') == 'pocket_native' or finite_coqui_native or
             getattr(voice, 'metadata', {}).get('catalog_id') == 'matcha-ghana-nano-twi'):
         # Acoustic Latin support does not imply conventional foreign-letter
         # names exist in the selected language (Greek a/Polish v). Route only
@@ -369,7 +577,7 @@ def input_segments(text, voice, base_voice, voices, *, character_mode=False,
             fallback = select_voice_for_language(capable, base_voice, 'en') if capable else None
             return [(fallback if english else voice, part) for english, part in parts]
     result = []
-    for target, part in latin_segments(text, voice, base_voice, voices):
+    for target, part in latin_segments(text, voice, base_voice, voices, character_mode=character_mode):
         metadata = getattr(target, 'metadata', {})
         engine = metadata.get('engine') or getattr(target, 'properties', {}).get('engine')
         language = getattr(target, 'language', '')
@@ -390,10 +598,15 @@ def input_segments(text, voice, base_voice, voices, *, character_mode=False,
         fallback = candidates[0] if candidates else None
         start = 0
         boundaries = {0, *(match.end() for match in _GRAPHEME.finditer(part))}
+        protected = african_numbers.protected_number_positions(part)
+        if protected is None:
+            result.append((target,part))
+            continue
         for match in _NUMBER_FIELD.finditer(part):
+            in_resource=any(protected[match.start():match.end()])
             if match.start() not in boundaries or match.end() not in boundaries:
                 continue
-            fixed=request_token(match[0],metadata) if needs_expansion else None
+            fixed=request_token(match[0],metadata) if needs_expansion and not in_resource else None
             if fixed and fixed['language'] in AUDIO_ONLY_LANGUAGES:
                 # Same adjacent-field safety contract as field_at: phonetic
                 # counts supply audio, never guessed orthographic prose.
@@ -409,8 +622,14 @@ def input_segments(text, voice, base_voice, voices, *, character_mode=False,
                     continue
             if needs_expansion:
                 try:
-                    native=african_numbers.field_at(part,match.start(),match.end(),metadata)
-                    prepared=_spokenWords.basic(native or match[0],language)
+                    native=None if in_resource else african_numbers.field_at(part,match.start(),match.end(),metadata)
+                    prepared=_spokenWords.basic(native or match[0],language,
+                        **({'numbers':False} if in_resource else {}))
+                    if code=='sa' and text!=match[0]:
+                        # The Sanskrit finite provider owns only a whole
+                        # original field. Extracting a numeral from prose or
+                        # a Latin/native split does not grant that ownership.
+                        prepared=match[0]
                 except Exception:
                     prepared=match[0]
                 if not any(ch.isdecimal() for ch in prepared):
@@ -436,4 +655,42 @@ def input_segments(text, voice, base_voice, voices, *, character_mode=False,
             start = end
         if start < len(part):
             result.append((target, part[start:]))
+    return result
+
+
+def split_numeric_context(text, segments, *, character_mode=False):
+    """Carry protected numeric ownership across actual voice boundaries.
+
+    Exact text and target voices are retained. Only a protected token cut by
+    routing gets the flag; whole resources keep the existing central policy.
+    Explicit spelling is a separate caller-owned path, not prose inference.
+    """
+    from .african_numbers import protected_number_positions
+    if character_mode:
+        return [(voice,part,False) for voice,part in segments]
+    protected=protected_number_positions(text)
+    if protected is None or not any(protected):
+        return [(voice,part,False) for voice,part in segments]
+    # Do not infer offsets from a transformed or non-conserving plan.
+    if ''.join(part for _,part in segments)!=text:
+        return [(voice,part,False) for voice,part in segments]
+    cuts=set();offset=0
+    for index,(voice,part) in enumerate(segments):
+        if index and voice is not segments[index-1][0]:cuts.add(offset)
+        offset+=len(part)
+    flagged=bytearray(len(text));start=0
+    while start<len(text):
+        if not protected[start]:start+=1;continue
+        end=start+1
+        while end<len(text) and protected[end]:end+=1
+        if any(start<cut<end for cut in cuts):flagged[start:end]=b'\1'*(end-start)
+        start=end
+    result=[];offset=0
+    for voice,part in segments:
+        start=0
+        while start<len(part):
+            flag=bool(flagged[offset+start]);end=start+1
+            while end<len(part) and bool(flagged[offset+end])==flag:end+=1
+            result.append((voice,part[start:end],flag));start=end
+        offset+=len(part)
     return result

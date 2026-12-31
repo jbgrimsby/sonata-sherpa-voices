@@ -3,6 +3,7 @@ import hashlib
 import json
 import os
 from pathlib import Path
+import re
 import tempfile
 
 ROOT=Path(__file__).resolve().parents[1]
@@ -16,7 +17,7 @@ def _plain(path):
 
 def repair_bank(directory, code, addon=ROOT):
     directory=Path(directory)
-    if code!='ada' or not directory.is_dir():
+    if not isinstance(code,str) or re.fullmatch(r'[a-z]{3}',code) is None or not directory.is_dir():
         return False
     if not all(_plain(p) for p in [directory,*list(directory.parents)[:3]]):
         return False
@@ -26,12 +27,18 @@ def repair_bank(directory, code, addon=ROOT):
         return False
     if bank.stat().st_size>1024**2:
         return False
-    manifest=json.loads((Path(addon)/'resources/pocket_africa_starters/manifest.json').read_text('utf8'))['repairs'][code]
+    records=json.loads((Path(addon)/'resources/pocket_africa_starters/manifest.json').read_text('utf8'))['repairs']
+    if code not in records:
+        return False
+    manifest=records[code]
     before=bank.read_bytes()
-    if hashlib.sha256(before).hexdigest()!=manifest['replaces_sha256']:
+    previous=[manifest['replaces_sha256'],*manifest.get('also_replaces_sha256',[])]
+    if any(not isinstance(value,str) or re.fullmatch(r'[0-9a-f]{64}',value) is None for value in previous):
+        raise ValueError('Invalid African starter replacement identity')
+    if hashlib.sha256(before).hexdigest() not in previous:
         return False
     asset=Path(addon)/'resources/pocket_africa_starters'/manifest['file']
-    if manifest['file']!='ada.npy' or not 0<manifest['bytes']<=1024**2 or not _plain(asset) or asset.stat().st_size!=manifest['bytes']:
+    if manifest['file']!=code+'.npy' or not 0<manifest['bytes']<=1024**2 or not _plain(asset) or asset.stat().st_size!=manifest['bytes']:
         raise ValueError('Invalid African starter repair asset')
     payload=asset.read_bytes()
     if hashlib.sha256(payload).hexdigest()!=manifest['sha256']:
@@ -66,6 +73,9 @@ def migrate_installed(addon, voices, logger=None):
     if not voices.is_dir() or not _plain(voices):
         return 0
     count=0
+    records=json.loads((Path(addon)/'resources/pocket_africa_starters/manifest.json').read_text('utf8'))['repairs']
+    if any(not isinstance(code,str) or re.fullmatch(r'[a-z]{3}',code) is None for code in records):
+        raise ValueError('Invalid African starter language identity')
     for root in voices.iterdir():
         if not root.is_dir() or not _plain(root) or not (root/'voice.json').is_file():
             continue
@@ -73,7 +83,12 @@ def migrate_installed(addon, voices, logger=None):
             config=json.loads((root/'voice.json').read_text('utf8'))
             if config.get('engine')!='pocket_native' or config.get('pocket_family')!='africa':
                 continue
-            count+=bool(repair_bank(root/'languages/ada/voices','ada',addon))
+            for code in records:
+                try:
+                    count+=bool(repair_bank(root/'languages'/code/'voices',code,addon))
+                except Exception:
+                    if logger:
+                        logger.exception('Could not repair supplied African starter; original files retained')
         except Exception:
             if logger:
                 logger.exception('Could not repair supplied African starter; original files retained')

@@ -10,7 +10,12 @@ vendored MIT notice and origin in hebrew/LICENSE and hebrew/SOURCE.
 
 Sonata changes: optional explicit CPU SessionOptions passed to the diacritizer;
 lazy diacritizer construction so already-pointed input need not load its graph.
-No phoneme/G2P/character-map/merge rules or ID boundary semantics changed.
+December16 local G2P repair: a single U+05B9 holam directly attached to a
+Hebrew letter supplies the existing /o/ vowel, with existing consonant marks
+preserved. Repeated/conflicting vowels and U+05BA are not admitted by this
+repair; the existing vav-mater case and all ID boundary semantics are unchanged.
+No character-name/merge rules changed. This is a local deviation from the
+upstream revision, not a new claim of exact upstream G2P parity.
 
 No acoustic or frontend model weights are bundled here. Voice Manager obtains
 the pinned external files. The SASPEECH voice has custom non-commercial dataset

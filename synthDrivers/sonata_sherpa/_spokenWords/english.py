@@ -6,7 +6,7 @@ not this implementation. Keep commands and original document text untouched.
 import re
 import unicodedata
 from datetime import date
-from .temporal_spans import OPAQUE_TEMPORAL, OPAQUE_CLOCK_OFFSET, WINDOWS_RESOURCE
+from .temporal_spans import OPAQUE_TEMPORAL, OPAQUE_CLOCK_OFFSET, WINDOWS_RESOURCE, QUOTED_ROOTED_RESOURCE
 
 ONES = "zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen".split()
 TENS = "zero ten twenty thirty forty fifty sixty seventy eighty ninety".split()
@@ -236,6 +236,7 @@ def money(raw, decimal):
 NUM = r"[+-]?(?:[.,][0-9]{1,30}|[0-9]{1,3}(?:[ \u00a0\u202f][0-9]{3}){1,6}(?:[.,][0-9]{1,30})?|[0-9]{1,30}(?:[.,][0-9]{1,30}){0,6})"
 COMPACT_DURATION = r"[0-9]{1,6}[dhms](?:[ \u00a0\u202f]{0,3}[0-9]{1,6}[dhms]){0,3}"
 TOKEN = re.compile(
+    QUOTED_ROOTED_RESOURCE + "|" +
     WINDOWS_RESOURCE + "|" +
     OPAQUE_CLOCK_OFFSET + "|" +
     OPAQUE_TEMPORAL + "|" +
@@ -266,21 +267,50 @@ def digit_fallback(raw, options):
     return re.sub(r"\d+", lambda m: (" " if m.start() and raw[m.start()-1].isalnum() else "") + digits(m[0]) + (" " if m.end()<len(raw) and raw[m.end()].isalnum() else ""), raw)
 
 
+def protected_number_positions(text):
+    """Existing bounded numeric-prepass lexical mask, without text changes.
+
+    Shared by ordinary Hausa and the Africa/routing boundary. This adds no
+    English grammar or policy; digit pronunciation remains caller-owned.
+    """
+    import regex
+    if len(text)>MAX_TEXT:return None
+    protected=bytearray(len(text))
+    for index,match in enumerate(TOKEN.finditer(decimal_projection(text))):
+        if index>=MAX_MATCHES:return None
+        if match.lastgroup!='number':
+            start,end=match.span();protected[start:end]=b'\1'*(end-start)
+    for match in regex.finditer(r'[\p{L}\p{M}\p{Nd}_\u200c\u200d]+',text):
+        raw=match[0]
+        if any(c.isalpha() or c=='_' for c in raw) and any(c.isdecimal() for c in raw):
+            start,end=match.span();protected[start:end]=b'\1'*(end-start)
+    # Keep opaque resource lexemes whole past tokenizer URL/filename limits.
+    for match in regex.finditer(r'\S+',text):
+        raw=match[0]
+        if any(c in raw for c in '/\\@') or any(
+                c=='.' and raw[i+1].isalpha() for i,c in enumerate(raw[:-1])):
+            start,end=match.span();protected[start:end]=b'\1'*(end-start)
+    return protected
+
+
 def convert(text, options, decimal=".", date_order="mdy"):
     if len(text) > MAX_TEXT or not any(options.get(k) for k in OPTIONS):
         return text
     source_text = text
     text = decimal_projection(text)
+    from .temporal_spans import explicit_composite_tokenizer
+    tokenizer=explicit_composite_tokenizer(TOKEN,times=bool(options.get('times')),
+                                         phones=bool(options.get('phones')))
     from .ordinary_signs import project_unicode_minus
     if decimal == ',':
-        text = project_unicode_minus(text, options, TOKEN, MAX_MATCHES,
+        text = project_unicode_minus(text, options, tokenizer, MAX_MATCHES,
                                      decimal_comma=True)
     else:
-        text = project_unicode_minus(text, options, TOKEN, MAX_MATCHES)
+        text = project_unicode_minus(text, options, tokenizer, MAX_MATCHES)
     def replace(match):
         raw, kind = match[0], match.lastgroup
         source_raw = source_text[match.start():match.end()]
-        if kind == "opaqueWindowsResource":
+        if kind in ("opaqueWindowsResource","opaqueQuotedResource","opaqueExplicitComposite"):
             return digit_fallback(source_raw, options)
         # A complete ISO-prefixed amount is currency, even without a space.
         # Dotted identifiers/extensions still belong to the protected branch.
@@ -366,7 +396,7 @@ def convert(text, options, decimal=".", date_order="mdy"):
     # substitution on the private projection would leak ASCII digit changes.
     pieces = []
     end = 0
-    for count, match in enumerate(TOKEN.finditer(text)):
+    for count, match in enumerate(tokenizer.finditer(text)):
         if count >= MAX_MATCHES:
             break
         pieces.extend((source_text[end:match.start()], replace(match)))

@@ -5,7 +5,7 @@ from pathlib import Path
 MODEL_ID = 'ema-lightning-8m-tr'
 MODEL_REVISION = 'ema-bc08ba02-front174f2944-v1'
 BASE = 'https://huggingface.co/fr0stb1rd/ema-lightning-web-onnx/resolve/bc08ba02f1a0de2e3b8266a8f21700a1fc298ea5'
-CODE = 'https://raw.githubusercontent.com/fr0stb1rd/ema-lightning-web/174f29442e67d73ab15ab9e34412b64affd579cb'
+CODE = 'https://gitlab.com/fr0stb1rd/ema-lightning-web/-/raw/174f29442e67d73ab15ab9e34412b64affd579cb'
 ASSETS = {
     'text_stage.onnx': (4926920, '96d6624b4932ac4afef69986910e33e148aae3c39265c7181e2867d2b4187ca1', BASE+'/text_stage.onnx'),
     'sound_stage.onnx': (20001912, '5ceadb8c8a69d04ec0bf1e7ef17af5a84aeadd58f3c815eab9ca7d5572b88489', BASE+'/sound_stage.onnx'),

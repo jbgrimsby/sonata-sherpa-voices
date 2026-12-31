@@ -97,7 +97,11 @@ class Session:
         self._temporary = None
         self.folder = self.source_wav = self.voice_wav = None
         self.engine = self.embedding = self.prepared_voice = None
+        self.reference_windows = None
+        self.reference_tuning = None
+        self.native_variants = None
         self.source_signature = None
+        self._raw_source = self._raw_signature = None
         self._closed = False
 
     def check(self):
@@ -115,7 +119,12 @@ class Session:
         if self._temporary is None:
             self._temporary = tempfile.TemporaryDirectory(prefix='sonata-pocket-audition-')
             self.folder = Path(self._temporary.name)
-        if self.source is not None:
+        if self._raw_source is not None:
+            raw = self._raw_source
+            stat = raw.stat()
+            if (stat.st_size, stat.st_mtime_ns) != self._raw_signature:
+                raise ValueError('The source recording changed; open it again to audition the new version')
+        elif self.source is not None:
             raw = self.source
             if raw.suffix.casefold() not in MEDIA_SUFFIXES:
                 raise ValueError('Unsupported source media format')
@@ -126,6 +135,9 @@ class Session:
             receipt = self.languages.download(self.item, raw, self.opener, self.cancel_check)
             if receipt:
                 self.item.update(receipt)
+        self._raw_source = raw
+        stat = raw.stat()
+        self._raw_signature = (stat.st_size, stat.st_mtime_ns)
         # The encoder already limits references to30s. Bound decoding BEFORE
         # allocation too, and use that same prepared recording for both auditions.
         # Source preflight and all codec work belong to prepare_reference's
@@ -137,11 +149,30 @@ class Session:
         # supported local codec decodes a bounded opening, never the whole file.
         # This flag is not accepted from untrusted catalog item metadata.
         options={'local_source':True} if self.source is not None else {}
-        self.source_wav = self.languages.prepare_reference(prepared_item, raw, self.folder, self.cancel_check,**options)
+        if self.target['bundle']=='english_2026-04'and self.restore is None:
+            from sonata_pocket_reference_windows import prepare_source,prepare_catalog
+            if self.source is not None:
+                self.source_wav,self.reference_windows=prepare_source(raw,self.folder,self.cancel_check,
+                    normalize_peak=prepared_item['normalize_peak'])
+            else:
+                self.source_wav,self.reference_windows=prepare_catalog(raw,self.folder,self.cancel_check,
+                    normalize_peak=prepared_item.get('normalize_peak'),
+                    seconds=prepared_item['reference_duration_seconds'])
+        elif self._clone_tuning_supported():
+            value=self.languages.clone_reference_support().prepare(self.target['bundle'],raw,self.folder,self.cancel_check,
+                local_source=self.source is not None,normalize_peak=prepared_item.get('normalize_peak'),
+                decode_only=self.restore is not None,maximum_seconds=prepared_item['reference_duration_seconds'])
+            if self.restore is not None:self.source_wav=value
+            else:self.source_wav,self.reference_tuning=value
+        else:self.source_wav = self.languages.prepare_reference(prepared_item, raw, self.folder, self.cancel_check,**options)
         self.item['reference_duration_seconds']=prepared_item['reference_duration_seconds']
         if self.source is not None:self.item['normalize_peak']=prepared_item['normalize_peak']
         self.check()
         return self.source_wav
+
+    def _clone_tuning_supported(self):
+        if self.target['bundle']=='english_2026-04':return False
+        return self.languages.clone_reference_support().supported(self.target['bundle'])
 
     def source_pcm(self, decoder):
         path = self.prepare()
@@ -171,16 +202,48 @@ class Session:
                             restored.parent.resolve()==Path(tempfile.gettempdir()).resolve()):
                         restored.unlink(missing_ok=True)
                 self.voice_wav = destination
+                self.reference_windows=None
+                self.reference_tuning=None
             self.check()
             if self.engine is None:
                 self.engine = self.engine_factory()
+            from sonata_pocket_native_recording import supported,create_pair
+            if supported(self.target):
+                self.embedding,self.native_variants,self.voice_wav=create_pair(self.target['root'],self.voice_wav,self.folder,self.engine,self.cancel_check)
+                return self.embedding
+            if (self.target['bundle']=='english_2026-04'
+                    and self.engine.conditioning_dim==1024 and self.reference_windows is None):
+                from sonata_pocket_reference_windows import prepare
+                self.voice_wav,self.reference_windows=prepare(
+                    self.voice_wav,self.folder,self.cancel_check)
+            elif self._clone_tuning_supported()and self.reference_tuning is None:
+                self.voice_wav,self.reference_tuning=self.languages.clone_reference_support().prepare(self.target['bundle'],self.voice_wav,
+                    self.folder,self.cancel_check,local_source=True,
+                    maximum_seconds=self.item['reference_duration_seconds'])
             self.check()
-            value = self.engine.encode_voice(str(self.voice_wav))
+            value = self.languages.clone_reference_support().encode(self.engine,self.voice_wav,
+                self.target['bundle'],self.reference_tuning) if self.reference_tuning is not None else self.engine.encode_voice(str(self.voice_wav))
             import numpy as np
             if (not isinstance(value, np.ndarray) or value.ndim != 3 or value.shape[0] != 1 or
                     value.shape[1] < 1 or value.shape[-1] != self.engine.conditioning_dim or
                     not np.isfinite(value).all()):
                 raise ValueError('The target-model encoder produced an invalid voice')
+            if self.reference_windows is not None and self.reference_windows.get('revision')==2:
+                from sonata_pocket_reference_windows import pack_small
+                record=self.reference_windows
+                small=value
+                if record['small_end_frame']!=record['big_end_frame']:
+                    # Encode the exact short PCM boundary independently. Slicing
+                    # Big's80ms latents can include the next word across a brief
+                    # pause,or force the desired endpoint back into speech.
+                    import soundfile as sf
+                    with sf.SoundFile(self.voice_wav)as source:
+                        signal=source.read(record['small_end_frame'],dtype='float32',always_2d=True)
+                        rate=source.samplerate
+                    short_path=self.folder/'speech-ended-small-reference.wav'
+                    sf.write(short_path,signal,rate,subtype='FLOAT');self.check()
+                    small=self.engine.encode_voice(str(short_path));self.check()
+                pack_small(record,value,small)
             self.embedding = value
             # A stopped preview may hand this validated conditioning to Install
             # once its worker has joined. Playback still observes cancellation.
@@ -206,7 +269,8 @@ class Session:
     def installation_input(self):
         self.encode()
         return dict(bundle=self.target['bundle'], item=dict(self.item),
-            reference=str(self.voice_wav), embedding=self.embedding)
+            reference=str(self.voice_wav), embedding=self.embedding,
+            reference_windows=self.reference_windows,reference_tuning=self.reference_tuning,native_variants=self.native_variants)
 
     def set_restoration(self, restore):
         """Install-time choice invalidates a raw preview, but retains its source."""
@@ -214,7 +278,15 @@ class Session:
         if restore is self.restore:return
         if self.engine is not None:self.engine.close()
         self.engine=self.embedding=self.prepared_voice=None
+        self.reference_windows=None
+        self.reference_tuning=None
+        self.native_variants=None
         self.voice_wav=None
+        if self.target['bundle']=='english_2026-04'or self._clone_tuning_supported()or self.target.get('native_english'):
+            # A preview may already have capped its prepared reference. A new
+            # restoration choice must begin with the retained ORIGINAL, not
+            # restore that capped preview or download the catalog item again.
+            self.source_wav=None
         self.restore=restore
 
     def close(self):
@@ -226,6 +298,7 @@ class Session:
                 self.engine.close()
         finally:
             self.engine = self.embedding = self.prepared_voice = None
+            self.native_variants = None
             if self._temporary is not None:
                 self._temporary.cleanup()
                 self._temporary = None

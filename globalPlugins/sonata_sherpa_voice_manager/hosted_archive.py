@@ -91,10 +91,12 @@ def read_catalog():
     if inflect.is_file():
         result += json.loads(inflect.read_text(encoding='utf-8'))
     ids = set()
+    offered=[]
     for item in result:
         if (item['id'] in ids or not re.fullmatch('[a-z0-9][a-z0-9_-]{0,100}', item['id'])
                 or not item.get('model_revision')):
             raise ValueError('Duplicate or unversioned hosted model')
         ids.add(item['id'])
         assets(item)
-    return result
+        if not item.get('release_hold'):offered.append(item)
+    return offered

@@ -47,6 +47,47 @@ except ImportError:
 _CACHE_FORMAT_VERSION = 1
 
 
+def eos_startup_frames(metadata):
+    """Reference EOS startup contract for the exact qualified WER-RL export."""
+    if (metadata.get('language') == 'en-wer-rl-6l-202610'
+            and metadata.get('upstream_model') == 'english_2026-10_wer_rl'
+            and metadata.get('upstream_revision') == '64d365c78d353ddeadadf12dd2a2baaeeb7ae602'
+            and metadata.get('upstream_checkpoint_sha256') == '6ab9e0744a4f466f8600269cd5c079efc59f4f4d7eaf937af92515c687c64c50'
+            and metadata.get('conditioning_dim') == 1024
+            and metadata.get('latent_dim') == 32
+            and metadata.get('sample_rate') == 24000
+            and metadata.get('frame_rate') == 12.5):
+        return 6
+    return 0
+
+
+def standard_eos_startup_frames(directory, language, metadata):
+    """Recognize the exact old QA-named Standard export,not similar models.
+
+    Its archived metadata predates upstream identity fields. Verify every member
+    against the shipped authenticated revision before applying the same contract.
+    Do not rewrite archive metadata or infer identity from a folder/display name.
+    """
+    if language!='en-wer-rl-6l-202610' or any(metadata.get(k)!=v for k,v in {
+            'language':'qa-wer-rl','bundle_name':'qa-wer-rl','conditioning_dim':1024,
+            'latent_dim':32,'sample_rate':24000,'frame_rate':12.5}.items()):return 0
+    try:
+        manifest=Path(__file__).resolve().parents[2]/'resources/pocket_wer_standard_files.json'
+        declared=json.loads(manifest.read_text('utf8'))
+        names={'bundle.json','bos_before_voice.npy','flow_lm_main_int8.onnx',
+               'flow_lm_flow_int8.onnx','mimi_decoder_int8.onnx','mimi_encoder.onnx',
+               'text_conditioner.onnx','tokenizer.model','NOTICE.txt'}
+        rows=declared['files']
+        if declared.get('model_revision')!='64d365c78d353ddeadadf12dd2a2baaeeb7ae602' or len(rows)!=len(names) or {r['path']for r in rows}!=names:return 0
+        for row in rows:
+            path=Path(directory)/row['path']
+            if not path.is_file()or path.is_symlink()or path.stat().st_size!=row['size']:return 0
+            with path.open('rb')as source:
+                if hashlib.file_digest(source,'sha256').hexdigest()!=row['sha256']:return 0
+        return 6
+    except (OSError,ValueError,TypeError,KeyError):return 0
+
+
 def create_pocket_engine(**arguments):
     """Choose an explicit graph contract; never recover a broken C DLL in Python."""
     folder = Path(arguments['models_dir'])
@@ -80,7 +121,7 @@ class PocketTTSCpp:
         tokenizer_path=None,
         precision="int8",
         temperature=0.1,
-        lsd_steps=1,
+        lsd_steps=4,
         eos_threshold=-2.0,
     ):
         models_root = Path(models_dir)
@@ -98,7 +139,12 @@ class PocketTTSCpp:
         self.sample_rate = int(metadata.get("sample_rate", 24000))
         self.temperature = float(temperature)
         self.lsd_steps = int(lsd_steps)
+        if self.lsd_steps == 4:
+            from sonata_pocket_parameters import internal_steps
+            self.lsd_steps = internal_steps(language)
         self.eos_threshold = float(eos_threshold)
+        self.eos_startup_frames = (eos_startup_frames(metadata) or
+            standard_eos_startup_frames(self.bundle_dir,language,metadata))
         self.append_terminal_punctuation = bool(
             metadata.get("append_terminal_punctuation", True)
         )
@@ -108,6 +154,10 @@ class PocketTTSCpp:
         self.reference_frame_rate = float(metadata.get('frame_rate', 12.5))
         self._africa_languages=tuple(metadata.get('africa_languages', ())) if metadata.get('model_family')=='africa_tts' else ()
         if self._africa_languages:
+            # Default/audition consumers must not admit the failed universal4
+            # candidate. Explicit private numerical probes can still exercise
+            # the existing native sampler;user requests are held by ModelHost.
+            self.lsd_steps = 1
             self.fixed_eos_threshold=-4.
             from sonata_africa_codeswitch import prewarm
             prewarm()  # Helper/audition model-loading worker,not NVDA's UI thread.
@@ -151,6 +201,20 @@ class PocketTTSCpp:
         )
         if not self._handle:
             raise RuntimeError("PocketTTS.cpp could not initialize")
+        if self.eos_startup_frames:
+            try:
+                setter = self._dll.ptt_set_eos_startup_frames
+                setter.argtypes = [ctypes.c_void_p, ctypes.c_int]
+                setter.restype = ctypes.c_int
+                if setter(self._handle, self.eos_startup_frames):
+                    raise RuntimeError('Pocket native EOS startup contract rejected')
+            except Exception:
+                self.close()
+                raise
+        self._trace_reader = getattr(self._dll, 'ptt_get_last_stream_trace', None)
+        if self._trace_reader is not None:
+            self._trace_reader.argtypes = [ctypes.c_void_p]
+            self._trace_reader.restype = ctypes.c_char_p
         if metadata.get('requires_verbatim_ipa'):
             try:
                 setter=self._dll.ptt_set_verbatim_text
@@ -261,6 +325,24 @@ class PocketTTSCpp:
                         sf.write(target,samples,recording.samplerate,subtype='FLOAT')
                         audio_path=target
             return self._encode_voice_file(audio_path)
+
+    def encode_prepared_voice(self,audio_path,preparation):
+        """Encode an owned, hash-bound African reference without a second trim."""
+        if (not getattr(self,'_africa_languages',()) or not isinstance(preparation,dict)
+                or preparation.get('preparation_policy')!='nonenglish-speech-ends-quiet-gaps-v1'
+                or preparation.get('decision')!='prepared'
+                or preparation.get('quiet_edge_policy')!='near-zero-pcm-edges-20ms-v1'
+                or self._hash_file(audio_path)!=preparation.get('prepared_sha256')):
+            raise ValueError('Unverified prepared African voice reference')
+        import soundfile as sf
+        with sf.SoundFile(os.fspath(audio_path))as recording:
+            maximum=preparation.get('maximum_seconds')
+            if (type(maximum)not in(int,float) or not 1<=maximum<=10
+                    or recording.frames!=preparation.get('prepared_frames')
+                    or recording.samplerate!=preparation.get('samplerate')
+                    or recording.channels not in(1,2) or not 0<recording.frames<=maximum*recording.samplerate):
+                raise ValueError('Invalid prepared African reference dimensions')
+        return self._encode_voice_file(audio_path)
 
     def _encode_voice_file(self, audio_path):
         samples = ctypes.POINTER(ctypes.c_float)()
@@ -475,6 +557,7 @@ class PocketTTSCpp:
         cancel_check=None,
         playback_speed=1.0,
         max_chunk_frames=4,
+        character_mode=False,
     ):
         policy = getattr(self, 'text_policy', {})
         if policy:
@@ -483,6 +566,12 @@ class PocketTTSCpp:
             except ImportError:
                 import pocket_text_policy
             pieces = pocket_text_policy.chunks(text, policy, self._policy_tokenizer)
+            if character_mode:
+                try:
+                    from .amharic_character_readings import after_preparation
+                except ImportError:
+                    from amharic_character_readings import after_preparation
+                pieces = after_preparation(text, pieces, self, character_mode=True)
         else:
             pieces = [text]
         for piece in pieces:
@@ -552,6 +641,8 @@ class PocketTTSCpp:
                 if self._active_stream == stream:
                     self._active_stream = None
             self._dll.ptt_stream_end(stream)
+            native_eos = (json.loads(self._trace_reader(self._handle))
+                          if self._trace_reader is not None else None)
             elapsed = max(time.perf_counter() - started, 1e-6)
             duration = total_samples / float(self.sample_rate)
             self.last_stream_metrics = {
@@ -565,6 +656,7 @@ class PocketTTSCpp:
                 "temperature": applied_temperature,
                 "lsd_steps": applied_lsd_steps,
                 "eos_threshold": applied_eos_threshold,
+                "native_eos": native_eos,
             }
         if total_samples==0 and not (cancel_check and cancel_check()):
             try:

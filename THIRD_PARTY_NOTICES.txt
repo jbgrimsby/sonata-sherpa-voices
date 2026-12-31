@@ -13,6 +13,33 @@ https://www.gnu.org/licenses/gpl-3.0.html
 Major upstream work
 -------------------
 
+LinnetTTS0.4 native CPU runtime and optional English/German models
+--------------------------------------------------------------
+VoxRT / Wiseport Ltd.,2026. Apache License2.0.
+https://github.com/VoxRT/LinnetTTS/tree/cdb88d37777306f688537723935fc93ec816625c
+Unmodified source-built Windows runtime;not an upstream-published Windows DLL.
+Exact runtime license,NOTICE,build provenance and compile-time dependency texts:
+synthDrivers/sonata_sherpa/_linnet04/.
+Model weights,tokenizers,six publisher-designed banks and model cards are
+separately downloaded with pinned SHA256/size checks. The publisher grants
+Apache2 terms;model cards credit inherited corpora with their original terms
+and caveats. This is not independent certification of training-data rights.
+No voice encoder,cloning service or private recordings are included.
+
+Optional Ukrainian stress frontend (not a general language/name table)
+-------------------------------------------------------------------
+stressonnx9a57fbdb1abaf3fecdfd7d5c14b937d4a49d2ff3,Apache-2.0;
+ukrainian-accentor-transformer,Bohdan Mykhailenko2023,MIT;
+Silero stress,Silero Team2020-present,MIT. Full texts in
+libs/sonata_licenses/stressonnx-Apache-2.0.txt,
+libs/sonata_licenses/ukrainian-accentor-MIT.txt and silero-stress-MIT.txt.
+Scoped native trie reader:marisa-trie1.3.1,MIT wrapper/libmarisa BSD-2-Clause
+alternative;complete notices and exact official wheel/binary provenance in
+libs/_sonata_uk_marisa. Helper-only CPython3.13 reader,not NVDA UI code.
+Detailed source pins,local modifications and corpus/model distinctions in
+synthDrivers/sonata_sherpa/_opentts_uk/SONATA-NOTICE.txt. No acoustic/stress
+model binary is bundled or relicensed by these notices.
+
 Pocket FastDec implementation
 ----------------------------
 FastDec by Flávio Eler de Melo/fdemelo and Pocket FastDec contributors.
@@ -33,6 +60,19 @@ Sonata independently implements bounded speech-only preparation, retaining
 meaningful Unicode instead of the source training cleaner's character deletion.
 No endorsement implied. These credits concern bundled text preparation;
 downloaded model and voice terms remain in manager Details and model notices.
+
+Compact Phonon 4.5M native runtime and separately downloaded model
+----------------------------------------------------------------
+Gradium xn-ptts0.9.0,commitcdb528cd7569514fbd77830bce31f6fe2233bb68,
+MIT OR Apache-2.0;unmodified separate source in thirdParty/Phonon09 in Git.
+Pinned baseline-x64 DLL,full licenses,124resolved dependency/source notices and
+provenance in synthDrivers/sonata_sherpa/_phonon_compact. Existing31M unchanged.
+Gradium phonon-4.5m-en-9voices,revision36894c6cb669fb9ee6cd6c733a019f0263dd7962:
+model,tokenizer and all nine built-in voices CC BY-NC4.0,noncommercial only,
+downloaded separately with full license,Gradium attribution and provenance.
+Original three data files unchanged;Sonata adds notices only. Phonon builds
+on Pocket TTS and Mimi by Kyutai. No upstream endorsement or impersonation.
+Sonata Python adapter GPL-3.0-or-later. Runtime licenses do not change model terms.
 
 Phonon native runtime
 Gradium xn-ptts, revision a390028fdf8c97954d2f10ec10adf08abfeecd14
@@ -611,3 +651,59 @@ MIT; eSpeak NG contributors including Taha Zerrouki for the Arabic dictionary,
 GPL-3.0-or-later. Applicable data/software notices, exact revisions, source URLs
 and scope are in libs/africa_g2p/character-additions-NOTICES.txt and the character
 coverage provenance. No upstream publication artwork or recordings are bundled.
+
+Zero/Nara Burmese split-graph adapter and pronunciation frontend
+-------------------------------------------------------------
+Nara contributors and Am Kyaw Dev; Apache-2.0. Source pinned at
+amkyawdev/zero-onnx-myanmar f77a85b22aee74ee53d48222334ac49585b4d9c8.
+See synthDrivers/sonata_sherpa/_zero_nara/LICENSE, NOTICE and SONATA-NOTICE.txt
+for original terms, upstream lineage and exact local modifications. Model
+weights remain separate, private/on-demand assets;no model rights clearance
+or new catalog offering is implied. Existing shared eSpeak/Misaki IPA notices
+remain applicable. No URL/name normalizer,audio enhancer or scene dependency.
+
+OpenTTS Ukrainian IPA and offline stress adapter
+----------------------------------------------
+lang-uk and ipa-uk contributors;MIT. Exact pins,original grant,source references
+and local modifications: synthDrivers/sonata_sherpa/_opentts_uk/LICENSE and
+SONATA-NOTICE.txt. Immutable stress data/model weights are separate private or
+on-demand assets,not bundled here. No Stanza/PyTorch is bundled. The optional
+native trie reader and its original MIT/BSD notices are credited above.
+Yehor's model CC BY-NC4.0 and speaker/base notices remain separate publisher terms.
+
+Persian v2 neural phonemizer and separate model contract
+------------------------------------------------------
+Elnaz Rahmati,Homo-GE2PE-Persian-HF,MIT;exact model333a361068c01cf649877574d8b8b809a7834251:
+https://huggingface.co/mehdi-hf/Homo-GE2PE-Persian-HF/tree/333a361068c01cf649877574d8b8b809a7834251
+ByT5/T5 and Transformers,Google/Hugging Face contributors,Apache-2.0.
+Exact LICENSE/NOTICE and model/export provenance retained in private asset
+records. Standard-model ONNX export only,no publisher Python/fork or Torch
+runtime bundled. Sonata's bounded beam/byte-token/transport implementation
+is GPL-3.0-or-later;model weights/notices remain separate,not relicensed here.
+Farsi-v2 by Mehdi Mallahyari,publisherCC BY-NC4.0:
+https://huggingface.co/mehdi-hf/pocket-tts-farsi-v2/tree/134cad15209415c2973f713a5c4c400b95f9bb02
+Disclosed YouTube/Filimo/Mana training sources and prompt source are not
+independently cleared. Private nonredistributed model/prompt conversion only,
+no hosting or blanket permission for that private split-graph conversion.
+The separately offered public fused Persian-v2 model is a distinct artifact;
+its noncommercial terms and publisher notices remain in Voice Manager Details.
+Existing PocketTTS/Mimi/VolgaGerm
+and separately shipped Africa-native runtime notices continue to apply.
+
+Kale Nano embedded frontend and QuickJS-NG
+---------------------------------------
+KaleComputer, exact Kale Nano 5421c973389b50a0100f91070157a3879e7a3889,
+python/kale_frontend.js, Apache-2.0. Unmodified bundled frontend; Sonata adds
+a bounded thread-confined string bridge and CPU model adapter, GPL-3.0-or-later.
+Frontend licence and full upstream third-party notices:
+synthDrivers/sonata_sherpa/_kale/FRONTEND-LICENSE.txt and FRONTEND-NOTICES.md.
+QuickJS-NG 0.18.0.2 Python stable-ABI Windows x64 runtime, MIT: Ganesh Viswanathan;
+original Python binding design by Petter Strandmark. Embedded QuickJS credits
+Fabrice Bellard, Charlie Gordon, Ben Noordhuis, Saul Ibarra Corretge and other
+copyright holders identified in the retained original source notices.
+Exact wheel/source hashes and source URLs: _kale/PROVENANCE.json. Complete MIT
+runtime and component-header notices: _kale/RUNTIME-LICENSES.txt. No upstream
+Python wrapper, shell/network modules or executable model code is downloaded
+at runtime. Model weights, voice tables and dictionaries are separately
+downloaded, with their own publisher notices. All ten voices are synthetic;
+not human recordings, voice cloning or an endorsement by any person.

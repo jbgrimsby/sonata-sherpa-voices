@@ -5,7 +5,9 @@ from pathlib import Path
 import shutil
 import tempfile
 
-from sonata_kitsune import ID, ASSETS, SPEAKERS, profile
+from .provider_contracts import load
+_contract=load('sonata_kitsune')
+ID,ASSETS,SPEAKERS,profile=_contract.ID,_contract.ASSETS,_contract.SPEAKERS,_contract.profile
 from .model_updates import promote_model_staging
 
 

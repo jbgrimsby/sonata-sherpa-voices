@@ -47,9 +47,35 @@ def field_at(text,start,end,metadata):
     return field_words(text[start:end],metadata)
 
 
+def protected_number_positions(text):
+    """Bounded lexical ownership before a numeric prepass; None declines scan.
+
+    Shared by the unsigned-count prepass and numeric route planning. This is
+    not digit suppression: the central basic processor still owns digit echo.
+    """
+    if __package__:
+        from ._spokenWords import english
+    else:
+        from _spokenWords import english
+    return english.protected_number_positions(text)
+
+
 def prepare(text,metadata):
     if profile(metadata) is None:return text
-    return _FIELD.sub(lambda m:field_at(text,m.start(),m.end(),metadata) or m[0],text)
+    if __package__:
+        from .africa_review_readings import standalone_eight
+    else:
+        from africa_review_readings import standalone_eight
+    standalone = standalone_eight(text, metadata)
+    if standalone is not None:
+        return standalone
+    protected=protected_number_positions(text)
+    if protected is None:return text
+    def replace(match):
+        start,end=match.span()
+        if any(protected[start:end]):return match[0]
+        return field_at(text,start,end,metadata) or match[0]
+    return _FIELD.sub(replace,text)
 
 DIGITS={
  'fat':['hwee','kor','ebien','ebiasa','anan','enum','esia','esuon','awotwe','akron'],
@@ -165,11 +191,12 @@ _HA_TENS=['','goma','ashirin','talatin',"arba'in",'hamsin','sittin',"saba'in",'t
 
 
 def _hau(n):
-    if n<10:return DIGITS['hau'][n]
-    if n<20:return 'goma'+(' sha '+DIGITS['hau'][n-10] if n>10 else '')
-    if n<100:
-        q,r=divmod(n,10)
-        return _HA_TENS[q]+(' da '+DIGITS['hau'][r] if r else '')
+    if n<1000:
+        if __package__:
+            from ._spokenWords.hausa_cardinals import cardinal as low_cardinal
+        else:
+            from _spokenWords.hausa_cardinals import cardinal as low_cardinal
+        return low_cardinal(n)
     for scale,head in ((10**6,'miliyan'),(1000,'dubu'),(100,'ɗari')):
         if n>=scale:
             q,r=divmod(n,scale)

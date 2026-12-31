@@ -1,0 +1,45 @@
+Sonata Pocket English WER-RL model files, December 2026 conversion.
+
+Original model: Kyutai english_2026-10_wer_rl, released December 3, 2026.
+Publisher: https://github.com/kyutai-labs/pocket-tts/pull/459
+Config/source commit: a228e828a41fc919ebc7db15fbb367ea7fc3c35e
+Cloning weights revision: 64d365c78d353ddeadadf12dd2a2baaeeb7ae602
+Cloning checkpoint SHA256:
+6ab9e0744a4f466f8600269cd5c079efc59f4f4d7eaf937af92515c687c64c50
+https://huggingface.co/kyutai/pocket-tts
+The model weights and derived ONNX weights are CC BY 4.0:
+https://creativecommons.org/licenses/by/4.0/
+
+Big Fast conversion: exported six-layer inference with the existing
+VolgaGerm/PocketTTS.cpp conversion (KevinAHM/VolgaGerm contributors), explicit
+FP16 cache state and dynamic per-output-channel INT8 language-model MatMuls.
+Flow and Mimi decoder use established dynamic INT8 exports;the authentic Mimi
+encoder and text embeddings remain floating point. No model retraining.
+PocketTTS.cpp implementation is MIT and remains in the add-on,not this model.
+
+Big standard uses KevinAHM's reference-style export with packed FP32 cache
+states and dynamic per-channel INT8 MatMuls. Both Big routes use the same
+authenticated floating-point Mimi recording encoder. Graph weights were not
+retrained. Conversion code is not included in these model-only archives.
+
+Direct Small recording encoder: shared authenticated Mimi frontend plus the
+original Small/Very small speaker projection weights from Kyutai's public
+without-voice-cloning revision a7056f505a4a8ca72d8b5fb1440071d6f1a35739,
+english_7m_2026-10 and english_2m_2026-10. Those model weights are CC BY 4.0.
+The public models' zeroed recording encoders are not used. Dedicated audio
+heads encode prepared recordings directly;they do not take a finished Big bank.
+
+Tokenizer: the publisher's paired September SentencePiece model, exact SHA256
+d461765ae179566678c93091c5fa6f2984c31bbe990bf1aa62d92c64d91bc3f6.
+All 4000 vocabulary IDs correspond to the publisher JSON. Literal AddedToken
+spellings are interpreted as text in this native frontend,not injected as JSON
+special-token IDs. Curly apostrophes are replaced with straight apostrophes
+before tokenization,as specified by the WER-RL publisher config.
+
+Conditioning is specific to this model. Eligible April NPY conditioning is
+re-projected only through Sonata's verified exact-pair migration with preserved
+Small conditioning. Old transformer caches are not relabeled as new banks.
+New recordings use the model-specific direct encoders. Model archives contain
+no source recordings,voice banks,private voices,credentials or personal data.
+Starter recordings/banks are separately attributed by the Voice Manager.
+No native-quality,all-word,all-speaker or voice-identity certification is made.

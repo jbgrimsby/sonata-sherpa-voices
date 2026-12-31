@@ -1,0 +1,34 @@
+{
+  "version": "quickjs-ng0.18.0.2",
+  "wheel": {
+    "quickjs_ng-0.18.0.2-cp310-abi3-win_amd64.whl": {
+      "bytes": 401365,
+      "sha256": "b8d7376657094402ea6c214c9017633fb015568d0242ed1cb41c19620388864d",
+      "url": "https://files.pythonhosted.org/packages/3a/a4/0ae05fdc11814a2ef93a9cb18f271bd4399f2c2bf166825bb88506d10f91/quickjs_ng-0.18.0.2-cp310-abi3-win_amd64.whl"
+    },
+    "quickjs_ng-0.18.0.2.tar.gz": {
+      "bytes": 557490,
+      "sha256": "a1a890300a5c460d7735481bc38e8ab10e6f06b733a517f7fa9887f6d121df40",
+      "url": "https://files.pythonhosted.org/packages/a8/1d/70ad022abc62a1cdacac1c5b50947e48453d4a3af88724cc5d04a3851247/quickjs_ng-0.18.0.2.tar.gz"
+    }
+  },
+  "binary": {
+    "path": "_quickjs.pyd",
+    "bytes": 717824,
+    "sha256": "f958522ab7f6299aba1588e748b3a82449ebefffcb9ef586977a1a54c86f811b",
+    "abi": "cp310-abi3-win_amd64"
+  },
+  "frontend": {
+    "repository": "KaleComputer/kale-tts-1-nano",
+    "revision": "5421c973389b50a0100f91070157a3879e7a3889",
+    "source": "python/kale_frontend.js",
+    "sha256": "d3f8d74d2b53258ce0491ebd3146cfe8ea099330810e382e256d23ebd7bb31f5",
+    "ownedArithmeticAdapter": {
+      "path": "g2p_native.py",
+      "source": "Same pinned G2pModel / gruCell / matVec equations and exact KG2P v1 half weights; Apache-2.0 source attribution retained beside the port.",
+      "execution": "NumPy float64 ordered sums, without BLAS or new runtime. Exact hashed frontend is adapted at two checked in-memory seams only; JS-only yield/resume, no Python callback exposed. Lexical/morphological/British policy remains upstream. One-second total call deadline includes native arithmetic; not a timeout increase.",
+      "parity": "tests/test_kale_oov1221.py compares exact rows and IDs against unchanged publisher JavaScript in V8 for both accents and both model frontends. Node is QA only, not a runtime dependency."
+    }
+  },
+  "notes": "Only exact .pyd and full license headers vendored;no contact-bearing wheel metadata or upstream Python wrapper. Original Python binding design credited to Petter Strandmark. No global install,remote bytecode,OS or network JS modules."
+}

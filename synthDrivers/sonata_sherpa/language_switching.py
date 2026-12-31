@@ -48,6 +48,10 @@ def select_voice_for_language(voices, base_voice, requested_language):
     """
     if not requested_language:
         return base_voice
+    # English accent is owned by the selected Kale speaker, not a separate
+    # language/Variant. A regional English span must not replace that speaker.
+    if base_voice.family_key=='kale-english' and _language_parts(requested_language)[1]=='en':
+        return base_voice
 
     same_family = [
         voice

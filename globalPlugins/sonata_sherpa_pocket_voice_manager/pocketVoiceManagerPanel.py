@@ -20,7 +20,7 @@ from nvwave import WavePlayer
 from logHandler import log
 from gui.settingsDialogs import SettingsPanel
 from . import restorationHelper
-from .pocketVoiceCatalog import load_installed_catalog, sources, languages, network
+from .pocketVoiceCatalog import load_installed_catalog, sources, languages, network, parameters as pocketParameters
 
 # Locate Sonata's bundled dependencies relative to this file.  Keep this
 # module lightweight: NVDA must be able to import and register the settings
@@ -47,7 +47,7 @@ def _loadPocketEngine():
             sys.path.insert(0, _dir)
     try:
         import numpy as _np
-        from sonata_sherpa.pocket_cpp_engine import create_pocket_engine as _PocketTTSCpp
+        from sonata_sherpa.pocket_clone_factory import create_pocket_engine as _PocketTTSCpp
         from sonata_sherpa.pocket_variants import remove_companions, filesystem_path
         np = _np
         PocketTTSCpp = _PocketTTSCpp
@@ -110,7 +110,7 @@ def _confirmPocketVoiceReplacement(destination, voice_name):
     return state
 
 
-def _commitPocketVoice(candidate, destination, engine, expected=None, cancel_check=None):
+def _commitPocketVoice(candidate, destination, engine, expected=None, cancel_check=None, *, retain_backup=False):
     """Shared validated clone/catalog save, followed by exact-bank cache cleanup."""
     state = languages.voice_bank_state(destination) if expected is None else expected
     old_banks = [path for path, value in state.items() if value is not None
@@ -120,7 +120,8 @@ def _commitPocketVoice(candidate, destination, engine, expected=None, cancel_che
         for path in old_banks:
             try:old_caches.append(engine.cache_path_for_voice(path))
             except Exception:log.debugWarning('Pocket old voice cache could not be inspected',exc_info=True)
-    result = languages.commit_voice_bank(candidate, destination, expected, cancel_check)
+    result = languages.commit_voice_bank(candidate, destination, expected, cancel_check,
+        retain_backup=retain_backup)
     for path in set(old_banks+[str(destination)]):
         try:removePocketSizeCompanions(path)
         except OSError:log.debugWarning('Pocket generated companion cleanup deferred',exc_info=True)
@@ -143,7 +144,7 @@ def _newAuditionSession(target, item, source=None, restore=None, cancel_check=No
         auditionSupport = importlib.util.module_from_spec(spec)
         spec.loader.exec_module(auditionSupport)
     chosen = dict(target)
-    parameters = _loadPocketParameters(chosen['bundle'])
+    parameters = _loadPocketParameters(chosen['bundle'], _parameterMetadata(chosen))
     def engine():
         if not _loadPocketEngine():
             raise RuntimeError('The Pocket cloning engine could not be loaded')
@@ -189,42 +190,23 @@ addonHandler.initTranslation()
 
 _POCKET_PARAMETER_DEFAULTS = {
     "temperature": 0.1,
-    "lsd_steps": 1,
+    "lsd_steps": 4,
     "eos_threshold": -2.0,
 }
 _POCKET_PARAMETER_DIR = os.path.join(globalVars.appArgs.configPath, "sonataSherpaVoices")
 _POCKET_PARAMETER_FILE = os.path.join(_POCKET_PARAMETER_DIR, "pocketParameters.json")
 
-def _loadPocketParameters(bundle=None):
-    values = dict(_POCKET_PARAMETER_DEFAULTS)
-    values.update(languages.DATA.get('model_defaults',{}).get(bundle,{}))
-    if str(bundle or '').startswith('africa-tts-'):
-        from sonata_africa import defaults
-        values.update({key:value for key,value in defaults(bundle).items() if key in _POCKET_PARAMETER_DEFAULTS})
-    try:
-        with open(_POCKET_PARAMETER_FILE, "r", encoding="utf-8") as stream:
-            saved = json.load(stream)
-        values["temperature"] = max(0.0, min(2.0, float(saved.get("temperature", values["temperature"]))))
-        values["lsd_steps"] = max(1, min(20, int(saved.get("lsd_steps", values["lsd_steps"]))))
-        values["eos_threshold"] = max(-10.0, min(0.0, float(saved.get("eos_threshold", values["eos_threshold"]))))
-    except (FileNotFoundError, TypeError, ValueError, OSError, json.JSONDecodeError):
-        pass
-    return values
+def _parameterMetadata(target):
+    rows = pocketParameters.profiles(target)
+    if not rows:
+        raise ValueError('Pocket parameter model is unavailable')
+    return rows[0]['metadata']  # Same primary model used by the cloning target.
 
-def _savePocketParameters(values):
-    os.makedirs(_POCKET_PARAMETER_DIR, exist_ok=True)
-    fd, tempPath = tempfile.mkstemp(prefix="pocketParameters-", suffix=".tmp", dir=_POCKET_PARAMETER_DIR)
-    try:
-        with os.fdopen(fd, "w", encoding="utf-8") as stream:
-            json.dump(values, stream, indent=2, sort_keys=True)
-            stream.write("\n")
-        os.replace(tempPath, _POCKET_PARAMETER_FILE)
-    except Exception:
-        try:
-            os.remove(tempPath)
-        except OSError:
-            pass
-        raise
+def _loadPocketParameters(bundle=None, metadata=None):
+    return pocketParameters.load(_POCKET_PARAMETER_FILE, metadata or dict(engine='pocket_native', pocket_bundle=bundle))
+
+def _savePocketParameters(changes):
+    pocketParameters.save_many(_POCKET_PARAMETER_FILE, changes)
 
 
 def _speakerNameFromFilename(filename):
@@ -314,16 +296,29 @@ class _NumericEdit(wx.TextCtrl):
 class PocketParametersDialog(wx.Dialog):
     def __init__(self, parent):
         super().__init__(parent, title=_("Pocket parameters"))
-        bundle = getattr(parent, 'pocket_bundle', None)
-        self._defaults = dict(_POCKET_PARAMETER_DEFAULTS)
-        self._defaults.update(languages.DATA.get('model_defaults',{}).get(bundle,{}))
-        if str(bundle or '').startswith('africa-tts-'):
-            from sonata_africa import defaults
-            self._defaults.update({key:value for key,value in defaults(bundle).items() if key in _POCKET_PARAMETER_DEFAULTS})
-        values = _loadPocketParameters(bundle)
+        self._models = pocketParameters.profiles(parent.target)
+        if not self._models:
+            raise ValueError('No installed Pocket parameter model')
+        self._drafts = {};selected = 0
+        try:
+            import synthDriverHandler
+            active = pocketParameters.context(synthDriverHandler.getSynth().tts.speech_options.voice.metadata)['key']
+            selected = next((i for i,r in enumerate(self._models) if r['context']['key']==active), 0)
+        except (AttributeError, ValueError):pass
+        self._selected = selected
+        row = self._models[selected]
+        self._defaults = pocketParameters.defaults(row['context']['identity']['bundle'],row['metadata'])
+        values = _loadPocketParameters(metadata=row['metadata'])
         main = wx.BoxSizer(wx.VERTICAL)
         grid = wx.FlexGridSizer(cols=2, hgap=10, vgap=8)
         grid.AddGrowableCol(1, 1)
+
+        grid.Add(wx.StaticText(self, label=_('&Variant:')), 0, wx.ALIGN_CENTER_VERTICAL)
+        self.modelChoice = wx.Choice(self, choices=[r['label'] for r in self._models])
+        self.modelChoice.SetName(_('Variant'))
+        self.modelChoice.SetSelection(selected)
+        self.modelChoice.Bind(wx.EVT_CHOICE, self.onModelChanged)
+        grid.Add(self.modelChoice, 1, wx.EXPAND)
 
         temperatureLabel = wx.StaticText(self, label=_("&Temperature:"))
         self.temperature = _NumericEdit(self, values["temperature"], 0.0, 2.0, increment=0.1, digits=1)
@@ -335,7 +330,7 @@ class PocketParametersDialog(wx.Dialog):
         eosLabel = wx.StaticText(self, label=_("&End-of-speech threshold:"))
         self.eosThreshold = _NumericEdit(self, values["eos_threshold"], -10.0, 0.0, increment=0.1, digits=1)
         self.eosThreshold.SetName(_("End-of-speech threshold"))
-        self.eosThreshold.SetToolTip(_("Controls when Pocket detects the end of speech. Default: -2.0."))
+        self.eosThreshold.SetToolTip(_("Controls when Pocket detects the end of speech. Default: {value}.").format(value=self._defaults['eos_threshold']))
         grid.Add(eosLabel, 0, wx.ALIGN_CENTER_VERTICAL)
         grid.Add(self.eosThreshold, 1, wx.EXPAND)
 
@@ -345,8 +340,23 @@ class PocketParametersDialog(wx.Dialog):
         main.Add(self.reset, 0, wx.LEFT | wx.RIGHT | wx.BOTTOM, 12)
         main.Add(self.CreateButtonSizer(wx.OK | wx.CANCEL), 0, wx.EXPAND | wx.ALL, 8)
         self.SetSizerAndFit(main)
-        self.temperature.SetFocus()
+        self.modelChoice.SetFocus()
         self.CentreOnParent()
+
+    def _rememberDraft(self):
+        key = self._models[self._selected]['context']['key']
+        self._drafts[key] = self.getValues()
+
+    def onModelChanged(self, evt):
+        self._rememberDraft()
+        self._selected = self.modelChoice.GetSelection()
+        row = self._models[self._selected];key = row['context']['key']
+        self._defaults = pocketParameters.defaults(row['context']['identity']['bundle'],row['metadata'])
+        values = self._drafts.get(key) or _loadPocketParameters(metadata=row['metadata'])
+        self.temperature.SetValue(values['temperature'])
+        self.eosThreshold.SetValue(values['eos_threshold'])
+        self.temperature.SetToolTip(_("Lower values are more deterministic. Default: {value}.").format(value=self._defaults['temperature']))
+        self.eosThreshold.SetToolTip(_("Controls when Pocket detects the end of speech. Default: {value}.").format(value=self._defaults['eos_threshold']))
 
     def onRestoreDefaults(self, evt):
         self.temperature.SetValue(self._defaults["temperature"])
@@ -357,6 +367,11 @@ class PocketParametersDialog(wx.Dialog):
             "temperature": round(float(self.temperature.GetValue()), 1),
             "eos_threshold": round(float(self.eosThreshold.GetValue()), 1),
         }
+
+    def getChanges(self):
+        self._rememberDraft()
+        return [(row['metadata'], self._drafts[row['context']['key']]) for row in self._models
+                if row['context']['key'] in self._drafts]
 
 
 class PocketVoiceAudition:
@@ -1032,7 +1047,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
             if dialog.ShowModal() != wx.ID_OK:
                 return
             try:
-                _savePocketParameters(dialog.getValues())
+                _savePocketParameters(dialog.getChanges())
             except Exception:
                 log.exception("Pocket TTS: could not save generation parameters")
                 gui.messageBox(_("The Pocket parameters could not be saved."), _("Error"))
@@ -1280,8 +1295,10 @@ class PocketVoiceManagerPanel(SettingsPanel):
                         raise ValueError("The saved source recording contains no audio frames.")
                 os.replace(source_temp_path, source_path)
                 source_temp_path = None
-            languages.write_metadata(temp_path, self.pocket_bundle, {'target_language': self.target['language']})
-            _commitPocketVoice(temp_path, dest_path, tts, replacement)
+            languages.write_metadata(temp_path, self.pocket_bundle, {'target_language': self.target['language']},
+                reference_windows=getattr(audition,'reference_windows',None),
+                reference_tuning=getattr(audition,'reference_tuning',None),native_variants=getattr(audition,'native_variants',None))
+            _commitPocketVoice(temp_path, dest_path, tts, replacement,retain_backup=True)
             wx.CallAfter(self._voiceCreationFinished, True, voice_name, None)
         except Exception as e:
             log.exception(f"Pocket TTS: Voice creation failed: {e}")
@@ -1351,12 +1368,13 @@ class PocketVoiceManagerPanel(SettingsPanel):
             gui.messageBox(_("No supported WAV, FLAC, or OGG recordings were found in that directory."), _("No recordings found"))
             return
         replacementCount = sum(os.path.exists(destination) for source, name, destination in recordings)
+        replacements={destination:languages.voice_bank_state(destination) for source,name,destination in recordings}
         message = _(
-            "Create {count} Pocket voices from this directory? AI restoration is not used for directory cloning."
+            "Create {count} Pocket voices from this directory? AI restoration is not applied during directory import. To restore a recording, add it individually and select Clean and restore recording with AI."
         ).format(count=len(recordings))
         if replacementCount:
             message += "\n\n" + _(
-                "{count} matching installed voices will be replaced only after each new voice has been created and validated."
+            "{count} matching installed voices will be replaced only after each new voice has been created and validated. Previous banks and metadata will be kept in the hidden .sonata-pocket-bank-backups folder."
             ).format(count=replacementCount)
         if duplicates:
             message += "\n\n" + _("{count} duplicate or invalid names will be skipped.").format(count=len(duplicates))
@@ -1375,12 +1393,12 @@ class PocketVoiceManagerPanel(SettingsPanel):
         )
         threading.Thread(
             target=self._createDirectoryWorker,
-            args=(recordings, duplicates, self._batchCancel),
+            args=(recordings, duplicates, self._batchCancel, replacements),
             daemon=True,
             name="PocketTTSDirectoryVoiceCreator",
         ).start()
 
-    def _createDirectoryWorker(self, recordings, duplicates, cancel):
+    def _createDirectoryWorker(self, recordings, duplicates, cancel, replacements=None):
         completed = []
         failed = []
         try:
@@ -1389,7 +1407,7 @@ class PocketVoiceManagerPanel(SettingsPanel):
                 language=self.pocket_bundle,
                 tokenizer_path=self.tokenizer_path,
                 precision="int8",
-                lsd_steps=1,
+                lsd_steps=4,
             )
             for index, (audio_src, voice_name, dest_path) in enumerate(recordings, 1):
                 if cancel.is_set():
@@ -1406,13 +1424,18 @@ class PocketVoiceManagerPanel(SettingsPanel):
                 if cancel.is_set():
                     break
                 temp_path = dest_path + ".tmp.npy"
+                session = None
                 try:
-                    previousCache = (
-                        tts.cache_path_for_voice(dest_path)
-                        if os.path.isfile(dest_path)
-                        else None
-                    )
-                    embedding = tts.encode_voice(audio_src)
+                    replacement=(replacements[dest_path] if replacements is not None
+                        else languages.voice_bank_state(dest_path))
+                    if self.pocket_bundle=='english_2026-04'or languages.clone_reference_support().supported(self.pocket_bundle)or self.target.get('native_english'):
+                        session=_newAuditionSession(self.target,
+                            dict(name=voice_name,kind='recording',reference_language=self.target['language']),
+                            audio_src,cancel_check=cancel.is_set)
+                        session.engine=tts
+                        embedding=session.encode()
+                    else:
+                        embedding=tts.encode_voice(audio_src) # Preserve existing non-English input.
                     if not isinstance(embedding, np.ndarray):
                         raise ValueError("The voice encoder did not return a NumPy array.")
                     if embedding.ndim != 3 or embedding.shape[0] != 1 or embedding.shape[1] < 1 or embedding.shape[-1] != tts.conditioning_dim or not np.isfinite(embedding).all():
@@ -1421,23 +1444,31 @@ class PocketVoiceManagerPanel(SettingsPanel):
                     loaded = np.load(temp_path, allow_pickle=False)
                     if loaded.shape != embedding.shape or loaded.dtype != embedding.dtype:
                         raise ValueError("The saved voice embedding failed validation.")
-                    os.replace(temp_path, dest_path)
-                    languages.write_metadata(dest_path, self.pocket_bundle, {'target_language': self.target['language']})
-                    removePocketSizeCompanions(dest_path)
-                    if previousCache:
-                        try:
-                            previousCache.unlink()
-                        except FileNotFoundError:
-                            pass
+                    languages.write_metadata(temp_path, self.pocket_bundle, {'target_language': self.target['language']},
+                        reference_windows=getattr(session,'reference_windows',None),
+                        reference_tuning=getattr(session,'reference_tuning',None),native_variants=getattr(session,'native_variants',None))
+                    _commitPocketVoice(temp_path,dest_path,tts,replacement,cancel.is_set,retain_backup=True)
                     completed.append(voice_name)
+                except InterruptedError:
+                    cancel.set()
+                    try:
+                        if os.path.exists(temp_path):os.remove(temp_path)
+                    except OSError:pass
+                    break
                 except Exception as error:
-                    log.exception("Pocket TTS: directory cloning failed for %r", audio_src)
+                    log.exception("Pocket TTS: directory cloning failed for %r" % voice_name)
                     failed.append((voice_name, str(error)))
                     try:
                         if os.path.exists(temp_path):
                             os.remove(temp_path)
                     except OSError:
                         pass
+                finally:
+                    try:languages.metadata_path(temp_path).unlink(missing_ok=True)
+                    except OSError:pass
+                    if session is not None:
+                        session.engine=None  # This worker owns the shared encoder.
+                        session.close()
         except Exception as error:
             log.exception("Pocket TTS: directory cloning engine failed")
             failed.append((_("Directory cloning"), str(error)))
@@ -1730,7 +1761,7 @@ class ManagePocketVoicesDialog(wx.Dialog):
                 language=self.panel.pocket_bundle,
                 tokenizer_path=self.panel.tokenizer_path,
                 precision="int8",
-                **_loadPocketParameters(self.panel.pocket_bundle),
+                **_loadPocketParameters(self.panel.pocket_bundle, _parameterMetadata(self.panel.target)),
             )
             if not self._closing:
                 self._previewEngine = engine
@@ -2612,12 +2643,14 @@ class GetPocketVoicesDialog(wx.Dialog):
                 if not _loadPocketEngine():
                     raise RuntimeError("The Pocket cloning engine could not be loaded.")
                 voiceName = sources.safe_name(item)
+                if install and kind=='recording'and audition is None:
+                    audition=_newAuditionSession(self.target,item,cancel_check=cancelled)
                 suffix = '.safetensors' if kind == 'state' else (os.path.splitext(item['file'])[1] if kind == 'bundled' else '.npy')
                 destPath = os.path.join(self._voicesDir if install else tempDir, voiceName + suffix)
                 if replacement is None and any(os.path.exists(os.path.splitext(destPath)[0] + ext) for ext in ('.npy', '.safetensors')):
                     raise FileExistsError("A voice with this name is already installed.")
                 if (kind == 'recording' or not install) and audition is None:
-                    engine = PocketTTSCpp(models_dir=self.target['models_dir'], tokenizer_path=self.target['tokenizer'], language=self.target['bundle'], precision="int8", **_loadPocketParameters(self.target['bundle']))
+                    engine = PocketTTSCpp(models_dir=self.target['models_dir'], tokenizer_path=self.target['tokenizer'], language=self.target['bundle'], precision="int8", **_loadPocketParameters(self.target['bundle'], _parameterMetadata(self.target)))
                 if cancelled():
                     raise InterruptedError('Pocket voice operation cancelled')
                 prepared=None

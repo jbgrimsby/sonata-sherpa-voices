@@ -2,7 +2,9 @@
 
 The caller owns effective profile options and invokes preparation before NVDA's
 dictionaries/symbol processing. V1 admits only complete unsigned ASCII integer
-fields, not clocks, dates, currency, identifiers or arbitrary prose. First does
+fields, qualified native whole-count fields and explicitly negotiated Times
+field domains, not dates,
+currency, identifiers or arbitrary prose. No automatic Times option. First does
 not activate this contract yet. Already prepared words remain usable if the
 queued consumer changes; the dispatch bridge removes private commands then.
 """
@@ -17,6 +19,7 @@ import synthDriverHandler
 from speech.commands import SynthParamCommand
 
 from . import _spokenWords
+from ._spokenWords import advanced_time_fields, native_quantity_fields
 from .language_switching import select_voice_for_language
 
 
@@ -40,7 +43,11 @@ def _explicit_script(language):
 def _output_matches_script(text, script):
     if script is None:
         return True  # Keep ordinary unscripted/default-language behavior.
-    prefix = {"Latn": "LATIN ", "Cyrl": "CYRILLIC "}.get(script)
+    prefix = {"Latn": "LATIN ", "Cyrl": "CYRILLIC ", "Deva":"DEVANAGARI ", "Guru":"GURMUKHI ",
+              "Beng":"BENGALI ","Gujr":"GUJARATI ","Knda":"KANNADA ",
+              "Mlym":"MALAYALAM ","Orya":"ORIYA ","Telu":"TELUGU ",
+              "Taml":"TAMIL ","Arab":"ARABIC ","Thai":"THAI ",
+              "Mtei":"MEETEI MAYEK "}.get(script)
     if prefix is None:
         return False  # Unqualified explicit script keeps the old caller path.
     letters = [ch for ch in text if unicodedata.category(ch).startswith("L")]
@@ -131,7 +138,7 @@ def _ensure_bridge():
 
 class TextProcessingApiV1:
     protocol_version = PROTOCOL_VERSION
-    input_scope = "unsigned_ascii_integer_fields_max_9_digits"
+    input_scope = "unsigned_ascii_integer_fields_max_9_digits_or_qualified_sa_deva_points_or_pa_guru_native_max9digits_or_explicit_native_fields_max9digits_or_explicit_bounded_times_fields"
 
     def __init__(self, driver):
         self._driver = weakref.ref(driver)
@@ -140,9 +147,14 @@ class TextProcessingApiV1:
         self._closed = False
         _ensure_bridge()
 
-    def _voice(self, language):
+    def _voice(self, language, *, time_field=False):
         driver = self._driver()
         if self._closed or driver is None:
+            return None
+        # The optional API must respect requested bounded locale admission, not
+        # silently re-enable a declined script/territory via a primary voice.
+        if (_spokenWords.locale_code(language) in ('ha','pa','sa')
+                and not _spokenWords.capability(language)['numbers']):
             return None
         base = driver.tts.speech_options.voice
         voice = select_voice_for_language(driver.voices, base, language)
@@ -150,12 +162,25 @@ class TextProcessingApiV1:
         # locale. Multilingual metadata alone must not claim a different parser.
         if voice is None or _spokenWords.locale_code(voice.language) != _spokenWords.locale_code(language):
             return None
+        # The exact Punjabi, Odia and Afrikaans fields need a bare or explicitly
+        # qualified script primary on both sides. A root-only match does not
+        # make a regional or different-script voice eligible for these fields.
+        if time_field:
+            profile = advanced_time_fields.profile(language)
+            if profile in ('pa', 'or', 'af') and advanced_time_fields.profile(voice.language) != profile:
+                return None
         requested_script = _explicit_script(language)
         if requested_script is not None:
             # Explicit request, voice metadata and actual formatter output are
             # independent. Never infer transliteration or one from another.
             voice_script = _explicit_script(voice.language)
-            if (requested_script not in ("Latn", "Cyrl")
+            allowed=(advanced_time_fields.written_script(language),) if time_field else ("Latn", "Cyrl")
+            if not time_field and _spokenWords.locale_code(language)=='sa':allowed=('Deva',)
+            if not time_field and _spokenWords.locale_code(language)=='pa':allowed=('Guru',)
+            if not time_field:
+                native=native_quantity_fields.profile(language)
+                if native is not None:allowed=(*allowed,native[0])
+            if (requested_script not in allowed
                     or voice_script is not None and voice_script != requested_script):
                 return None
         return voice
@@ -163,11 +188,14 @@ class TextProcessingApiV1:
     def supported_categories(self, language: str) -> tuple[str, ...]:
         """Potential categories, not a range promise; prepare_text may refuse."""
         voice = self._voice(language)
-        if voice is None:
-            return ()
-        flags = _spokenWords.capability(voice.language)
+        flags = _spokenWords.capability(voice.language) if voice is not None else {}
         # Partial digit tables do not license complete-field delegation.
-        return tuple(key for key in ("numbers", "digits") if flags[key])
+        categories=tuple(key for key in ("numbers", "digits") if flags.get(key))
+        time_profile=advanced_time_fields.profile(language)
+        time_script=advanced_time_fields.written_script(language)
+        selected_time=self._voice(language,time_field=True) if time_profile else None
+        time_voice=(selected_time is not None and _explicit_script(selected_time.language)in(None,time_script))
+        return categories+(('times',)if time_profile and time_voice else())
 
     def prepare_text(self, text: str, *, language: str, character_mode: bool,
                      options: tuple[tuple[str, bool | str], ...], decimal: str,
@@ -186,29 +214,43 @@ class TextProcessingApiV1:
             key, value = pair
             # False extra categories are safe; active unknown categories retain
             # their existing parser, rather than silently losing precedence.
-            if key not in ("numbers", "digits") and key not in _STYLE_KEYS and value is not False:
+            if key not in ("numbers", "digits", "times") and key not in _STYLE_KEYS and value is not False:
                 return None
-            if key in ("numbers", "digits") and type(value) is not bool:
+            if key in ("numbers", "digits", "times") and type(value) is not bool:
                 return None
             flags[key] = value
             frozen.append((key, value))
-        category = "numbers" if flags.get("numbers") else "digits" if flags.get("digits") else None
-        if category is None or not (_SCALAR if category == "numbers" else _DIGITS).fullmatch(text):
+        category = "times" if flags.get("times") else "numbers" if flags.get("numbers") else "digits" if flags.get("digits") else None
+        native_sa=False
+        if category=='numbers' and _spokenWords.locale_code(language)=='sa':
+            from ._spokenWords.sanskrit_abstract import native_field,supports
+            native_sa=supports(language) and native_field(text)
+        elif category=='numbers' and _spokenWords.locale_code(language)=='pa':
+            native_sa=(_spokenWords._cldr_profile_allowed(language)
+                       and len(text)<=9 and _spokenWords._punjabi_native_field(text)is not None)
+        elif category=='numbers':
+            native_sa=native_quantity_fields.ascii_quantity(text,language)is not None
+        if category is None or (category!='times' and not native_sa and not (_SCALAR if category == "numbers" else _DIGITS).fullmatch(text)):
             return None
-        voice = self._voice(language)
+        voice = self._voice(language,time_field=category=='times')
         if voice is None or category not in self.supported_categories(language):
             return None
         try:
             # Use the established public path, not a lower-level cardinal
             # provider with different English wording/precedence conventions.
-            words = _spokenWords.convert(text, voice.language,
-                                         {"numbers": category == "numbers", "digits": flags.get("digits", False)})
+            if category=='times':
+                # Decline an unowned whole field atomically; do not let Numbers
+                # or Digits turn an untyped clock/identifier into a time.
+                words=advanced_time_fields.prepare(text,language,_spokenWords.cardinal)
+            else:
+                words = _spokenWords.convert(text, voice.language,
+                                             {"numbers": category == "numbers", "digits": flags.get("digits", False)})
         except Exception:
             # An optional protocol must leave the established caller path
             # available even when a provider fails unexpectedly. Never log text.
             return None
         if (type(words) is not str or not words.strip() or any(ch.isdecimal() for ch in words)
-                or not _output_matches_script(words, _explicit_script(language))):
+                or (category!='times' and not _output_matches_script(words, _explicit_script(language)))):
             return None
         return PreparedTextV1(PROTOCOL_VERSION, self._token, uuid4().hex, profile,
                               str(language), str(voice.key), tuple(frozen), decimal,

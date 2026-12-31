@@ -70,7 +70,7 @@ class PocketTTSOnnx:
         precision: Model precision - "int8" (CPU optimized, fastest) or "fp32" (full precision)
         device: "auto", "cpu", or "cuda"
         temperature: Sampling temperature (0.0 = deterministic, 0.7 = default, 1.0 = more diverse)
-        lsd_steps: Number of flow matching steps (default 10, lower = faster but lower quality)
+        lsd_steps: Number of flow matching steps (Sonata internal default 4)
     """
 
     SAMPLE_RATE = 24000
@@ -86,7 +86,7 @@ class PocketTTSOnnx:
         precision: str = "int8",
         device: str = "auto",
         temperature: float = 0.7,
-        lsd_steps: int = 10,
+        lsd_steps: int = 4,
         eos_threshold: float = -2.0,
     ):
         self.models_dir = Path(models_dir)

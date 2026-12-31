@@ -1,0 +1,28 @@
+{
+  "schema": 1,
+  "qualified": "2026-11-28",
+  "license": "Unicode-3.0; retained rule files carry their original Unicode notices and bundled component licences",
+  "licenseFile": "../unicode_rbnf/cldr-2026-provenance/UNICODE-LICENSE",
+  "upstreamCommit": "951424004be6546803d531ee4a81d879d2aaaf5d",
+  "scope": "Enable already bundled Afrikaans and Ewe CLDR cardinal/digit/decimal rules only, magnitude below 10^18. All 128 spellout rules in16rulesets compare lexically/structurally equal to the pinned current CLDR after arrow/XML/CDATA representation normalization. No engine/data replacement, ordinal/date/clock grammar, dialect alias or dependency added.",
+  "af": {
+    "source": "https://raw.githubusercontent.com/unicode-org/cldr/951424004be6546803d531ee4a81d879d2aaaf5d/common/rbnf/af.xml",
+    "sourceBytes": 2297,
+    "sourceSHA256": "a1c12215089aebda07f72814012ad112f643dc9bb29406525a0ec6bf625b533a",
+    "retainedRuleSHA256": "47a7791f9fb9e67064bd43726f31442625e7fa4661321e554c10e6179ec81b28",
+    "spelloutRules": 67,
+    "rulesets": 6,
+    "controls": ["nul", "een-en-twintig", "honderd vyf", "tweeduisend", "min een-en-twintig", "een komma nul vyf"]
+  },
+  "ee": {
+    "source": "https://raw.githubusercontent.com/unicode-org/cldr/951424004be6546803d531ee4a81d879d2aaaf5d/common/rbnf/ee.xml",
+    "sourceBytes": 2833,
+    "sourceSHA256": "3b615751ff21329cad043ab52393f95c444197a7493f03ef94b984e8802e1527",
+    "retainedRuleSHA256": "614cd7a068d0012ef09337188a754b4f124e33733e7d060f2825f9aafdb39b51",
+    "spelloutRules": 61,
+    "rulesets": 10,
+    "sourceAcknowledgment": "CLDR thanks Gilbert Adjoyi for Ewe number-spellout instructions and cites University of Cologne Basic Ewe.",
+    "controls": ["ɖekeo", "ɖeka", "blaeve vɔ ɖekɛ", "alafa ɖeka kple atɔ̃", "blaeve vɔ ɖekɛ xlẽyimegbee"]
+  },
+  "limits": "Written negative zero keeps the existing exact raw/digit fallback. No unsupported-locale borrowing. Fixed Africa starter-number audio retains its earlier ownership; enabling textual words is not evidence of reliable isolated Pocket acoustic output. No live/native/acoustic acceptance claimed."
+}

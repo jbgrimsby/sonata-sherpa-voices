@@ -25,6 +25,8 @@ elif Path(network.__file__).resolve() != _https_path.resolve():
     raise ImportError("A different Sonata download module is loaded; restart required")
 
 from espeak_runtime import EspeakClient
+from glowtts_graphemes import is_turkish_common_voice, turkish_graphemes
+from text_boundaries import TextBoundaryError
 
 import numpy as np
 import onnxruntime as ort
@@ -43,11 +45,9 @@ class GlowTTSEngine:
         config_path = Path(config_path)
         self.root = config_path.parent
         self.config = json.loads(config_path.read_text(encoding="utf-8"))
-        model_config = json.loads(
-            (self.root / self.config.get("model_config", "config.json")).read_text(
-                encoding="utf-8"
-            )
-        )
+        raw_config = (self.root / self.config.get("model_config", "config.json")).read_bytes()
+        model_config = json.loads(raw_config.decode("utf-8"))
+        self.turkish_graphemes = is_turkish_common_voice(self.config.get("catalog_id"), raw_config)
         self.symbols = {
             str(symbol): int(token_id)
             for symbol, token_id in model_config["phoneme_id_map"].items()
@@ -218,8 +218,11 @@ class GlowTTSEngine:
         return np.asarray([ids], dtype=np.int64)
 
     def _grapheme_ids(self, text):
+        text = str(text)
+        if self.turkish_graphemes:
+            text = turkish_graphemes(text)
         tokens = []
-        for character in str(text):
+        for character in text:
             if character in self.symbols:
                 tokens.append(character)
                 continue
@@ -266,7 +269,16 @@ class GlowTTSEngine:
                           self.language, fallback=True) as client:
             return " ".join(client.phonemes(text, _PHONEMES_IPA)).strip()
 
-    def _tokenize(self, phonemes):
+    def _tokenize(self, phonemes, *, belarusian_common_voice=False):
+        if belarusian_common_voice:
+            # eSpeak uses retroflex stop letters for these affricates and a
+            # labial-velar letter for ў. This model spells the same sounds
+            # with a dental stop plus a tie bar, and a non-syllabic u.
+            for source, target in (("ʈ͡ʂ", "t͡ʂ"), ("ɖ͡ʐ", "d͡ʐ"), ("w", "u̯")):
+                if (source not in self.symbols
+                        and not all(symbol in self.symbols for symbol in source)
+                        and all(symbol in self.symbols for symbol in target)):
+                    phonemes = phonemes.replace(source, target)
         # Larynx/Gruut maps contain multi-character affricates and diphthongs.
         # Match the longest declared token, while mapping whitespace to the
         # model's word separator.
@@ -304,7 +316,8 @@ class GlowTTSEngine:
                 if phonemes[position] in ",.;:!?()[]{}-–—'\"":
                     position += 1
                     continue
-                raise RuntimeError(
+                error_type = TextBoundaryError if belarusian_common_voice else RuntimeError
+                raise error_type(
                     "GlowTTS received an unsupported phoneme: "
                     + repr(phonemes[position])
                 )
@@ -324,6 +337,11 @@ class GlowTTSEngine:
             tokens.insert(0, self.blank)
         if use_blank and self.blank_at_end:
             tokens.append(self.blank)
+        if self.use_eos_bos:
+            if self.bos:
+                tokens.insert(0, self.bos)
+            if self.eos:
+                tokens.append(self.eos)
         return tokens
 
     @staticmethod
@@ -358,7 +376,12 @@ class GlowTTSEngine:
         elif self.use_gruut:
             ids = self._gruut_ids(text)
         else:
-            tokens = self._tokenize(self._phonemize(text))
+            tokens = self._tokenize(
+                self._phonemize(text),
+                belarusian_common_voice=(
+                    self.config.get("catalog_id") == "glowtts-coqui-be-common-voice-glow-tts"
+                ),
+            )
             ids = np.asarray(
                 [[self.symbols[token] for token in tokens]], dtype=np.int64
             )

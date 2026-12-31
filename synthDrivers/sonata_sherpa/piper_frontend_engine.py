@@ -165,7 +165,8 @@ class PiperFrontendEngine:
             # This model's alphabet is lowercase Cyrillic plus NFD marks.
             # Python lower() handles Cyrillic; byte-wise C tolower does not.
             return [list(unicodedata.normalize("NFD", chunk.lower()))]
-        return (self.phonemizer.phonemize(self.espeak_voice, chunk, self.vowel_clusters)
+        return (self.phonemizer.phonemize(self.espeak_voice, chunk, self.vowel_clusters,
+                    separate_ellipsis_clauses=True)
                 if self.kind == "espeak" else self.phonemizer.phonemize(chunk))
 
     def close(self):

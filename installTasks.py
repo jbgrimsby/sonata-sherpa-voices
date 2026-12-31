@@ -73,3 +73,13 @@ def onInstall():
             log.info('Repaired %s supplied African starter banks locally; models and user banks preserved',changed)
     except Exception:
         log.exception('Could not finish supplied African starter repair; original files retained')
+    try:
+        path=Path(__file__).resolve().parent/'libs/sonata_pocket_factory_repair.py'
+        spec=importlib.util.spec_from_file_location('sonataFactoryRepairInstall',path)
+        module=importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+        changed=module.migrate_installed(Path(__file__).resolve().parent,external,logger=log)
+        if changed:
+            log.info('Repaired %s exact known Pocket factory banks;original recovery pair retained',changed)
+    except Exception:
+        log.exception('Could not finish known Pocket factory repair;original banks retained')

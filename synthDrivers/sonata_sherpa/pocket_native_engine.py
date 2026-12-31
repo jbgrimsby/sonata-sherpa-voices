@@ -47,7 +47,7 @@ class PocketTTSOnnx:
         precision: str = "int8",
         device: str = "auto",
         temperature: float = 0.1,
-        lsd_steps: int = 1,
+        lsd_steps: int = 4,
         eos_threshold: float = -2.0,
     ):
         if precision not in self.VALID_PRECISIONS:

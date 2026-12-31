@@ -1,6 +1,190 @@
 {
   "schema": 1,
   "models": {
+    "erdapfel-apptor": {
+      "name": "Erdapfel Austrian German",
+      "engine": "Erdapfel",
+      "pipeline": "erdapfel_apptor_onnx",
+      "revision": "erdapfel-61e7738f-apptor3571b07-v1",
+      "upstream_revision": "61e7738f34df8b059fdc861a797b31710b841a26",
+      "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/tree/61e7738f34df8b059fdc861a797b31710b841a26",
+      "languages": {
+        "de": {
+          "name": "German",
+          "tag": "de_AT",
+          "tags": [
+            "de_AT",
+            "de_DE"
+          ],
+          "speakers": {
+            "0": "f01",
+            "1": "f02",
+            "2": "f03",
+            "3": "f04",
+            "4": "f05",
+            "5": "f06",
+            "6": "f07",
+            "7": "f11",
+            "8": "f12",
+            "9": "f13",
+            "10": "f14",
+            "11": "f15",
+            "12": "f16",
+            "13": "f18",
+            "14": "f19",
+            "15": "f20",
+            "16": "f21",
+            "17": "f24",
+            "18": "f25",
+            "19": "f26",
+            "20": "f27",
+            "21": "f28",
+            "22": "f29",
+            "23": "f30",
+            "24": "f31",
+            "25": "f32",
+            "26": "m02",
+            "27": "m03",
+            "28": "m04",
+            "29": "m06",
+            "30": "m07",
+            "31": "m08",
+            "32": "m09",
+            "33": "m10",
+            "34": "m11",
+            "35": "m12",
+            "36": "m13",
+            "37": "m14",
+            "38": "m15",
+            "39": "m16",
+            "40": "m17",
+            "41": "m20",
+            "42": "m21",
+            "43": "m22",
+            "44": "m24",
+            "45": "m25",
+            "46": "m26",
+            "47": "m27",
+            "48": "m29",
+            "49": "m30",
+            "50": "m32",
+            "51": "s01",
+            "52": "s02",
+            "53": "s03",
+            "54": "s04",
+            "55": "s05",
+            "56": "s06",
+            "57": "s07",
+            "58": "s08",
+            "59": "s09",
+            "60": "s10",
+            "61": "s11",
+            "62": "s12",
+            "63": "s13",
+            "64": "s14",
+            "65": "s15",
+            "66": "s16",
+            "67": "s17",
+            "68": "s18",
+            "69": "s19",
+            "70": "s20",
+            "71": "s21",
+            "72": "s22",
+            "73": "s23"
+          }
+        }
+      },
+      "source": "Erdapfel by apptor, based on Kartoffel-TinyVoca v0.3 by Sebastian Bodza and Tiny-Voca architecture by Nazeem. 74 inherited fixed voices;AT is accent style only. Sonata alternate frontend:Apptor3571b07 Apache learned German G2P,explicit symbol/stress mapping,exact Erdapfel Austrian rules,default accent1.0. No Dizione lexicon,learned fallback,data or number normalizer. Surviving unsupported input uses the existing request-local German fallback before PCM,not guessed IDs or silent content loss.",
+      "license": "Publisher-declared CC BY4.0 Erdapfel/Kartoffel v0.3 weights,74 inherited voices and integral vocoder;Apache2.0 Tiny-Voca architecture,Apptor G2P/frontend and Erdapfel code;Common Voice Austrian accent data CC0. Credit Sebastian Bodza,apptor and Nazeem. The separate CC BY-SA German lexicon is NOT used or downloaded. Exact publisher LICENSE and MODEL_CARD retained;not independent certification of upstream training rights,native quality or live acceptance.",
+      "files": {
+        "encoder.onnx": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/web/models/erdapfel-encoder.onnx",
+          "size": 7012185,
+          "sha256": "a96a5da7084abd0af87f453307894ead13a18e8ec5d2ef60ec34129592a3f562"
+        },
+        "decoder.onnx": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/web/models/erdapfel-decoder.onnx",
+          "size": 12155965,
+          "sha256": "703272bc9c19f4caca9e89a9b961b596ed09cb86d01d46e253760511ae0f982e"
+        },
+        "vocoder.onnx": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/web/models/kartoffel-vocoder.onnx",
+          "size": 8211558,
+          "sha256": "2cb6567dae0f2eb13d4cf19f4449ab362a9ff09cac25ca45fb543578e269376c"
+        },
+        "voices.bin": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/web/models/voices.bin",
+          "size": 115200,
+          "sha256": "7dbf114cca0fe9324625241187581eddc16e30dc3b42b00c33b6d02be0f9551d"
+        },
+        "model.json": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/web/models/erdapfel.json",
+          "size": 1805,
+          "sha256": "df90dc8efad9b6aac6b88ae11ceac3b7ff7bb68ed6ccffd665bd3aff10375b88"
+        },
+        "config.json": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/config.json",
+          "size": 2144,
+          "sha256": "af07b703fd6f768b2702ab8fe824d9a3a5d54542c76ce42ea79c2c498360c923"
+        },
+        "MODEL_CARD.md": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/README.md",
+          "size": 7109,
+          "sha256": "74c91fda696c0e4f37f7d10a798870775b0c6589f6986952918372dce0d163de"
+        },
+        "LICENSE": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/LICENSE",
+          "size": 892,
+          "sha256": "26a54d3c4392751a7bc506e194a2e6b5311f0b49d3e155cdcf6ed805b627d18e"
+        },
+        "reference/text.py": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/src/tiny_voca/text.py",
+          "size": 8709,
+          "sha256": "7ba7db354eedd136fa45165451fa4b4d562771b9150ef5d5eb6340fe588baa84"
+        },
+        "reference/austrian.py": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/austrian.py",
+          "size": 2228,
+          "sha256": "1a9200fb9af118f99ec9d2a2f0d28a87043a75aa372706ccf6da80d3eb6ba4ee"
+        },
+        "reference/erdapfel.js": {
+          "url": "https://huggingface.co/apptor/Erdapfel-TinyVoca/resolve/61e7738f34df8b059fdc861a797b31710b841a26/web/erdapfel.js",
+          "size": 8995,
+          "sha256": "38fac7ef501b03217f2392a16dc5f22fcadd92c12d15b6b8abd36fa509eee4dd"
+        },
+        "g2p.onnx": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/apptor-g2p-de.onnx",
+          "size": 12364141,
+          "sha256": "d981694e7a03030b2169be46b2094775dde4ec5a3e9406c92a3fc8f1ed8bbec3"
+        },
+        "g2p.json": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/apptor-g2p-de.json",
+          "size": 3007,
+          "sha256": "82759d03b9ff4ae01112a470bb4b34960b3471187a3dd6060292c4fc232fd6d5"
+        },
+        "frontend/text.py": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/tinyvoca/text.py",
+          "size": 12370,
+          "sha256": "78ba66575ea8f0e76bb6f1249125acd4d05e8583fa6d2c737b0a3ace02048a46"
+        },
+        "frontend/g2p_de.py": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/tinyvoca/g2p_de.py",
+          "size": 16903,
+          "sha256": "7188ece7d76e677d0997b2708438365c269c1e5b77059312dc14ddf6873670c5"
+        },
+        "NOTICE-Apptor.txt": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/LICENSE",
+          "size": 11358,
+          "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"
+        },
+        "APPTOR_CARD.md": {
+          "url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/README.md",
+          "size": 7693,
+          "sha256": "dc834f5746c1763e06a500f9ffec6adc4be69c557fa0f922f0bd2c2a6a82ab68"
+        }
+      },
+      "default_speaker": 33
+    },
     "klein-tts-x15-flash": {
       "name": "Klein Flash",
       "engine": "Klein",
@@ -81,6 +265,27 @@
           "size": 11357,
           "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
         }
+      }
+    },
+    "apptor-tiny-tts-at": {
+      "name": "Apptor Austrian German",
+      "engine": "Apptor",
+      "pipeline": "apptor_at_onnx",
+      "revision": "apptor-at-3571b07-sonata1",
+      "upstream_revision": "3571b07da6ca045b3ab79222fedadfc5c7c03845",
+      "url": "https://huggingface.co/apptor/apptor-tiny-tts-at/tree/3571b07da6ca045b3ab79222fedadfc5c7c03845",
+      "languages": {"de": {"name": "German", "tag": "de_AT", "tags": ["de_AT", "de_DE"], "speakers": {"0": "F2", "1": "M2"}}},
+      "source": "Apptor Austrian German v0.2; Tiny-Voca architecture by n4ze3m. Two fixed synthetic Qwen3-TTS teacher voices F2/M2. AT is a shared accent style, not a third speaker. Default Austrian style 1.0; exact native learned German G2P. This optional raw two-graph path does not include the separately gated Vocos sound filter and may be buzzy. Sonata owns numbers; existing prepared words are not rewritten by the publisher number/date/math normalizer.",
+      "license": "Publisher-declared Apache-2.0 acoustic/G2P weights and frontend code. Publisher credits Apache-2.0 Qwen3-TTS built-in synthetic teacher voices, Common Voice German CC0 Austrian accent recordings/texts, and Tiny-Voca architecture/frontend. eSpeak NG GPL-3.0 generated G2P training targets but is not the neural frontend runtime. Original LICENSE and MODEL_CARD.md are retained; no independent training-rights certification, native quality or live acceptance claim. No Vocos weights or num2words frontend dependency in this option.",
+      "files": {
+        "model.onnx": {"url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/apptor-tiny-tts-at.onnx", "size": 21382102, "sha256": "a478c9827965aceadd03d812a74ecdaed856296fc2a577e1e1625e339299d568"},
+        "model.json": {"url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/apptor-tiny-tts-at.json", "size": 987, "sha256": "d5f41153ab87dfc8ecf151294b168cda82e7179739cb7c95d2e5d4bf39c02f12"},
+        "g2p.onnx": {"url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/apptor-g2p-de.onnx", "size": 12364141, "sha256": "d981694e7a03030b2169be46b2094775dde4ec5a3e9406c92a3fc8f1ed8bbec3"},
+        "g2p.json": {"url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/apptor-g2p-de.json", "size": 3007, "sha256": "82759d03b9ff4ae01112a470bb4b34960b3471187a3dd6060292c4fc232fd6d5"},
+        "frontend/text.py": {"url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/tinyvoca/text.py", "size": 12370, "sha256": "78ba66575ea8f0e76bb6f1249125acd4d05e8583fa6d2c737b0a3ace02048a46"},
+        "frontend/g2p_de.py": {"url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/tinyvoca/g2p_de.py", "size": 16903, "sha256": "7188ece7d76e677d0997b2708438365c269c1e5b77059312dc14ddf6873670c5"},
+        "MODEL_CARD.md": {"url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/README.md", "size": 7693, "sha256": "dc834f5746c1763e06a500f9ffec6adc4be69c557fa0f922f0bd2c2a6a82ab68"},
+        "LICENSE": {"url": "https://huggingface.co/apptor/apptor-tiny-tts-at/resolve/3571b07da6ca045b3ab79222fedadfc5c7c03845/LICENSE", "size": 11358, "sha256": "cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30"}
       }
     },
     "apptor-tiny-tts-de": {

@@ -5,6 +5,8 @@ import os
 from pathlib import Path
 import queue
 import threading
+import shutil
+import tempfile
 
 import numpy as np
 
@@ -12,6 +14,7 @@ from native_cpu import select_runtime
 
 from phonon_profile import profile,verify
 from piper_hebrew_engine import text_chunks
+from phonon_banks import BankError,discover,read_bank,labels
 
 
 class Result(ctypes.Structure):
@@ -28,6 +31,8 @@ class PhononEngine:
     def __init__(self,config_path):
         self._handle=None;self._dll_dir=None;self._worker=None;self._stop=threading.Event()
         root=Path(config_path).resolve().parent
+        self._checkpoint_root=root;self._bank_root=None;self._banks={}
+        self._active_speaker=0;self._view=None
         config=json.loads(Path(config_path).read_text('utf-8'))
         expected=profile()
         for key in ('engine','pipeline','model','sample_rate','native_voice_ids','speakers','default_speaker','model_revision'):
@@ -61,6 +66,58 @@ class PhononEngine:
     def _error(self):
         message=self._dll.ptts_last_error(self._handle)
         return message.decode('utf-8',errors='replace') if message else 'Phonon native operation failed'
+
+    def configure_banks(self,root):
+        rows=discover(root)
+        self._bank_root=Path(root).absolute();self._banks=rows
+        return labels(rows)
+
+    def validate_speaker(self,speaker):
+        speaker=int(speaker)
+        if speaker!=0 and speaker not in getattr(self,'_banks',{}):
+            raise BankError('Selected Phonon speaker is unavailable;no substitute was used')
+        return speaker
+
+    def _select_speaker(self,speaker):
+        speaker=self.validate_speaker(speaker)
+        data=None
+        if speaker:
+            try:data=read_bank(self._bank_root,self._banks[speaker]['digest'])
+            except (OSError,ValueError) as error:
+                raise BankError('Selected Phonon bank failed verification;no substitute was used') from error
+        if speaker==getattr(self,'_active_speaker',0):return
+        if self._worker is not None and self._worker.is_alive():raise BankError('Phonon is still stopping')
+        view=None;root=self._checkpoint_root;voice=b'default'
+        try:
+            if speaker:
+                from phonon_profile import ASSETS
+                if shutil.disk_usage(tempfile.gettempdir()).free<sum(n for n,_ in ASSETS.values())+8*1024**2:
+                    raise BankError('Insufficient temporary space for selected Phonon bank')
+                view=tempfile.TemporaryDirectory(prefix='sonata-phonon-bank-')
+                root=Path(view.name)
+                for name in ASSETS:shutil.copyfile(self._checkpoint_root/name,root/name)
+                verify(root)
+                (root/'voices').mkdir()
+                native='bank-'+self._banks[speaker]['digest'];voice=native.encode('ascii')
+                (root/'voices'/(native+'.safetensors')).write_bytes(data)
+            # One native model instance only. Never fall back to default when
+            # construction or explicit selection fails after releasing this one.
+            if self._handle:self._dll.ptts_free(self._handle);self._handle=None
+            if self._view:self._view.cleanup();self._view=None
+            self._active_speaker=None
+            self._handle=self._dll.ptts_new(str(root).encode('utf8'),0,b'none')
+            if not self._handle:raise BankError('Selected Phonon model could not load')
+            if not self._dll.ptts_set_voice(self._handle,voice):
+                raise BankError('Requested Phonon bank could not be selected')
+            if not self._dll.ptts_set_language(self._handle,b'none'):
+                raise BankError('Phonon language policy could not be preserved')
+            self._view=view;view=None;self._active_speaker=speaker
+        except BaseException:
+            if self._active_speaker is None and self._handle:
+                self._dll.ptts_free(self._handle);self._handle=None
+            raise
+        finally:
+            if view:view.cleanup()
 
     def _stream_chunk(self,text,cancelled):
         if self._worker is not None and self._worker.is_alive():raise RuntimeError('Phonon is still stopping')
@@ -104,8 +161,10 @@ class PhononEngine:
 
     def stream(self,text,cancel_check=None,speaker=None):
         if '\0' in text:raise ValueError('NUL in Phonon text')
-        if speaker not in (None,0):raise ValueError('Unknown Phonon speaker')
         cancelled=cancel_check or (lambda:False)
+        if cancelled():return
+        selected=0 if speaker is None else int(speaker)
+        self._select_speaker(selected)
         # Admit the entire plan before emitting partial speech; use the same
         # bounded word/grapheme-aware planner as the other native subroutes.
         for chunk in text_chunks(text,cancel_check=cancelled):
@@ -120,5 +179,6 @@ class PhononEngine:
             self._worker=None
         if self._handle:
             self._dll.ptts_free(self._handle);self._handle=None
+        if getattr(self,'_view',None):self._view.cleanup();self._view=None
         if self._dll_dir:
             self._dll_dir.close();self._dll_dir=None

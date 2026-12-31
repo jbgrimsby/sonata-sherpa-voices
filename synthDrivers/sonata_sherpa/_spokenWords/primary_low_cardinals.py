@@ -114,6 +114,11 @@ def _mni_borrowed_places(n):
 
 
 def cardinal(n, language):
+    # Jim-approved zero: published phul and verified selected Meitei frontend
+    # spelling. Reuse the digit table's same numeral,not a separate quantity
+    # name or an extension of signs/fractions/identifier grammar.
+    if language=='mni' and type(n) is int and n==0:
+        return 'ꯐꯨꯜ'
     if language=='mni' and isinstance(n,int) and not isinstance(n,bool) and 100000<=n<1000000000:
         return _mni_borrowed_places(n)
     if language=='mni' and isinstance(n,int) and not isinstance(n,bool) and 1000<=n<100000:

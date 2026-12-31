@@ -24,6 +24,8 @@ def language(bundle):
 
 def defaults(bundle):
     code=language(bundle)
+    # Dec24 matched four-step short-word regressions:retain original solver
+    # until qualified,not a stored override or a claim that requested4 ran.
     return {} if code is None else dict(temperature=.3,lsd_steps=1,eos_threshold=-4.,africa_language=code)
 
 

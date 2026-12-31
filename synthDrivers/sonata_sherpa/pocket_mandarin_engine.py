@@ -136,14 +136,25 @@ class PocketMandarin:
     conditioning_dim = 1024
     # EOS threshold is baked into this graph's contract, not April's -2 rule.
     fixed_eos_threshold = 0.0
+    fixed_lsd_steps = 1
+
+    @property
+    def lsd_steps(self):
+        return self.fixed_lsd_steps
+
+    @lsd_steps.setter
+    def lsd_steps(self, value):
+        if int(value) < 1:
+            raise ValueError('Pocket sampler steps must be positive')
+        self.requested_lsd_steps = int(value)
 
     def __init__(self, models_dir, language=None, tokenizer_path=None,
-                 precision='int8', temperature=.3, lsd_steps=1, eos_threshold=0.):
+                 precision='int8', temperature=.3, lsd_steps=4, eos_threshold=0.):
         self.bundle_dir = Path(models_dir)
         metadata = json.loads((self.bundle_dir/'bundle.json').read_text('utf-8'))
         if metadata.get('architecture') != ARCHITECTURE:
             raise ValueError('Not the four-layer Mandarin graph contract')
-        self.temperature, self.lsd_steps, self.eos_threshold = temperature, 1, 0.
+        self.temperature, self.lsd_steps, self.eos_threshold = temperature, lsd_steps, 0.
         self._voice_cache = OrderedDict()
         self._voice_state_cache = OrderedDict()
         self._lock = threading.RLock()
@@ -345,6 +356,9 @@ class PocketMandarin:
                     if first is None: first = (time.perf_counter()-started)*1000
                     yield np.concatenate(pending)
             self.last_stream_metrics = dict(first_audio_ms=first,frames=frames,
+                lsd_steps=1,requested_lsd_steps=self.requested_lsd_steps,
+                temperature=temperature,eos_threshold=self.fixed_eos_threshold,
+                sampler_constraint='publisher fused one-step flow/AR graph',
                 generation_ms=(time.perf_counter()-started)*1000,decoded_audio_sec=frames*.08,
                 production_factor=frames*.08/max(.001,time.perf_counter()-started),
                 playback_speed=playback_speed,target_buffer_sec=target_buffer_sec or 0.)

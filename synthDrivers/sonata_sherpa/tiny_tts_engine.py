@@ -119,7 +119,9 @@ class TinyTTSEngine:
             for item in self._pronunciation(token):
                 match = _SYLLABLE_RE.fullmatch(item)
                 if match:
-                    phones.append(match.group(1).lower())
+                    # TinyTTS English uses V, a different trained symbol from v.
+                    phone = match.group(1)
+                    phones.append("V" if phone == "V" else phone.lower())
                     tones.append(int(match.group(2)) + 1 if match.group(2) else 0)
         phones.append("_")
         tones.append(0)

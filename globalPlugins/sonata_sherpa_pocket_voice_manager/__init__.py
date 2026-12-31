@@ -16,6 +16,7 @@ VOICE_ROOTS = (
     DATA_ROOT / "synthDrivers" / "sonata_sherpa" / "voices",
     Path(globalVars.appArgs.configPath) / "addons" / "sonataSherpaVoices" / "synthDrivers" / "sonata_sherpa" / "voices",
 )
+_registration_active = False
 
 
 def findInstalledPocketModel():
@@ -32,20 +33,30 @@ def findInstalledPocketModels():
     return languages.discover(VOICE_ROOTS)
 
 
-class GlobalPlugin(globalPluginHandler.GlobalPlugin):
-    def __init__(self):
-        super().__init__()
-        self._registered = False
-        if findInstalledPocketModel() is None:
-            return
+def refreshRegistration():
+    """A successful model change must not require a global-plugin restart."""
+    if not _registration_active:
+        return
+    categories = gui.settingsDialogs.NVDASettingsDialog.categoryClasses
+    if findInstalledPocketModel() is not None:
         PocketVoiceManagerPanel.findPocketModel = staticmethod(findInstalledPocketModel)
         PocketVoiceManagerPanel.findPocketModels = staticmethod(findInstalledPocketModels)
-        categories = gui.settingsDialogs.NVDASettingsDialog.categoryClasses
         if PocketVoiceManagerPanel not in categories:
             categories.append(PocketVoiceManagerPanel)
-        self._registered = True
+    elif PocketVoiceManagerPanel in categories:
+        categories.remove(PocketVoiceManagerPanel)
+
+
+class GlobalPlugin(globalPluginHandler.GlobalPlugin):
+    def __init__(self):
+        global _registration_active
+        super().__init__()
+        _registration_active = True
+        refreshRegistration()
 
     def terminate(self):
+        global _registration_active
+        _registration_active = False
         try:
             categories = gui.settingsDialogs.NVDASettingsDialog.categoryClasses
             if PocketVoiceManagerPanel in categories:

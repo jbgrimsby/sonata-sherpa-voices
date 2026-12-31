@@ -30,7 +30,7 @@ def _stop(process):
 
 
 def prepare(item, recording, folder, cancel_check=None, local_source=False, *,
-            _launch=None, _timeout=DEADLINE_SECONDS):
+            _launch=None, _timeout=DEADLINE_SECONDS, _operation='decode', _guarded_edges=False):
     """Return the same reference contract, but bound even native open/close.
 
     Private launch/deadline seams support a simulated stuck worker in tests;
@@ -38,7 +38,9 @@ def prepare(item, recording, folder, cancel_check=None, local_source=False, *,
     """
     source = Path(recording).resolve()
     folder = Path(folder).resolve()
-    if type(local_source) is not bool or not 0 < _timeout <= DEADLINE_SECONDS:
+    if type(_guarded_edges)is not bool or (_guarded_edges and _operation not in('clone_reference_decode','clone_reference_tune')):
+        raise ValueError('Invalid model-owned reference edge policy')
+    if type(local_source) is not bool or not 0 < _timeout <= DEADLINE_SECONDS or _operation not in ('decode','pocket_reference_ends','pocket_source_reference','pocket_catalog_reference','clone_reference_decode','clone_reference_tune'):
         raise ValueError('Invalid audio preparation process contract')
     def check():
         if cancel_check and cancel_check():
@@ -47,8 +49,9 @@ def prepare(item, recording, folder, cancel_check=None, local_source=False, *,
     # Only existing pure preparation controls cross the process boundary. Do not
     # serialize source rights/download metadata or accept a worker/timeout path.
     controls = {key: item[key] for key in ('reference_duration_seconds', 'normalize_peak') if key in item}
-    request = json.dumps(dict(schema=1, source=str(source), item=controls,
-                              local_source=local_source), allow_nan=False)
+    request_data=dict(schema=1,source=str(source),item=controls,local_source=local_source,operation=_operation)
+    if _guarded_edges:request_data['guarded_edges']=True
+    request = json.dumps(request_data, allow_nan=False)
     if len(request.encode('utf8')) > 65536:
         raise ValueError('Audio preparation request exceeds its budget')
     started = time.monotonic()
@@ -58,7 +61,10 @@ def prepare(item, recording, folder, cancel_check=None, local_source=False, *,
         args = [str(ROOT/'speechRuntime/python.exe'), '-I', str(Path(__file__).resolve()), str(job)]
         process = (_launch or subprocess.Popen)(args, stdin=subprocess.DEVNULL,
             stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), cwd=job)
+            # Windows limits CreateProcess current-directory length even when
+            # the child can open longer absolute data paths. Neither this
+            # script nor its worker relies on the job being the current folder.
+            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0), cwd=ROOT/'speechRuntime')
         try:
             while process.poll() is None:
                 check()
@@ -82,18 +88,25 @@ def prepare(item, recording, folder, cancel_check=None, local_source=False, *,
             prepared = reported.resolve()
             # The no-op contract may return the exact original. Every generated
             # result must otherwise be one regular bounded WAV in this job.
-            if prepared == source:
+            if prepared == source and _operation in('decode','clone_reference_decode'):
                 check()
                 return source
+            maximum_bytes=64*1024**2 if _operation=='clone_reference_decode'else MAX_WAV_BYTES
             if (prepared.parent != job.resolve() or prepared.suffix.lower() != '.wav'
                     or reported.is_symlink() or not prepared.is_file()
-                    or not 0 < prepared.stat().st_size <= MAX_WAV_BYTES):
+                    or not 0 < prepared.stat().st_size <= maximum_bytes):
                 raise ValueError('Audio preparation result escapes its bounded job')
             destination = folder/prepared.name
             if destination.is_symlink() or destination.resolve() == source or destination.resolve().parent != folder:
                 raise ValueError('Decoded reference must not replace the original')
             check()
+            if _operation not in('decode','clone_reference_decode'):
+                record=result.get('reference_windows')
+                if not isinstance(record,dict)or record.get('revision')!=2:
+                    raise ValueError('Invalid speech-boundary record')
             os.replace(prepared, destination)
+            if _operation not in('decode','clone_reference_decode'):
+                return destination,record
             return destination
         finally:
             # Reap before removing output or allowing another preview to start.
@@ -109,7 +122,8 @@ def _worker(job):
         if request_path.stat().st_size > 65536:
             raise ValueError('Invalid audio preparation request')
         request = json.loads(request_path.read_text(encoding='utf8'))
-        if request.get('schema') != 1 or type(request.get('local_source')) is not bool:
+        if (request.get('schema') != 1 or type(request.get('local_source')) is not bool
+                or type(request.get('guarded_edges',False))is not bool):
             raise ValueError('Invalid audio preparation request')
         sys.path[:0] = [str(ROOT/'synthDrivers/sonata_sherpa'), str(ROOT/'libs')]
         from speech_runtime import initialize
@@ -118,14 +132,44 @@ def _worker(job):
         # This replaces the old in-NVDA audition preflight. Native open is now
         # covered by the parent's deadline, including library initialization.
         source = Path(request['source'])
+        operation=request.get('operation','decode')
+        if operation not in ('decode','pocket_reference_ends','pocket_source_reference','pocket_catalog_reference','clone_reference_decode','clone_reference_tune'):
+            raise ValueError('Unknown audio preparation operation')
         if source.suffix.casefold() in ('.wav', '.flac', '.mp3'):
             import soundfile as sf
             with sf.SoundFile(source) as audio:
                 if not 8000 <= audio.samplerate <= 96000 or audio.channels not in (1, 2) or audio.frames < 1:
                     raise ValueError('Unsupported or empty speech reference format')
-        prepared = languages._prepare_reference_in_process(request['item'], source, job,
-            local_source=request['local_source'])
-        result = dict(ok=True, path=str(Path(prepared).resolve()))
+        if operation in ('clone_reference_decode','clone_reference_tune'):
+            if not request['local_source']and source.stat().st_size>16*1024**2:
+                raise ValueError('Oversized downloaded clone reference')
+            # Decode only BEFORE optional restoration. No VAD/quiet-gap edits
+            # until after restoration,otherwise tune now. Bound to60s total.
+            source=languages._prepare_local_reference(dict(reference_duration_seconds=30),source,job,None,_speech_scan=True)
+            if operation=='clone_reference_decode':result=dict(ok=True,path=str(Path(source).resolve()))
+            else:
+                from sonata_pocket_clone_reference import _prepare_in_process
+                prepared,record=_prepare_in_process(source,job,request['item'].get('reference_duration_seconds',30),
+                    normalize_peak=request['item'].get('normalize_peak'),guarded_edges=request.get('guarded_edges',False))
+                result=dict(ok=True,path=str(Path(prepared).resolve()),reference_windows=record)
+        elif operation in ('pocket_reference_ends','pocket_source_reference','pocket_catalog_reference'):
+            import sonata_pocket_reference_windows as windows
+            if operation in ('pocket_source_reference','pocket_catalog_reference'):
+                if operation=='pocket_catalog_reference' and (request['local_source'] or source.stat().st_size>16*1024**2):
+                    raise ValueError('Oversized or invalid downloaded reference')
+                # Decode at most60s BEFORE the speech-start crop: up to30s
+                # onset search plus30s speech. This prevents a noisy lead-in
+                # from consuming the actual reference's duration budget.
+                source=languages._prepare_local_reference(dict(reference_duration_seconds=30),source,job,None,_speech_scan=True)
+            prepared,record=windows._prepare_in_process(source,job,
+                _source_scan=operation in ('pocket_source_reference','pocket_catalog_reference'),
+                _normalize_peak=request['item'].get('normalize_peak')if operation in ('pocket_source_reference','pocket_catalog_reference')else None,
+                _maximum_seconds=request['item'].get('reference_duration_seconds',30)if operation=='pocket_catalog_reference'else 30)
+            result=dict(ok=True,path=str(Path(prepared).resolve()),reference_windows=record)
+        else:
+            prepared = languages._prepare_reference_in_process(request['item'], source, job,
+                local_source=request['local_source'])
+            result = dict(ok=True, path=str(Path(prepared).resolve()))
     except Exception as error:
         result = dict(ok=False, kind=type(error).__name__, message=str(error)[:2000])
     response.write_text(json.dumps(result, ensure_ascii=True), encoding='utf8')

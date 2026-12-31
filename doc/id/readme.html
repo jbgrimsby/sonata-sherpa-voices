@@ -31,7 +31,7 @@ li { margin: .3rem 0; }
 <h1>Sonata Sherpa Voices</h1>
 <h2>Panduan Pengguna</h2>
 <p><strong>Dedicated to the late Raquel Vega.</strong></p>
-<p><strong>Edisi pengembangan:</strong> Panduan ini menjelaskan perubahan yang telah diterima untuk persiapan 2026.4. Rilis yang dipublikasikan saat ini adalah 2026.3; sebagian fitur di bawah belum ada di rilis tersebut. Lihat <a href="#whats-new-2026-4">Yang baru untuk 2026.4</a> untuk perbedaannya.</p>
+
 <p id="translation-review-status"><strong>Peninjauan terjemahan:</strong> Penghargaan sebelumnya untuk tinjauan penutur asli Belanda dan Turki tetap dipertahankan. Perubahan dokumentasi terbaru diterjemahkan dan ditinjau agen, bukan penutur asli. Jika berbeda, teks Inggris menjadi acuan.</p>
 <p>Selamat datang di Sonata Sherpa Voices. Add-on ini memberikan pengguna NVDA berbagai suara yang berjalan di komputer mereka sendiri, dari suara cepat yang cocok untuk penggunaan pembaca layar sehari-hari untuk suara berkualitas tinggi untuk membaca terus menerus.</p>
 <p>Sonata mencakup manajer model yang dapat diakses, manajer suara Pocket, kontrol tingkat dan nada independen, switching bahasa otomatis, dan pembantu bicara terpisah yang dirancang untuk menjaga responsif NVDA.</p>
@@ -67,8 +67,9 @@ li { margin: .3rem 0; }
 <li>Tunggu download dan instalasi selesai.</li>
 <li>Kolom Status model berubah dari Tersedia ke Diinstal.</li>
 <li>Pasang model tambahan yang diinginkan, lalu pilih Tutup (Close).</li>
-<li>Jika perubahan suara membutuhkan restart, Sonata bertanya apakah NVDA harus restart. Pilih Ya untuk membuat model baru tersedia segera.</li>
+<li>Pemasangan dan pembaruan model tidak memerlukan mulai ulang NVDA. Jika Sonata dipilih, daftar suaranya diperbarui otomatis.</li>
 </ol>
+<p id="first-model-activation"><q>Suara pertama Anda sudah siap. Apakah Anda ingin mulai menggunakan Sonata Sherpa Voices sekarang?</q> Pilih Ya untuk mengaktifkan Sonata Sherpa Voices, atau Tidak untuk mempertahankan penyintesis saat ini dan memilih Sonata nanti. Pilihan ini muncul setelah pemasangan model pertama berhasil, juga setelah model terakhir dihapus, bukan pada pemasangan tambahan atau pembaruan.</p>
 <p>Daftar model yang tersedia melaporkan berapa banyak model yang saat ini ditampilkan dan jumlah total dalam katalog. Setiap baris mencakup nama model, bahasa, keluarga model, kualitas, jumlah speaker, dan status instalasi.</p>
 <h3>Menemukan model</h3>
 <p>Kategori suara yang dapat diunduh menyediakan tiga cara untuk mempersempit katalog:</p>
@@ -87,7 +88,7 @@ li { margin: .3rem 0; }
 </ol>
 <p>Pratinjau tidak menginstal model. Saat pratinjau sedang dimainkan, perintah Alt+P yang sama menjadi Pratinjau berhenti. Anda dapat memilih model lain saat mendengarkan; tekan Alt+P sekali untuk menghentikan pratinjau saat ini dan lagi untuk melihat pratinjau pilihan baru. Tombol tidak dapat digunakan ketika pratinjau yang kompatibel tidak tersedia.</p>
 <h3>Menonton detail model</h3>
-<p>Pilih model dan pilih <strong>Detail</strong> Untuk melihat informasi yang diberikan oleh catalognya. Hal ini dapat mencakup bahasa, keluarga, kualitas, jumlah pembicara, sumber, lisensi, dan rincian teknis lainnya.</p>
+<p>Pilih model dan pilih <strong>Detail</strong> Untuk melihat informasi yang diberikan oleh catalognya.</p>
 <h3>Penggunaan keyboard di Voice Manager</h3>
 <ul>
 <li>Gunakan Tab dan Shift+Tab untuk bergerak di antara kontrol. Gunakan Control+Tab atau Control+Shift+Tab untuk beralih antara kategori suara yang terinstal dan suara yang dapat diunduh dari mana saja dalam dialog.</li>
@@ -123,8 +124,8 @@ li { margin: .3rem 0; }
 <li>Pilihlah <strong>Uninstall</strong>, atau tekan Enter.</li>
 <li>Konfirmasi penghapusan.</li>
 </ol>
-<p>Daftar diperbarui setelah penghapusan. Ketika Anda menutup manajer, NVDA menawarkan untuk memulai kembali jika itu diperlukan untuk perubahan berlaku.</p>
-<p>Jangan menghapus setiap model selama Sonata Sherpa Voices adalah sintesis aktif Anda. Pilih sintesis lain terlebih dahulu, atau biarkan setidaknya satu model yang dapat digunakan dipasang.</p>
+<p>Setelah model berhasil dihapus, daftar diperbarui otomatis. Anda tidak perlu memulai ulang NVDA.</p>
+<p id="last-model-removal">Jika Anda menghapus satu-satunya model terpasang yang tersisa saat Sonata Sherpa Voices aktif, NVDA otomatis beralih ke Windows OneCore, atau ke eSpeak jika OneCore tidak tersedia. Pilih Ya untuk mengaktifkan Sonata Sherpa Voices, atau Tidak untuk mempertahankan penyintesis saat ini dan memilih Sonata nanti. Pilihan ini muncul setelah pemasangan model pertama berhasil, juga setelah model terakhir dihapus, bukan pada pemasangan tambahan atau pembaruan.</p>
 <h2>Memilih Sonata sebagai sintesis Anda</h2>
 <p>Setelah setidaknya satu model dipasang:</p>
 <ol>
@@ -137,18 +138,20 @@ li { margin: .3rem 0; }
 </ol>
 <p>Anda kemudian dapat memilih model dan speaker dari pengaturan Speech NVDA atau dari ring pengaturan sintesis.</p>
 <h2>Memahami Suara, Varian, dan Speaker</h2>
-<p>Sonata kelompok model terpasang terkait sehingga kontrol NVDA tetap dapat dikelola.</p>
+<p>Sonata mengelompokkan ukuran yang kompatibel dalam satu lini model, bukan semua model dari satu mesin.</p>
 <ul>
-<li id="voice-selection"><strong>Suara</strong> — Memilih kelompok suara terpasang: keluarga, bahasa, pembaca, atau generasi, sesuai modelnya.</li>
-<li><strong>Varian</strong> memilih bahasa tertentu, versi model, tingkat kualitas, jenis model, atau pilihan kualitas suara dalam keluarga tersebut.</li>
-<li>Pembicara (Speaker) memilih salah satu suara dari varian terpilih. Untuk Pocket, ini mencakup bank suara terpasang dan hasil kloning.</li>
+<li id="voice-selection"><strong>Suara / Voice</strong> — Memilih lini model tertentu. Misalnya, Pocket English dan Pocket French merupakan pilihan terpisah.</li>
+<li><strong>Variant</strong> — Memilih ukuran, kualitas, atau build terpasang dalam lini itu, atau bahasa pada model multibahasa seperti Supertonic, Kokoro Full, atau Silero. Bahasa Inggris AS dan Inggris Britania bukan varian bahasa terpisah; aksen mengikuti pembicara.</li>
+<li>Pembicara (Speaker) — Memilih suara dalam varian terpilih. Untuk Pocket, ini juga mencakup bank suara terpasang dan hasil kloning.</li>
 </ul>
 <p>Entri yang tepat tergantung pada apa yang telah Anda pasang. Mengubah Suara dapat mengubah Variant yang tersedia, dan mengubah Variant dapat mengubah Speaker yang tersedia.</p>
-<p><strong>Pocket English</strong> menyediakan lima varian dalam satu instalasi model, berbagi satu daftar bank suara yang terpasang. <strong>Big</strong> menggunakan konversi standar April dan dekoder asli. <strong>Big Fast</strong> menggunakan konversi April kami yang dioptimalkan dan dekoder asli. <strong>Big Very Fast</strong> menggunakan konversi model optimal yang sama bersama FastDec. <strong>Small</strong> (6,9M) dan <strong>Very small</strong> (1,9M) juga tersedia. Ketiga pilihan Big menggunakan generasi April, bukan pos pemeriksaan bahasa Inggris lainnya. Pilihan Big Fast yang ada mempertahankan identitas tersebut dan dekoder aslinya; Very Fast adalah pilihan tersendiri. Kloning berjalan satu kali; varian yang lebih kecil mengambil dan menyimpan data suara yang kompatibel bila diperlukan. Waktu proses aslinya dipilih secara otomatis untuk prosesor, mempertahankan versi yang dioptimalkan pada komputer yang mampu dan menggunakan versi dasar x64 pada prosesor lama yang didukung. Bank suara lama dengan status tersimpan tanpa penyematan yang dapat dipulihkan harus dibangun kembali dari pencatatan aslinya sebelum varian yang lebih kecil dapat menggunakannya; ketiga varian Big mempertahankan dukungan status tersimpan. Entri katalog Pocket lainnya merupakan pilihan Suara terpisah, bukan varian bahasa Inggris.</p>
-<p id="pocket-fastdec">Bahasa Inggris Big Very Fast, Small dan Very small menggunakan dekoder audio FastDec yang lebih cepat. Small juga menggunakan presisi asli Q8 untuk mengurangi penggunaan memori; Very small tetap tidak terkuantisasi. Big dan Big Fast mempertahankan dekoder aslinya. Dua pilihan Big yang dioptimalkan berbagi grafik modelnya di mana sistem file mendukung hardlink; jika tidak, salinan terverifikasi lokal akan digunakan. Memutakhirkan add-on akan menginstal atau memulihkan file dekoder yang diperlukan secara lokal: file model yang tidak diubah, rekaman, bank suara, dan pilihan per varian yang disimpan tidak perlu diunduh atau dibuat lagi.</p>
-<p id="pocket-variant-bank-selection">Setiap varian Inggris Pocket mengingat pilihan bank suaranya sendiri dalam profil konfigurasi NVDA. Ini disengaja: bank yang andal pada satu varian dapat kurang andal pada varian lain. Saat pertama dipakai tanpa pilihan tersimpan, varian mewarisi bank kompatibel yang sedang dipilih. Setelah itu, bank tersimpan miliknya dipulihkan saat Anda kembali ke varian tersebut. Ubah pilihan setiap varian melalui kontrol Pembicara; tidak perlu mengkloning suara yang sama secara terpisah untuk setiap ukuran model.</p>
+
+
+<p id="pocket-model-update">Perbarui Pocket English melalui pengelola suara. Sonata sementara memakai model terpasang lain, atau Windows OneCore atau eSpeak jika perlu, lalu memulihkan suara dan pengaturan setelah berhasil atau kegagalan ditangani dengan aman. Pilihan baru Anda selama pembaruan didahulukan. Jika ucapan sementara tidak dapat dimulai, pembaruan berhenti. Bank dan rekaman dipertahankan; jika pengelola menyatakan pustaka lama tidak didukung, bangun ulang atau impor terlebih dahulu. Duplikat bank April tidak diperlukan.</p>
+<p id="pocket-variant-bank-selection">Jika varian mendukung pembicara atau bank kompatibel yang sama, pilihan saat ini mengikuti perpindahan dua arah. Pilih Bob di Big Fast lalu pindah ke Small: Bob tetap dipilih. Pilih bank bersama lain di Small lalu kembali ke Big Fast: pilihan baru ikut, bukan pilihan lama untuk ukuran itu. Gunakan pengaturan Pembicara (Speaker). Pergantian varian saja tidak membuat ulang atau menghapus bank; pembaruan model terpisah yang dimulai secara eksplisit dapat mengonversi bank kompatibel sesuai prosedur migrasinya. Nama tampilan yang sama tidak membuktikan bank yang sama. Lini model terpisah dan kelompok pembicara khusus bahasa mempertahankan pilihan valid masing-masing.</p>
+
 <p id="pocket-small-reliability"><strong>Keandalan Small dan Very small:</strong> Hasil bergantung pada bank suara, bukan hanya ukuran model. Sebagian bank bekerja baik; lainnya dapat menghilangkan atau mengulang kata, menghasilkan aksen tak terduga, atau ucapan tidak stabil. Bank yang baik pada varian Big tidak menjamin hasil yang sama pada varian kecil, dan durasi rekaman saja tidak memprediksi kompatibilitas. Dengarkan pembacaan dan navigasi yang mewakili penggunaan Anda dengan setiap bank dan varian. Jika varian kecil tidak andal, coba bank lain atau Big maupun Big Fast. Varian kecil tetap opsional.</p>
-<p id="maintenance">Saat pengaya dipasang atau ditingkatkan, Sonata memeriksa perubahan revisi, versi komponen wajib, dan berkas wajib yang hilang pada model katalog terpasang. Pembaruan yang diperlukan ditampilkan melalui Pengelola Suara biasa. Pembaruan yang ditolak atau gagal tetap tertunda; mengunduh model tidak menandai pemasangan yang belum lengkap sebagai mutakhir. Bank Pocket dan rekaman asli dipertahankan; pengganti yang disiapkan tetap menyimpan model sebelumnya untuk pemulihan. Diperlukan Internet dan ruang penyimpanan kosong yang cukup. Mulai ulang NVDA setelah pembaruan selesai.</p>
+<p id="maintenance">Saat pengaya dipasang atau ditingkatkan, Sonata memeriksa perubahan revisi, versi komponen wajib, dan berkas wajib yang hilang pada model katalog terpasang. Pembaruan yang diperlukan ditampilkan melalui Pengelola Suara biasa. Pembaruan yang ditolak atau gagal tetap tertunda; mengunduh model tidak menandai pemasangan yang belum lengkap sebagai mutakhir. Bank Pocket dan rekaman asli dipertahankan; pengganti yang disiapkan tetap menyimpan model sebelumnya untuk pemulihan. Diperlukan Internet dan ruang penyimpanan kosong yang cukup. Pemasangan dan pembaruan model tidak memerlukan mulai ulang NVDA.</p>
 <p>Menginstal setiap varian bahasa Inggris tidak menyimpan setiap varian dalam memori. Pengaturan retensi model hangat yang ada mengontrol berapa banyak model tidak aktif yang tetap dimuat. File tambahan yang digunakan untuk mengadaptasi bank suara adalah data tersembunyi yang dihasilkan secara otomatis, bukan suara tambahan. Mengganti, mengganti nama, atau menghapus bank suara akan membatalkan atau menghapus file turunan ini. Rekaman sumber WAV tidak pernah muncul sebagai suara terpasang.</p>
 <p id="prepare">Jika retensi model diaktifkan, Sonata juga dapat menyiapkan model bahasa terpasang berikutnya berdasarkan ucapan yang sudah diantrekan NVDA. Persiapan dimulai setelah pembangkitan ucapan saat ini selesai, ketika audio dalam buffer diputar. Persiapan memakai jumlah cadangan yang sudah ada, tidak mengganti suara atau pembicara terpilih, dan tidak pernah mengunduh model. Pengaturan tetap nonaktif secara bawaan. Pergantian masih dapat terjeda jika bahasa berikutnya tidak diketahui cukup awal; pembatalan membuang hasil persiapan yang kedaluwarsa, walaupun pemuat natif mungkin masih memerlukan waktu untuk selesai.</p>
 <p id="lookahead">Untuk segmen bahasa berikutnya yang memenuhi syarat, Sonata juga dapat membangkitkan ucapan selama jendela pemutaran itu tanpa menunggu pergantian. Hanya satu segmen mendatang yang dibangkitkan lebih awal; segmen itu tidak diputar atau diumumkan sebelum waktunya. Audio mendatang dibatasi oleh batas memori tetap dan dibuang saat dibatalkan. Segmen lebih besar atau yang melampaui batas buffer menggunakan pembangkitan biasa sesuai permintaan. Ini dapat mengurangi jeda sintesis saat berganti model, tetapi tidak menghapus keheningan yang sudah ada dalam audio maupun menjamin semua segmen berikutnya siap.</p>
@@ -180,15 +183,15 @@ li { margin: .3rem 0; }
 <p id="latin-fallback">Beberapa model tidak dapat mengucapkan huruf Latin yang disisipkan dalam teks bahasa aslinya. Pada jalur masukan terbatas ini, Sonata mempertahankan teks asli pada modelnya dan mengirim bagian Latin ke suara dasar terpilih jika mampu; jika tidak, ke suara Inggris terpasang yang mampu, suara terpasang lain yang mampu, atau eSpeak NVDA. Ini tidak mengganti suara tersimpan, mengunduh model, atau menghilangkan pembangkitan ucapan lebih awal. Pelafalan tetap bergantung pada model; menerima masukan Latin tidak menjamin pelafalan Inggris yang benar.</p>
 <h3>Huruf, angka, dan teks yang tidak didukung</h3>
 <p>Sonata menyiapkan huruf dan angka yang didukung sebelum mengirim teks ke model yang memerlukan kata-kata terucap. Cakupan bergantung pada bahasa dan jenis ungkapan; tidak lengkap untuk semua karakter Unicode, tanggal, mata uang, atau format angka. Beberapa huruf tidak umum memakai bacaan deskriptif bersumber, bukan nama alfabet konvensional. Jika jalur saat ini tidak dapat menangani suatu unsur, suara terpasang atau eSpeak sementara sebagai pengganti dapat membacanya lalu kembali ke model terpilih.</p>
-<p>Untuk jalur Tatar Siberia dan Tsakhur Silero, kata asli untuk nol belum terverifikasi. Selama bukti tersebut belum ada, angka yang mengandung nol menggunakan suara Inggris terpasang atau eSpeak sementara; teks asli di sekitarnya dan pilihan tersimpan tetap dipertahankan. Data digit asli yang terverifikasi didahulukan.</p>
-<p>ViFastTts mempertahankan teks dan kata bilangan Vietnam pada pemroses Vietnamnya. Bagian Inggris yang dikenali di luar pemroses itu terlebih dahulu memakai suara Inggris terpasang, atau eSpeak Inggris bila tidak ada model yang sesuai. Teks lain yang tidak didukung memakai jalur pemulihan yang sudah ada, bukan menghentikan Baca Semua. Ini bukan jaminan deteksi Inggris sempurna atau penerjemahan teks.</p>
-<h3>Africa TTS Big Fast</h3>
-<p id="africa-english-dictionary">Model Afrika juga menggunakan paket kamus untuk mendukung kata dan frasa bahasa Inggris yang dicampur ke dalam teks berbahasa Afrika. Mereka tetap mengikuti suara Afrika yang dipilih; tidak diperlukan model bahasa Inggris. Kata-kata yang tidak terdaftar mempertahankan pengucapan bahasa yang normal. Pencocokan tidak mencakup tanda baca, baris baru, atau potongan ucapan terpisah, dan tidak menjamin pengucapan yang benar untuk setiap nama atau kata pinjaman.</p>
-<p id="africa-tts-workflow">Africa TTS Big Fast berbagi satu model dan encoder di 92 varian bahasa Afrika. Masing-masing memiliki suara awal dan perpustakaan suaranya sendiri; pilih bahasa di manajer Pocket sebelum mengkloning. Bank suara untuk Pocket English tetap terpisah. Pengaturan pengucapan dan penghentian bergantung pada model tertentu. Varian tertentu menggunakan rekaman suara starter yang disediakan untuk nomor mandiri yang tidak dapat diandalkan, membaca digit demi digit dan mempertahankan angka nol di depan. Beberapa varian hanya memiliki cakupan sebagian digit: jika ada digit yang tidak tersedia, bilangan bulat akan menggunakan fallback, bukan kehilangan sebagian nilainya. Pembacaan huruf atau angka yang hilang mengikuti bahasa antarmuka NVDA, menggunakan suara terpasang yang cocok atau eSpeak sementara. Jika bacaan atau suara yang diperlukan tidak tersedia, Sonata mencoba bahasa dasar yang didukung dan kemudian bahasa Inggris. Pembacaan asli menjadi prioritas. Delapan varian juga menyiapkan kata-kata penghitungan asli yang dibatasi dalam bagian-bagian biasa. Pidato biasa mempertahankan suara pilihan Anda. Nama huruf Hausa dan Yoruba yang dipilih menggunakan rekaman bersama selama gema karakter atau ejaan saja, bukan untuk kata satu huruf biasa. Ini bukan cakupan angka atau alfabet lengkap. Persyaratan model tetap di <strong>Detail</strong>.</p>
-<h3>Ghana Nano Twi</h3>
-<p><strong>Ghana Nano Twi</strong> tersedia di <strong>Matcha</strong> untuk bahasa Twi (Ghana). Satu unduhan menyediakan suara tetap dengan varian <strong>4 langkah</strong> (bawaan) dan <strong>2 langkah</strong> yang lebih cepat. Digit dibaca satu per satu dalam bahasa Twi; ini bukan tata bahasa lengkap untuk bilangan, tanggal, atau mata uang. Huruf asli yang berdiri sendiri memakai bacaan fonetis, bukan nama huruf konvensional yang terverifikasi. Ketentuan dan pemberitahuan berada di <strong>Detail</strong> Pengelola Suara dan folder model unduhan.</p>
+
+
+
+
+
+
+
 <h2>Manager Pocket Voice</h2>
-<p>Pocket Voice Manager muncul hanya setelah model PocketTTS yang kompatibel telah dipasang dan NVDA telah dihidupkan kembali.</p>
+<p>Pengelola Suara Pocket tersedia setelah model PocketTTS yang kompatibel dipasang. Pemasangan dan pembaruan model tidak memerlukan mulai ulang NVDA.</p>
 <p>Untuk membukanya:</p>
 <ol>
 <li>Buka menu NVDA.</li>
@@ -211,12 +214,12 @@ li { margin: .3rem 0; }
 <p>Instal membuka dialog biasa untuk mengedit nama yang disarankan dan memilih Bersihkan dan pulihkan rekaman dengan AI. Batal tidak menginstal. Pengodean pratinjau yang tidak berubah dipakai kembali; pemulihan mengodekan ulang sumber yang dibersihkan. Rekaman pelan dari Dapatkan suara diperkeras tanpa clipping atau mengubah sumber; sumber siap yang sama dipakai untuk kloning, juga jika menginstal tanpa pratinjau. Instalasi tidak mengubah suara aktif; daftar diperbarui tanpa memulai ulang NVDA.</p>
 <p>Pocket Wolof: satu instalasi mencakup Big dan Big Fast, suara awal publik yang cocok, serta kloning Wolof. Kedua varian berbagi pustaka. Big Fast adalah bawaan dan memakai lebih sedikit memori; Big memakai graf presisi penuh dan jauh lebih lambat. Pengandar menyiapkan angka umum, tahun, waktu, desimal berkoma dan ukuran dengan aturan Wolof model ini. Format tak lazim dapat dibaca digit demi digit. Bahasa Inggris tetap pada April, dan bahasa lain mempertahankan aturannya.</p>
 <p>Pocket voice changes akan diperbarui di dalam driver yang sedang berjalan. Anda biasanya tidak perlu restart NVDA setelah menambahkan, menginstal, mengubah nama, atau menghapus Pocket voice.</p>
-<p>Pilih <strong>Bahasa</strong> sebelum menambah atau mengelola suara. Encoder terpasang dan pustaka yang cocok dipilih otomatis; tidak ada pemilih model terpisah. Setiap bahasa memiliki pustaka suara sendiri; varian Inggris Big, Big Fast, Big Very Fast, Small, dan Very small berbagi satu pustaka. Membuat suara Inggris sekali membuatnya tersedia bagi kelima varian. Bahasa lain memakai encoder sendiri, sehingga status suara tersimpan dari model berbeda tidak dapat dipertukarkan.</p>
+
 <p>Pengelola Inggris memakai Big Fast untuk kloning dan pratinjau yang dihasilkan. Ini tidak mengubah varian atau penutur yang dipilih untuk ucapan NVDA.</p>
-<p><strong>Pocket Mandarin</strong> adalah model empat lapisan terpisah dengan pustaka dan encoder kloning sendiri. Model ini menggunakan pengelola Pocket yang sudah ada tanpa PyTorch. Teks Latin memakai pengganti bahasa normal. Ucapan singkat dapat menghilangkan atau mengulang kata; coba pembacaan yang mewakili penggunaan Anda dengan bank pilihan. Pocket English tidak berubah.</p>
-<p>Bahasa Pocket tambahan enam lapisan diunduh sebagai model terpisah. <strong>Big</strong> adalah konversi standar dan <strong>Big Fast</strong> konversi teroptimasi dari checkpoint bahasa tersebut. Pilihan tersedia muncul dalam <strong>Varian</strong> setelah pemasangan; Korea kini menyertakan keduanya, sedangkan Basque hanya Big. Kedua konversi satu checkpoint berbagi pustaka. Big dan Big Fast Inggris tetap pada April. Seperti model Inggris kecil, beberapa checkpoint bahasa dapat menghilangkan atau mengulang kata dengan bank tertentu; coba bank lain sebelum menganggap kedua konversi harus berperilaku sama.</p>
-<p>Jika pembaruan memperkenalkan checkpoint berbeda, Sonata memisahkan bank terpasang milik checkpoint lama dan tidak menganggapnya kompatibel. Unduh suara atau klon rekaman sumbernya dengan encoder model baru. Pembaruan checkpoint yang sama mempertahankan bank dan penghapusan yang disengaja. Kontrol <strong>Bahasa</strong> memilih encoder terpasang yang kompatibel secara otomatis; Anda tidak perlu memilih berkas encoder sendiri.</p>
-<p>Bahasa Persia memakai potongan teks pendek dan normalisasi sendiri. Gunakan referensi suara bersih sepanjang dua hingga lima detik; encodernya memakai paling banyak lima detik pertama tanpa mengubah rekaman asli.</p>
+
+
+
+
 
 <p>Pemasangan baru dimulai dengan suara untuk bahasa tersebut. Rekaman katalog yang dapat diunduh publik adalah pilihan opsional, bukan suara awal tambahan yang dibundel. Jika tidak ada suara awal tersisa, pemasangan mengunduh satu rekaman katalog terverifikasi dan membuat banknya. Rekaman yang sudah disertakan dalam Sonata tetapi tidak tersedia melalui unduhan publik tetap dibundel. Pembaruan mempertahankan suara yang ada dan tidak memulihkan suara awal yang Anda hapus. Anda masih dapat mengklon rekaman sendiri dalam bahasa lain; model tujuan menentukan tempat penyimpanan dan bahasa pratinjau suara baru.</p>
 <h2>Membuat suara Pocket yang diklonkan</h2>
@@ -316,9 +319,11 @@ li { margin: .3rem 0; }
 <h2>Parameter kantong</h2>
 <p>Terbuka <strong>Sonata Pocket Voice Manager</strong> dan memilih <strong>Parameter</strong>.</p>
 <p>Di dalam dialog ini:</p>
+<p id="pocket-model-parameters">Pilih <strong>Variant</strong> untuk mengedit pengaturan model/ukuran tersebut tanpa mengubah suara aktif. <strong>Kembalikan default</strong> hanya mengembalikan varian itu ke nilai bawaan. <strong>OK</strong> menyimpan semua varian yang diedit; <strong>Batal</strong> membuang semua perubahan. Pengaturan global lama tetap untuk model yang dipilih secara manual. Model lain menggunakan nilai bawaannya sendiri sampai Anda mengeditnya.</p>
+<p id="pocket-model-defaults"><strong>Pocket English</strong>: <code dir="ltr">Big / Big Fast</code> — Suhu: <code dir="ltr">0.3</code>; Ambang batas akhir ucapan: <code dir="ltr">-4.0</code>. <code dir="ltr">Small / Very small</code> — Suhu: <code dir="ltr">0.3</code>; Ambang batas akhir ucapan: <code dir="ltr">-1.0</code>.</p>
 <ul>
-<li>Suhu (Temperature), dari 0.0 hingga 2.0. Nilai lebih rendah biasanya menghasilkan ucapan lebih konsisten dan mudah diprediksi; 0.0 menonaktifkan keacakan pengambilan sampel. Nilai bawaan adalah 0.1.</li>
-<li>Ambang akhir ucapan (End-of-speech threshold), dari -10.0 hingga 0.0. Menentukan kapan Pocket menganggap ucapan telah selesai. Nilai bawaan adalah -2.0.</li>
+<li>Suhu (Temperature), dari 0.0 hingga 2.0. Nilai lebih rendah biasanya menghasilkan ucapan lebih konsisten dan mudah diprediksi; 0.0 menonaktifkan keacakan pengambilan sampel.</li>
+<li>Ambang akhir ucapan (End-of-speech threshold), dari -10.0 hingga 0.0. Menentukan kapan Pocket menganggap ucapan telah selesai.</li>
 <li>Pulihkan nilai bawaan (Restore defaults) mengembalikan nilai bawaan saat ini.</li>
 </ul>
 <p>Gunakan Up dan Down Arrow di salah satu bidang edit untuk mengubah nilai dengan 0.1.</p>
@@ -332,13 +337,13 @@ li { margin: .3rem 0; }
 <h3>Sonata tidak tersedia dalam daftar sintesis</h3>
 <ul>
 <li>Pastikan setidaknya satu model dipasang.</li>
-<li>Tutup Voice Manager dan restart NVDA saat ditawarkan.</li>
+<li>Tutup pengelola suara dan buka kembali daftar penyintesis. Pemasangan dan pembaruan model tidak memerlukan mulai ulang NVDA.</li>
 <li>Konfirmasi bahwa Anda menggunakan NVDA 2026.1 atau lebih baru.</li>
 </ul>
 <h3>Pocket Voice Manager tidak muncul</h3>
 <ul>
 <li>Instal model PocketTTS yang kompatibel melalui Sonata Sherpa Voice Manager.</li>
-<li>Tutup manajer dan restart NVDA.</li>
+<li>Tutup pengelola. Pemasangan dan pembaruan model tidak memerlukan mulai ulang NVDA.</li>
 <li>Buka kembali pengaturan NVDA dan cari <strong>Sonata Pocket Voice Manager</strong>.</li>
 </ul>
 <h3>Model tidak akan dipasang</h3>
@@ -385,15 +390,8 @@ li { margin: .3rem 0; }
 <p>Untuk mengkloning, mengunduh, mempreview, mengubah nama, atau menghapus Pocket voices:</p>
 <p><strong>Menu NVDA &gt; Preferensi &gt; Pengaturan &gt; Sonata Pocket Voice Manager</strong></p>
 <p>Kategori Pocket hanya ditampilkan ketika model Pocket yang kompatibel dipasang.</p>
-<section id="whats-new-2026-4">
-<h2>Yang baru untuk 2026.4 (dalam pengembangan)</h2>
-<p class="new-model-families">Inflect v3; KittenTTS 2; Junco; Kitsune TTS V1; Tiny-Voca Luganda; Klein Flash; Apptor Tiny TTS.</p>
-<p><strong>Model dan suara baru:</strong> Ninada menambahkan 22 suara seluler dalam 11 bahasa. Ditambahkan juga ViFastTts Vietnamese Small dan BASE, EMA Lightning Turkish, Leokani Bahasa Inggris, Ghana Nano Twi, dan Arbo MCU Bahasa Inggris dan Bahasa Indonesia. Paradee 1.3 mendukung bahasa Inggris, Hindi, Prancis, dan Spanyol dengan delapan suara. Pilihan penutur bahasa Inggris yang sudah ada tetap dipertahankan.</p>
-<p><strong>Pocket:</strong> Lebih banyak model khusus bahasa mendukung kloning dengan suara awal yang cocok dan pustaka terpisah. Dapatkan suara mengelompokkan rekaman menurut bahasa terpasang. Inggris menyediakan Big, Big Fast, Big Very Fast, Small, dan Very small dengan satu pustaka bersama; setiap varian mengingat bank sendiri. Korea menyertakan Big dan Big Fast, dan Mandarin memiliki model serta alur kloning sendiri. Pembaruan mempertahankan bank dan penghapusan yang disengaja.</p>
-<p><strong>Perbaikan penting:</strong> Memperbaiki pemrosesan teks Pocket non-Inggris, pemilihan suara awal, dan audio awal Estonia yang pelan; meningkatkan fokus katalog serta pengumuman pemasangan. ViFastTts memulihkan teks tak didukung dan memakai suara Inggris terpasang bila sesuai, bukan menghentikan pembacaan. Deskripsi karakter bersumber diperluas, pelafalan Inggris live/lived yang jelas diperbaiki dalam sanoTTS, dan kompatibilitas SupraTTS dengan kamus pelafalan bersama dipulihkan. Perpindahan bahasa, pembatalan, dan pembuatan ucapan lebih awal tetap tersedia.</p>
-<p id="latest-maintenance-fixes">Pratinjau dapat dimulai lagi tanpa memilih ulang sumber; <strong>Instal</strong> menghentikannya dan membuka penamaan serta pemulihan AI opsional. <strong>Dapatkan suara</strong> menyarankan nama yang diketahui dan meminta konfirmasi penimpaan. Instalasi mempertahankan pembicara aktif; penggantian nama/penghapusan mempertahankan posisi daftar. Termasuk pemilihan runtime CPU kompatibel, persiapan audio lokal terbatas, pembatalan dan batas waktu decoder. Tanda baca model kecil, tanda/ketelitian angka serta peringatan kesalahan saat penutupan diperbaiki.</p>
-</section>
-<section id="whats-new-2026-3"><h2>Yang baru pada 2026.3</h2><p id="whats-new-models">Keluarga model dan suara baru: Silero, Phonon, Vaniq-Edge, Paradis French, STEER, Ito, SupraTTS dan AuroraTTS; Kokoro 7M English, Nabra Arabic dan Noa Hebrew; suara sanoTTS tambahan serta model Pocket Hindi dan Indonesia yang dihosting resmi. Periksa Rincian setiap model untuk ketersediaan, kebutuhan perangkat keras, dan pembatasan lisensi.</p><p id="whats-new-features">Fitur baru: Pocket English menawarkan tiga ukuran yang berbagi satu pustaka bank suara dengan pilihan bank tersimpan terpisah. Retensi opsional model dan persiapan bahasa/ucapan lebih awal mengurangi jeda pergantian. Pemulihan AI tidak lagi memerlukan PyTorch. Suara Pocket baru muncul di cincin suara tanpa memulai ulang NVDA; ucapan singkat pengetikan/navigasi dimulai lebih cepat. Bagian terkait di atas menjelaskan fitur dan batas keandalan model Pocket kecil.</p><p id="whats-new-fixes">Perbaikan penting: unduhan model yang hilang dan pelaporan pemasangan/pembaruan diperbaiki; pergantian pembicara Pocket serta penggantian nama/penghapusan suara dibetulkan; teks campuran bahasa, pemformatan tak terlihat, dan batas kata dalam bahasa tanpa spasi ditingkatkan. Pemulihan ucapan dan pelaporan posisi Baca Semua membaik tanpa menghapus pembangkitan lebih awal. Unduhan menggunakan verifikasi sertifikat dan nama host Windows.</p></section>
+
+
 <section id="release-project-information"><h2>Informasi proyek</h2><p><strong>Penulis dan kontak: </strong><a href="mailto:jbgrimsby@gmail.com">Jim Grimsby Jr.</a> — jbgrimsby@gmail.com</p><p><strong>Lisensi: </strong>Sonata Sherpa Voices adalah perangkat lunak gratis yang dirilis di bawah GNU General Public License versi 3 atau versi yang lebih baru. <a href="https://www.gnu.org/licenses/gpl-3.0.html">GNU GPL version 3</a> — <a href="../../LICENSE.txt">LICENSE.txt</a></p></section>
 <p><a href="credits.html">Kredit dan lisensi</a></p></main>
 </body>

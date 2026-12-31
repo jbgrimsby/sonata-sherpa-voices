@@ -30,6 +30,16 @@ elif Path(languages.__file__).resolve() != _language_path.resolve():
 
 sources = languages.source_catalog()
 
+_parameter_path = _https_path.with_name('sonata_pocket_parameters.py')
+parameters = _https_sys.modules.get('sonata_pocket_parameters')
+if parameters is None:
+    _parameter_spec = _https_importlib.spec_from_file_location('sonata_pocket_parameters', _parameter_path)
+    parameters = _https_importlib.module_from_spec(_parameter_spec)
+    _https_sys.modules[_parameter_spec.name] = parameters
+    _parameter_spec.loader.exec_module(parameters)
+elif Path(parameters.__file__).resolve() != _parameter_path.resolve():
+    raise ImportError('A different Sonata parameter module is loaded;restart required')
+
 
 def load_english_voices():
     """Compatibility entry point, now using the reviewed offline inventory."""
